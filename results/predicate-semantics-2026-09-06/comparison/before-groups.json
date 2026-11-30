@@ -1,0 +1,126 @@
+{
+  "failures": 28,
+  "groups": [
+    {
+      "all_failure_hits": [
+        "out copy/tests-D1-C0/out116.txt",
+        "out copy/tests-D1-C0/out73.txt",
+        "out copy/tests-D1-C1-as/out136.txt",
+        "out copy/tests-D1-C1-ss/out85.txt",
+        "out copy/tests-D1-C2-ss/out73.txt",
+        "out copy/tests-D2-C0/out149.txt",
+        "out copy/tests-D2-C0/out36.txt",
+        "out copy/tests-D2-C1-as/out136.txt",
+        "out copy/tests-D2-C1-ss/out119.txt",
+        "out copy/tests-D2-C1-ss/out6.txt",
+        "out copy/tests-D2-C2-as/out43.txt",
+        "out copy/tests-D2-C2-ss/out182.txt",
+        "out copy/tests-D2-C2-ss/out51.txt"
+      ],
+      "assigned": [
+        "out copy/tests-D1-C0/out116.txt",
+        "out copy/tests-D1-C0/out73.txt",
+        "out copy/tests-D1-C1-as/out136.txt",
+        "out copy/tests-D1-C1-ss/out85.txt",
+        "out copy/tests-D1-C2-ss/out73.txt",
+        "out copy/tests-D2-C0/out149.txt",
+        "out copy/tests-D2-C0/out36.txt",
+        "out copy/tests-D2-C1-as/out136.txt",
+        "out copy/tests-D2-C1-ss/out119.txt",
+        "out copy/tests-D2-C1-ss/out6.txt",
+        "out copy/tests-D2-C2-as/out43.txt",
+        "out copy/tests-D2-C2-ss/out182.txt",
+        "out copy/tests-D2-C2-ss/out51.txt"
+      ],
+      "context": 0.5,
+      "failure": 1.0,
+      "importance": 0.6062202951753163,
+      "increase": 0.5,
+      "predicate": "\"Predicate(at least 1 Commit -> Prepare where seq_no eq seq_no, peers eq peers)\" > 3",
+      "previously_assigned_hits": []
+    },
+    {
+      "all_failure_hits": [
+        "out copy/tests-D0-C1-as/out108.txt",
+        "out copy/tests-D0-C1-as/out121.txt",
+        "out copy/tests-D0-C1-ss/out143.txt",
+        "out copy/tests-D0-C1-ss/out95.txt",
+        "out copy/tests-D0-C2-as/out100.txt",
+        "out copy/tests-D0-C2-as/out91.txt",
+        "out copy/tests-D0-C2-ss/out148.txt",
+        "out copy/tests-D0-C2-ss/out91.txt",
+        "out copy/tests-D1-C1-as/out136.txt",
+        "out copy/tests-D1-C2-as/out130.txt",
+        "out copy/tests-D1-C2-ss/out126.txt",
+        "out copy/tests-D2-C2-as/out143.txt"
+      ],
+      "assigned": [
+        "out copy/tests-D0-C1-as/out108.txt",
+        "out copy/tests-D0-C1-as/out121.txt",
+        "out copy/tests-D0-C1-ss/out143.txt",
+        "out copy/tests-D0-C1-ss/out95.txt",
+        "out copy/tests-D0-C2-as/out100.txt",
+        "out copy/tests-D0-C2-as/out91.txt",
+        "out copy/tests-D0-C2-ss/out148.txt",
+        "out copy/tests-D0-C2-ss/out91.txt",
+        "out copy/tests-D1-C2-as/out130.txt",
+        "out copy/tests-D1-C2-ss/out126.txt",
+        "out copy/tests-D2-C2-as/out143.txt"
+      ],
+      "context": 0.3488372093023256,
+      "failure": 1.0,
+      "importance": 0.7504524466984729,
+      "increase": 0.6511627906976745,
+      "predicate": "\"Predicate(at least 1 Reply -> Reply where seq_no eq seq_no, result ne result)\" > 0",
+      "previously_assigned_hits": [
+        "out copy/tests-D1-C1-as/out136.txt"
+      ]
+    },
+    {
+      "all_failure_hits": [
+        "out copy/tests-D1-C0/out116.txt",
+        "out copy/tests-D1-C0/out73.txt",
+        "out copy/tests-D1-C1-as/out136.txt",
+        "out copy/tests-D1-C1-as/out151.txt",
+        "out copy/tests-D1-C1-ss/out151.txt",
+        "out copy/tests-D1-C2-as/out171.txt",
+        "out copy/tests-D1-C2-ss/out73.txt",
+        "out copy/tests-D2-C0/out149.txt",
+        "out copy/tests-D2-C0/out36.txt",
+        "out copy/tests-D2-C1-as/out136.txt",
+        "out copy/tests-D2-C1-as/out52.txt",
+        "out copy/tests-D2-C1-ss/out119.txt",
+        "out copy/tests-D2-C1-ss/out6.txt",
+        "out copy/tests-D2-C2-as/out43.txt",
+        "out copy/tests-D2-C2-ss/out182.txt",
+        "out copy/tests-D2-C2-ss/out51.txt"
+      ],
+      "assigned": [
+        "out copy/tests-D1-C1-as/out151.txt",
+        "out copy/tests-D1-C1-ss/out151.txt",
+        "out copy/tests-D1-C2-as/out171.txt",
+        "out copy/tests-D2-C1-as/out52.txt"
+      ],
+      "context": 0.125,
+      "failure": 0.6666666666666666,
+      "importance": 0.7027027027027026,
+      "increase": 0.5416666666666666,
+      "predicate": "\"Predicate(at least 3 Reply -> ViewChange where seq_no ne last_seq_no)\" > 0",
+      "previously_assigned_hits": [
+        "out copy/tests-D1-C0/out116.txt",
+        "out copy/tests-D1-C0/out73.txt",
+        "out copy/tests-D1-C1-as/out136.txt",
+        "out copy/tests-D1-C2-ss/out73.txt",
+        "out copy/tests-D2-C0/out149.txt",
+        "out copy/tests-D2-C0/out36.txt",
+        "out copy/tests-D2-C1-as/out136.txt",
+        "out copy/tests-D2-C1-ss/out119.txt",
+        "out copy/tests-D2-C1-ss/out6.txt",
+        "out copy/tests-D2-C2-as/out43.txt",
+        "out copy/tests-D2-C2-ss/out182.txt",
+        "out copy/tests-D2-C2-ss/out51.txt"
+      ]
+    }
+  ],
+  "unassigned": []
+}

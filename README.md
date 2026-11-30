@@ -1,5 +1,9 @@
 # Consensus Bug Isolation
 
+## PBFT result status (2026-09-06)
+
+Predicate body identity, sender aggregation, client/replica separation and observation context have been repaired. The [impact report](docs/predicate-semantics-impact-2026-09-06.md) documents the controlled 56-run comparison: groups changed from 3 to 6 and macro F1 from 70.0% to 64.4%, with unchanged labels. These are exploratory results; older PBFT tables are historical and must not be presented as current full-corpus validation. Receipt-order fidelity remains unverified without the matching harness.
+
 Statistical fault localization tool for analyzing distributed consensus failures in Ripple protocol. Processes validator logs from a 7-node network to identify patterns that correlate with consensus failures.
 
 ## Installation
