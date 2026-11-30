@@ -1,0 +1,35 @@
+{
+  "before": {
+    "scripts\\main.py": "2c84e12b0d7a2603638c30045dceee411dd6af1b88eb4b17d8d7a31aa00581b2",
+    "src\\analysis\\cache.py": "ff15e5a2d0b61d91a50149e6b9cd6260b4d721c7ff892771335651e89b8b206e",
+    "src\\analysis\\fault_localization.py": "63ae1ec4bff48e2218c3ca843d5ede4ee7e1fd975acb0377e7fcdc57aae143c2",
+    "src\\analysis\\group_quality.py": "f0fd9ec83c42b2cb3b40761fde4435b8e81756281722ee70542973c375586c66",
+    "src\\models\\predicates.py": "c79811f8fccd73f3decf0999cd1bb52b827878ea58e971c6cdf1a91956e89c7c",
+    "src\\protocols\\pbft.py": "c3c365c822f2eadfd9094848d1665f89286fa4376fa5dbbfa5214fa58b2e3532"
+  },
+  "cohort_size": 56,
+  "command": [
+    "C:\\thesis\\consensus-bug-isolation\\scripts\\compare_predicate_semantics.py",
+    "--out",
+    "results/predicate-semantics-2026-09-06/comparison",
+    "--before",
+    "results/predicate-semantics-2026-09-06/before",
+    "--per-stratum",
+    "2"
+  ],
+  "grammar": "Full current 0-3 assertion grammar, thresholds 1-4, tolerances 0-3",
+  "ordering": "Archived send-record order; receipt order unverified without matching harness",
+  "per_stratum": 2,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "selection": "SHA256(path) order within campaign and binary outcome; no predicate-based selection",
+  "sources": {
+    "scripts/compare_predicate_semantics.py": "4205b4ac73c2d22addc3a5402b2e0a06ed9f2d39e1413b8fadc4d5f4df2d10b5",
+    "scripts/main.py": "6e64a874b97cddddae5c89ea628415fc27f53246d043b2f6448ba23a6a05366a",
+    "src/analysis/cache.py": "13f7c88a85792adc1fa871c5d013d2dfc3bbdb2986a53272df9934d3563d4d46",
+    "src/analysis/fault_localization.py": "63ae1ec4bff48e2218c3ca843d5ede4ee7e1fd975acb0377e7fcdc57aae143c2",
+    "src/analysis/group_quality.py": "f0fd9ec83c42b2cb3b40761fde4435b8e81756281722ee70542973c375586c66",
+    "src/protocols/pbft.py": "22c04338de80a4c40769bc1440bf1fe14137923b6fb4b80c8656fe4e742d19f0"
+  },
+  "started": "2026-09-06T11:03:20.154819+00:00"
+}
