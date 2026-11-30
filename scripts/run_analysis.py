@@ -21,6 +21,9 @@ def get_protocol(name: str, scope: str | None = None, data_dir: str | None = Non
     elif name == 'pbft':
         from src.protocols.pbft import PBFTProtocol
         return PBFTProtocol(scope=scope, data_dir=data_dir, filter_vc=filter_vc)
+    elif name == 'redisraft':
+        from src.protocols.redisraft import RedisRaftProtocol
+        return RedisRaftProtocol(data_dir=data_dir)
     else:
         print(f"Unknown protocol '{name}'. Choose from: xrpl, pbft", file=sys.stderr)
         sys.exit(1)
@@ -30,7 +33,7 @@ def main():
         description='Run the ISOLATION fault-localization algorithm.'
     )
     parser.add_argument(
-        '--protocol', required=True, choices=['xrpl', 'pbft'],
+        '--protocol', required=True, choices=['xrpl', 'pbft', 'redisraft'],
         help='Consensus protocol to analyse.'
     )
     parser.add_argument(
@@ -49,17 +52,22 @@ def main():
         '--filter-vc', action='store_true',
         help='PBFT only: exclude ViewChange/NewView predicates from isolation.'
     )
+    parser.add_argument('--limit', type=int, default=None)
     args = parser.parse_args()
 
     protocol = get_protocol(args.protocol, scope=args.scope, data_dir=args.data_dir,
                             filter_vc=args.filter_vc)
 
+    if args.baseline and args.protocol == 'redisraft':
+        if args.limit is None or args.limit < 1:
+            parser.error('RedisRaft requires a positive --limit')
+        protocol.select_cohort(protocol.get_run_paths()[:args.limit])
     if args.baseline:
         from scripts.baseline import run_baseline_analysis
         run_baseline_analysis(protocol=protocol)
     else:
         from scripts.main import run_message_based_analysis
-        run_message_based_analysis(protocol=protocol)
+        run_message_based_analysis(protocol=protocol, limit=args.limit)
 
 if __name__ == '__main__':
     main()

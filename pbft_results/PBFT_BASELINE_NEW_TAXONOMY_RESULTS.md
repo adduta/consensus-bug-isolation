@@ -1,5 +1,7 @@
 # PBFT BASELINE Results — New 4-Class Taxonomy
 
+> **Historical results (status updated 2026-09-06).** These tables predate the predicate-semantics repair and are not current validated PBFT results. The [controlled impact comparison](../docs/predicate-semantics-impact-2026-09-06.md) used 56 runs and the full 39,728-predicate vocabulary: 3 to 6 groups, macro F1 70.0% to 64.4%, with unchanged labels. This small-cohort result does not replace the historical full-corpus figures below. Regenerate comparable full-corpus results before citing current performance; historical baseline comparisons also require re-evaluation on matching cohorts and semantics.
+
 Pipeline: **PRED-annotation baseline** (`scripts/baseline.py`). Predicates come from `PRED` markers emitted by the instrumented PBFT replica (`DefaultReplica.java`), not from message-pair evaluation.
 
 Dataset: `out copy/` — 2800 runs across 14 configs (200 per config), 2380 correct, 420 failures.

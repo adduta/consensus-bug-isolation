@@ -4,11 +4,21 @@ import os
 from .base import ConsensusProtocol
 
 # ---- Message types ----
+def _body_key(msg):
+    """Exact JSON body identity except the outer sender; preserve proof list order.
+
+    Nested replica IDs are evidence and remain part of the identity. Missing and
+    explicit default fields remain distinct rather than silently normalizing them.
+    """
+    return json.dumps({k: v for k, v in msg.items() if k != 'replica-id'},
+                      sort_keys=True, separators=(',', ':'), allow_nan=False)
+
 class PrePrepare:
-    __slots__ = ['view_no', 'seq_no', 'digest', 'operation_first',
+    __slots__ = ['_body_key', 'view_no', 'seq_no', 'digest', 'operation_first',
                  'operation_second', 'timestamp', 'replica_id', 'peers']
 
     def __init__(self, sender: int, msg: dict) -> None:
+        self._body_key = _body_key(msg)
         self.view_no          = msg.get('view-number', 0)
         self.seq_no           = msg.get('seq-number', 0)
         self.digest           = msg.get('digest', '')
@@ -20,23 +30,20 @@ class PrePrepare:
         self.peers            = {sender}
 
     def __eq__(self, o):
-        return isinstance(o, PrePrepare) and (
-            self.view_no == o.view_no and self.seq_no == o.seq_no and
-            self.operation_first == o.operation_first and
-            self.operation_second == o.operation_second
-        )
+        return isinstance(o, PrePrepare) and self._body_key == o._body_key
 
     def __hash__(self):
-        return hash((self.view_no, self.seq_no, self.operation_first, self.operation_second))
+        return hash(self._body_key)
 
     def __str__(self):
         return (f'PrePrepare(v={self.view_no}, s={self.seq_no}, '
                 f'op=({self.operation_first},{self.operation_second}))')
 
 class Prepare:
-    __slots__ = ['view_no', 'seq_no', 'digest', 'replica_id', 'peers']
+    __slots__ = ['_body_key', 'view_no', 'seq_no', 'digest', 'replica_id', 'peers']
 
     def __init__(self, sender: int, msg: dict) -> None:
+        self._body_key = _body_key(msg)
         self.view_no    = msg.get('view-number', 0)
         self.seq_no     = msg.get('seq-number', 0)
         self.digest     = msg.get('digest', '')
@@ -44,20 +51,19 @@ class Prepare:
         self.peers      = {sender}
 
     def __eq__(self, o):
-        return isinstance(o, Prepare) and (
-            self.view_no == o.view_no and self.seq_no == o.seq_no
-        )
+        return isinstance(o, Prepare) and self._body_key == o._body_key
 
     def __hash__(self):
-        return hash((self.view_no, self.seq_no))
+        return hash(self._body_key)
 
     def __str__(self):
         return f'Prepare(v={self.view_no}, s={self.seq_no}, r={self.replica_id})'
 
 class Commit:
-    __slots__ = ['view_no', 'seq_no', 'digest', 'replica_id', 'peers']
+    __slots__ = ['_body_key', 'view_no', 'seq_no', 'digest', 'replica_id', 'peers']
 
     def __init__(self, sender: int, msg: dict) -> None:
+        self._body_key = _body_key(msg)
         self.view_no    = msg.get('view-number', 0)
         self.seq_no     = msg.get('seq-number', 0)
         self.digest     = msg.get('digest', '')
@@ -65,20 +71,19 @@ class Commit:
         self.peers      = {sender}
 
     def __eq__(self, o):
-        return isinstance(o, Commit) and (
-            self.view_no == o.view_no and self.seq_no == o.seq_no
-        )
+        return isinstance(o, Commit) and self._body_key == o._body_key
 
     def __hash__(self):
-        return hash((self.view_no, self.seq_no))
+        return hash(self._body_key)
 
     def __str__(self):
         return f'Commit(v={self.view_no}, s={self.seq_no}, r={self.replica_id})'
 
 class Reply:
-    __slots__ = ['view_no', 'seq_no', 'timestamp', 'result', 'replica_id', 'peers']
+    __slots__ = ['_body_key', 'view_no', 'seq_no', 'timestamp', 'result', 'replica_id', 'peers']
 
     def __init__(self, sender: int, msg: dict) -> None:
+        self._body_key = _body_key(msg)
         self.view_no = msg.get('view-number', 0)
         self.seq_no = msg.get('seq-number', msg.get('timestamp', 0))
         self.timestamp = msg.get('timestamp', 0)
@@ -87,13 +92,10 @@ class Reply:
         self.peers = {sender}
 
     def __eq__(self, o):
-        return isinstance(o, Reply) and (
-            self.view_no == o.view_no and self.seq_no == o.seq_no and
-            self.timestamp == o.timestamp and self.result == o.result
-        )
+        return isinstance(o, Reply) and self._body_key == o._body_key
 
     def __hash__(self):
-        return hash((self.view_no, self.seq_no, self.timestamp, self.result))
+        return hash(self._body_key)
 
     def __str__(self):
         return f'Reply(v={self.view_no}, s={self.seq_no}, r={self.replica_id}, result={self.result})'
@@ -142,13 +144,14 @@ def _extract_vc_proof_fields(prepared_proofs: list) -> dict:
 
 
 class ViewChange:
-    __slots__ = ['new_view_no', 'last_seq_no', 'replica_id', 'peers',
+    __slots__ = ['_body_key', 'new_view_no', 'last_seq_no', 'replica_id', 'peers',
                  'proof_count',
                  'proof_seq_set', 'pp_view_set', 'pp_seq_set',
                  'prep_view_set', 'prep_seq_set', 'prep_replica_set',
                  'prep_replica_total', 'prep_replica_distinct']
 
     def __init__(self, sender: int, msg: dict) -> None:
+        self._body_key = _body_key(msg)
         self.new_view_no = msg.get('new-view-number', 0)
         self.last_seq_no = msg.get('last-seq-number', 0)
         self.replica_id  = sender
@@ -166,12 +169,10 @@ class ViewChange:
         self.prep_replica_distinct = len(f['prep_replica_set'])
 
     def __eq__(self, o):
-        return isinstance(o, ViewChange) and (
-            self.new_view_no == o.new_view_no and self.last_seq_no == o.last_seq_no
-        )
+        return isinstance(o, ViewChange) and self._body_key == o._body_key
 
     def __hash__(self):
-        return hash((self.new_view_no, self.last_seq_no))
+        return hash(self._body_key)
 
     def __str__(self):
         return f'ViewChange(new_v={self.new_view_no}, last_s={self.last_seq_no})'
@@ -197,12 +198,12 @@ class ReplicaCommit:
         return isinstance(o, ReplicaCommit) and (
             self.view_no == o.view_no and self.seq_no == o.seq_no and
             self.operation_first == o.operation_first and
-            self.operation_second == o.operation_second
+            self.operation_second == o.operation_second and self.timestamp == o.timestamp
         )
 
     def __hash__(self):
         return hash((self.view_no, self.seq_no,
-                      self.operation_first, self.operation_second))
+                      self.operation_first, self.operation_second, self.timestamp))
 
     def __str__(self):
         return (f'ReplicaCommit(v={self.view_no}, s={self.seq_no}, r={self.replica_id}, '
@@ -221,13 +222,14 @@ _REPLICA_COMMIT_RE = re.compile(
 )
 
 class NewView:
-    __slots__ = ['new_view_no', 'num_vc_proofs', 'num_prepared_proofs', 'replica_id', 'peers',
+    __slots__ = ['_body_key', 'new_view_no', 'num_vc_proofs', 'num_prepared_proofs', 'replica_id', 'peers',
                  'vc_replica_set', 'vc_replica_distinct',
                  'vc_inner_last_seq_set',
                  'pp_view_set', 'pp_seq_set',
                  'prep_view_set', 'prep_seq_set', 'prep_replica_set']
 
     def __init__(self, sender: int, msg: dict) -> None:
+        self._body_key = _body_key(msg)
         self.new_view_no         = msg.get('new-view-number', 0)
         vc_proofs = msg.get('view-change-proofs', []) or []
         outer_pp_proofs = msg.get('prepared-proofs', []) or []
@@ -276,14 +278,10 @@ class NewView:
         self.prep_replica_set      = prep_replica_set
 
     def __eq__(self, o):
-        return isinstance(o, NewView) and (
-            self.new_view_no == o.new_view_no and
-            self.num_vc_proofs == o.num_vc_proofs and
-            self.num_prepared_proofs == o.num_prepared_proofs
-        )
+        return isinstance(o, NewView) and self._body_key == o._body_key
 
     def __hash__(self):
-        return hash((self.new_view_no, self.num_vc_proofs, self.num_prepared_proofs))
+        return hash(self._body_key)
 
     def __str__(self):
         return f'NewView(new_v={self.new_view_no}, vc={self.num_vc_proofs}, prep={self.num_prepared_proofs})'
@@ -297,7 +295,7 @@ _TYPE_CLASSES = {
     'REPLY':        Reply,
 }
 
-def _parse_inboxes_from_log(text: str) -> dict[int, list]:
+def _parse_inboxes_from_log(text: str) -> dict[int | str, list]:
     """Parse a PBFT log into per-replica inboxes.
 
     Returns a dict mapping replica_id -> list of messages that replica received.
@@ -316,7 +314,7 @@ def _parse_inboxes_from_log(text: str) -> dict[int, list]:
             mutated_lines[i] = mm
 
     # Parse Sent lines and assign to receiver inboxes (skipping dropped deliveries)
-    inboxes: dict[int, list] = {}
+    inboxes: dict[int | str, list] = {}
     for i, line in enumerate(lines):
         m = _SENT_RE.match(line)
         if m:
@@ -367,7 +365,7 @@ def _parse_inboxes_from_log(text: str) -> dict[int, list]:
             continue
 
         # Client replies are global client-observed messages. Store them in a
-        # synthetic observer inbox so reply quorum events can be synthesized.
+        # separate client stream, never counted as a replica observer.
         m = _SENT_REPLY_RE.match(line)
         if m:
             sender = int(m.group(1))
@@ -375,7 +373,11 @@ def _parse_inboxes_from_log(text: str) -> dict[int, list]:
                 msg = json.loads(m.group(2))
             except json.JSONDecodeError:
                 continue
-            inboxes.setdefault(0, []).append(Reply(sender, msg))
+            client = msg.get('client-id', msg.get('client'))
+            # The endpoint is only "Client" when identity is absent. Preserve this
+            # limitation explicitly; client streams are excluded from replica mining.
+            observer = 'client:' + (str(client) if client is not None else 'unknown')
+            inboxes.setdefault(observer, []).append(Reply(sender, msg))
 
     return inboxes
 
@@ -573,6 +575,7 @@ class PBFTProtocol(ConsensusProtocol):
     """PBFT consensus protocol adapter (ByzzFuzz test format)."""
 
     NUM_REPLICAS = 4
+    CACHE_VERSION = 'body-observer-v2-outcomes-v2'
 
     def __init__(self, scope: str | None = None, data_dir: str | None = None,
                  filter_vc: bool = False):
@@ -754,6 +757,8 @@ class PBFTProtocol(ConsensusProtocol):
 
     def wrap_observations(self, pred: str, observed_nodes: set) -> dict[str, bool]:
         # Tolerance dimension: predicate true for the run if observed by > i replicas
+        if not observed_nodes <= set(range(self.NUM_REPLICAS)):
+            raise ValueError('Only replica observers may contribute to PBFT tolerance')
         n = len(observed_nodes)
         return {f'"{pred}" > {i}': n > i for i in range(self.NUM_REPLICAS)}
 
@@ -787,7 +792,7 @@ class PBFTProtocol(ConsensusProtocol):
 
     def get_cache_path(self, run_path: str, node_id: int) -> str:
         stem = run_path[:-4]  # Strip .txt
-        return f'{stem}-predicates-cache-{node_id}.txt.gz'
+        return f'{stem}-predicates-cache-{self.CACHE_VERSION}-{node_id}.txt.gz'
 
     def iter_run_configs(self):
         for config in sorted(os.listdir(self.get_data_dir())):

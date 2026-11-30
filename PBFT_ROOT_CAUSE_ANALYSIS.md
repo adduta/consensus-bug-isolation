@@ -1,5 +1,7 @@
 # PBFT Root Cause Analysis
 
+> **Historical analysis (status updated 2026-09-06).** Predicate-dependent results predate the [semantics repair and impact comparison](docs/predicate-semantics-impact-2026-09-06.md). The repair changed discovered groups, not the reference labels. Existing mechanism descriptions remain hypotheses unless independently validated; the 56-run comparison is not a replacement full-corpus evaluation.
+
 Analysis of all failing ByzzFuzz PBFT scenarios across 14 configurations from the `out copy` dataset.
 Scope: both any-scope (as) and small-scope (ss) mutations when process faults are present; all runs for network-fault-only configs (D1-C0, D2-C0).
 

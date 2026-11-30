@@ -80,7 +80,7 @@ def aggregate(reports: list[Report]):
 def filter_increase(aggregations: dict[str, Aggregation]):
     filtered = {}
     for (id, agg) in aggregations.items():
-        if agg.increase() > 0:  # TODO use confidence interval
+        if agg.increase() > 0:  # Descriptive screening only; no significance claim
             filtered[id] = agg
     return filtered
 
@@ -101,6 +101,8 @@ def most_important(aggregations, total_failures):
 
 
 def isolate(reports: list[Report], aggregations:dict[str, Aggregation]={}, stats_fn=None):
+    if not reports:
+        return
     print(len(reports), 'reports')
     if isinstance(reports[0], Report):
         aggregations = aggregate(reports)
@@ -119,7 +121,7 @@ def isolate(reports: list[Report], aggregations:dict[str, Aggregation]={}, stats
     total_failures = len(failed_reports)
     print(total_failures, 'failed reports')
 
-    if failed_reports == 0:
+    if not failed_reports:
         return
 
     predicate, agg = most_important(filtered, total_failures)

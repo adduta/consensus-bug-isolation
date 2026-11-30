@@ -35,6 +35,8 @@ def run_baseline_analysis(protocol=None):
 
     Works for any protocol that implements parse_baseline_observations().
     """
+    if type(protocol).__name__ == 'RedisRaftProtocol' and not hasattr(protocol, 'selected_paths'):
+        raise ValueError('RedisRaft baseline requires a bounded cohort via run_analysis.py --limit')
     if protocol is None:
         from src.protocols.xrpl import XRPLProtocol
         protocol = XRPLProtocol()
@@ -55,7 +57,7 @@ def run_baseline_analysis(protocol=None):
     print(f"\nProcessed {len(reports)} runs with PRED annotations")
     print("Starting statistical fault localization...\n")
     isolate(reports, stats_fn=lambda filters: stats(
-        filters, protocol=protocol, use_baseline_configs=True
+        filters, protocol=protocol, use_baseline_configs=True, cohort_paths=[r.name for r in reports]
     ))
 
 
@@ -69,8 +71,4 @@ if __name__ == '__main__':
     args = parser.parse_args()
 
     protocol = make_protocol(args.protocol)
-    if args.protocol == 'redisraft':
-        # ModelFuzz traces do not carry PRED annotations.
-        print('redisraft has no PRED-based baseline; skipping.')
-    else:
-        run_baseline_analysis(protocol)
+    run_baseline_analysis(protocol)

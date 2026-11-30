@@ -3,35 +3,33 @@
 See `redisraft/protocol.md` for vocabulary, storage layout, and bug taxonomy.
 """
 
+import hashlib
 import json
 import os
 import re
+from pathlib import Path
+from .redisraft_evidence import VERSION, FAMILIES, parse_reports, feedback_errors, derive_outcome, digest
 
 from .base import ConsensusProtocol
 
 
 # ---- Message types ----
 #
-# All message classes follow the project convention used by PBFT/XRPL:
-#   - identifying fields drive __eq__ / __hash__ (so the same logical
-#     SendMessage + DeliverMessage compare equal and dedup in cache.py)
-#   - `peers` is initialized to the directly involved node set and is
-#     merged across duplicates by the cache loop
-#
-# ModelFuzz / RedisRaft traces use Raft node IDs 1..3. The shared pipeline
-# iterates node IDs as range(get_num_nodes()), so normalize node IDs to 0..2
-# at the adapter boundary.
+# Each object is a distinct scheduler event occurrence. `peers` is a singleton
+# event source for compatibility with the shared threshold grammar. It is not
+# an endpoint union, receiver observation, quorum, or independent reproduction.
 
 
 def _node_id(value) -> int:
-    if isinstance(value, int) and value > 0:
-        return value - 1
-    return 0
+    if isinstance(value, bool) or str(value) not in ('1', '2', '3'):
+        raise ValueError(f'invalid RedisRaft node ID: {value!r}')
+    return int(value) - 1
+
 
 
 class AppendEntries:
     __slots__ = ['from_', 'to', 'term', 'index', 'log_term',
-                 'commit', 'entries_count', 'peers']
+                 'commit', 'entries_count', 'peers', 'event_index', 'event_name', 'raw_event']
 
     def __init__(self, params: dict) -> None:
         self.from_         = _node_id(params.get('from', 0))
@@ -41,19 +39,10 @@ class AppendEntries:
         self.log_term      = params.get('log_term', 0)
         self.commit        = params.get('commit', 0)
         self.entries_count = len(params.get('entries') or [])
-        self.peers         = {self.from_, self.to}
+        self.peers         = {self.from_}
 
-    def __eq__(self, o):
-        return isinstance(o, AppendEntries) and (
-            self.from_ == o.from_ and self.to == o.to and
-            self.term == o.term and self.index == o.index and
-            self.log_term == o.log_term and self.commit == o.commit and
-            self.entries_count == o.entries_count
-        )
-
-    def __hash__(self):
-        return hash((self.from_, self.to, self.term, self.index,
-                     self.log_term, self.commit, self.entries_count))
+    __eq__ = object.__eq__
+    __hash__ = object.__hash__
 
     def __str__(self):
         return (f'AE({self.from_}->{self.to}, t={self.term}, i={self.index}, '
@@ -61,7 +50,7 @@ class AppendEntries:
 
 
 class AppendEntriesResp:
-    __slots__ = ['from_', 'to', 'term', 'index', 'reject', 'peers']
+    __slots__ = ['from_', 'to', 'term', 'index', 'reject', 'peers', 'event_index', 'event_name', 'raw_event']
 
     def __init__(self, params: dict) -> None:
         self.from_  = _node_id(params.get('from', 0))
@@ -69,17 +58,10 @@ class AppendEntriesResp:
         self.term   = params.get('term', 0)
         self.index  = params.get('index', 0)
         self.reject = bool(params.get('reject', False))
-        self.peers  = {self.from_, self.to}
+        self.peers  = {self.from_}
 
-    def __eq__(self, o):
-        return isinstance(o, AppendEntriesResp) and (
-            self.from_ == o.from_ and self.to == o.to and
-            self.term == o.term and self.index == o.index and
-            self.reject == o.reject
-        )
-
-    def __hash__(self):
-        return hash((self.from_, self.to, self.term, self.index, self.reject))
+    __eq__ = object.__eq__
+    __hash__ = object.__hash__
 
     def __str__(self):
         return (f'AEResp({self.from_}->{self.to}, t={self.term}, '
@@ -87,7 +69,7 @@ class AppendEntriesResp:
 
 
 class RequestVote:
-    __slots__ = ['from_', 'to', 'term', 'index', 'log_term', 'peers']
+    __slots__ = ['from_', 'to', 'term', 'index', 'log_term', 'peers', 'event_index', 'event_name', 'raw_event']
 
     def __init__(self, params: dict) -> None:
         self.from_    = _node_id(params.get('from', 0))
@@ -95,17 +77,10 @@ class RequestVote:
         self.term     = params.get('term', 0)
         self.index    = params.get('index', 0)
         self.log_term = params.get('log_term', 0)
-        self.peers    = {self.from_, self.to}
+        self.peers    = {self.from_}
 
-    def __eq__(self, o):
-        return isinstance(o, RequestVote) and (
-            self.from_ == o.from_ and self.to == o.to and
-            self.term == o.term and self.index == o.index and
-            self.log_term == o.log_term
-        )
-
-    def __hash__(self):
-        return hash((self.from_, self.to, self.term, self.index, self.log_term))
+    __eq__ = object.__eq__
+    __hash__ = object.__hash__
 
     def __str__(self):
         return (f'RV({self.from_}->{self.to}, t={self.term}, '
@@ -113,23 +88,17 @@ class RequestVote:
 
 
 class RequestVoteResp:
-    __slots__ = ['from_', 'to', 'term', 'reject', 'peers']
+    __slots__ = ['from_', 'to', 'term', 'reject', 'peers', 'event_index', 'event_name', 'raw_event']
 
     def __init__(self, params: dict) -> None:
         self.from_  = _node_id(params.get('from', 0))
         self.to     = _node_id(params.get('to', 0))
         self.term   = params.get('term', 0)
         self.reject = bool(params.get('reject', False))
-        self.peers  = {self.from_, self.to}
+        self.peers  = {self.from_}
 
-    def __eq__(self, o):
-        return isinstance(o, RequestVoteResp) and (
-            self.from_ == o.from_ and self.to == o.to and
-            self.term == o.term and self.reject == o.reject
-        )
-
-    def __hash__(self):
-        return hash((self.from_, self.to, self.term, self.reject))
+    __eq__ = object.__eq__
+    __hash__ = object.__hash__
 
     def __str__(self):
         return (f'RVResp({self.from_}->{self.to}, t={self.term}, '
@@ -137,77 +106,59 @@ class RequestVoteResp:
 
 
 class BecomeLeader:
-    __slots__ = ['node', 'term', 'peers']
+    __slots__ = ['node', 'term', 'peers', 'event_index', 'event_name', 'raw_event']
 
     def __init__(self, params: dict) -> None:
         self.node  = _node_id(params.get('node', 0))
         self.term  = params.get('term', 0)
         self.peers = {self.node}
 
-    def __eq__(self, o):
-        return isinstance(o, BecomeLeader) and (
-            self.node == o.node and self.term == o.term
-        )
-
-    def __hash__(self):
-        return hash((self.node, self.term))
+    __eq__ = object.__eq__
+    __hash__ = object.__hash__
 
     def __str__(self):
         return f'BecomeLeader(n={self.node}, t={self.term})'
 
 
 class Timeout:
-    __slots__ = ['node', 'peers']
+    __slots__ = ['node', 'peers', 'event_index', 'event_name', 'raw_event']
 
     def __init__(self, params: dict) -> None:
         self.node  = _node_id(params.get('node', 0))
         self.peers = {self.node}
 
-    def __eq__(self, o):
-        return isinstance(o, Timeout) and self.node == o.node
-
-    def __hash__(self):
-        return hash(('Timeout', self.node))
+    __eq__ = object.__eq__
+    __hash__ = object.__hash__
 
     def __str__(self):
         return f'Timeout(n={self.node})'
 
 
 class ClientRequest:
-    __slots__ = ['leader', 'request', 'peers']
+    __slots__ = ['leader', 'request', 'peers', 'event_index', 'event_name', 'raw_event']
 
     def __init__(self, params: dict) -> None:
         self.leader  = _node_id(params.get('leader', 0))
         self.request = params.get('request', 0)
         self.peers   = {self.leader}
 
-    def __eq__(self, o):
-        return isinstance(o, ClientRequest) and (
-            self.leader == o.leader and self.request == o.request
-        )
-
-    def __hash__(self):
-        return hash((self.leader, self.request))
+    __eq__ = object.__eq__
+    __hash__ = object.__hash__
 
     def __str__(self):
         return f'ClientRequest(leader={self.leader}, req={self.request})'
 
 
 class MembershipChange:
-    __slots__ = ['action', 'node', 'peers']
+    __slots__ = ['action', 'node', 'peers', 'event_index', 'event_name', 'raw_event']
 
     def __init__(self, params: dict) -> None:
         self.action = params.get('action', '')
         self.node   = _node_id(params.get('node', 0))
         self.peers  = {self.node}
 
-    def __eq__(self, o):
-        return isinstance(o, MembershipChange) and (
-            self.action == o.action and self.node == o.node
-        )
-
-    def __hash__(self):
-        return hash((self.action, self.node))
+    __eq__ = object.__eq__
+    __hash__ = object.__hash__
 
     def __str__(self):
         return f'MembershipChange({self.action}, n={self.node})'
@@ -224,32 +175,24 @@ _MSG_CLASSES = {
 
 
 def _parse_events(events: list) -> list:
-    """Translate event_trace.Events entries into message objects.
+    """Scheduler forwarding-attempt order, grouped by destination; NOT inbox order.
 
-    SendMessage and DeliverMessage carry the underlying Raft message in
-    Params; both produce a message object that compares equal to its
-    counterpart, so cache.py's dedup merges their peers.
+    Sends are retained only in the raw trace. Each selected occurrence is unique.
+    A singleton peers set denotes one event source, not two endpoint supporters.
     """
     messages = []
-    for ev in events or []:
+    for index, ev in enumerate(events or []):
         name = ev.get('Name', '')
         params = ev.get('Params') or {}
-
-        if name in ('SendMessage', 'DeliverMessage'):
-            cls = _MSG_CLASSES.get(params.get('type'))
-            if cls is not None:
-                messages.append(cls(params))
-        elif name == 'BecomeLeader':
-            messages.append(BecomeLeader(params))
-        elif name == 'Timeout':
-            messages.append(Timeout(params))
-        elif name == 'ClientRequest':
-            messages.append(ClientRequest(params))
-        elif name == 'MembershipChange':
-            messages.append(MembershipChange(params))
-        # 'Add' / 'Remove' (sub-records of MembershipChange) and the trailing
-        # {Reset: true} boundary event are intentionally ignored.
-
+        cls = _MSG_CLASSES.get(params.get('type')) if name == 'DeliverMessage' else {
+            'BecomeLeader': BecomeLeader, 'Timeout': Timeout,
+            'ClientRequest': ClientRequest, 'MembershipChange': MembershipChange}.get(name)
+        if cls is None:
+            continue
+        message = cls(params)
+        message.peers = {message.from_} if name == 'DeliverMessage' else set(message.peers)
+        message.event_index, message.event_name, message.raw_event = index, name, ev
+        messages.append(message)
     return messages
 
 
@@ -282,98 +225,13 @@ def _parse_current_term(repr_str: str) -> list[int] | None:
 
 # ---- Term-update oracle (silent bugs 11 / 12 / 13) ----
 
-_TERM_BUG_BY_MSG_TYPE = {
-    'MsgApp':      'Bug 11',
-    'MsgVote':     'Bug 12',
-    'MsgVoteResp': 'Bug 13',
-}
-
-
 def _term_oracle(events: list, state_trace: list, choices: list) -> set[str]:
-    """Detect silent term-update misses (paper bugs 11, 12, 13).
-
-    v1 rule (see redisraft/protocol.md §7.2):
-      - Skip iterations that contain any Crash choice (a crash-restart can
-        legitimately reset currentTerm and confuse a naive check).
-      - For each delivered MsgApp / MsgVote / MsgVoteResp, if its term is
-        greater than the final-state currentTerm of the recipient, flag the
-        corresponding bug.
-    """
-    # Crash-restart guard
-    if any(c.get('Type') == 'Crash' for c in (choices or [])):
-        return set()
-
-    if not state_trace:
-        return set()
-
-    final_terms = _parse_current_term(state_trace[-1].get('Repr', ''))
-    if not final_terms:
-        return set()
-
-    labels: set[str] = set()
-    for ev in events or []:
-        if ev.get('Name') != 'DeliverMessage':
-            continue
-        params = ev.get('Params') or {}
-        bug = _TERM_BUG_BY_MSG_TYPE.get(params.get('type'))
-        if bug is None:
-            continue
-        to = params.get('to', 0)
-        # Nodes are 1-indexed in event params; currentTerm is 0-indexed.
-        idx = to - 1
-        if idx < 0 or idx >= len(final_terms):
-            continue
-        if params.get('term', 0) > final_terms[idx]:
-            labels.add(bug)
-
-    return labels
+    """Unavailable: TLC state is not RedisRaft implementation state."""
+    raise NotImplementedError('Implementation term observations and processing acknowledgements are unavailable')
 
 
-# ---- Crash classifier ----
-#
-# Reads the per-iter `log` file as bytes (Redis crash dumps contain raw
-# memory regions that break UTF-8 decoding). Maps assertion text + the top
-# `redisraft.so(SYM+0x…)` stack frame to a paper bug ID.
-
-_ASSERT_RE     = re.compile(rb"Assertion `([^']+)' failed")
-_RAFT_FRAME_RE = re.compile(rb"redisraft\.so\(([A-Za-z0-9_]+)\+0x")
-
-_ASSERT_TO_BUG = {
-    b'0 < raft_get_current_idx(me)': 'Bug 3',
-}
-
-_FRAME_TO_BUG = {
-    b'callRaftPeriodic':                'Bug 3',
-    b'raft_restore_log':                'Bug 3',
-    b'raft_node_set_addition_committed': 'Bug 5',
-    b'raft_handle_apply_cfg_change':     'Bug 5',
-    b'raft_get_entry_from_idx':          'Bug 8',
-    b'ConnIsConnected':                  'Bug 4',
-    b'handleBeforeSleep':                'Bug 6',
-    b'redis_test_map_exists_index':      'Bug 6',
-    # Bug 9 (state→follower on leader msg) and Bug 10 (state→follower on
-    # higher-term msg) are not reliably distinguishable from the stack
-    # frames alone; both surface around state-transition code paths and
-    # Bug 9 is much more frequent per Table 7 (5/21 vs 1/21).
-    b'raft_become_precandidate':         'Bug 9',
-}
-
-
-def _classify_crash(log_bytes: bytes) -> str:
-    """Return the paper bug ID for a `redis_bug: true` iteration's log."""
-    m = _ASSERT_RE.search(log_bytes)
-    if m:
-        bug = _ASSERT_TO_BUG.get(m.group(1))
-        if bug is not None:
-            return bug
-
-    m = _RAFT_FRAME_RE.search(log_bytes)
-    if m:
-        bug = _FRAME_TO_BUG.get(m.group(1))
-        if bug is not None:
-            return bug
-
-    return 'Unknown'
+def _classify_crash(log_bytes: bytes) -> set[str]:
+    return {r['family'] for r in parse_reports(log_bytes)}
 
 
 # ---- Protocol class ----
@@ -387,14 +245,10 @@ class RedisRaftProtocol(ConsensusProtocol):
     """
 
     NUM_NODES = 3
-    CACHE_VERSION = 'nodeids1-fieldsplit'
+    CACHE_VERSION = VERSION + '-scheduler-occurrences-v2'
+    predicate_thresholds = (1,)
 
-    BUG_TYPES = [
-        'Bug 1', 'Bug 2', 'Bug 3', 'Bug 4', 'Bug 5', 'Bug 6',
-        'Bug 8', 'Bug 9', 'Bug 10',
-        'Bug 11', 'Bug 12', 'Bug 13',
-        'Unknown',
-    ]
+    BUG_TYPES = FAMILIES + ['incomplete_unknown', 'startup_infrastructure_failure']
 
     def __init__(self, data_dir: str | None = None):
         self.scope = self.CACHE_VERSION
@@ -418,84 +272,92 @@ class RedisRaftProtocol(ConsensusProtocol):
             (AppendEntries,     'log_term',       'log_term'),
             (AppendEntries,     'commit',         'log_index'),
             (AppendEntries,     'entries_count',  'count'),
-            (AppendEntries,     'peers',          set[int]),
 
             (AppendEntriesResp, 'from_',          'rid'),
             (AppendEntriesResp, 'to',             'rid'),
             (AppendEntriesResp, 'term',           'term'),
             (AppendEntriesResp, 'index',          'log_index'),
             (AppendEntriesResp, 'reject',         'reject'),
-            (AppendEntriesResp, 'peers',          set[int]),
 
             (RequestVote,       'from_',          'rid'),
             (RequestVote,       'to',             'rid'),
             (RequestVote,       'term',           'term'),
             (RequestVote,       'index',          'log_index'),
             (RequestVote,       'log_term',       'log_term'),
-            (RequestVote,       'peers',          set[int]),
 
             (RequestVoteResp,   'from_',          'rid'),
             (RequestVoteResp,   'to',             'rid'),
             (RequestVoteResp,   'term',           'term'),
             (RequestVoteResp,   'reject',         'reject'),
-            (RequestVoteResp,   'peers',          set[int]),
 
             (BecomeLeader,      'node',           'rid'),
             (BecomeLeader,      'term',           'term'),
-            (BecomeLeader,      'peers',          set[int]),
 
             (Timeout,           'node',           'rid'),
-            (Timeout,           'peers',          set[int]),
 
             (ClientRequest,     'leader',         'rid'),
             (ClientRequest,     'request',        'op'),
-            (ClientRequest,     'peers',          set[int]),
 
             (MembershipChange,  'action',         'action'),
             (MembershipChange,  'node',           'rid'),
-            (MembershipChange,  'peers',          set[int]),
         ]
 
     def parse_log(self, path: str) -> list:
         """Parse an iter_<NNN> directory into a flat message list.
 
-        Caches the parsed status / trace alongside the message list so
-        is_successful / classify_run on the same path avoid re-reading.
+        Reads fresh inputs so a modified extracted file cannot retain stale events.
         """
         run_path = self._iter_dir(path)
-        if self._cached_path != run_path:
-            self._load(run_path)
+        self._load(run_path)
         return list(self._cached_messages or [])
 
     def filter_messages(self, messages: list, node_id: int) -> list:
-        return [m for m in messages if node_id in m.peers]
+        return [m for m in messages if (m.to if hasattr(m, 'to') else next(iter(m.peers))) == node_id]
+
+    def outcome(self, run_path):
+        path = Path(self._iter_dir(run_path))
+        def read_json(name):
+            try:
+                return json.loads((path / name).read_bytes())
+            except (OSError, ValueError):
+                return None
+        status, trace = read_json('status.json'), read_json('trace.json')
+        log = (path / 'log').read_bytes() if (path / 'log').is_file() else b''
+        expected = int(path.name[5:]) if path.name.startswith('iter_') and path.name[5:].isdigit() else None
+        errors = feedback_errors(status, trace, expected)
+        if not (path / 'messages.json').is_file():
+            errors.append('missing_messages.json')
+        result = derive_outcome(status if isinstance(status, dict) else {}, parse_reports(log), bool(log), errors)
+        if path.parent.name == 'run_1' and int(path.name.removeprefix('iter_')) >= 22117:
+            result['exclusions'].append('unverified_feedback_tail')
+        if result['instrumentation']:
+            result['exclusions'].append('instrumentation_episode')
+        if result['outcome'] not in ('observed_target_crash', 'no_observed_target_failure'):
+            result['exclusions'].append(result['outcome'])
+        return result
 
     def is_successful(self, run_path: str) -> bool:
-        return not self.classify_run(run_path)
+        return self.outcome(run_path)['outcome'] == 'no_observed_target_failure'
 
     def classify_run(self, run_path: str) -> set[str]:
-        run_path = self._iter_dir(run_path)
-        if self._cached_path != run_path:
-            self._load(run_path)
-        status = self._cached_status or {}
-        labels: set[str] = set()
+        result = self.outcome(run_path)
+        return set(result['families']) or (set() if result['outcome'] == 'no_observed_target_failure'
+                                          else {result['outcome']})
 
-        if status.get('redis_bug'):
-            log_path = os.path.join(run_path, 'log')
-            try:
-                with open(log_path, 'rb') as f:
-                    log_bytes = f.read()
-            except FileNotFoundError:
-                log_bytes = b''
-            labels.add(_classify_crash(log_bytes))
-        else:
-            trace = self._cached_trace or {}
-            events = (trace.get('event_trace') or {}).get('Events') or []
-            state_trace = trace.get('state_trace') or []
-            choices = status.get('choices') or []
-            labels |= _term_oracle(events, state_trace, choices)
+    def select_cohort(self, paths):
+        self.selected_paths = [p for p in paths if not self.outcome(p)['exclusions']]
+        return self.selected_paths
 
-        return labels
+    def get_baseline_run_paths(self):
+        if not hasattr(self, 'selected_paths'):
+            raise ValueError('RedisRaft baseline requires an explicit bounded cohort')
+        return list(self.selected_paths)
+
+    def cache_identity(self, paths):
+        return digest({'version': self.CACHE_VERSION, 'adapter_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'evidence_sha256': hashlib.sha256(Path(__file__).with_name('redisraft_evidence.py').read_bytes()).hexdigest(), 'files': [
+            (str(Path(p).resolve()), [(n, hashlib.sha256((Path(p)/n).read_bytes()).hexdigest())
+             for n in ('status.json', 'trace.json', 'messages.json', 'log', 'provenance.json') if (Path(p)/n).is_file()])
+            for p in paths]})[:20]
 
     def get_bug_types(self) -> list[str]:
         return list(self.BUG_TYPES)
@@ -507,8 +369,22 @@ class RedisRaftProtocol(ConsensusProtocol):
     def parse_baseline_observations(
         self, run_path: str
     ) -> tuple[bool, dict[str, bool], str] | None:
-        # ModelFuzz traces carry no PRED annotations.
-        return None
+        from .redisraft_evidence import pred_features
+        path = Path(self._iter_dir(run_path))
+        manifest_path = path.parent / 'predicates.json'
+        if not manifest_path.exists():
+            raise ValueError('PRED manifest unavailable; extract it from the same archive')
+        obj = json.loads(manifest_path.read_text())
+        manifest = obj if isinstance(obj, list) else obj['predicates']
+        features, unknown = pred_features((path / 'log').read_bytes(), manifest)
+        if unknown:
+            raise ValueError(f'PRED keys missing from manifest: {sorted(unknown)}')
+        if not features or self.outcome(str(path))['exclusions']:
+            return None
+        observations = {f"PRED {p['kind']} {p['file']}:{p['line']}:{p['column']} {value}": False
+                        for p in manifest for value in (0, 1)}
+        observations.update({key: True for key in features})
+        return self.is_successful(str(path)), observations, str(path).replace(chr(92), '/')
 
     # ---- Run discovery / path helpers ----
 
@@ -542,17 +418,19 @@ class RedisRaftProtocol(ConsensusProtocol):
                 os.path.join(run_dir, d) for d in os.listdir(run_dir)
                 if d.startswith('iter_') and os.path.isdir(os.path.join(run_dir, d))
             )
+            if hasattr(self, 'selected_paths'):
+                iters = [p for p in iters if p in self.selected_paths]
             yield run_name, iters
 
     def get_log_path(self, run_path: str, node_id: int) -> str:
         # The log is combined across nodes; the same path is returned for
         # every node_id. parse_log handles the per-node split via the
-        # event_trace and filter_messages does the inbox filter.
+        # event_trace; filter_messages selects destination scheduling streams.
         return self._iter_dir(run_path)
 
     def get_cache_path(self, run_path: str, node_id: int) -> str:
         return os.path.join(self._iter_dir(run_path),
-                            f'predicates-cache-{self.CACHE_VERSION}-{node_id}.txt.gz')
+                            f'predicates-cache-{self.CACHE_VERSION}-{self.cache_identity([run_path])}-{node_id}.txt.gz')
 
     # ---- Internal helpers ----
 
@@ -561,7 +439,9 @@ class RedisRaftProtocol(ConsensusProtocol):
         # one of the files inside it (parse_log historically takes a file).
         if os.path.isdir(run_path):
             return run_path
-        return os.path.dirname(run_path)
+        if os.path.basename(run_path) in ('status.json', 'trace.json', 'messages.json', 'log'):
+            return os.path.dirname(run_path)
+        return run_path
 
     def _load(self, run_path: str) -> None:
         status_path = os.path.join(run_path, 'status.json')

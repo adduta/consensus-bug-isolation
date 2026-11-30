@@ -13,6 +13,7 @@ Key responsibilities:
 """
 
 # Standard library imports
+import copy
 import gzip
 import itertools
 import json
@@ -217,7 +218,7 @@ def build_predicates(protocol) -> tuple[list[Predicate], dict]:
 
     predicates: list[Predicate] = []
 
-    for threshold in range(1, 5):
+    for threshold in getattr(protocol, 'predicate_thresholds', range(1, 5)):
         for left_type, right_type in itertools.product(message_types, repeat=2):
             if (left_type, right_type) in excluded:
                 continue
@@ -347,37 +348,7 @@ def generate_predicate_cache(args):
     messages = _PROTOCOL.parse_log(log_path)
     messages = _PROTOCOL.filter_messages(messages, node_id)
 
-    predicates_by_type = get_predicates_by_type(_PROTOCOL)
-    active_predicates_by_type: dict = {}
-    all_predicate_states = []
-
-    for key, pred_list in predicates_by_type.items():
-        states = [PredicateState(pred) for pred in pred_list]
-        active_predicates_by_type[key] = states
-        all_predicate_states.extend(states)
-
-    message_deduplication_map = {}
-    for message in messages:
-
-        if message in message_deduplication_map:
-            message.peers.update(message_deduplication_map[message])
-
-        for other_message, peers in message_deduplication_map.items():
-            other_message.peers = peers
-            type_key = (type(other_message), type(message))
-
-            if type_key not in active_predicates_by_type:
-                continue
-
-            active_predicates = active_predicates_by_type[type_key]
-
-            to_remove = [i for i, p in enumerate(active_predicates) if p.eval(other_message, message)]
-
-            for i in reversed(to_remove):
-                active_predicates.pop(i)
-
-        message_deduplication_map.setdefault(message, set())
-        message_deduplication_map[message] = message.peers
+    all_predicate_states = evaluate_messages(messages, get_predicates_by_type(_PROTOCOL))
 
     output_lines = [
         f'{ps.observed} {ps.observed_true} {str(ps)}\n'
@@ -386,3 +357,27 @@ def generate_predicate_cache(args):
     opener = gzip.open if cache_path.endswith('.gz') else open
     with opener(cache_path, 'wt') as f:
         f.writelines(output_lines)
+
+
+def evaluate_messages(messages, predicates_by_type):
+    """Algorithm 2 per observer; never mutate the parsed message stream.
+
+    Sender snapshots on the left precede the current receipt. The right snapshot
+    includes it. Copies only adapt the existing assertion API to these snapshots.
+    """
+    active = {key: [PredicateState(p) for p in ps]
+              for key, ps in predicates_by_type.items()}
+    states = [p for ps in active.values() for p in ps]
+    seen = {}
+    for message in messages:
+        right = copy.copy(message)
+        right.peers = seen.get(message, set()) | message.peers
+        for previous, senders in seen.items():
+            key = (type(previous), type(message))
+            if not active.get(key):
+                continue
+            left = copy.copy(previous)
+            left.peers = senders
+            active[key] = [p for p in active[key] if not p.eval(left, right)]
+        seen[message] = right.peers
+    return states

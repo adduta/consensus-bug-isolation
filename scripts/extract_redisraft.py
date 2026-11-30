@@ -14,8 +14,9 @@ script rewrites the layout into
         trace.json    (from tlc_traces/tlc_<i>.json)
         log           (from 0/tlc_<i>.log, kept binary)
 
-`messages.json` is skipped: its content is redundant with `event_trace` in
-`trace.json` for v1 predicate mining.
+`messages.json` is retained for identity, forwarding provenance and relative timing.
+An extraction manifest explicitly records incomplete episodes; existing mismatched
+files cause an error instead of being overwritten.
 
 Usage:
     python -m scripts.extract_redisraft redisraft/run_0.tar.gz
@@ -26,12 +27,15 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
+from pathlib import Path
 import os
 import re
 import sys
 import tarfile
 
-_ITER_RE = re.compile(r'tlc_(\d+)\.(status\.json|log)$')
+_ITER_RE = re.compile(r'tlc_(\d+)\.(status\.json|messages\.json|log)$')
 _TRACE_RE = re.compile(r'tlc_(\d+)\.json$')
 
 
@@ -50,13 +54,19 @@ def extract(
             run_name = run_name[: -len(suffix)]
             break
 
+    if limit is not None and limit < 1:
+        raise ValueError('limit must be positive')
+    with open(archive_path, 'rb') as stream:
+        archive_hash = hashlib.file_digest(stream, 'sha256').hexdigest()
+    provenance = {'archive_sha256': archive_hash, 'archive': str(Path(archive_path).resolve()), 'extractor': 'rr-extract-v2'}
+    available = {}
     run_root = os.path.join(out_root, run_name)
     os.makedirs(run_root, exist_ok=True)
 
     files_written = 0
     iters_seen: set[int] = set()
 
-    with tarfile.open(archive_path, 'r:gz') as tar:
+    with tarfile.open(archive_path, 'r|gz') as tar:
         for member in tar:
             if not member.isfile():
                 continue
@@ -70,7 +80,7 @@ def extract(
             if m and '/0/' in name:
                 iter_id = int(m.group(1))
                 ext = m.group(2)
-                target_name = 'status.json' if ext == 'status.json' else 'log'
+                target_name = ext
 
             # tlc_traces/tlc_<i>.json
             if target_name is None:
@@ -80,6 +90,13 @@ def extract(
                     target_name = 'trace.json'
 
             if target_name is None or iter_id is None:
+                if name == run_name + '/predicates.json':
+                    content = tar.extractfile(member).read()
+                    target = Path(run_root)/'predicates.json'
+                    if target.exists() and target.read_bytes() != content:
+                        raise ValueError('predicate manifest provenance mismatch')
+                    if not target.exists():
+                        target.write_bytes(content)
                 continue
 
             if limit is not None and iter_id >= limit:
@@ -89,7 +106,14 @@ def extract(
             os.makedirs(iter_dir, exist_ok=True)
             target_path = os.path.join(iter_dir, target_name)
 
+            available.setdefault(iter_id, {})[target_name] = member.name
+            provenance_path = Path(iter_dir)/'provenance.json'
+            if provenance_path.exists() and json.loads(provenance_path.read_text()) != provenance:
+                raise ValueError('archive provenance mismatch: ' + iter_dir)
             if os.path.exists(target_path):
+                if Path(target_path).read_bytes() != tar.extractfile(member).read():
+                    raise ValueError('existing extracted file differs: ' + target_path)
+                provenance_path.write_text(json.dumps(provenance))
                 iters_seen.add(iter_id)
                 continue
 
@@ -102,9 +126,12 @@ def extract(
                     if not chunk:
                         break
                     out.write(chunk)
+            provenance_path.write_text(json.dumps(provenance))
             files_written += 1
             iters_seen.add(iter_id)
 
+    manifest = [{'iteration': i, 'available': names, 'missing': sorted(set(('status.json','trace.json','messages.json','log'))-names.keys()), 'provenance': provenance} for i,names in sorted(available.items())]
+    Path(run_root, 'extraction-manifest.json').write_text(json.dumps(manifest, indent=2))
     return len(iters_seen), files_written
 
 

@@ -103,7 +103,7 @@ def new_incompatible_ledger(path):
     return len(nodes.intersection([0, 1, 2, 3, 4])) > 1 or len(nodes.intersection([2, 3, 4, 5, 6])) > 1
 
 
-def stats(filters, protocol=None, return_agg=False, use_baseline_configs=False):
+def stats(filters, protocol=None, return_agg=False, use_baseline_configs=False, cohort_paths=None):
     if protocol is None:
         from src.protocols.xrpl import XRPLProtocol
         protocol = XRPLProtocol()
@@ -134,6 +134,9 @@ def stats(filters, protocol=None, return_agg=False, use_baseline_configs=False):
         correct = []
         bug_counts = {bt: [] for bt in bug_types}
         run_paths_capped = run_paths[:cap]
+        if cohort_paths is not None:
+            allowed = {str(p).replace(chr(92), '/') for p in cohort_paths}
+            run_paths_capped = [p for p in run_paths_capped if p.replace(chr(92), '/') in allowed]
         all_runs += run_paths_capped
         for run_path in run_paths_capped:
             run_id = run_path.replace("\\", "/")
@@ -189,5 +192,17 @@ if __name__ == '__main__':
                         help='Which consensus protocol adapter to use.')
     # Ignore the legacy positional `cap N` and `show <run>` forms — they are
     # consumed by module-top-level parsing.
+    parser.add_argument('--data-dir', default=None)
+    parser.add_argument('--limit', type=int, default=None)
     args, _ = parser.parse_known_args()
-    stats([], protocol=make_protocol(args.protocol))
+    from scripts.run_analysis import get_protocol
+    protocol = get_protocol(args.protocol, data_dir=args.data_dir)
+    if args.limit is not None:
+        if args.limit < 1:
+            parser.error('limit must be positive')
+        paths = protocol.get_run_paths()[:args.limit]
+        if hasattr(protocol, 'select_cohort'):
+            paths = protocol.select_cohort(paths)
+        stats([], protocol=protocol, cohort_paths=paths)
+    else:
+        stats([], protocol=protocol)
