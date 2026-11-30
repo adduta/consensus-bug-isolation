@@ -1,0 +1,210 @@
+{
+  "failures": 28,
+  "groups": [
+    {
+      "all_failure_hits": [
+        "out copy/tests-D1-C0/out116.txt",
+        "out copy/tests-D1-C0/out73.txt",
+        "out copy/tests-D1-C1-as/out136.txt",
+        "out copy/tests-D1-C1-ss/out85.txt",
+        "out copy/tests-D1-C2-ss/out73.txt",
+        "out copy/tests-D2-C0/out149.txt",
+        "out copy/tests-D2-C0/out36.txt",
+        "out copy/tests-D2-C1-as/out136.txt",
+        "out copy/tests-D2-C1-ss/out119.txt",
+        "out copy/tests-D2-C1-ss/out6.txt",
+        "out copy/tests-D2-C2-as/out43.txt",
+        "out copy/tests-D2-C2-ss/out182.txt",
+        "out copy/tests-D2-C2-ss/out51.txt"
+      ],
+      "assigned": [
+        "out copy/tests-D1-C0/out116.txt",
+        "out copy/tests-D1-C0/out73.txt",
+        "out copy/tests-D1-C1-as/out136.txt",
+        "out copy/tests-D1-C1-ss/out85.txt",
+        "out copy/tests-D1-C2-ss/out73.txt",
+        "out copy/tests-D2-C0/out149.txt",
+        "out copy/tests-D2-C0/out36.txt",
+        "out copy/tests-D2-C1-as/out136.txt",
+        "out copy/tests-D2-C1-ss/out119.txt",
+        "out copy/tests-D2-C1-ss/out6.txt",
+        "out copy/tests-D2-C2-as/out43.txt",
+        "out copy/tests-D2-C2-ss/out182.txt",
+        "out copy/tests-D2-C2-ss/out51.txt"
+      ],
+      "context": 0.4909090909090909,
+      "failure": 1.0,
+      "importance": 0.6128546690750709,
+      "increase": 0.509090909090909,
+      "predicate": "\"Predicate(at least 1 Commit -> Prepare where seq_no eq seq_no, peers eq peers)\" > 3",
+      "previously_assigned_hits": []
+    },
+    {
+      "all_failure_hits": [
+        "out copy/tests-D0-C1-ss/out143.txt",
+        "out copy/tests-D0-C2-ss/out148.txt",
+        "out copy/tests-D0-C2-ss/out91.txt"
+      ],
+      "assigned": [
+        "out copy/tests-D0-C1-ss/out143.txt",
+        "out copy/tests-D0-C2-ss/out148.txt",
+        "out copy/tests-D0-C2-ss/out91.txt"
+      ],
+      "context": 0.3333333333333333,
+      "failure": 1.0,
+      "importance": 0.5044169877931153,
+      "increase": 0.6666666666666667,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where operation_first eq operation_first, operation_second ne operation_second)\" > 0",
+      "previously_assigned_hits": []
+    },
+    {
+      "all_failure_hits": [
+        "out copy/tests-D1-C0/out73.txt",
+        "out copy/tests-D1-C2-as/out171.txt",
+        "out copy/tests-D2-C1-as/out136.txt",
+        "out copy/tests-D2-C1-as/out52.txt",
+        "out copy/tests-D2-C2-ss/out182.txt",
+        "out copy/tests-D2-C2-ss/out51.txt"
+      ],
+      "assigned": [
+        "out copy/tests-D1-C2-as/out171.txt",
+        "out copy/tests-D2-C1-as/out52.txt"
+      ],
+      "context": 0.21428571428571427,
+      "failure": 1.0,
+      "importance": 0.4117183462253536,
+      "increase": 0.7857142857142857,
+      "predicate": "\"Predicate(at least 1 NewView -> ViewChange where new_view_no eq new_view_no, peers issubset peers)\" > 0",
+      "previously_assigned_hits": [
+        "out copy/tests-D1-C0/out73.txt",
+        "out copy/tests-D2-C1-as/out136.txt",
+        "out copy/tests-D2-C2-ss/out182.txt",
+        "out copy/tests-D2-C2-ss/out51.txt"
+      ]
+    },
+    {
+      "all_failure_hits": [
+        "out copy/tests-D1-C0/out116.txt",
+        "out copy/tests-D1-C0/out73.txt",
+        "out copy/tests-D1-C1-as/out136.txt",
+        "out copy/tests-D1-C1-as/out151.txt",
+        "out copy/tests-D1-C1-ss/out151.txt",
+        "out copy/tests-D1-C1-ss/out85.txt",
+        "out copy/tests-D1-C2-ss/out73.txt",
+        "out copy/tests-D2-C0/out149.txt",
+        "out copy/tests-D2-C0/out36.txt",
+        "out copy/tests-D2-C1-as/out136.txt",
+        "out copy/tests-D2-C1-as/out52.txt",
+        "out copy/tests-D2-C1-ss/out119.txt",
+        "out copy/tests-D2-C1-ss/out6.txt",
+        "out copy/tests-D2-C2-as/out43.txt",
+        "out copy/tests-D2-C2-ss/out51.txt"
+      ],
+      "assigned": [
+        "out copy/tests-D1-C1-as/out151.txt",
+        "out copy/tests-D1-C1-ss/out151.txt"
+      ],
+      "context": 0.17647058823529413,
+      "failure": 0.5,
+      "importance": 0.3118744390438795,
+      "increase": 0.32352941176470584,
+      "predicate": "\"Predicate(at least 1 ReplicaCommit -> ViewChange where seq_no gt last_seq_no)\" > 2",
+      "previously_assigned_hits": [
+        "out copy/tests-D1-C0/out116.txt",
+        "out copy/tests-D1-C0/out73.txt",
+        "out copy/tests-D1-C1-as/out136.txt",
+        "out copy/tests-D1-C1-ss/out85.txt",
+        "out copy/tests-D1-C2-ss/out73.txt",
+        "out copy/tests-D2-C0/out149.txt",
+        "out copy/tests-D2-C0/out36.txt",
+        "out copy/tests-D2-C1-as/out136.txt",
+        "out copy/tests-D2-C1-as/out52.txt",
+        "out copy/tests-D2-C1-ss/out119.txt",
+        "out copy/tests-D2-C1-ss/out6.txt",
+        "out copy/tests-D2-C2-as/out43.txt",
+        "out copy/tests-D2-C2-ss/out51.txt"
+      ]
+    },
+    {
+      "all_failure_hits": [
+        "out copy/tests-D1-C0/out116.txt",
+        "out copy/tests-D1-C0/out73.txt",
+        "out copy/tests-D1-C1-as/out136.txt",
+        "out copy/tests-D1-C1-ss/out85.txt",
+        "out copy/tests-D1-C2-ss/out126.txt",
+        "out copy/tests-D1-C2-ss/out73.txt",
+        "out copy/tests-D2-C1-as/out136.txt",
+        "out copy/tests-D2-C1-as/out52.txt",
+        "out copy/tests-D2-C1-ss/out119.txt",
+        "out copy/tests-D2-C1-ss/out6.txt",
+        "out copy/tests-D2-C2-as/out143.txt",
+        "out copy/tests-D2-C2-as/out43.txt",
+        "out copy/tests-D2-C2-ss/out51.txt"
+      ],
+      "assigned": [
+        "out copy/tests-D1-C2-ss/out126.txt",
+        "out copy/tests-D2-C2-as/out143.txt"
+      ],
+      "context": 0.2222222222222222,
+      "failure": 0.5,
+      "importance": 0.30303030303030304,
+      "increase": 0.2777777777777778,
+      "predicate": "\"Predicate(at least 1 Commit -> PrePrepare where view_no lt view_no, peers eq peers)\" > 0",
+      "previously_assigned_hits": [
+        "out copy/tests-D1-C0/out116.txt",
+        "out copy/tests-D1-C0/out73.txt",
+        "out copy/tests-D1-C1-as/out136.txt",
+        "out copy/tests-D1-C1-ss/out85.txt",
+        "out copy/tests-D1-C2-ss/out73.txt",
+        "out copy/tests-D2-C1-as/out136.txt",
+        "out copy/tests-D2-C1-as/out52.txt",
+        "out copy/tests-D2-C1-ss/out119.txt",
+        "out copy/tests-D2-C1-ss/out6.txt",
+        "out copy/tests-D2-C2-as/out43.txt",
+        "out copy/tests-D2-C2-ss/out51.txt"
+      ]
+    },
+    {
+      "all_failure_hits": [
+        "out copy/tests-D0-C1-as/out108.txt",
+        "out copy/tests-D0-C1-as/out121.txt",
+        "out copy/tests-D0-C1-ss/out143.txt",
+        "out copy/tests-D0-C1-ss/out95.txt",
+        "out copy/tests-D0-C2-as/out100.txt",
+        "out copy/tests-D0-C2-as/out91.txt",
+        "out copy/tests-D0-C2-ss/out148.txt",
+        "out copy/tests-D0-C2-ss/out91.txt",
+        "out copy/tests-D1-C0/out116.txt",
+        "out copy/tests-D1-C1-as/out136.txt",
+        "out copy/tests-D1-C2-as/out130.txt",
+        "out copy/tests-D1-C2-ss/out126.txt",
+        "out copy/tests-D2-C1-ss/out6.txt",
+        "out copy/tests-D2-C2-as/out43.txt"
+      ],
+      "assigned": [
+        "out copy/tests-D0-C1-as/out108.txt",
+        "out copy/tests-D0-C1-as/out121.txt",
+        "out copy/tests-D0-C1-ss/out95.txt",
+        "out copy/tests-D0-C2-as/out100.txt",
+        "out copy/tests-D0-C2-as/out91.txt",
+        "out copy/tests-D1-C2-as/out130.txt"
+      ],
+      "context": 0.17647058823529413,
+      "failure": 0.3333333333333333,
+      "importance": 0.27118644067796605,
+      "increase": 0.15686274509803919,
+      "predicate": "\"Predicate(at least 2 Prepare -> ReplicaCommit where seq_no lt seq_no)\" > 3",
+      "previously_assigned_hits": [
+        "out copy/tests-D0-C1-ss/out143.txt",
+        "out copy/tests-D0-C2-ss/out148.txt",
+        "out copy/tests-D0-C2-ss/out91.txt",
+        "out copy/tests-D1-C0/out116.txt",
+        "out copy/tests-D1-C1-as/out136.txt",
+        "out copy/tests-D1-C2-ss/out126.txt",
+        "out copy/tests-D2-C1-ss/out6.txt",
+        "out copy/tests-D2-C2-as/out43.txt"
+      ]
+    }
+  ],
+  "unassigned": []
+}

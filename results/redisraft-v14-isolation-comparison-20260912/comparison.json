@@ -1,0 +1,2032 @@
+{
+  "receiver_20260908": {
+    "summary": {
+      "exclusion_reasons": {},
+      "failed": 2010,
+      "groups": 33,
+      "labelled_failures": 978,
+      "outcomes": {
+        "no_recorded_failure": 22798,
+        "paper_matched": 575,
+        "partial_paper_match": 403,
+        "unmatched_failure": 1032
+      },
+      "per_bug_support": {
+        "3": 912,
+        "4": 4,
+        "5": 16,
+        "7": 1,
+        "8": 50
+      },
+      "predicate_count": 1287,
+      "requested": 24808,
+      "selected": 24808,
+      "successful": 22798,
+      "unassigned": [
+        "run_0/iter_06883",
+        "run_0/iter_16195",
+        "run_0/iter_20863",
+        "run_0/iter_24896",
+        "run_0/iter_24912"
+      ]
+    },
+    "previous_summary": {
+      "exclusion_reasons": {},
+      "failed": 2010,
+      "groups": 26,
+      "labelled_failures": 978,
+      "outcomes": {
+        "no_recorded_failure": 22798,
+        "paper_matched": 575,
+        "partial_paper_match": 403,
+        "unmatched_failure": 1032
+      },
+      "per_bug_support": {
+        "3": 912,
+        "4": 4,
+        "5": 16,
+        "7": 1,
+        "8": 50
+      },
+      "predicate_count": 2268,
+      "requested": 24808,
+      "selected": 24808,
+      "successful": 22798,
+      "unassigned": [
+        "run_0/iter_06883",
+        "run_0/iter_16195",
+        "run_0/iter_20863",
+        "run_0/iter_24896",
+        "run_0/iter_24912"
+      ]
+    },
+    "chosen_predicates": [
+      {
+        "importance": 0.22122687807889135,
+        "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where log_term gt log_term)\" > 0",
+        "f_true": 40,
+        "f_false": 222,
+        "s_true": 94,
+        "s_false": 1332,
+        "group": 1,
+        "group_size": 40
+      },
+      {
+        "importance": 0.18018711469046722,
+        "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where term gt term)\" > 0",
+        "f_true": 3,
+        "f_false": 12,
+        "s_true": 6,
+        "s_false": 137,
+        "group": 2,
+        "group_size": 3
+      },
+      {
+        "importance": 0.1278502933121468,
+        "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where peers eq peers)\" > 1",
+        "f_true": 144,
+        "f_false": 860,
+        "s_true": 706,
+        "s_false": 8475,
+        "group": 3,
+        "group_size": 144
+      },
+      {
+        "importance": 0.08265361648488674,
+        "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where term gt term)\" > 0",
+        "f_true": 2,
+        "f_false": 7,
+        "s_true": 16,
+        "s_false": 223,
+        "group": 4,
+        "group_size": 2
+      },
+      {
+        "importance": 0.07490774034283026,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where term eq request_term)\" > 1",
+        "f_true": 6,
+        "f_false": 309,
+        "s_true": 45,
+        "s_false": 3942,
+        "group": 5,
+        "group_size": 6
+      },
+      {
+        "importance": 0.061671138651956295,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where peers isdisjoint peers)\" > 0",
+        "f_true": 69,
+        "f_false": 240,
+        "s_true": 591,
+        "s_false": 3396,
+        "group": 6,
+        "group_size": 69
+      },
+      {
+        "importance": 0.057543077468721233,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where term gt term)\" > 0",
+        "f_true": 59,
+        "f_false": 181,
+        "s_true": 618,
+        "s_false": 3369,
+        "group": 7,
+        "group_size": 59
+      },
+      {
+        "importance": 0.03931512701720796,
+        "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntries where term gt term)\" > 0",
+        "f_true": 4,
+        "f_false": 135,
+        "s_true": 57,
+        "s_false": 2992,
+        "group": 8,
+        "group_size": 4
+      },
+      {
+        "importance": 0.03360982533655289,
+        "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where peers ne peers)\" > 0",
+        "f_true": 6,
+        "f_false": 0,
+        "s_true": 135,
+        "s_false": 104,
+        "group": 9,
+        "group_size": 6
+      },
+      {
+        "importance": 0.03226437750180248,
+        "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where index lt index)\" > 0",
+        "f_true": 13,
+        "f_false": 102,
+        "s_true": 129,
+        "s_false": 1297,
+        "group": 10,
+        "group_size": 13
+      },
+      {
+        "importance": 0.02286296136474009,
+        "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where index gt index)\" > 0",
+        "f_true": 56,
+        "f_false": 46,
+        "s_true": 658,
+        "s_false": 768,
+        "group": 11,
+        "group_size": 56
+      },
+      {
+        "importance": 0.034011074037437326,
+        "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where peers eq peers)\" > 0",
+        "f_true": 33,
+        "f_false": 13,
+        "s_true": 642,
+        "s_false": 784,
+        "group": 12,
+        "group_size": 33
+      },
+      {
+        "importance": 0.02657625294002831,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVote where commit eq index)\" > 0",
+        "f_true": 2,
+        "f_false": 55,
+        "s_true": 47,
+        "s_false": 2145,
+        "group": 13,
+        "group_size": 2
+      },
+      {
+        "importance": 0.016695122632325247,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVote where peers isdisjoint peers)\" > 0",
+        "f_true": 39,
+        "f_false": 16,
+        "s_true": 1144,
+        "s_false": 1048,
+        "group": 14,
+        "group_size": 39
+      },
+      {
+        "importance": 0.011435626817925204,
+        "predicate": "\"Predicate(at least 1 RequestVoteResp -> RequestVoteResp where term eq request_term)\" > 0",
+        "f_true": 20,
+        "f_false": 54,
+        "s_true": 503,
+        "s_false": 1704,
+        "group": 15,
+        "group_size": 20
+      },
+      {
+        "importance": 0.01248692377729251,
+        "predicate": "\"Predicate(at least 1 RequestVoteResp -> RequestVoteResp where request_term gt term)\" > 0",
+        "f_true": 53,
+        "f_false": 1,
+        "s_true": 1702,
+        "s_false": 505,
+        "group": 16,
+        "group_size": 53
+      },
+      {
+        "importance": 0.00868601442543038,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVote where peers eq peers)\" > 0",
+        "f_true": 13,
+        "f_false": 0,
+        "s_true": 1250,
+        "s_false": 942,
+        "group": 17,
+        "group_size": 13
+      },
+      {
+        "importance": 0.007526506336479214,
+        "predicate": "\"Predicate(at least 1 RequestVoteResp -> RequestVote where peers isdisjoint peers)\" > 0",
+        "f_true": 2,
+        "f_false": 2,
+        "s_true": 216,
+        "s_false": 541,
+        "group": 18,
+        "group_size": 2
+      },
+      {
+        "importance": 0.005655468671575886,
+        "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where peers isdisjoint peers)\" > 0",
+        "f_true": 6,
+        "f_false": 0,
+        "s_true": 845,
+        "s_false": 581,
+        "group": 19,
+        "group_size": 6
+      },
+      {
+        "importance": 0.005155533342695778,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where peers eq peers)\" > 0",
+        "f_true": 89,
+        "f_false": 0,
+        "s_true": 3555,
+        "s_false": 432,
+        "group": 20,
+        "group_size": 89
+      },
+      {
+        "importance": 0.0044812574620371306,
+        "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntriesResp where peers eq peers)\" > 0",
+        "f_true": 782,
+        "f_false": 70,
+        "s_true": 11337,
+        "s_false": 1491,
+        "group": 21,
+        "group_size": 782
+      },
+      {
+        "importance": 0.0067525180153973794,
+        "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntriesResp where peers ne peers)\" > 0",
+        "f_true": 70,
+        "f_false": 0,
+        "s_true": 7866,
+        "s_false": 4962,
+        "group": 22,
+        "group_size": 70
+      },
+      {
+        "importance": 0.004967305716564071,
+        "predicate": "\"Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where reject ne reject)\" > 0",
+        "f_true": 96,
+        "f_false": 46,
+        "s_true": 4606,
+        "s_false": 3174,
+        "group": 23,
+        "group_size": 96
+      },
+      {
+        "importance": 0.007458270514467995,
+        "predicate": "\"Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where term gt term)\" > 0",
+        "f_true": 15,
+        "f_false": 337,
+        "s_true": 721,
+        "s_false": 20106,
+        "group": 24,
+        "group_size": 15
+      },
+      {
+        "importance": 0.0016393648642732273,
+        "predicate": "\"Predicate(at least 2 AppendEntriesResp -> RequestVote where index lt index)\" > 0",
+        "f_true": 4,
+        "f_false": 0,
+        "s_true": 2269,
+        "s_false": 1995,
+        "group": 25,
+        "group_size": 4
+      },
+      {
+        "importance": 0.00078902202957524,
+        "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where index eq index)\" > 0",
+        "f_true": 58,
+        "f_false": 2,
+        "s_true": 8363,
+        "s_false": 818,
+        "group": 26,
+        "group_size": 58
+      },
+      {
+        "importance": 0.001110231915930439,
+        "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where index lt index)\" > 0",
+        "f_true": 2,
+        "f_false": 0,
+        "s_true": 2577,
+        "s_false": 6604,
+        "group": 27,
+        "group_size": 2
+      },
+      {
+        "importance": 0.0003956867441285988,
+        "predicate": "\"Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where reject eq reject)\" > 0",
+        "f_true": 36,
+        "f_false": 0,
+        "s_true": 7458,
+        "s_false": 322,
+        "group": 28,
+        "group_size": 36
+      },
+      {
+        "importance": 0.0009931366459492276,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where term gt term)\" > 0",
+        "f_true": 33,
+        "f_false": 250,
+        "s_true": 2551,
+        "s_false": 20223,
+        "group": 29,
+        "group_size": 33
+      },
+      {
+        "importance": 3.3075078708702964e-05,
+        "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVote where peers eq peers)\" > 0",
+        "f_true": 58,
+        "f_false": 3,
+        "s_true": 13105,
+        "s_false": 730,
+        "group": 30,
+        "group_size": 58
+      },
+      {
+        "importance": 0.000371988317970209,
+        "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVote where peers isdisjoint peers)\" > 0",
+        "f_true": 3,
+        "f_false": 0,
+        "s_true": 7442,
+        "s_false": 6393,
+        "group": 31,
+        "group_size": 3
+      },
+      {
+        "importance": 8.937893456750865e-06,
+        "predicate": "\"Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where term eq term)\" > 0",
+        "f_true": 164,
+        "f_false": 0,
+        "s_true": 20815,
+        "s_false": 12,
+        "group": 32,
+        "group_size": 164
+      },
+      {
+        "importance": 5.980140138316698e-06,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index)\" > 0",
+        "f_true": 25,
+        "f_false": 0,
+        "s_true": 22712,
+        "s_false": 62,
+        "group": 33,
+        "group_size": 25
+      }
+    ],
+    "paper_best": {
+      "3": {
+        "support": 912,
+        "best": {
+          "group": 21,
+          "size": 782,
+          "FN": 594,
+          "FP": 22,
+          "TN": 22838,
+          "TP": 318,
+          "f0_5": 0.6998239436619719,
+          "f1": 0.5079872204472844,
+          "precision": 0.9352941176470588,
+          "recall": 0.34868421052631576,
+          "support": 912,
+          "unknown": 1036,
+          "unknown_in_group": 442
+        },
+        "previous_best": {
+          "group": 19,
+          "size": 806,
+          "FN": 486,
+          "FP": 14,
+          "TN": 22846,
+          "TP": 426,
+          "f0_5": 0.7971556886227545,
+          "f1": 0.6301775147928994,
+          "precision": 0.9681818181818181,
+          "recall": 0.46710526315789475,
+          "support": 912,
+          "unknown": 1036,
+          "unknown_in_group": 366
+        },
+        "f1_delta": -0.12219029434561501
+      },
+      "4": {
+        "support": 4,
+        "best": {
+          "group": 12,
+          "size": 33,
+          "FN": 3,
+          "FP": 6,
+          "TN": 23363,
+          "TP": 1,
+          "f0_5": 0.15625,
+          "f1": 0.18181818181818182,
+          "precision": 0.14285714285714285,
+          "recall": 0.25,
+          "support": 4,
+          "unknown": 1435,
+          "unknown_in_group": 26
+        },
+        "previous_best": {
+          "group": 11,
+          "size": 33,
+          "FN": 3,
+          "FP": 6,
+          "TN": 23363,
+          "TP": 1,
+          "f0_5": 0.15625,
+          "f1": 0.18181818181818182,
+          "precision": 0.14285714285714285,
+          "recall": 0.25,
+          "support": 4,
+          "unknown": 1435,
+          "unknown_in_group": 26
+        },
+        "f1_delta": 0.0
+      },
+      "5": {
+        "support": 16,
+        "best": {
+          "group": 6,
+          "size": 69,
+          "FN": 12,
+          "FP": 14,
+          "TN": 23343,
+          "TP": 4,
+          "f0_5": 0.22727272727272727,
+          "f1": 0.23529411764705882,
+          "precision": 0.2222222222222222,
+          "recall": 0.25,
+          "support": 16,
+          "unknown": 1435,
+          "unknown_in_group": 51
+        },
+        "previous_best": {
+          "group": 6,
+          "size": 56,
+          "FN": 13,
+          "FP": 6,
+          "TN": 23351,
+          "TP": 3,
+          "f0_5": 0.28846153846153844,
+          "f1": 0.24,
+          "precision": 0.3333333333333333,
+          "recall": 0.1875,
+          "support": 16,
+          "unknown": 1435,
+          "unknown_in_group": 47
+        },
+        "f1_delta": -0.004705882352941171
+      },
+      "7": {
+        "support": 1,
+        "best": {
+          "group": 21,
+          "size": 782,
+          "FN": 0,
+          "FP": 160,
+          "TN": 23212,
+          "TP": 1,
+          "f0_5": 0.007751937984496124,
+          "f1": 0.012345679012345678,
+          "precision": 0.006211180124223602,
+          "recall": 1.0,
+          "support": 1,
+          "unknown": 1435,
+          "unknown_in_group": 621
+        },
+        "previous_best": {
+          "group": 19,
+          "size": 806,
+          "FN": 0,
+          "FP": 282,
+          "TN": 23090,
+          "TP": 1,
+          "f0_5": 0.00441306266548985,
+          "f1": 0.007042253521126761,
+          "precision": 0.0035335689045936395,
+          "recall": 1.0,
+          "support": 1,
+          "unknown": 1435,
+          "unknown_in_group": 523
+        },
+        "f1_delta": 0.005303425491218918
+      },
+      "8": {
+        "support": 50,
+        "best": {
+          "group": 20,
+          "size": 89,
+          "FN": 41,
+          "FP": 10,
+          "TN": 23318,
+          "TP": 9,
+          "f0_5": 0.35714285714285715,
+          "f1": 0.2608695652173913,
+          "precision": 0.47368421052631576,
+          "recall": 0.18,
+          "support": 50,
+          "unknown": 1430,
+          "unknown_in_group": 70
+        },
+        "previous_best": {
+          "group": 16,
+          "size": 123,
+          "FN": 40,
+          "FP": 18,
+          "TN": 23310,
+          "TP": 10,
+          "f0_5": 0.30864197530864196,
+          "f1": 0.2564102564102564,
+          "precision": 0.35714285714285715,
+          "recall": 0.2,
+          "support": 50,
+          "unknown": 1430,
+          "unknown_in_group": 95
+        },
+        "f1_delta": 0.00445930880713491
+      }
+    },
+    "evidence_best": {
+      "appendentries_log_delete": {
+        "support": 1,
+        "best": {
+          "group": 21,
+          "size": 782,
+          "TP": 1,
+          "FP": 781,
+          "FN": 0,
+          "precision": 0.0012787723785166241,
+          "recall": 1.0,
+          "f1": 0.002554278416347382
+        },
+        "previous_best": {
+          "group": 19,
+          "size": 806,
+          "TP": 1,
+          "FP": 805,
+          "FN": 0,
+          "precision": 0.0012406947890818859,
+          "recall": 1.0,
+          "f1": 0.0024783147459727386
+        },
+        "f1_delta": 7.596367037464346e-05
+      },
+      "appendentries_log_read": {
+        "support": 11,
+        "best": {
+          "group": 5,
+          "size": 6,
+          "TP": 2,
+          "FP": 4,
+          "FN": 9,
+          "precision": 0.3333333333333333,
+          "recall": 0.18181818181818182,
+          "f1": 0.23529411764705882
+        },
+        "previous_best": {
+          "group": 14,
+          "size": 25,
+          "TP": 1,
+          "FP": 24,
+          "FN": 10,
+          "precision": 0.04,
+          "recall": 0.09090909090909091,
+          "f1": 0.05555555555555555
+        },
+        "f1_delta": 0.17973856209150327
+      },
+      "configuration_append_assertion": {
+        "support": 101,
+        "best": {
+          "group": 7,
+          "size": 59,
+          "TP": 8,
+          "FP": 51,
+          "FN": 93,
+          "precision": 0.13559322033898305,
+          "recall": 0.07920792079207921,
+          "f1": 0.1
+        },
+        "previous_best": {
+          "group": 5,
+          "size": 74,
+          "TP": 10,
+          "FP": 64,
+          "FN": 91,
+          "precision": 0.13513513513513514,
+          "recall": 0.09900990099009901,
+          "f1": 0.11428571428571428
+        },
+        "f1_delta": -0.014285714285714277
+      },
+      "diagnostic_callback_crash": {
+        "support": 165,
+        "best": {
+          "group": 21,
+          "size": 782,
+          "TP": 77,
+          "FP": 705,
+          "FN": 88,
+          "precision": 0.09846547314578005,
+          "recall": 0.4666666666666667,
+          "f1": 0.16261879619852165
+        },
+        "previous_best": {
+          "group": 21,
+          "size": 172,
+          "TP": 24,
+          "FP": 148,
+          "FN": 141,
+          "precision": 0.13953488372093023,
+          "recall": 0.14545454545454545,
+          "f1": 0.142433234421365
+        },
+        "f1_delta": 0.020185561777156663
+      },
+      "entry_cache_append": {
+        "support": 1,
+        "best": {
+          "group": 26,
+          "size": 58,
+          "TP": 1,
+          "FP": 57,
+          "FN": 0,
+          "precision": 0.017241379310344827,
+          "recall": 1.0,
+          "f1": 0.03389830508474576
+        },
+        "previous_best": {
+          "group": 20,
+          "size": 189,
+          "TP": 1,
+          "FP": 188,
+          "FN": 0,
+          "precision": 0.005291005291005291,
+          "recall": 1.0,
+          "f1": 0.010526315789473684
+        },
+        "f1_delta": 0.02337198929527208
+      },
+      "first_index_assertion_needs_context": {
+        "support": 11,
+        "best": {
+          "group": 28,
+          "size": 36,
+          "TP": 3,
+          "FP": 33,
+          "FN": 8,
+          "precision": 0.08333333333333333,
+          "recall": 0.2727272727272727,
+          "f1": 0.1276595744680851
+        },
+        "previous_best": {
+          "group": 24,
+          "size": 130,
+          "TP": 3,
+          "FP": 127,
+          "FN": 8,
+          "precision": 0.023076923076923078,
+          "recall": 0.2727272727272727,
+          "f1": 0.0425531914893617
+        },
+        "f1_delta": 0.08510638297872339
+      },
+      "flush_return_assertion": {
+        "support": 42,
+        "best": {
+          "group": 20,
+          "size": 89,
+          "TP": 8,
+          "FP": 81,
+          "FN": 34,
+          "precision": 0.0898876404494382,
+          "recall": 0.19047619047619047,
+          "f1": 0.12213740458015267
+        },
+        "previous_best": {
+          "group": 16,
+          "size": 123,
+          "TP": 8,
+          "FP": 115,
+          "FN": 34,
+          "precision": 0.06504065040650407,
+          "recall": 0.19047619047619047,
+          "f1": 0.09696969696969697
+        },
+        "f1_delta": 0.025167707610455697
+      },
+      "instrumentation_path_crash": {
+        "support": 38,
+        "best": {
+          "group": 7,
+          "size": 59,
+          "TP": 4,
+          "FP": 55,
+          "FN": 34,
+          "precision": 0.06779661016949153,
+          "recall": 0.10526315789473684,
+          "f1": 0.08247422680412371
+        },
+        "previous_best": {
+          "group": 5,
+          "size": 74,
+          "TP": 4,
+          "FP": 70,
+          "FN": 34,
+          "precision": 0.05405405405405406,
+          "recall": 0.10526315789473684,
+          "f1": 0.07142857142857142
+        },
+        "f1_delta": 0.011045655375552285
+      },
+      "interleaved_stack_requires_review": {
+        "support": 408,
+        "best": {
+          "group": 21,
+          "size": 782,
+          "TP": 184,
+          "FP": 598,
+          "FN": 224,
+          "precision": 0.23529411764705882,
+          "recall": 0.45098039215686275,
+          "f1": 0.3092436974789916
+        },
+        "previous_best": {
+          "group": 19,
+          "size": 806,
+          "TP": 160,
+          "FP": 646,
+          "FN": 248,
+          "precision": 0.19851116625310175,
+          "recall": 0.39215686274509803,
+          "f1": 0.26359143327841844
+        },
+        "f1_delta": 0.04565226420057317
+      },
+      "log_file_write": {
+        "support": 17,
+        "best": {
+          "group": 1,
+          "size": 40,
+          "TP": 17,
+          "FP": 23,
+          "FN": 0,
+          "precision": 0.425,
+          "recall": 1.0,
+          "f1": 0.5964912280701754
+        },
+        "previous_best": {
+          "group": 1,
+          "size": 40,
+          "TP": 17,
+          "FP": 23,
+          "FN": 0,
+          "precision": 0.425,
+          "recall": 1.0,
+          "f1": 0.5964912280701754
+        },
+        "f1_delta": 0.0
+      },
+      "log_read_needs_caller": {
+        "support": 110,
+        "best": {
+          "group": 21,
+          "size": 782,
+          "TP": 50,
+          "FP": 732,
+          "FN": 60,
+          "precision": 0.0639386189258312,
+          "recall": 0.45454545454545453,
+          "f1": 0.11210762331838565
+        },
+        "previous_best": {
+          "group": 19,
+          "size": 806,
+          "TP": 50,
+          "FP": 756,
+          "FN": 60,
+          "precision": 0.062034739454094295,
+          "recall": 0.45454545454545453,
+          "f1": 0.1091703056768559
+        },
+        "f1_delta": 0.0029373176415297547
+      },
+      "node_addition_apply": {
+        "support": 16,
+        "best": {
+          "group": 6,
+          "size": 69,
+          "TP": 4,
+          "FP": 65,
+          "FN": 12,
+          "precision": 0.057971014492753624,
+          "recall": 0.25,
+          "f1": 0.09411764705882353
+        },
+        "previous_best": {
+          "group": 6,
+          "size": 56,
+          "TP": 3,
+          "FP": 53,
+          "FN": 13,
+          "precision": 0.05357142857142857,
+          "recall": 0.1875,
+          "f1": 0.08333333333333333
+        },
+        "f1_delta": 0.0107843137254902
+      },
+      "paper_bug_3": {
+        "support": 912,
+        "best": {
+          "group": 21,
+          "size": 782,
+          "TP": 318,
+          "FP": 464,
+          "FN": 594,
+          "precision": 0.40664961636828645,
+          "recall": 0.34868421052631576,
+          "f1": 0.3754427390791027
+        },
+        "previous_best": {
+          "group": 19,
+          "size": 806,
+          "TP": 426,
+          "FP": 380,
+          "FN": 486,
+          "precision": 0.5285359801488834,
+          "recall": 0.46710526315789475,
+          "f1": 0.4959254947613504
+        },
+        "f1_delta": -0.1204827556822477
+      },
+      "paper_bug_4": {
+        "support": 4,
+        "best": {
+          "group": 12,
+          "size": 33,
+          "TP": 1,
+          "FP": 32,
+          "FN": 3,
+          "precision": 0.030303030303030304,
+          "recall": 0.25,
+          "f1": 0.05405405405405406
+        },
+        "previous_best": {
+          "group": 22,
+          "size": 28,
+          "TP": 1,
+          "FP": 27,
+          "FN": 3,
+          "precision": 0.03571428571428571,
+          "recall": 0.25,
+          "f1": 0.0625
+        },
+        "f1_delta": -0.008445945945945943
+      },
+      "paper_bug_5": {
+        "support": 16,
+        "best": {
+          "group": 6,
+          "size": 69,
+          "TP": 4,
+          "FP": 65,
+          "FN": 12,
+          "precision": 0.057971014492753624,
+          "recall": 0.25,
+          "f1": 0.09411764705882353
+        },
+        "previous_best": {
+          "group": 6,
+          "size": 56,
+          "TP": 3,
+          "FP": 53,
+          "FN": 13,
+          "precision": 0.05357142857142857,
+          "recall": 0.1875,
+          "f1": 0.08333333333333333
+        },
+        "f1_delta": 0.0107843137254902
+      },
+      "paper_bug_7": {
+        "support": 1,
+        "best": {
+          "group": 21,
+          "size": 782,
+          "TP": 1,
+          "FP": 781,
+          "FN": 0,
+          "precision": 0.0012787723785166241,
+          "recall": 1.0,
+          "f1": 0.002554278416347382
+        },
+        "previous_best": {
+          "group": 19,
+          "size": 806,
+          "TP": 1,
+          "FP": 805,
+          "FN": 0,
+          "precision": 0.0012406947890818859,
+          "recall": 1.0,
+          "f1": 0.0024783147459727386
+        },
+        "f1_delta": 7.596367037464346e-05
+      },
+      "paper_bug_8": {
+        "support": 50,
+        "best": {
+          "group": 20,
+          "size": 89,
+          "TP": 9,
+          "FP": 80,
+          "FN": 41,
+          "precision": 0.10112359550561797,
+          "recall": 0.18,
+          "f1": 0.12949640287769784
+        },
+        "previous_best": {
+          "group": 16,
+          "size": 123,
+          "TP": 10,
+          "FP": 113,
+          "FN": 40,
+          "precision": 0.08130081300813008,
+          "recall": 0.2,
+          "f1": 0.11560693641618497
+        },
+        "f1_delta": 0.013889466461512873
+      },
+      "peer_connection_poll": {
+        "support": 4,
+        "best": {
+          "group": 12,
+          "size": 33,
+          "TP": 1,
+          "FP": 32,
+          "FN": 3,
+          "precision": 0.030303030303030304,
+          "recall": 0.25,
+          "f1": 0.05405405405405406
+        },
+        "previous_best": {
+          "group": 22,
+          "size": 28,
+          "TP": 1,
+          "FP": 27,
+          "FN": 3,
+          "precision": 0.03571428571428571,
+          "recall": 0.25,
+          "f1": 0.0625
+        },
+        "f1_delta": -0.008445945945945943
+      },
+      "requestvote_log_read": {
+        "support": 1324,
+        "best": {
+          "group": 21,
+          "size": 782,
+          "TP": 592,
+          "FP": 190,
+          "FN": 732,
+          "precision": 0.7570332480818415,
+          "recall": 0.4471299093655589,
+          "f1": 0.5622032288698955
+        },
+        "previous_best": {
+          "group": 19,
+          "size": 806,
+          "TP": 469,
+          "FP": 337,
+          "FN": 855,
+          "precision": 0.5818858560794045,
+          "recall": 0.3542296072507553,
+          "f1": 0.4403755868544601
+        },
+        "f1_delta": 0.12182764201543539
+      },
+      "restore_configuration": {
+        "support": 98,
+        "best": {
+          "group": 7,
+          "size": 59,
+          "TP": 8,
+          "FP": 51,
+          "FN": 90,
+          "precision": 0.13559322033898305,
+          "recall": 0.08163265306122448,
+          "f1": 0.10191082802547771
+        },
+        "previous_best": {
+          "group": 5,
+          "size": 74,
+          "TP": 10,
+          "FP": 64,
+          "FN": 88,
+          "precision": 0.13513513513513514,
+          "recall": 0.10204081632653061,
+          "f1": 0.11627906976744186
+        },
+        "f1_delta": -0.014368241741964147
+      },
+      "restore_log_read": {
+        "support": 545,
+        "best": {
+          "group": 21,
+          "size": 782,
+          "TP": 230,
+          "FP": 552,
+          "FN": 315,
+          "precision": 0.29411764705882354,
+          "recall": 0.42201834862385323,
+          "f1": 0.346646571213263
+        },
+        "previous_best": {
+          "group": 19,
+          "size": 806,
+          "TP": 196,
+          "FP": 610,
+          "FN": 349,
+          "precision": 0.24317617866004962,
+          "recall": 0.3596330275229358,
+          "f1": 0.29015544041450775
+        },
+        "f1_delta": 0.05649113079875523
+      },
+      "unmapped_crash": {
+        "support": 63,
+        "best": {
+          "group": 22,
+          "size": 70,
+          "TP": 5,
+          "FP": 65,
+          "FN": 58,
+          "precision": 0.07142857142857142,
+          "recall": 0.07936507936507936,
+          "f1": 0.07518796992481203
+        },
+        "previous_best": {
+          "group": 20,
+          "size": 189,
+          "TP": 8,
+          "FP": 181,
+          "FN": 55,
+          "precision": 0.042328042328042326,
+          "recall": 0.12698412698412698,
+          "f1": 0.06349206349206349
+        },
+        "f1_delta": 0.011695906432748537
+      }
+    },
+    "score_policy": {
+      "paper": "Per-bug unknown labels excluded, matching metrics.json.",
+      "evidence": "Absence means signature not recorded; all selected scenarios scored.",
+      "selection": "Best group chosen post hoc by F1, then TP, then earliest group."
+    },
+    "validation": {
+      "cohort_equal_to_v13": true,
+      "group_metric_predicate_alignment": true,
+      "selected_scenarios": 24808,
+      "labelled_selected_scenarios": 24808
+    }
+  },
+  "receiver_20260910": {
+    "summary": {
+      "exclusion_reasons": {},
+      "failed": 2348,
+      "groups": 26,
+      "labelled_failures": 1051,
+      "outcomes": {
+        "no_recorded_failure": 22186,
+        "paper_matched": 552,
+        "partial_paper_match": 499,
+        "unmatched_failure": 1297
+      },
+      "per_bug_support": {
+        "3": 983,
+        "4": 3,
+        "5": 17,
+        "8": 48
+      },
+      "predicate_count": 1287,
+      "requested": 24534,
+      "selected": 24534,
+      "successful": 22186,
+      "unassigned": [
+        "run_0/iter_08408",
+        "run_0/iter_14563"
+      ]
+    },
+    "previous_summary": {
+      "exclusion_reasons": {},
+      "failed": 2348,
+      "groups": 26,
+      "labelled_failures": 1051,
+      "outcomes": {
+        "no_recorded_failure": 22186,
+        "paper_matched": 552,
+        "partial_paper_match": 499,
+        "unmatched_failure": 1297
+      },
+      "per_bug_support": {
+        "3": 983,
+        "4": 3,
+        "5": 17,
+        "8": 48
+      },
+      "predicate_count": 2268,
+      "requested": 24534,
+      "selected": 24534,
+      "successful": 22186,
+      "unassigned": [
+        "run_0/iter_08408",
+        "run_0/iter_14563"
+      ]
+    },
+    "chosen_predicates": [
+      {
+        "importance": 0.26447642454922204,
+        "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where log_term gt log_term)\" > 0",
+        "f_true": 43,
+        "f_false": 256,
+        "s_true": 87,
+        "s_false": 1622,
+        "group": 1,
+        "group_size": 43
+      },
+      {
+        "importance": 0.19598281739321227,
+        "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where term gt term)\" > 0",
+        "f_true": 4,
+        "f_false": 22,
+        "s_true": 9,
+        "s_false": 250,
+        "group": 2,
+        "group_size": 4
+      },
+      {
+        "importance": 0.1764980782538875,
+        "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntries where request_term eq term)\" > 1",
+        "f_true": 8,
+        "f_false": 329,
+        "s_true": 27,
+        "s_false": 3105,
+        "group": 3,
+        "group_size": 8
+      },
+      {
+        "importance": 0.13841203715293737,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVote where term eq term)\" > 0",
+        "f_true": 2,
+        "f_false": 265,
+        "s_true": 3,
+        "s_false": 2519,
+        "group": 4,
+        "group_size": 2
+      },
+      {
+        "importance": 0.12037029986127941,
+        "predicate": "\"Predicate(at least 1 RequestVoteResp -> RequestVoteResp where reject eq reject)\" > 2",
+        "f_true": 2,
+        "f_false": 268,
+        "s_true": 5,
+        "s_false": 2363,
+        "group": 5,
+        "group_size": 2
+      },
+      {
+        "importance": 0.11740225680940858,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where term gt term)\" > 0",
+        "f_true": 129,
+        "f_false": 364,
+        "s_true": 628,
+        "s_false": 3545,
+        "group": 6,
+        "group_size": 129
+      },
+      {
+        "importance": 0.09768943954755453,
+        "predicate": "\"Predicate(at least 2 AppendEntriesResp -> RequestVoteResp where reject ne reject)\" > 0",
+        "f_true": 2,
+        "f_false": 3,
+        "s_true": 10,
+        "s_false": 68,
+        "group": 7,
+        "group_size": 2
+      },
+      {
+        "importance": 0.08287867842965345,
+        "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where term ne term)\" > 0",
+        "f_true": 2,
+        "f_false": 9,
+        "s_true": 12,
+        "s_false": 143,
+        "group": 8,
+        "group_size": 2
+      },
+      {
+        "importance": 0.07944244587755717,
+        "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntries where peers ne peers)\" > 0",
+        "f_true": 44,
+        "f_false": 221,
+        "s_true": 319,
+        "s_false": 2813,
+        "group": 9,
+        "group_size": 44
+      },
+      {
+        "importance": 0.04752891446471241,
+        "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntries where peers eq peers)\" > 1",
+        "f_true": 8,
+        "f_false": 213,
+        "s_true": 79,
+        "s_false": 3053,
+        "group": 10,
+        "group_size": 8
+      },
+      {
+        "importance": 0.0372323106082447,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVote where log_term lt log_term)\" > 0",
+        "f_true": 79,
+        "f_false": 116,
+        "s_true": 789,
+        "s_false": 1733,
+        "group": 11,
+        "group_size": 79
+      },
+      {
+        "importance": 0.03464266115615068,
+        "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where log_term gt log_term)\" > 0",
+        "f_true": 9,
+        "f_false": 970,
+        "s_true": 74,
+        "s_false": 9824,
+        "group": 12,
+        "group_size": 9
+      },
+      {
+        "importance": 0.03142451357370805,
+        "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where index gt index)\" > 0",
+        "f_true": 92,
+        "f_false": 66,
+        "s_true": 821,
+        "s_false": 888,
+        "group": 13,
+        "group_size": 92
+      },
+      {
+        "importance": 0.031240427356508633,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where term eq request_term)\" > 1",
+        "f_true": 3,
+        "f_false": 243,
+        "s_true": 38,
+        "s_false": 4135,
+        "group": 14,
+        "group_size": 3
+      },
+      {
+        "importance": 0.020642250557858663,
+        "predicate": "\"Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where peers ne peers)\" > 0",
+        "f_true": 1336,
+        "f_false": 499,
+        "s_true": 13020,
+        "s_false": 7353,
+        "group": 15,
+        "group_size": 1336
+      },
+      {
+        "importance": 0.013613629704561758,
+        "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where peers eq peers)\" > 0",
+        "f_true": 2,
+        "f_false": 0,
+        "s_true": 98,
+        "s_false": 57,
+        "group": 16,
+        "group_size": 2
+      },
+      {
+        "importance": 0.010553201740303468,
+        "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntries where request_term lt term)\" > 0",
+        "f_true": 4,
+        "f_false": 36,
+        "s_true": 218,
+        "s_false": 2914,
+        "group": 17,
+        "group_size": 4
+      },
+      {
+        "importance": 0.010333899642773429,
+        "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where peers eq peers)\" > 0",
+        "f_true": 7,
+        "f_false": 1,
+        "s_true": 699,
+        "s_false": 1010,
+        "group": 18,
+        "group_size": 7
+      },
+      {
+        "importance": 0.006278154219084257,
+        "predicate": "\"Predicate(at least 1 RequestVote -> RequestVoteResp where peers eq peers)\" > 0",
+        "f_true": 11,
+        "f_false": 0,
+        "s_true": 695,
+        "s_false": 180,
+        "group": 19,
+        "group_size": 11
+      },
+      {
+        "importance": 0.005267555092446017,
+        "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntriesResp where peers eq peers)\" > 0",
+        "f_true": 334,
+        "f_false": 8,
+        "s_true": 11667,
+        "s_false": 1568,
+        "group": 20,
+        "group_size": 334
+      },
+      {
+        "importance": 0.014530241201407224,
+        "predicate": "\"Predicate(at least 1 RequestVoteResp -> RequestVoteResp where term lt term)\" > 0",
+        "f_true": 2,
+        "f_false": 0,
+        "s_true": 232,
+        "s_false": 2136,
+        "group": 21,
+        "group_size": 2
+      },
+      {
+        "importance": 0.0023836974341142447,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where term lt term)\" > 0",
+        "f_true": 47,
+        "f_false": 176,
+        "s_true": 4163,
+        "s_false": 17981,
+        "group": 22,
+        "group_size": 47
+      },
+      {
+        "importance": 0.0008214101794345284,
+        "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntriesResp where index gt index)\" > 0",
+        "f_true": 5,
+        "f_false": 0,
+        "s_true": 6333,
+        "s_false": 6902,
+        "group": 23,
+        "group_size": 5
+      },
+      {
+        "importance": 0.0007077473095617414,
+        "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where index eq index)\" > 0",
+        "f_true": 32,
+        "f_false": 0,
+        "s_true": 8915,
+        "s_false": 983,
+        "group": 24,
+        "group_size": 32
+      },
+      {
+        "importance": 0.00039970968005586193,
+        "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVote where peers eq peers)\" > 0",
+        "f_true": 47,
+        "f_false": 0,
+        "s_true": 13402,
+        "s_false": 816,
+        "group": 25,
+        "group_size": 47
+      },
+      {
+        "importance": 2.4633948287496395e-05,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index)\" > 0",
+        "f_true": 92,
+        "f_false": 0,
+        "s_true": 22078,
+        "s_false": 66,
+        "group": 26,
+        "group_size": 92
+      }
+    ],
+    "paper_best": {
+      "3": {
+        "support": 983,
+        "best": {
+          "group": 15,
+          "size": 1336,
+          "FN": 399,
+          "FP": 26,
+          "TN": 22224,
+          "TP": 584,
+          "f0_5": 0.8530528775927549,
+          "f1": 0.7332077840552417,
+          "precision": 0.9573770491803278,
+          "recall": 0.5940996948118006,
+          "support": 983,
+          "unknown": 1301,
+          "unknown_in_group": 726
+        },
+        "previous_best": {
+          "group": 13,
+          "size": 1337,
+          "FN": 397,
+          "FP": 25,
+          "TN": 22225,
+          "TP": 586,
+          "f0_5": 0.8549751969652758,
+          "f1": 0.7352572145545797,
+          "precision": 0.9590834697217676,
+          "recall": 0.5961342828077314,
+          "support": 983,
+          "unknown": 1301,
+          "unknown_in_group": 726
+        },
+        "f1_delta": -0.002049430499338034
+      },
+      "4": {
+        "support": 3,
+        "best": {
+          "group": 11,
+          "size": 79,
+          "FN": 2,
+          "FP": 11,
+          "TN": 22725,
+          "TP": 1,
+          "f0_5": 0.09803921568627451,
+          "f1": 0.13333333333333333,
+          "precision": 0.08333333333333333,
+          "recall": 0.3333333333333333,
+          "support": 3,
+          "unknown": 1795,
+          "unknown_in_group": 67
+        },
+        "previous_best": {
+          "group": 9,
+          "size": 79,
+          "FN": 2,
+          "FP": 11,
+          "TN": 22725,
+          "TP": 1,
+          "f0_5": 0.09803921568627451,
+          "f1": 0.13333333333333333,
+          "precision": 0.08333333333333333,
+          "recall": 0.3333333333333333,
+          "support": 3,
+          "unknown": 1795,
+          "unknown_in_group": 67
+        },
+        "f1_delta": 0.0
+      },
+      "5": {
+        "support": 17,
+        "best": {
+          "group": 13,
+          "size": 92,
+          "FN": 13,
+          "FP": 12,
+          "TN": 22709,
+          "TP": 4,
+          "f0_5": 0.24691358024691357,
+          "f1": 0.24242424242424243,
+          "precision": 0.25,
+          "recall": 0.23529411764705882,
+          "support": 17,
+          "unknown": 1796,
+          "unknown_in_group": 76
+        },
+        "previous_best": {
+          "group": 11,
+          "size": 92,
+          "FN": 13,
+          "FP": 12,
+          "TN": 22709,
+          "TP": 4,
+          "f0_5": 0.24691358024691357,
+          "f1": 0.24242424242424243,
+          "precision": 0.25,
+          "recall": 0.23529411764705882,
+          "support": 17,
+          "unknown": 1796,
+          "unknown_in_group": 76
+        },
+        "f1_delta": 0.0
+      },
+      "8": {
+        "support": 48,
+        "best": {
+          "group": 6,
+          "size": 129,
+          "FN": 38,
+          "FP": 54,
+          "TN": 22639,
+          "TP": 10,
+          "f0_5": 0.16447368421052633,
+          "f1": 0.17857142857142858,
+          "precision": 0.15625,
+          "recall": 0.20833333333333334,
+          "support": 48,
+          "unknown": 1793,
+          "unknown_in_group": 65
+        },
+        "previous_best": {
+          "group": 6,
+          "size": 129,
+          "FN": 38,
+          "FP": 54,
+          "TN": 22639,
+          "TP": 10,
+          "f0_5": 0.16447368421052633,
+          "f1": 0.17857142857142858,
+          "precision": 0.15625,
+          "recall": 0.20833333333333334,
+          "support": 48,
+          "unknown": 1793,
+          "unknown_in_group": 65
+        },
+        "f1_delta": 0.0
+      }
+    },
+    "evidence_best": {
+      "appendentries_log_read": {
+        "support": 6,
+        "best": {
+          "group": 26,
+          "size": 92,
+          "TP": 1,
+          "FP": 91,
+          "FN": 5,
+          "precision": 0.010869565217391304,
+          "recall": 0.16666666666666666,
+          "f1": 0.02040816326530612
+        },
+        "previous_best": {
+          "group": 20,
+          "size": 12,
+          "TP": 1,
+          "FP": 11,
+          "FN": 5,
+          "precision": 0.08333333333333333,
+          "recall": 0.16666666666666666,
+          "f1": 0.1111111111111111
+        },
+        "f1_delta": -0.09070294784580499
+      },
+      "configuration_append_assertion": {
+        "support": 105,
+        "best": {
+          "group": 11,
+          "size": 79,
+          "TP": 8,
+          "FP": 71,
+          "FN": 97,
+          "precision": 0.10126582278481013,
+          "recall": 0.0761904761904762,
+          "f1": 0.08695652173913043
+        },
+        "previous_best": {
+          "group": 9,
+          "size": 79,
+          "TP": 8,
+          "FP": 71,
+          "FN": 97,
+          "precision": 0.10126582278481013,
+          "recall": 0.0761904761904762,
+          "f1": 0.08695652173913043
+        },
+        "f1_delta": 0.0
+      },
+      "diagnostic_callback_crash": {
+        "support": 168,
+        "best": {
+          "group": 15,
+          "size": 1336,
+          "TP": 95,
+          "FP": 1241,
+          "FN": 73,
+          "precision": 0.07110778443113773,
+          "recall": 0.5654761904761905,
+          "f1": 0.12632978723404256
+        },
+        "previous_best": {
+          "group": 13,
+          "size": 1337,
+          "TP": 95,
+          "FP": 1242,
+          "FN": 73,
+          "precision": 0.07105459985041136,
+          "recall": 0.5654761904761905,
+          "f1": 0.12624584717607973
+        },
+        "f1_delta": 8.394005796283355e-05
+      },
+      "first_index_assertion_needs_context": {
+        "support": 13,
+        "best": {
+          "group": 26,
+          "size": 92,
+          "TP": 3,
+          "FP": 89,
+          "FN": 10,
+          "precision": 0.03260869565217391,
+          "recall": 0.23076923076923078,
+          "f1": 0.05714285714285714
+        },
+        "previous_best": {
+          "group": 26,
+          "size": 103,
+          "TP": 3,
+          "FP": 100,
+          "FN": 10,
+          "precision": 0.02912621359223301,
+          "recall": 0.23076923076923078,
+          "f1": 0.05172413793103448
+        },
+        "f1_delta": 0.005418719211822659
+      },
+      "flush_return_assertion": {
+        "support": 42,
+        "best": {
+          "group": 6,
+          "size": 129,
+          "TP": 10,
+          "FP": 119,
+          "FN": 32,
+          "precision": 0.07751937984496124,
+          "recall": 0.23809523809523808,
+          "f1": 0.11695906432748537
+        },
+        "previous_best": {
+          "group": 6,
+          "size": 129,
+          "TP": 10,
+          "FP": 119,
+          "FN": 32,
+          "precision": 0.07751937984496124,
+          "recall": 0.23809523809523808,
+          "f1": 0.11695906432748537
+        },
+        "f1_delta": 0.0
+      },
+      "instrumentation_path_crash": {
+        "support": 45,
+        "best": {
+          "group": 26,
+          "size": 92,
+          "TP": 4,
+          "FP": 88,
+          "FN": 41,
+          "precision": 0.043478260869565216,
+          "recall": 0.08888888888888889,
+          "f1": 0.058394160583941604
+        },
+        "previous_best": {
+          "group": 26,
+          "size": 103,
+          "TP": 5,
+          "FP": 98,
+          "FN": 40,
+          "precision": 0.04854368932038835,
+          "recall": 0.1111111111111111,
+          "f1": 0.06756756756756757
+        },
+        "f1_delta": -0.009173406983625967
+      },
+      "interleaved_stack_requires_review": {
+        "support": 504,
+        "best": {
+          "group": 15,
+          "size": 1336,
+          "TP": 293,
+          "FP": 1043,
+          "FN": 211,
+          "precision": 0.21931137724550898,
+          "recall": 0.5813492063492064,
+          "f1": 0.3184782608695652
+        },
+        "previous_best": {
+          "group": 13,
+          "size": 1337,
+          "TP": 295,
+          "FP": 1042,
+          "FN": 209,
+          "precision": 0.2206432311144353,
+          "recall": 0.5853174603174603,
+          "f1": 0.3204780010863661
+        },
+        "f1_delta": -0.0019997402168008827
+      },
+      "log_file_write": {
+        "support": 22,
+        "best": {
+          "group": 1,
+          "size": 43,
+          "TP": 22,
+          "FP": 21,
+          "FN": 0,
+          "precision": 0.5116279069767442,
+          "recall": 1.0,
+          "f1": 0.676923076923077
+        },
+        "previous_best": {
+          "group": 1,
+          "size": 43,
+          "TP": 22,
+          "FP": 21,
+          "FN": 0,
+          "precision": 0.5116279069767442,
+          "recall": 1.0,
+          "f1": 0.676923076923077
+        },
+        "f1_delta": 0.0
+      },
+      "log_read_needs_caller": {
+        "support": 152,
+        "best": {
+          "group": 20,
+          "size": 334,
+          "TP": 27,
+          "FP": 307,
+          "FN": 125,
+          "precision": 0.08083832335329341,
+          "recall": 0.17763157894736842,
+          "f1": 0.1111111111111111
+        },
+        "previous_best": {
+          "group": 13,
+          "size": 1337,
+          "TP": 80,
+          "FP": 1257,
+          "FN": 72,
+          "precision": 0.05983545250560957,
+          "recall": 0.5263157894736842,
+          "f1": 0.10745466756212223
+        },
+        "f1_delta": 0.0036564435489888775
+      },
+      "node_addition_apply": {
+        "support": 17,
+        "best": {
+          "group": 13,
+          "size": 92,
+          "TP": 4,
+          "FP": 88,
+          "FN": 13,
+          "precision": 0.043478260869565216,
+          "recall": 0.23529411764705882,
+          "f1": 0.07339449541284404
+        },
+        "previous_best": {
+          "group": 11,
+          "size": 92,
+          "TP": 4,
+          "FP": 88,
+          "FN": 13,
+          "precision": 0.043478260869565216,
+          "recall": 0.23529411764705882,
+          "f1": 0.07339449541284404
+        },
+        "f1_delta": 0.0
+      },
+      "paper_bug_3": {
+        "support": 983,
+        "best": {
+          "group": 15,
+          "size": 1336,
+          "TP": 584,
+          "FP": 752,
+          "FN": 399,
+          "precision": 0.437125748502994,
+          "recall": 0.5940996948118006,
+          "f1": 0.5036653730056059
+        },
+        "previous_best": {
+          "group": 13,
+          "size": 1337,
+          "TP": 586,
+          "FP": 751,
+          "FN": 397,
+          "precision": 0.43829468960359014,
+          "recall": 0.5961342828077314,
+          "f1": 0.5051724137931034
+        },
+        "f1_delta": -0.0015070407874975267
+      },
+      "paper_bug_4": {
+        "support": 3,
+        "best": {
+          "group": 22,
+          "size": 47,
+          "TP": 1,
+          "FP": 46,
+          "FN": 2,
+          "precision": 0.02127659574468085,
+          "recall": 0.3333333333333333,
+          "f1": 0.04
+        },
+        "previous_best": {
+          "group": 22,
+          "size": 37,
+          "TP": 1,
+          "FP": 36,
+          "FN": 2,
+          "precision": 0.02702702702702703,
+          "recall": 0.3333333333333333,
+          "f1": 0.05
+        },
+        "f1_delta": -0.010000000000000002
+      },
+      "paper_bug_5": {
+        "support": 17,
+        "best": {
+          "group": 13,
+          "size": 92,
+          "TP": 4,
+          "FP": 88,
+          "FN": 13,
+          "precision": 0.043478260869565216,
+          "recall": 0.23529411764705882,
+          "f1": 0.07339449541284404
+        },
+        "previous_best": {
+          "group": 11,
+          "size": 92,
+          "TP": 4,
+          "FP": 88,
+          "FN": 13,
+          "precision": 0.043478260869565216,
+          "recall": 0.23529411764705882,
+          "f1": 0.07339449541284404
+        },
+        "f1_delta": 0.0
+      },
+      "paper_bug_8": {
+        "support": 48,
+        "best": {
+          "group": 6,
+          "size": 129,
+          "TP": 10,
+          "FP": 119,
+          "FN": 38,
+          "precision": 0.07751937984496124,
+          "recall": 0.20833333333333334,
+          "f1": 0.11299435028248588
+        },
+        "previous_best": {
+          "group": 6,
+          "size": 129,
+          "TP": 10,
+          "FP": 119,
+          "FN": 38,
+          "precision": 0.07751937984496124,
+          "recall": 0.20833333333333334,
+          "f1": 0.11299435028248588
+        },
+        "f1_delta": 0.0
+      },
+      "peer_connection_poll": {
+        "support": 3,
+        "best": {
+          "group": 22,
+          "size": 47,
+          "TP": 1,
+          "FP": 46,
+          "FN": 2,
+          "precision": 0.02127659574468085,
+          "recall": 0.3333333333333333,
+          "f1": 0.04
+        },
+        "previous_best": {
+          "group": 22,
+          "size": 37,
+          "TP": 1,
+          "FP": 36,
+          "FN": 2,
+          "precision": 0.02702702702702703,
+          "recall": 0.3333333333333333,
+          "f1": 0.05
+        },
+        "f1_delta": -0.010000000000000002
+      },
+      "requestvote_log_read": {
+        "support": 1668,
+        "best": {
+          "group": 15,
+          "size": 1336,
+          "TP": 958,
+          "FP": 378,
+          "FN": 710,
+          "precision": 0.7170658682634731,
+          "recall": 0.5743405275779376,
+          "f1": 0.6378162450066578
+        },
+        "previous_best": {
+          "group": 13,
+          "size": 1337,
+          "TP": 960,
+          "FP": 377,
+          "FN": 708,
+          "precision": 0.7180254300673149,
+          "recall": 0.5755395683453237,
+          "f1": 0.6389351081530782
+        },
+        "f1_delta": -0.0011188631464204013
+      },
+      "restore_configuration": {
+        "support": 104,
+        "best": {
+          "group": 11,
+          "size": 79,
+          "TP": 8,
+          "FP": 71,
+          "FN": 96,
+          "precision": 0.10126582278481013,
+          "recall": 0.07692307692307693,
+          "f1": 0.08743169398907104
+        },
+        "previous_best": {
+          "group": 9,
+          "size": 79,
+          "TP": 8,
+          "FP": 71,
+          "FN": 96,
+          "precision": 0.10126582278481013,
+          "recall": 0.07692307692307693,
+          "f1": 0.08743169398907104
+        },
+        "f1_delta": 0.0
+      },
+      "restore_log_read": {
+        "support": 710,
+        "best": {
+          "group": 15,
+          "size": 1336,
+          "TP": 384,
+          "FP": 952,
+          "FN": 326,
+          "precision": 0.2874251497005988,
+          "recall": 0.5408450704225352,
+          "f1": 0.375366568914956
+        },
+        "previous_best": {
+          "group": 13,
+          "size": 1337,
+          "TP": 386,
+          "FP": 951,
+          "FN": 324,
+          "precision": 0.2887060583395662,
+          "recall": 0.543661971830986,
+          "f1": 0.3771372740595994
+        },
+        "f1_delta": -0.001770705144643392
+      },
+      "unmapped_crash": {
+        "support": 96,
+        "best": {
+          "group": 20,
+          "size": 334,
+          "TP": 20,
+          "FP": 314,
+          "FN": 76,
+          "precision": 0.059880239520958084,
+          "recall": 0.20833333333333334,
+          "f1": 0.09302325581395349
+        },
+        "previous_best": {
+          "group": 16,
+          "size": 217,
+          "TP": 16,
+          "FP": 201,
+          "FN": 80,
+          "precision": 0.07373271889400922,
+          "recall": 0.16666666666666666,
+          "f1": 0.10223642172523961
+        },
+        "f1_delta": -0.009213165911286125
+      }
+    },
+    "score_policy": {
+      "paper": "Per-bug unknown labels excluded, matching metrics.json.",
+      "evidence": "Absence means signature not recorded; all selected scenarios scored.",
+      "selection": "Best group chosen post hoc by F1, then TP, then earliest group."
+    },
+    "validation": {
+      "cohort_equal_to_v13": true,
+      "group_metric_predicate_alignment": true,
+      "selected_scenarios": 24534,
+      "labelled_selected_scenarios": 24534
+    }
+  }
+}

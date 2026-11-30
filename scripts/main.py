@@ -1,6 +1,7 @@
 """
 Main Analysis Pipeline for Consensus Bug Isolation
 
+# v1
 This module orchestrates the two-phase analysis pipeline:
 
 Phase 1 - Cache Generation:
@@ -13,6 +14,10 @@ Phase 2 - Statistical Fault Localization:
   - Aggregates observations across successful and failed runs
   - Uses statistical fault localization (Tarantula-based) to identify suspicious predicates
   - Recursively isolates failure-causing predicates by importance score
+
+# v2 - refactored to use protocol-aware predicate generation
+Removed hard-coded XRPL-specific logic and replaced with protocol-aware methods.
+
 
 Network topology:
 - Left partition: validators 0-4
@@ -31,11 +36,12 @@ from pathlib import Path
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
+from src.protocols.base import ConsensusProtocol
+
 from tqdm import tqdm
 
-from src.analysis.cache import generate_predicate_cache, load_predicate_cache
+from src.analysis.cache import generate_predicate_cache, load_predicate_cache, set_protocol
 from src.analysis.fault_localization import Aggregation, Report, isolate
-from src.utils.config import SET_LOW, SET_HIGH
 
 # Import stats function if needed for analysis
 try:
@@ -43,16 +49,23 @@ try:
 except ImportError:
     stats = None
 
-# Network partition definitions (validators in each partition)
-_SET_LOW = SET_LOW   # Left partition
-_SET_HIGH = SET_HIGH  # Right partition
+def _cache_paths_for(protocol):
+    """Derive unique cache paths per protocol/scope so distinct runs don't clobber each other."""
+    name = type(protocol).__name__.lower().replace('protocol', '')
+    scope = getattr(protocol, 'scope', None)
+    suffix = (f'_{scope}' if scope else '') + '_observed-v2'
+    if hasattr(protocol, 'cache_identity'):
+        suffix += '_' + protocol.cache_identity(getattr(protocol, 'selected_paths', protocol.get_run_paths()))
+    elif getattr(protocol, 'CACHE_VERSION', None):
+        suffix += '_' + protocol.CACHE_VERSION
+    return (
+        f'cache/aggregation_cache_{name}{suffix}.pickle',
+        f'cache/reports_cache_{name}{suffix}.pickle',
+    )
 
-# Cache file paths for aggregation results
-AGGREGATION_CACHE_FILE = 'cache/aggregation_cache.pickle'
-REPORTS_CACHE_FILE = 'cache/reports_cache.pickle'
 
-
-def process_run_to_report(path):
+def process_run_to_report(args):
+    path, protocol = args
     """
     Process a single consensus run and convert to a Report object.
 
@@ -69,8 +82,8 @@ def process_run_to_report(path):
         Report object with success status and predicate observations,
         or None if cache files are missing
     """
-    # Load cached predicates from all 7 validator nodes
-    results = list(map(load_predicate_cache, zip(it.repeat(path), [0, 1, 2, 3, 4, 5, 6])))
+    # Load cached predicates from all validator nodes
+    results = list(map(load_predicate_cache, zip(it.repeat(path), range(protocol.get_num_nodes()))))
 
     # If any node is missing cache, skip this run
     if None in results:
@@ -81,7 +94,9 @@ def process_run_to_report(path):
     aggregated = {}
     for node_id, results_per_node in enumerate(results):
         for result in results_per_node:
-            # Initialize entry even if not observed (needed for tracking)
+            # Unobserved predicates must not enter statistical context.
+            if not result.observed:
+                continue
             aggregated.setdefault(str(result), set())
             if result.observed_true:
                 aggregated[str(result)].add(node_id)
@@ -91,20 +106,18 @@ def process_run_to_report(path):
     partition_observations = {}
     for pred, observed_nodes in aggregated.items():
         # Count how many nodes in each partition observed this predicate
-        nodes_low = len(observed_nodes.intersection(_SET_LOW))
-        nodes_high = len(observed_nodes.intersection(_SET_HIGH))
+        # TODO: should use protocol.wrap_observations()
+        # nodes_low = len(observed_nodes.intersection(_SET_LOW))
+        # nodes_high = len(observed_nodes.intersection(_SET_HIGH))
 
         # Check each threshold: predicate observed in > i nodes in at least one partition
-        for threshold in range(0, 5):
-            predicate_key = f'"{pred}" > {threshold}'
-            partition_observations[predicate_key] = (nodes_low > threshold or nodes_high > threshold)
+        partition_observations.update(protocol.wrap_observations(pred, observed_nodes))
 
     # Determine if this run succeeded or failed
-    with open(os.path.join(path, "results.txt"), "r") as f:
-        successful = "reason: all committed" in f.read()
+    successful = protocol.is_successful(path)
 
-    # Extract run name (timestamp) from path
-    run_name = path.split("/")[-1]
+    # Extract run name from path (normalize Windows backslashes)
+    run_name = path.replace("\\", "/")
 
     return Report(successful, partition_observations, run_name)
 
@@ -136,11 +149,12 @@ def aggregate_predicate_observations(reports: list[Report], aggregation: dict[st
             if predicate_id not in aggregation:
                 aggregation[predicate_id] = Aggregation()
 
-            # Categorize this observation based on success and observation status
+            # Categorize this observation based on success and observation status.
+            # Success-side buckets are counters (see Aggregation docstring).
             if report.successful and observed_true:
-                aggregation[predicate_id].successful_true.add(report.name)
+                aggregation[predicate_id].successful_true_count += 1
             elif report.successful and not observed_true:
-                aggregation[predicate_id].successful_false.add(report.name)
+                aggregation[predicate_id].successful_false_count += 1
             elif not report.successful and observed_true:
                 aggregation[predicate_id].failure_true.add(report.name)
             elif not report.successful and not observed_true:
@@ -161,38 +175,66 @@ class LightweightReport:
         self.successful = successful
         self.name = name
 
-def run_message_based_analysis():
+
+def run_message_based_analysis(protocol: ConsensusProtocol = None, limit: int | None = None):
     """
     Run message-based consensus-aware analysis pipeline.
 
     Evaluates predicates on message pairs from validator logs and performs
     statistical fault localization to identify failure-correlated predicates.
+
+    Args:
+        protocol: A ConsensusProtocol; defaults to XRPL.
+        limit:    Cap the number of discovered runs (for quick prototyping).
     """
-    # Discover all run directories in data folder
-    paths = []
-    for dirpath, _, filenames in os.walk("data"):
-        if len(filenames) == 0:
-            continue
-        paths.append(dirpath)
+    if protocol is None:
+        from src.protocols.xrpl import XRPLProtocol
+        protocol = XRPLProtocol()
 
-    paths = sorted(paths)
+    from src.analysis.cache import set_protocol
+    set_protocol(protocol)
 
-    # Initialize multiprocessing pool for parallel processing
-    pool = Pool()
+    num_nodes = protocol.get_num_nodes()
 
+
+    # Discover all run paths via protocol (handles protocol-specific data directory)
+    paths = protocol.get_run_paths()
+    if limit is not None:
+        if limit < 1:
+            raise ValueError('limit must be positive')
+        paths = paths[:limit]
+        print(f'limiting to first {len(paths)} runs (--limit)')
+
+    if hasattr(protocol, 'select_cohort'):
+        if limit is None:
+            raise ValueError('RedisRaft exhaustive mining requires an explicit bounded --limit; use scripts.redisraft_pilot first')
+        paths = protocol.select_cohort(paths)
+    if not paths:
+        raise ValueError('No eligible episodes selected')
+    pool = Pool(processes=2 if hasattr(protocol, 'select_cohort') else None, initializer=set_protocol, initargs=(protocol,))
     reports = []
     aggregation = {}
 
+    aggregation_cache_file, reports_cache_file = _cache_paths_for(protocol)
+
     # Control whether to regenerate cache or load from pickle
-    # Set to False to load cached aggregation (much faster)
+    # Set to False to load cached aggregation (much faster on re-runs)
     REGENERATE_CACHE = True
 
-    if REGENERATE_CACHE:
-        # Phase 1: Generate predicate caches for all runs
+    if not REGENERATE_CACHE and os.path.exists(aggregation_cache_file) and os.path.exists(reports_cache_file):
+        # Load pre-computed aggregation from pickle cache (much faster on re-runs)
+        print("Loading cached aggregation...")
+        with open(aggregation_cache_file, 'rb') as handle:
+            aggregation = pickle.load(handle)
+        with open(reports_cache_file, 'rb') as handle:
+            reports = pickle.load(handle)
+
+    else:
+        # Phase 1: Generate predicate cache files for all runs
         print("Phase 1: Generating predicate caches...")
 
-        # Prepare cache generation tasks: (path, node_id) for all 7 nodes per run
-        cache_tasks = [(path, node_id) for path in paths for node_id in range(7)]
+        # Prepare cache generation tasks: (path, node_id) for all nodes per run
+        cache_tasks = [(path, node_id) for path in paths for node_id in range(num_nodes)]
 
         # Parallelize cache generation across all nodes and runs
         list(tqdm(
@@ -201,11 +243,18 @@ def run_message_based_analysis():
             desc="Generating cache"
         ))
 
+        # Close Phase 1 pool — worker processes accumulate state from
+        # generate_predicate_cache that causes load_predicate_cache to
+        # silently fail for some runs when the same pool is reused.
+        pool.close()
+        pool.join()
+        pool = Pool(processes=2 if hasattr(protocol, 'select_cohort') else None, initializer=set_protocol, initargs=(protocol,))
+
         # Phase 2: Load caches and aggregate observations
         print("\nPhase 2: Aggregating observations...")
 
         for report in tqdm(
-            pool.imap_unordered(process_run_to_report, paths),
+            pool.imap_unordered(process_run_to_report, [(path, protocol) for path in paths]),
             total=len(paths),
             desc="Generating reports"
         ):
@@ -216,30 +265,34 @@ def run_message_based_analysis():
                 aggregate_predicate_observations([report], aggregation)
 
         # Save aggregation to disk for fast re-loading
-        os.makedirs(os.path.dirname(AGGREGATION_CACHE_FILE), exist_ok=True)
-        with open(AGGREGATION_CACHE_FILE, 'wb') as handle:
+        os.makedirs(os.path.dirname(aggregation_cache_file), exist_ok=True)
+        with open(aggregation_cache_file, 'wb') as handle:
             pickle.dump(aggregation, handle, protocol=pickle.HIGHEST_PROTOCOL)
-        with open(REPORTS_CACHE_FILE, 'wb') as handle:
+        with open(reports_cache_file, 'wb') as handle:
             pickle.dump(reports, handle, protocol=pickle.HIGHEST_PROTOCOL)
-    else:
-        # Load pre-computed aggregation from cache
-        print("Loading cached aggregation...")
-        with open(AGGREGATION_CACHE_FILE, 'rb') as handle:
-            aggregation = pickle.load(handle)
-        with open(REPORTS_CACHE_FILE, 'rb') as handle:
-            reports = pickle.load(handle)
-
-    # Filter out predicates involving consensus_hash
-    # (These tend to produce less useful fault localization results)
-    aggregation = {x: y for x, y in aggregation.items() if 'consensus_hash' not in x}
 
     pool.close()
     pool.terminate()
 
+    # Apply protocol-specific aggregation filter (e.g. XRPL drops consensus_hash
+    # predicates to match the original paper's pipeline).
+    aggregation = protocol.filter_aggregation(aggregation)
+
     # Phase 3: Perform statistical fault localization
-    print("\nPhase 3: Isolating failure-causing predicates...")
-    isolate(reports, aggregations=aggregation, stats_fn=stats)
+    print("\nPhase 3: Ranking failure-correlated predicates...")
+    isolate(reports, aggregations=aggregation, stats_fn=lambda filters: stats(filters, protocol=protocol, cohort_paths=[r.name for r in reports]))
 
 
 if __name__ == '__main__':
-    run_message_based_analysis()
+    import argparse
+    from src.protocols import PROTOCOL_CHOICES, make_protocol
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--protocol', choices=PROTOCOL_CHOICES, default='xrpl',
+                        help='Which consensus protocol adapter to use.')
+    parser.add_argument('--data-dir', default=None)
+    parser.add_argument('--limit', type=int, default=None,
+                        help='Cap the number of discovered runs (quick prototyping).')
+    args = parser.parse_args()
+    from scripts.run_analysis import get_protocol
+    run_message_based_analysis(get_protocol(args.protocol, data_dir=args.data_dir), limit=args.limit)
