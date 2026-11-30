@@ -1,0 +1,47 @@
+{
+  "changed_runs": 56,
+  "changes": {
+    "observed_masks": 395918,
+    "true_masks": 117999
+  },
+  "failures": 28,
+  "interpretation": "Exploratory stratified cohort; not a full-corpus performance estimate",
+  "predicates": 39728,
+  "runs": 56,
+  "seconds": 210.0,
+  "variants": {
+    "before": {
+      "first_predicate": "\"Predicate(at least 1 Commit -> Prepare where seq_no eq seq_no, peers eq peers)\" > 3",
+      "groups": 3,
+      "macro": {
+        "execution_coverage": 1.0,
+        "f1": 0.699537037037037,
+        "precision": 0.6604020979020979,
+        "recall": 0.8722527472527473
+      },
+      "unassigned": 0
+    },
+    "fixed": {
+      "first_predicate": "\"Predicate(at least 1 Commit -> Prepare where seq_no eq seq_no, peers eq peers)\" > 3",
+      "groups": 6,
+      "macro": {
+        "execution_coverage": 1.0,
+        "f1": 0.643649722597091,
+        "precision": 0.7115384615384616,
+        "recall": 0.6689560439560439
+      },
+      "unassigned": 0
+    },
+    "fixed_old_context": {
+      "first_predicate": "\"Predicate(at least 1 ViewChange -> ViewChange where new_view_no lt new_view_no, peers eq peers, prep_replica_set eq prep_replica_set)\" > 1",
+      "groups": 5,
+      "macro": {
+        "execution_coverage": 1.0,
+        "f1": 0.5114259039508586,
+        "precision": 0.5916666666666667,
+        "recall": 0.6868131868131868
+      },
+      "unassigned": 0
+    }
+  }
+}

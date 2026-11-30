@@ -13,6 +13,8 @@ Key responsibilities:
 """
 
 # Standard library imports
+import copy
+import gzip
 import itertools
 import json
 import operator as op
@@ -21,8 +23,16 @@ import re
 
 # Local imports
 from ..models.predicates import Assertion, Predicate
-from ..models.messages import Proposal, Validation
-from ..utils.config import FILTER_SET_LOW, FILTER_SET_HIGH
+from ..protocols.base import ConsensusProtocol
+
+_PROTOCOL = None   # Set by set_protocol() before any worker processes are spawned
+_PREDICATE_BUILD_CACHE = None
+
+def set_protocol(protocol: ConsensusProtocol) -> None:
+    """Set the protocol for the cache generation."""
+    global _PROTOCOL, _PREDICATE_BUILD_CACHE
+    _PROTOCOL = protocol
+    _PREDICATE_BUILD_CACHE = None
 
 class CachedPredicate:
     """
@@ -99,7 +109,7 @@ def read_multiline_json(file):
     return json.loads(''.join(lines))
 
 
-def parse_validator_log(path):
+def parse_validator_log(path: str) -> list:
     """
     Parse a validator log file to extract consensus messages.
 
@@ -112,35 +122,27 @@ def parse_validator_log(path):
     Returns:
         List of Proposal and Validation message objects
     """
-    messages = []
-    with open(path, 'r') as f:
-        while line := f.readline():
-            line = line.strip()
-            if 'Received ProposeSet' in line:
-                messages.append(Proposal(read_multiline_json(f)))
-            if 'Received Validation' in line:
-                messages.append(Validation(read_multiline_json(f)))
-    return messages
+    return _PROTOCOL.parse_log(path)
 
 # Message field definitions for predicate generation
 # Format: (MessageType, field_name, type_category)
 # Type categories group fields that can be meaningfully compared
-fields = [
-    # Proposal fields
-    (Proposal, 'peers', set[int]),           # Set of validator IDs that sent this message
-    (Proposal, 'close_time', 'time'),        # Ledger close time
-    (Proposal, 'previous_ledger', 'hash_l'), # Hash of previous ledger
-    (Proposal, 'propose_seq', 'seq_prp'),    # Proposal sequence number
-    (Proposal, 'transaction_hash', 'hash_tx'),# Hash of transaction set
+# fields = [
+#     # Proposal fields
+#     (Proposal, 'peers', set[int]),           # Set of validator IDs that sent this message
+#     (Proposal, 'close_time', 'time'),        # Ledger close time
+#     (Proposal, 'previous_ledger', 'hash_l'), # Hash of previous ledger
+#     (Proposal, 'propose_seq', 'seq_prp'),    # Proposal sequence number
+#     (Proposal, 'transaction_hash', 'hash_tx'),# Hash of transaction set
 
-    # Validation fields
-    (Validation, 'peers', set[int]),          # Set of validator IDs that sent this message
-    (Validation, 'consensus_hash', 'hash_tx'),# Hash of agreed-upon transaction set
-    (Validation, 'flags', 'flags'),           # Validation flags (bitfield)
-    (Validation, 'ledger_hash', 'hash_l'),    # Hash of validated ledger
-    (Validation, 'ledger_sequence', 'ledger_seq'), # Ledger sequence number
-    (Validation, 'signing_time', 'time')      # Time validation was signed
-]
+#     # Validation fields
+#     (Validation, 'peers', set[int]),          # Set of validator IDs that sent this message
+#     (Validation, 'consensus_hash', 'hash_tx'),# Hash of agreed-upon transaction set
+#     (Validation, 'flags', 'flags'),           # Validation flags (bitfield)
+#     (Validation, 'ledger_hash', 'hash_l'),    # Hash of validated ledger
+#     (Validation, 'ledger_sequence', 'ledger_seq'), # Ledger sequence number
+#     (Validation, 'signing_time', 'time')      # Time validation was signed
+# ]
 
 """
 Generate all possible predicates exhaustively.
@@ -167,41 +169,106 @@ OPERATORS_BY_TYPE = {
     'hash_l': [op.eq, op.ne],                         # Ledger hashes
     'hash_tx': [op.eq, op.ne],                        # Transaction hashes
     'time': [op.eq, op.ne],                           # Timestamps
+    'seq':        [op.eq, op.ne, op.lt, op.gt],        # Generic sequence/integer fields (PBFT legacy)
+    'view':       [op.eq, op.ne, op.lt, op.gt],
+    'view_current': [op.eq, op.ne, op.lt, op.gt],
+    'view_next':    [op.eq, op.ne, op.lt, op.gt],
+    'seqno':      [op.eq, op.ne, op.lt, op.gt],
+    'term':       [op.eq, op.ne, op.lt, op.gt],
+    'log_term':   [op.eq, op.ne, op.lt, op.gt],
+    'log_index':  [op.eq, op.ne, op.lt, op.gt],
+    'count':      [op.eq, op.ne, op.lt, op.gt],
+    'rid':        [op.eq, op.ne],
+    'op':         [op.eq, op.ne],
+    'action':     [op.eq, op.ne],
+    'op_first':   [op.eq, op.ne],
+    'op_second':  [op.eq, op.ne],
+    'proof_count':[op.eq, op.ne, op.lt, op.gt],
+    'vc_proof_count':   [op.eq, op.ne, op.lt, op.gt],
+    'prep_proof_count': [op.eq, op.ne, op.lt, op.gt],
+    'distinct_count':   [op.eq, op.ne, op.lt, op.gt],
+    # Proof-derived sets (extracted from VIEW-CHANGE / NEW-VIEW prepared-proofs).
+    # Treated as set[int] but with distinct categories so unrelated semantic
+    # fields (e.g. PrePrepare.peers vs ViewChange.pp_seq_set) don't pair up.
+    # Subset/superset/disjoint comparators produced low-signal noise predicates
+    # (high s_true, marginal increase) — restricted to eq/ne only.
+    'pp_view_set':       [op.eq, op.ne],
+    'pp_seq_set':        [op.eq, op.ne],
+    'prep_view_set':     [op.eq, op.ne],
+    'prep_seq_set':      [op.eq, op.ne],
+    'prep_replica_set':  [op.eq, op.ne],
+    'vc_replica_set':    [op.eq, op.ne],
+    'vc_inner_last_seq_set': [op.eq, op.ne],
+    # RedisRaft response booleans (AppendEntriesResp.reject, RequestVoteResp.reject).
+    'reject':            [op.eq, op.ne],
 }
 
-# Generate predicates for each threshold level (1-4 messages)
-for threshold in range(1, 5):
-    # Generate for all message type combinations (Proposal/Validation pairs)
-    for (left_type, right_type) in itertools.product([Proposal, Validation], repeat=2):
-        # Find compatible field pairs (same type category)
-        compatible_field_pairs = []
-        left_fields = filter(lambda x: x[0] == left_type, fields)
-        right_fields = filter(lambda x: x[0] == right_type, fields)
+def build_predicates(protocol, max_assertions=3) -> tuple[list[Predicate], dict]:
+    """
+    Build predicates with up to max_assertions comparisons (default unchanged).
 
-        for left_field, right_field in itertools.product(left_fields, right_fields):
-            if left_field[2] != right_field[2]:  # Skip incompatible type categories
+    Returns:
+        (predicates, predicates_by_type)
+        predicates:        flat list of all Predicate objects
+        predicates_by_type: dict keyed by (typeL, typeR) for fast lookup
+    """
+    if getattr(protocol, 'PAPER_BASELINE', None):
+        if max_assertions != 3:
+            raise ValueError('The restored PBFT paper baseline uses up to three comparisons')
+        from .pbft_paper import build_predicates as build_paper_predicates
+        return build_paper_predicates(protocol)
+    if not isinstance(max_assertions, int) or isinstance(max_assertions, bool) or max_assertions < 0:
+        raise ValueError('max_assertions must be a nonnegative integer')
+    fields = protocol.get_fields()
+    message_types = list({f[0] for f in fields})
+    excluded = getattr(protocol, 'get_excluded_type_pairs', lambda: set())()
+
+    predicates: list[Predicate] = []
+
+    for left_type, right_type in itertools.product(message_types, repeat=2):
+        thresholds = getattr(protocol, 'get_predicate_thresholds', lambda _: None)(left_type)
+        if thresholds is None:
+            thresholds = getattr(protocol, 'predicate_thresholds', range(1, 5))
+        for threshold in thresholds:
+            if (left_type, right_type) in excluded:
                 continue
-            compatible_field_pairs.append((left_field, right_field))
+            left_fields  = [f for f in fields if f[0] == left_type]
+            right_fields = [f for f in fields if f[0] == right_type]
 
-        # Generate predicates with 0-3 assertions
-        for assertion_count in range(0, 4):
-            for field_combination in itertools.combinations(compatible_field_pairs, assertion_count):
-                # For each field pair, try all valid operators
-                operators_per_field = []
-                for left_field, right_field in field_combination:
-                    operators_for_this_field = []
-                    for operator in OPERATORS_BY_TYPE[left_field[2]]:
-                        operators_for_this_field.append((left_field, operator, right_field))
-                    operators_per_field.append(operators_for_this_field)
+            compatible   = [
+                (lf, rf)
+                for lf, rf in itertools.product(left_fields, right_fields)
+                if lf[2] == rf[2]
+            ]
 
-                # Generate all combinations of operator choices
-                for operator_combination in itertools.product(*operators_per_field):
-                    assertions = []
-                    for left_field, operator, right_field in operator_combination:
-                        assertions.append(Assertion(left_field[1], right_field[1], operator))
-                    predicates.append(Predicate(left_type, right_type, threshold, assertions))
+            for n_assertions in range(max_assertions + 1):
+                for field_combo in itertools.combinations(compatible, n_assertions):
+                    ops_per_field = [
+                        [(lf, operator, rf) for operator in OPERATORS_BY_TYPE[lf[2]]]
+                        for lf, rf in field_combo
+                    ]
+                    for op_combo in itertools.product(*ops_per_field):
+                        assertions = [Assertion(lf[1], rf[1], o) for lf, o, rf in op_combo]
+                        predicates.append(Predicate(left_type, right_type, threshold, assertions))
 
-print(len(predicates), 'predicates')
+    predicates_by_type: dict[tuple[type, type], list[Predicate]] = {}
+    for pred in predicates:
+        predicates_by_type.setdefault((pred.typeL, pred.typeR), []).append(pred)
+
+    return predicates, predicates_by_type
+
+
+def get_predicates_by_type(protocol) -> dict:
+    """Return a worker-local predicate catalog for the active protocol.
+
+    Building the exhaustive predicate set is deterministic but expensive.
+    Cache it once per worker process and create fresh PredicateState wrappers
+    for each run/node task.
+    """
+    global _PREDICATE_BUILD_CACHE
+    if _PREDICATE_BUILD_CACHE is None:
+        _, _PREDICATE_BUILD_CACHE = build_predicates(protocol)
+    return _PREDICATE_BUILD_CACHE
 
 # Partition predicates by message type pairs for faster lookup
 # This allows us to only evaluate relevant predicates for each message pair
@@ -212,9 +279,10 @@ for predicate in predicates:
         predicates_by_type[key] = []
     predicates_by_type[key].append(predicate)
 
-print(f"Predicates partitioned: {len(predicates_by_type)} type pairs")
-for key, pred_list in predicates_by_type.items():
-    print(f"  {key[0].__name__}->{key[1].__name__}: {len(pred_list)} predicates")
+if predicates:
+    print(f"Predicates partitioned: {len(predicates_by_type)} type pairs")
+    for key, pred_list in predicates_by_type.items():
+        print(f"  {key[0].__name__}->{key[1].__name__}: {len(pred_list)} predicates")
 
 
 def load_predicate_cache(args):
@@ -233,13 +301,14 @@ def load_predicate_cache(args):
         List of CachedPredicate objects, or None if cache doesn't exist
     """
     path, node_id = args
-    cache_path = os.path.join(path, f'predicates-cache-{node_id}.txt')
+    cache_path = _PROTOCOL.get_cache_path(path, node_id)
 
     if not os.path.exists(cache_path):
         print(path, 'not cached')
         return None
 
-    with open(cache_path, 'r') as f:
+    opener = gzip.open if cache_path.endswith('.gz') else open
+    with opener(cache_path, 'rt') as f:
         cached_predicates = []
         for line in f.readlines():
             # Parse line format: "True/False True/False predicate_description"
@@ -279,70 +348,47 @@ def generate_predicate_cache(args):
         None (writes cache file as side effect)
     """
     path, node_id = args
-    cache_path = os.path.join(path, f'predicates-cache-{node_id}.txt')
+    cache_path = _PROTOCOL.get_cache_path(path, node_id)
 
     # Skip if already cached
     if os.path.exists(cache_path):
         return
 
-    # Parse validator log to extract Proposals and Validations
-    messages = parse_validator_log(os.path.join(path, f'validator_{node_id}.txt'))
+    log_path = _PROTOCOL.get_log_path(path, node_id)
+    messages = _PROTOCOL.parse_log(log_path)
+    messages = _PROTOCOL.filter_messages(messages, node_id)
 
-    # Filter messages to only include those from our network partition
-    # Validators 0-3 use left partition, validators 4-6 use right partition
-    filter_set = FILTER_SET_LOW if node_id < 4 else FILTER_SET_HIGH
-    messages = [m for m in messages if not m.peers.isdisjoint(filter_set)]
+    evaluator = getattr(_PROTOCOL, 'evaluate_messages', evaluate_messages)
+    all_predicate_states = evaluator(messages, get_predicates_by_type(_PROTOCOL))
 
-    # Create lightweight state wrappers for predicates (avoids expensive deepcopy)
-    # Each type pair maintains its own list of predicate states that haven't matched yet
-    active_predicates_by_type: dict[tuple[type, type], list[PredicateState]] = {}
-    all_predicate_states = []  # Keep reference to all predicate states for final output
-
-    for key, pred_list in predicates_by_type.items():
-        # Wrap each predicate in a lightweight state tracker (much faster than deepcopy)
-        state_wrappers = [PredicateState(pred) for pred in pred_list]
-        active_predicates_by_type[key] = state_wrappers
-        all_predicate_states.extend(state_wrappers)
-
-    # Deduplicate messages by content, aggregating peer sets
-    # Key: message content, Value: set of peers that sent this message
-    message_deduplication_map: dict[Proposal | Validation, set] = {}
-
-    for message in messages:
-        # If we've seen this message before, merge peer sets
-        if message in message_deduplication_map:
-            message.peers.update(message_deduplication_map[message])
-
-        # Evaluate predicates on this message paired with all previous messages
-        for other_message, peers in message_deduplication_map.items():
-            other_message.peers = peers
-
-            # Only evaluate predicates matching the message type pair
-            type_key = (type(other_message), type(message))
-            if type_key not in active_predicates_by_type:
-                continue
-
-            active_predicates = active_predicates_by_type[type_key]
-
-            # Track which predicates to remove (those that become observed_true)
-            to_remove = []
-            for i, predicate in enumerate(active_predicates):
-                if predicate.eval(other_message, message):
-                    # Predicate matched, mark for removal from active set
-                    to_remove.append(i)
-
-            # Remove matched predicates from active set (iterate backwards to maintain indices)
-            for i in reversed(to_remove):
-                active_predicates.pop(i)
-
-        # Add this message to deduplication map
-        message_deduplication_map.setdefault(message, set())
-        message_deduplication_map[message] = message.peers
-
-    # Write results to cache file (batch into string buffer first)
-    output_lines = []
-    for pred_state in all_predicate_states:
-        output_lines.append(f'{pred_state.observed} {pred_state.observed_true} {str(pred_state)}\n')
-
-    with open(cache_path, 'w') as f:
+    output_lines = [
+        f'{ps.observed} {ps.observed_true} {str(ps)}\n'
+        for ps in all_predicate_states
+    ]
+    opener = gzip.open if cache_path.endswith('.gz') else open
+    with opener(cache_path, 'wt') as f:
         f.writelines(output_lines)
+
+
+def evaluate_messages(messages, predicates_by_type):
+    """Algorithm 2 per observer; never mutate the parsed message stream.
+
+    Sender snapshots on the left precede the current receipt. The right snapshot
+    includes it. Copies only adapt the existing assertion API to these snapshots.
+    """
+    active = {key: [PredicateState(p) for p in ps]
+              for key, ps in predicates_by_type.items()}
+    states = [p for ps in active.values() for p in ps]
+    seen = {}
+    for message in messages:
+        right = copy.copy(message)
+        right.peers = seen.get(message, set()) | message.peers
+        for previous, senders in seen.items():
+            key = (type(previous), type(message))
+            if not active.get(key):
+                continue
+            left = copy.copy(previous)
+            left.peers = senders
+            active[key] = [p for p in active[key] if not p.eval(left, right)]
+        seen[message] = right.peers
+    return states
