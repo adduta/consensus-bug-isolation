@@ -1,0 +1,13 @@
+{
+  "grammar": "v1.5",
+  "reference": "root-causes",
+  "max_comparisons": 1,
+  "boundary": "complete_certified_scenario",
+  "primary_pred_scope": "all_manifest_sites_including_diagnostics",
+  "diagnostic_ablation_sites": [
+    "PRED BRANCH redisraft/src/redisraft.c:1782:5"
+  ],
+  "diagnostic_ablation_manifest_sha256": "07e8f9f6d9981e31155b3cd66a2d7e6d38244c98c968eda0505846e430d0a282",
+  "min_bug_support": 100,
+  "stopping": "original"
+}

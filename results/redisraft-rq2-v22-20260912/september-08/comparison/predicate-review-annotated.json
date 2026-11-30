@@ -1,0 +1,1138 @@
+{
+  "selection": "First three groups, groups of >=100 failures, and globally matched count-eligible families",
+  "labels_sha256": "be5e090085de0c2af6f6d10597eaa39d99b3b4506e31dec98f39a9700ec39fba",
+  "predicate_review_sha256": "f55512206b74d0a58d16edad22cc94793290f153af04dbcf67a58b13b5363f2c",
+  "records": [
+    {
+      "alternative_explanation": "The fields can refer to different log positions; an older replication anchor is legitimate. This is not proof of a decreasing current term or corrupted storage.",
+      "examples": [
+        "run_0/iter_00028",
+        "run_0/iter_00669",
+        "run_0/iter_01088"
+      ],
+      "group": 1,
+      "importance": 0.22122687807889135,
+      "method": "receiver-original",
+      "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where left.last_log_term > right.prev_log_term)\" > 0",
+      "protocol_explanation": "A receiver saw a vote request advertising a last-entry term greater than the anchor-entry term of a later replication request. This describes election/replication log context.",
+      "review_status": "source_and_label_review",
+      "source_evidence": {
+        "semantics": [
+          "src/analysis/redisraft_grammar.py",
+          "src/analysis/cache.py",
+          "src/protocols/redisraft_receipts.py"
+        ],
+        "source_audit": "../../source-review-audit.json",
+        "examples": [
+          {
+            "name": "run_0/iter_00028",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 64
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_00669",
+            "review_status": "supported",
+            "findings": [
+              {
+                "basis": "FileWrite -> LogAppend -> raft_append_entry -> raft_recv_appendentries",
+                "confidence": "supported",
+                "label": "redisraft_appendentries_log_file_write_failure",
+                "role": "primary",
+                "stack_line": 1567
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_01088",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 63
+              }
+            ]
+          }
+        ]
+      },
+      "support": 40,
+      "primary_family_counts": {
+        "model_fuzz_http_handler_lifecycle_failure": 1,
+        "redisraft_appendentries_log_file_write_failure": 17,
+        "redisraft_missing_membership_node_on_apply": 1,
+        "redisraft_post_restore_empty_log_index_failure": 1,
+        "redisraft_requestvote_last_log_entry_decode_failure": 18,
+        "redisraft_restore_log_entry_decode_failure": 7,
+        "redisraft_restore_membership_reconstruction_failure": 1
+      },
+      "limitation": "Source semantics and audited label examples reviewed; no causal intervention or shared pre-failure timeline verified."
+    },
+    {
+      "alternative_explanation": "Different senders, delayed traffic, and recovery can produce this order without a node reducing its own term. It does not pair a response to its originating request.",
+      "examples": [
+        "run_0/iter_04940",
+        "run_0/iter_09857",
+        "run_0/iter_19832"
+      ],
+      "group": 2,
+      "importance": 0.18018711469046722,
+      "method": "receiver-original",
+      "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where left.term > right.term)\" > 0",
+      "protocol_explanation": "The current-term field in the earlier message is greater than that in a later received message.",
+      "review_status": "source_and_label_review",
+      "source_evidence": {
+        "semantics": [
+          "src/analysis/redisraft_grammar.py",
+          "src/analysis/cache.py",
+          "src/protocols/redisraft_receipts.py"
+        ],
+        "source_audit": "../../source-review-audit.json",
+        "examples": [
+          {
+            "name": "run_0/iter_04940",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "Persisted log read inside raft_restore_log",
+                "confidence": "confirmed",
+                "label": "redisraft_restore_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 3042
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_09857",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "Persisted log read inside raft_restore_log",
+                "confidence": "confirmed",
+                "label": "redisraft_restore_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 118
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_19832",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 72
+              },
+              {
+                "basis": "Persisted log read inside raft_restore_log",
+                "confidence": "confirmed",
+                "label": "redisraft_restore_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 72
+              }
+            ]
+          }
+        ]
+      },
+      "support": 3,
+      "primary_family_counts": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 1,
+        "redisraft_restore_log_entry_decode_failure": 3
+      },
+      "limitation": "Source semantics and audited label examples reviewed; no causal intervention or shared pre-failure timeline verified."
+    },
+    {
+      "alternative_explanation": "Repeated campaigning can accompany several failures or ordinary recovery. Sender-set equality is not proof of votes granted or of a quorum.",
+      "examples": [
+        "run_0/iter_00662",
+        "run_0/iter_00777",
+        "run_0/iter_00916"
+      ],
+      "group": 3,
+      "importance": 0.1278502933121468,
+      "method": "receiver-original",
+      "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where left.peers == right.peers)\" > 1",
+      "protocol_explanation": "Repeated vote-message contents have the same accumulated sender set at the receiver snapshots. The outer > 1 requires this pattern at at least two physical receivers.",
+      "review_status": "source_and_label_review",
+      "source_evidence": {
+        "semantics": [
+          "src/analysis/redisraft_grammar.py",
+          "src/analysis/cache.py",
+          "src/protocols/redisraft_receipts.py"
+        ],
+        "source_audit": "../../source-review-audit.json",
+        "examples": [
+          {
+            "name": "run_0/iter_00662",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 1612
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_00777",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "RedisRaft INFO iterates LogGet and reaches the persisted-entry read failure",
+                "confidence": "confirmed",
+                "label": "redisraft_info_log_entry_decode_failure",
+                "role": "secondary",
+                "stack_line": 1849
+              },
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 1598
+              },
+              {
+                "basis": "persisted entry read failure in the restoration call chain",
+                "confidence": "confirmed",
+                "label": "redisraft_restore_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 1849
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_00916",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "Persisted log read inside raft_restore_log",
+                "confidence": "confirmed",
+                "label": "redisraft_restore_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 1605
+              }
+            ]
+          }
+        ]
+      },
+      "support": 144,
+      "primary_family_counts": {
+        "model_fuzz_http_handler_lifecycle_failure": 1,
+        "redisraft_missing_membership_node_on_apply": 1,
+        "redisraft_post_restore_empty_log_index_failure": 1,
+        "redisraft_requestvote_last_log_entry_decode_failure": 121,
+        "redisraft_restore_log_entry_decode_failure": 47,
+        "redisraft_restore_membership_reconstruction_failure": 10
+      },
+      "limitation": "Source semantics and audited label examples reviewed; no causal intervention or shared pre-failure timeline verified."
+    },
+    {
+      "alternative_explanation": "Different senders, delayed traffic, and recovery can produce this order without a node reducing its own term. It does not pair a response to its originating request.",
+      "examples": [
+        "run_0/iter_00240",
+        "run_0/iter_01097",
+        "run_0/iter_01416"
+      ],
+      "group": 5,
+      "importance": 0.063684356860534,
+      "method": "receiver-original",
+      "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where left.term > right.term)\" > 0",
+      "protocol_explanation": "The current-term field in the earlier message is greater than that in a later received message.",
+      "review_status": "source_and_label_review",
+      "source_evidence": {
+        "semantics": [
+          "src/analysis/redisraft_grammar.py",
+          "src/analysis/cache.py",
+          "src/protocols/redisraft_receipts.py"
+        ],
+        "source_audit": "../../source-review-audit.json",
+        "examples": [
+          {
+            "name": "run_0/iter_00240",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 65
+              },
+              {
+                "basis": "Persisted log read inside raft_restore_log",
+                "confidence": "confirmed",
+                "label": "redisraft_restore_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 65
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_01097",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 3408
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_01416",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 817
+              }
+            ]
+          }
+        ]
+      },
+      "support": 74,
+      "primary_family_counts": {
+        "model_fuzz_http_handler_lifecycle_failure": 2,
+        "model_fuzz_http_poll_memory_failure": 1,
+        "model_fuzz_message_id_registry_concurrency_failure": 1,
+        "redisraft_appendentries_receive_log_entry_decode_failure": 1,
+        "redisraft_flush_error_assertion": 2,
+        "redisraft_missing_membership_node_on_apply": 1,
+        "redisraft_post_restore_empty_log_index_failure": 2,
+        "redisraft_requestvote_last_log_entry_decode_failure": 36,
+        "redisraft_restore_log_entry_decode_failure": 34,
+        "redisraft_restore_membership_reconstruction_failure": 10
+      },
+      "limitation": "Source semantics and audited label examples reviewed; no causal intervention or shared pre-failure timeline verified."
+    },
+    {
+      "alternative_explanation": "The same peer can participate in elections and replication normally. This is a communication-history clue, not a diagnosis of a particular log failure.",
+      "examples": [
+        "run_0/iter_00024",
+        "run_0/iter_00608",
+        "run_0/iter_00757"
+      ],
+      "group": 16,
+      "importance": 0.008041697034821405,
+      "method": "receiver-original",
+      "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where left.peers == right.peers)\" > 0",
+      "protocol_explanation": "The earlier and later message contents have equal accumulated sender sets at the receiver snapshots.",
+      "review_status": "source_and_label_review",
+      "source_evidence": {
+        "semantics": [
+          "src/analysis/redisraft_grammar.py",
+          "src/analysis/cache.py",
+          "src/protocols/redisraft_receipts.py"
+        ],
+        "source_audit": "../../source-review-audit.json",
+        "examples": [
+          {
+            "name": "run_0/iter_00024",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 66
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_00608",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "First-entry accessor aborts in post-restoration notice",
+                "confidence": "confirmed",
+                "label": "redisraft_post_restore_empty_log_index_failure",
+                "role": "primary",
+                "stack_line": 60
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_00757",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "Persisted log read inside raft_restore_log",
+                "confidence": "confirmed",
+                "label": "redisraft_restore_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 69
+              }
+            ]
+          }
+        ]
+      },
+      "support": 143,
+      "primary_family_counts": {
+        "model_fuzz_http_handler_lifecycle_failure": 1,
+        "redisraft_appendentries_send_log_entry_decode_failure": 2,
+        "redisraft_apply_log_entry_decode_failure": 2,
+        "redisraft_flush_error_assertion": 10,
+        "redisraft_missing_membership_node_on_apply": 2,
+        "redisraft_post_restore_empty_log_index_failure": 13,
+        "redisraft_requestvote_last_log_entry_decode_failure": 106,
+        "redisraft_restore_log_entry_decode_failure": 39,
+        "redisraft_restore_membership_reconstruction_failure": 9
+      },
+      "limitation": "Source semantics and audited label examples reviewed; no causal intervention or shared pre-failure timeline verified."
+    },
+    {
+      "alternative_explanation": "The same peer can participate in elections and replication normally. This is a communication-history clue, not a diagnosis of a particular log failure.",
+      "examples": [
+        "run_0/iter_00022",
+        "run_0/iter_00027",
+        "run_0/iter_00031"
+      ],
+      "group": 19,
+      "importance": 0.004585450273774761,
+      "method": "receiver-original",
+      "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntriesResp where left.peers == right.peers)\" > 0",
+      "protocol_explanation": "The earlier and later message contents have equal accumulated sender sets at the receiver snapshots.",
+      "review_status": "source_and_label_review",
+      "source_evidence": {
+        "semantics": [
+          "src/analysis/redisraft_grammar.py",
+          "src/analysis/cache.py",
+          "src/protocols/redisraft_receipts.py"
+        ],
+        "source_audit": "../../source-review-audit.json",
+        "examples": [
+          {
+            "name": "run_0/iter_00022",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 65
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_00027",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 67
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_00031",
+            "review_status": "partial",
+            "findings": [
+              {
+                "basis": "src/log.c:509 identifies the failed decoder, but the caller frames are absent",
+                "confidence": "unresolved",
+                "label": "redisraft_persisted_log_entry_decode_failure_unknown_caller",
+                "role": "primary",
+                "stack_line": 316
+              },
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 64
+              },
+              {
+                "basis": "persisted entry read failure in the restoration call chain",
+                "confidence": "supported",
+                "label": "redisraft_restore_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 326
+              },
+              {
+                "basis": "Configuration reconstruction inside raft_restore_log",
+                "confidence": "confirmed",
+                "label": "redisraft_restore_membership_reconstruction_failure",
+                "role": "primary",
+                "stack_line": 326
+              }
+            ]
+          }
+        ]
+      },
+      "support": 796,
+      "primary_family_counts": {
+        "model_fuzz_http_handler_lifecycle_failure": 10,
+        "model_fuzz_http_poll_memory_failure": 1,
+        "model_fuzz_message_id_registry_concurrency_failure": 2,
+        "redisraft_appendentries_receive_log_entry_decode_failure": 3,
+        "redisraft_appendentries_send_log_entry_decode_failure": 5,
+        "redisraft_apply_log_entry_decode_failure": 11,
+        "redisraft_committed_entry_delete_conflict": 1,
+        "redisraft_flush_error_assertion": 18,
+        "redisraft_missing_membership_node_on_apply": 2,
+        "redisraft_post_restore_empty_log_index_failure": 97,
+        "redisraft_requestvote_last_log_entry_decode_failure": 604,
+        "redisraft_restore_log_entry_decode_failure": 235,
+        "redisraft_restore_membership_reconstruction_failure": 31
+      },
+      "limitation": "Source semantics and audited label examples reviewed; no causal intervention or shared pre-failure timeline verified."
+    },
+    {
+      "alternative_explanation": "Agreement on a term is normal consensus behavior. A very small positive failure association late in recursion should not be read as a fault condition.",
+      "examples": [
+        "run_0/iter_00005",
+        "run_0/iter_00084",
+        "run_0/iter_00088"
+      ],
+      "group": 30,
+      "importance": 8.937893456750865e-06,
+      "method": "receiver-original",
+      "predicate": "\"Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where left.term == right.term)\" > 0",
+      "protocol_explanation": "Two replication responses carry the same current term.",
+      "review_status": "source_and_label_review",
+      "source_evidence": {
+        "semantics": [
+          "src/analysis/redisraft_grammar.py",
+          "src/analysis/cache.py",
+          "src/protocols/redisraft_receipts.py"
+        ],
+        "source_audit": "../../source-review-audit.json",
+        "examples": [
+          {
+            "name": "run_0/iter_00005",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 2977
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_00084",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "Persisted log read inside raft_restore_log",
+                "confidence": "confirmed",
+                "label": "redisraft_restore_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 62
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_00088",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "Configuration reconstruction inside raft_restore_log",
+                "confidence": "confirmed",
+                "label": "redisraft_restore_membership_reconstruction_failure",
+                "role": "primary",
+                "stack_line": 93
+              }
+            ]
+          }
+        ]
+      },
+      "support": 164,
+      "primary_family_counts": {
+        "model_fuzz_http_handler_lifecycle_failure": 4,
+        "model_fuzz_http_poll_memory_failure": 2,
+        "model_fuzz_message_id_registry_concurrency_failure": 1,
+        "model_fuzz_message_queue_mutex_corruption": 1,
+        "redisraft_appendentries_receive_log_entry_decode_failure": 3,
+        "redisraft_appendentries_send_log_entry_decode_failure": 1,
+        "redisraft_apply_log_entry_decode_failure": 3,
+        "redisraft_flush_error_assertion": 3,
+        "redisraft_membership_node_allocation_failure": 1,
+        "redisraft_peer_connection_state_failure": 2,
+        "redisraft_post_restore_empty_log_index_failure": 94,
+        "redisraft_requestvote_last_log_entry_decode_failure": 50,
+        "redisraft_restore_log_entry_decode_failure": 20,
+        "redisraft_restore_membership_reconstruction_failure": 5
+      },
+      "limitation": "Source semantics and audited label examples reviewed; no causal intervention or shared pre-failure timeline verified."
+    },
+    {
+      "alternative_explanation": "This callback is also used during crash reporting. Its excellent failure discrimination does not separate triggering causes or establish pre-failure prediction.",
+      "examples": [
+        "run_0/iter_00005",
+        "run_0/iter_00022",
+        "run_0/iter_00024"
+      ],
+      "group": 1,
+      "importance": 0.9575378685372541,
+      "method": "pred-original",
+      "predicate": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "protocol_explanation": "The INFO callback has a non-null Raft state. Source: redisraft/src/redisraft.c:1782.",
+      "review_status": "source_and_label_review",
+      "source_evidence": {
+        "semantics": [
+          "src/analysis/redisraft_grammar.py",
+          "src/analysis/cache.py",
+          "src/protocols/redisraft_receipts.py"
+        ],
+        "source_audit": "../../source-review-audit.json",
+        "examples": [
+          {
+            "name": "run_0/iter_00005",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 2977
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_00022",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 65
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_00024",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 66
+              }
+            ]
+          }
+        ]
+      },
+      "support": 2002,
+      "primary_family_counts": {
+        "model_fuzz_appendentries_deserialization_failure": 1,
+        "model_fuzz_http_handler_lifecycle_failure": 23,
+        "model_fuzz_http_poll_memory_failure": 7,
+        "model_fuzz_message_id_registry_concurrency_failure": 6,
+        "model_fuzz_message_queue_mutex_corruption": 1,
+        "redisraft_appendentries_log_file_write_failure": 17,
+        "redisraft_appendentries_receive_log_entry_decode_failure": 10,
+        "redisraft_appendentries_send_log_entry_decode_failure": 11,
+        "redisraft_apply_log_entry_decode_failure": 24,
+        "redisraft_committed_entry_delete_conflict": 1,
+        "redisraft_entry_cache_contiguity_invariant": 1,
+        "redisraft_flush_error_assertion": 42,
+        "redisraft_membership_node_allocation_failure": 1,
+        "redisraft_missing_membership_node_on_apply": 16,
+        "redisraft_peer_connection_state_failure": 4,
+        "redisraft_post_restore_empty_log_index_failure": 364,
+        "redisraft_requestvote_last_log_entry_decode_failure": 1321,
+        "redisraft_restore_log_entry_decode_failure": 546,
+        "redisraft_restore_membership_reconstruction_failure": 94
+      },
+      "limitation": "Source semantics and audited label examples reviewed; no causal intervention or shared pre-failure timeline verified."
+    },
+    {
+      "alternative_explanation": "This points directly to a decoding symptom, but not to the owning write or caller. Only a few residual scenarios select it after the INFO group has been removed.",
+      "examples": [
+        "run_0/iter_11037",
+        "run_0/iter_12307"
+      ],
+      "group": 2,
+      "importance": 0.4999561403508773,
+      "method": "pred-original",
+      "predicate": "PRED BRANCH redisraft/src/log.c:235:5 1",
+      "protocol_explanation": "Persisted entry payload reading is short or the expected CRLF bytes are invalid. Source: redisraft/src/log.c:235-238.",
+      "review_status": "source_and_label_review",
+      "source_evidence": {
+        "semantics": [
+          "src/analysis/redisraft_grammar.py",
+          "src/analysis/cache.py",
+          "src/protocols/redisraft_receipts.py"
+        ],
+        "source_audit": "../../source-review-audit.json",
+        "examples": [
+          {
+            "name": "run_0/iter_11037",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 98
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_12307",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 3075
+              }
+            ]
+          }
+        ]
+      },
+      "support": 2,
+      "primary_family_counts": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 2
+      },
+      "limitation": "Source semantics and audited label examples reviewed; no causal intervention or shared pre-failure timeline verified."
+    },
+    {
+      "alternative_explanation": "This is an intended Raft safety check, not itself a bug. Its late residual group is too small for a quantitative claim.",
+      "examples": [
+        "run_0/iter_07741",
+        "run_0/iter_09198",
+        "run_0/iter_09850"
+      ],
+      "group": 3,
+      "importance": 0.0003797295819280663,
+      "method": "pred-original",
+      "predicate": "PRED BRANCH redisraft/deps/raft/src/raft_server.c:1031:5 1",
+      "protocol_explanation": "The candidate log is less up to date than the responder log, so the vote is rejected. Source: raft_server.c:1031-1033.",
+      "review_status": "source_and_label_review",
+      "source_evidence": {
+        "semantics": [
+          "src/analysis/redisraft_grammar.py",
+          "src/analysis/cache.py",
+          "src/protocols/redisraft_receipts.py"
+        ],
+        "source_audit": "../../source-review-audit.json",
+        "examples": [
+          {
+            "name": "run_0/iter_07741",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 71
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_09198",
+            "review_status": "unresolved",
+            "findings": [
+              {
+                "basis": "src/log.c:509 identifies the failed decoder, but the caller frames are absent",
+                "confidence": "unresolved",
+                "label": "redisraft_persisted_log_entry_decode_failure_unknown_caller",
+                "role": "primary",
+                "stack_line": 64
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_09850",
+            "review_status": "unresolved",
+            "findings": [
+              {
+                "basis": "failure marker is retained, but no causal backtrace was captured",
+                "confidence": "unresolved",
+                "label": "redis_process_crash_without_recoverable_backtrace",
+                "role": "primary",
+                "stack_line": null
+              }
+            ]
+          }
+        ]
+      },
+      "support": 3,
+      "primary_family_counts": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 1
+      },
+      "limitation": "Source semantics and audited label examples reviewed; no causal intervention or shared pre-failure timeline verified."
+    },
+    {
+      "alternative_explanation": "A successful transition is ordinary execution context, not the failure cause. The tiny residual group can produce high precision with negligible recall.",
+      "examples": [
+        "run_0/iter_06019",
+        "run_0/iter_10246",
+        "run_0/iter_18351"
+      ],
+      "group": 4,
+      "importance": 0.00029406869143085574,
+      "method": "pred-original",
+      "predicate": "PRED BRANCH redisraft/deps/raft/src/raft_server.c:653:9 0",
+      "protocol_explanation": "The single-voting-node leadership transition returned success: the e != 0 error check is false. Source: raft_server.c:645-655.",
+      "review_status": "source_and_label_review",
+      "source_evidence": {
+        "semantics": [
+          "src/analysis/redisraft_grammar.py",
+          "src/analysis/cache.py",
+          "src/protocols/redisraft_receipts.py"
+        ],
+        "source_audit": "../../source-review-audit.json",
+        "examples": [
+          {
+            "name": "run_0/iter_06019",
+            "review_status": "unresolved",
+            "findings": [
+              {
+                "basis": "failure marker is retained, but no causal backtrace was captured",
+                "confidence": "unresolved",
+                "label": "redis_process_crash_without_recoverable_backtrace",
+                "role": "primary",
+                "stack_line": null
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_10246",
+            "review_status": "unresolved",
+            "findings": [
+              {
+                "basis": "failure marker is retained, but no causal backtrace was captured",
+                "confidence": "unresolved",
+                "label": "redis_process_crash_without_recoverable_backtrace",
+                "role": "primary",
+                "stack_line": null
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_18351",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "First-entry accessor aborts in post-restoration notice",
+                "confidence": "confirmed",
+                "label": "redisraft_post_restore_empty_log_index_failure",
+                "role": "primary",
+                "stack_line": 2287
+              }
+            ]
+          }
+        ]
+      },
+      "support": 3,
+      "primary_family_counts": {
+        "redisraft_post_restore_empty_log_index_failure": 1
+      },
+      "limitation": "Source semantics and audited label examples reviewed; no causal intervention or shared pre-failure timeline verified."
+    },
+    {
+      "alternative_explanation": "This diagnostic predicate selects exactly the same group as the removed INFO predicate on both runs. Removing one site therefore does not remove diagnostic influence.",
+      "examples": [
+        "run_0/iter_00005",
+        "run_0/iter_00022",
+        "run_0/iter_00024"
+      ],
+      "group": 1,
+      "importance": 0.9575378685372541,
+      "method": "pred-diagnostic-ablation",
+      "predicate": "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "protocol_explanation": "The INFO callback encounters a Raft node with no associated Node userdata. Source: redisraft/src/redisraft.c:1797.",
+      "review_status": "source_and_label_review",
+      "source_evidence": {
+        "semantics": [
+          "src/analysis/redisraft_grammar.py",
+          "src/analysis/cache.py",
+          "src/protocols/redisraft_receipts.py"
+        ],
+        "source_audit": "../../source-review-audit.json",
+        "examples": [
+          {
+            "name": "run_0/iter_00005",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 2977
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_00022",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 65
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_00024",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 66
+              }
+            ]
+          }
+        ]
+      },
+      "support": 2002,
+      "primary_family_counts": {
+        "model_fuzz_appendentries_deserialization_failure": 1,
+        "model_fuzz_http_handler_lifecycle_failure": 23,
+        "model_fuzz_http_poll_memory_failure": 7,
+        "model_fuzz_message_id_registry_concurrency_failure": 6,
+        "model_fuzz_message_queue_mutex_corruption": 1,
+        "redisraft_appendentries_log_file_write_failure": 17,
+        "redisraft_appendentries_receive_log_entry_decode_failure": 10,
+        "redisraft_appendentries_send_log_entry_decode_failure": 11,
+        "redisraft_apply_log_entry_decode_failure": 24,
+        "redisraft_committed_entry_delete_conflict": 1,
+        "redisraft_entry_cache_contiguity_invariant": 1,
+        "redisraft_flush_error_assertion": 42,
+        "redisraft_membership_node_allocation_failure": 1,
+        "redisraft_missing_membership_node_on_apply": 16,
+        "redisraft_peer_connection_state_failure": 4,
+        "redisraft_post_restore_empty_log_index_failure": 364,
+        "redisraft_requestvote_last_log_entry_decode_failure": 1321,
+        "redisraft_restore_log_entry_decode_failure": 546,
+        "redisraft_restore_membership_reconstruction_failure": 94
+      },
+      "limitation": "Source semantics and audited label examples reviewed; no causal intervention or shared pre-failure timeline verified."
+    },
+    {
+      "alternative_explanation": "This points directly to a decoding symptom, but not to the owning write or caller. Only a few residual scenarios select it after the INFO group has been removed.",
+      "examples": [
+        "run_0/iter_11037",
+        "run_0/iter_12307"
+      ],
+      "group": 2,
+      "importance": 0.4999561403508773,
+      "method": "pred-diagnostic-ablation",
+      "predicate": "PRED BRANCH redisraft/src/log.c:235:5 1",
+      "protocol_explanation": "Persisted entry payload reading is short or the expected CRLF bytes are invalid. Source: redisraft/src/log.c:235-238.",
+      "review_status": "source_and_label_review",
+      "source_evidence": {
+        "semantics": [
+          "src/analysis/redisraft_grammar.py",
+          "src/analysis/cache.py",
+          "src/protocols/redisraft_receipts.py"
+        ],
+        "source_audit": "../../source-review-audit.json",
+        "examples": [
+          {
+            "name": "run_0/iter_11037",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 98
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_12307",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 3075
+              }
+            ]
+          }
+        ]
+      },
+      "support": 2,
+      "primary_family_counts": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 2
+      },
+      "limitation": "Source semantics and audited label examples reviewed; no causal intervention or shared pre-failure timeline verified."
+    },
+    {
+      "alternative_explanation": "This is an intended Raft safety check, not itself a bug. Its late residual group is too small for a quantitative claim.",
+      "examples": [
+        "run_0/iter_07741",
+        "run_0/iter_09198",
+        "run_0/iter_09850"
+      ],
+      "group": 3,
+      "importance": 0.0003797295819280663,
+      "method": "pred-diagnostic-ablation",
+      "predicate": "PRED BRANCH redisraft/deps/raft/src/raft_server.c:1031:5 1",
+      "protocol_explanation": "The candidate log is less up to date than the responder log, so the vote is rejected. Source: raft_server.c:1031-1033.",
+      "review_status": "source_and_label_review",
+      "source_evidence": {
+        "semantics": [
+          "src/analysis/redisraft_grammar.py",
+          "src/analysis/cache.py",
+          "src/protocols/redisraft_receipts.py"
+        ],
+        "source_audit": "../../source-review-audit.json",
+        "examples": [
+          {
+            "name": "run_0/iter_07741",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+                "confidence": "confirmed",
+                "label": "redisraft_requestvote_last_log_entry_decode_failure",
+                "role": "primary",
+                "stack_line": 71
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_09198",
+            "review_status": "unresolved",
+            "findings": [
+              {
+                "basis": "src/log.c:509 identifies the failed decoder, but the caller frames are absent",
+                "confidence": "unresolved",
+                "label": "redisraft_persisted_log_entry_decode_failure_unknown_caller",
+                "role": "primary",
+                "stack_line": 64
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_09850",
+            "review_status": "unresolved",
+            "findings": [
+              {
+                "basis": "failure marker is retained, but no causal backtrace was captured",
+                "confidence": "unresolved",
+                "label": "redis_process_crash_without_recoverable_backtrace",
+                "role": "primary",
+                "stack_line": null
+              }
+            ]
+          }
+        ]
+      },
+      "support": 3,
+      "primary_family_counts": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 1
+      },
+      "limitation": "Source semantics and audited label examples reviewed; no causal intervention or shared pre-failure timeline verified."
+    },
+    {
+      "alternative_explanation": "A successful transition is ordinary execution context, not the failure cause. The tiny residual group can produce high precision with negligible recall.",
+      "examples": [
+        "run_0/iter_06019",
+        "run_0/iter_10246",
+        "run_0/iter_18351"
+      ],
+      "group": 4,
+      "importance": 0.00029406869143085574,
+      "method": "pred-diagnostic-ablation",
+      "predicate": "PRED BRANCH redisraft/deps/raft/src/raft_server.c:653:9 0",
+      "protocol_explanation": "The single-voting-node leadership transition returned success: the e != 0 error check is false. Source: raft_server.c:645-655.",
+      "review_status": "source_and_label_review",
+      "source_evidence": {
+        "semantics": [
+          "src/analysis/redisraft_grammar.py",
+          "src/analysis/cache.py",
+          "src/protocols/redisraft_receipts.py"
+        ],
+        "source_audit": "../../source-review-audit.json",
+        "examples": [
+          {
+            "name": "run_0/iter_06019",
+            "review_status": "unresolved",
+            "findings": [
+              {
+                "basis": "failure marker is retained, but no causal backtrace was captured",
+                "confidence": "unresolved",
+                "label": "redis_process_crash_without_recoverable_backtrace",
+                "role": "primary",
+                "stack_line": null
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_10246",
+            "review_status": "unresolved",
+            "findings": [
+              {
+                "basis": "failure marker is retained, but no causal backtrace was captured",
+                "confidence": "unresolved",
+                "label": "redis_process_crash_without_recoverable_backtrace",
+                "role": "primary",
+                "stack_line": null
+              }
+            ]
+          },
+          {
+            "name": "run_0/iter_18351",
+            "review_status": "confirmed",
+            "findings": [
+              {
+                "basis": "First-entry accessor aborts in post-restoration notice",
+                "confidence": "confirmed",
+                "label": "redisraft_post_restore_empty_log_index_failure",
+                "role": "primary",
+                "stack_line": 2287
+              }
+            ]
+          }
+        ]
+      },
+      "support": 3,
+      "primary_family_counts": {
+        "redisraft_post_restore_empty_log_index_failure": 1
+      },
+      "limitation": "Source semantics and audited label examples reviewed; no causal intervention or shared pre-failure timeline verified."
+    }
+  ]
+}

@@ -1,0 +1,621 @@
+[
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00028",
+      "run_0/iter_00669",
+      "run_0/iter_01088"
+    ],
+    "group": 1,
+    "importance": 0.22122687807889135,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where left.last_log_term > right.prev_log_term)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 40
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_04940",
+      "run_0/iter_09857",
+      "run_0/iter_19832"
+    ],
+    "group": 2,
+    "importance": 0.18018711469046722,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where left.term > right.term)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 3
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00662",
+      "run_0/iter_00777",
+      "run_0/iter_00916"
+    ],
+    "group": 3,
+    "importance": 0.1278502933121468,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where left.peers == right.peers)\" > 1",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 144
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_04408",
+      "run_0/iter_16081"
+    ],
+    "group": 4,
+    "importance": 0.08265361648488674,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where left.term > right.term)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 2
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00240",
+      "run_0/iter_01097",
+      "run_0/iter_01416"
+    ],
+    "group": 5,
+    "importance": 0.063684356860534,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where left.term > right.term)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 74
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_01073",
+      "run_0/iter_01120",
+      "run_0/iter_01151"
+    ],
+    "group": 6,
+    "importance": 0.05603357676288767,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where left.peers isdisjoint right.peers)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 56
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_05766",
+      "run_0/iter_06201",
+      "run_0/iter_08110"
+    ],
+    "group": 7,
+    "importance": 0.05345239906225332,
+    "method": "receiver-original",
+    "predicate": "\"IntraPredicate(at least 1 RequestVoteResp where message.request_term == message.term)\" > 1",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 5
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_07294",
+      "run_0/iter_09854",
+      "run_0/iter_14069"
+    ],
+    "group": 8,
+    "importance": 0.039315457577917885,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntries where left.term > right.term)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 4
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_01076",
+      "run_0/iter_02573",
+      "run_0/iter_03057"
+    ],
+    "group": 9,
+    "importance": 0.033610012693658216,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where left.peers != right.peers)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 6
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_10091",
+      "run_0/iter_10100",
+      "run_0/iter_10103"
+    ],
+    "group": 10,
+    "importance": 0.0322644985437422,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where left.last_log_idx < right.prev_log_idx)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 13
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00470",
+      "run_0/iter_00609",
+      "run_0/iter_00656"
+    ],
+    "group": 11,
+    "importance": 0.022863000395687064,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where left.last_log_idx > right.prev_log_idx)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 56
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00818",
+      "run_0/iter_01043",
+      "run_0/iter_01077"
+    ],
+    "group": 12,
+    "importance": 0.0340111769400905,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where left.peers == right.peers)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 33
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_07204",
+      "run_0/iter_11498"
+    ],
+    "group": 13,
+    "importance": 0.027213710897778645,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVote where left.leader_commit == right.last_log_idx)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 2
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00769",
+      "run_0/iter_00896",
+      "run_0/iter_01037"
+    ],
+    "group": 14,
+    "importance": 0.01753421115340103,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVote where left.peers != right.peers)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 39
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_01082",
+      "run_0/iter_01098",
+      "run_0/iter_04700"
+    ],
+    "group": 15,
+    "importance": 0.009985416577594839,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVote where left.peers == right.peers)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 15
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00024",
+      "run_0/iter_00608",
+      "run_0/iter_00757"
+    ],
+    "group": 16,
+    "importance": 0.008041697034821405,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where left.peers == right.peers)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 143
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_09377",
+      "run_0/iter_20362",
+      "run_0/iter_23762"
+    ],
+    "group": 17,
+    "importance": 0.0053805109842941104,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntries where left.term < right.term)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 3
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00553",
+      "run_0/iter_04054",
+      "run_0/iter_10667"
+    ],
+    "group": 18,
+    "importance": 0.004725924038430687,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where left.peers != right.peers)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 5
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00022",
+      "run_0/iter_00027",
+      "run_0/iter_00031"
+    ],
+    "group": 19,
+    "importance": 0.004585450273774761,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntriesResp where left.peers == right.peers)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 796
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00032",
+      "run_0/iter_00033",
+      "run_0/iter_01031"
+    ],
+    "group": 20,
+    "importance": 0.0068471999114862875,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntriesResp where left.peers != right.peers)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 71
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00094",
+      "run_0/iter_00816",
+      "run_0/iter_01083"
+    ],
+    "group": 21,
+    "importance": 0.004967300305319088,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where left.reject != right.reject)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 96
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_03000",
+      "run_0/iter_05331",
+      "run_0/iter_08450"
+    ],
+    "group": 22,
+    "importance": 0.007366904944574702,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where left.term > right.term)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 15
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_05093",
+      "run_0/iter_10171",
+      "run_0/iter_18095"
+    ],
+    "group": 23,
+    "importance": 0.0016393623692514026,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 2 AppendEntriesResp -> RequestVote where left.current_idx < right.last_log_idx)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 4
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_01002",
+      "run_0/iter_01003",
+      "run_0/iter_01811"
+    ],
+    "group": 24,
+    "importance": 0.0008098387929312345,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where left.last_log_idx == right.last_log_idx)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 59
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_08228",
+      "run_0/iter_21797"
+    ],
+    "group": 25,
+    "importance": 0.001110231915930439,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where left.last_log_idx < right.last_log_idx)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 2
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00081",
+      "run_0/iter_00904",
+      "run_0/iter_02016"
+    ],
+    "group": 26,
+    "importance": 0.0003956867441285988,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where left.reject == right.reject)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 36
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00119",
+      "run_0/iter_00877",
+      "run_0/iter_04239"
+    ],
+    "group": 27,
+    "importance": 0.0009931366459492276,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where left.term > right.term)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 33
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_01377",
+      "run_0/iter_03661",
+      "run_0/iter_04080"
+    ],
+    "group": 28,
+    "importance": 3.3075078708702964e-05,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVote where left.peers == right.peers)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 58
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_08151",
+      "run_0/iter_13991",
+      "run_0/iter_22365"
+    ],
+    "group": 29,
+    "importance": 0.000371988317970209,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVote where left.peers isdisjoint right.peers)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 3
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00005",
+      "run_0/iter_00084",
+      "run_0/iter_00088"
+    ],
+    "group": 30,
+    "importance": 8.937893456750865e-06,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where left.term == right.term)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 164
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00589",
+      "run_0/iter_01617",
+      "run_0/iter_04489"
+    ],
+    "group": 31,
+    "importance": 5.980140138316698e-06,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where left.leader_commit == right.prev_log_idx)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 25
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00005",
+      "run_0/iter_00022",
+      "run_0/iter_00024"
+    ],
+    "group": 1,
+    "importance": 0.9575378685372541,
+    "method": "pred-original",
+    "predicate": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 2002
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_11037",
+      "run_0/iter_12307"
+    ],
+    "group": 2,
+    "importance": 0.4999561403508773,
+    "method": "pred-original",
+    "predicate": "PRED BRANCH redisraft/src/log.c:235:5 1",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 2
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_07741",
+      "run_0/iter_09198",
+      "run_0/iter_09850"
+    ],
+    "group": 3,
+    "importance": 0.0003797295819280663,
+    "method": "pred-original",
+    "predicate": "PRED BRANCH redisraft/deps/raft/src/raft_server.c:1031:5 1",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 3
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_06019",
+      "run_0/iter_10246",
+      "run_0/iter_18351"
+    ],
+    "group": 4,
+    "importance": 0.00029406869143085574,
+    "method": "pred-original",
+    "predicate": "PRED BRANCH redisraft/deps/raft/src/raft_server.c:653:9 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 3
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00005",
+      "run_0/iter_00022",
+      "run_0/iter_00024"
+    ],
+    "group": 1,
+    "importance": 0.9575378685372541,
+    "method": "pred-diagnostic-ablation",
+    "predicate": "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 2002
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_11037",
+      "run_0/iter_12307"
+    ],
+    "group": 2,
+    "importance": 0.4999561403508773,
+    "method": "pred-diagnostic-ablation",
+    "predicate": "PRED BRANCH redisraft/src/log.c:235:5 1",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 2
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_07741",
+      "run_0/iter_09198",
+      "run_0/iter_09850"
+    ],
+    "group": 3,
+    "importance": 0.0003797295819280663,
+    "method": "pred-diagnostic-ablation",
+    "predicate": "PRED BRANCH redisraft/deps/raft/src/raft_server.c:1031:5 1",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 3
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_06019",
+      "run_0/iter_10246",
+      "run_0/iter_18351"
+    ],
+    "group": 4,
+    "importance": 0.00029406869143085574,
+    "method": "pred-diagnostic-ablation",
+    "predicate": "PRED BRANCH redisraft/deps/raft/src/raft_server.c:653:9 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 3
+  }
+]

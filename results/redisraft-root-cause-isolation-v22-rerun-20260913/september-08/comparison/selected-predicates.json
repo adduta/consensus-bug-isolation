@@ -1,0 +1,188 @@
+[
+  {
+    "group": 1,
+    "importance": 0.22122687807889135,
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where left.last_log_term > right.prev_log_term)\" > 0",
+    "support": 40
+  },
+  {
+    "group": 2,
+    "importance": 0.18018711469046722,
+    "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where left.term > right.term)\" > 0",
+    "support": 3
+  },
+  {
+    "group": 3,
+    "importance": 0.1278502933121468,
+    "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where left.peers == right.peers)\" > 1",
+    "support": 144
+  },
+  {
+    "group": 4,
+    "importance": 0.08265361648488674,
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where left.term > right.term)\" > 0",
+    "support": 2
+  },
+  {
+    "group": 5,
+    "importance": 0.063684356860534,
+    "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where left.term > right.term)\" > 0",
+    "support": 74
+  },
+  {
+    "group": 6,
+    "importance": 0.05603357676288767,
+    "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where left.peers isdisjoint right.peers)\" > 0",
+    "support": 56
+  },
+  {
+    "group": 7,
+    "importance": 0.05345239906225332,
+    "predicate": "\"IntraPredicate(at least 1 RequestVoteResp where message.request_term == message.term)\" > 1",
+    "support": 5
+  },
+  {
+    "group": 8,
+    "importance": 0.039315457577917885,
+    "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntries where left.term > right.term)\" > 0",
+    "support": 4
+  },
+  {
+    "group": 9,
+    "importance": 0.033610012693658216,
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where left.peers != right.peers)\" > 0",
+    "support": 6
+  },
+  {
+    "group": 10,
+    "importance": 0.0322644985437422,
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where left.last_log_idx < right.prev_log_idx)\" > 0",
+    "support": 13
+  },
+  {
+    "group": 11,
+    "importance": 0.022863000395687064,
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where left.last_log_idx > right.prev_log_idx)\" > 0",
+    "support": 56
+  },
+  {
+    "group": 12,
+    "importance": 0.0340111769400905,
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where left.peers == right.peers)\" > 0",
+    "support": 33
+  },
+  {
+    "group": 13,
+    "importance": 0.027213710897778645,
+    "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVote where left.leader_commit == right.last_log_idx)\" > 0",
+    "support": 2
+  },
+  {
+    "group": 14,
+    "importance": 0.01753421115340103,
+    "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVote where left.peers != right.peers)\" > 0",
+    "support": 39
+  },
+  {
+    "group": 15,
+    "importance": 0.009985416577594839,
+    "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVote where left.peers == right.peers)\" > 0",
+    "support": 15
+  },
+  {
+    "group": 16,
+    "importance": 0.008041697034821405,
+    "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where left.peers == right.peers)\" > 0",
+    "support": 143
+  },
+  {
+    "group": 17,
+    "importance": 0.0053805109842941104,
+    "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntries where left.term < right.term)\" > 0",
+    "support": 3
+  },
+  {
+    "group": 18,
+    "importance": 0.004725924038430687,
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where left.peers != right.peers)\" > 0",
+    "support": 5
+  },
+  {
+    "group": 19,
+    "importance": 0.004585450273774761,
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntriesResp where left.peers == right.peers)\" > 0",
+    "support": 796
+  },
+  {
+    "group": 20,
+    "importance": 0.0068471999114862875,
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntriesResp where left.peers != right.peers)\" > 0",
+    "support": 71
+  },
+  {
+    "group": 21,
+    "importance": 0.004967300305319088,
+    "predicate": "\"Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where left.reject != right.reject)\" > 0",
+    "support": 96
+  },
+  {
+    "group": 22,
+    "importance": 0.007366904944574702,
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where left.term > right.term)\" > 0",
+    "support": 15
+  },
+  {
+    "group": 23,
+    "importance": 0.0016393623692514026,
+    "predicate": "\"Predicate(at least 2 AppendEntriesResp -> RequestVote where left.current_idx < right.last_log_idx)\" > 0",
+    "support": 4
+  },
+  {
+    "group": 24,
+    "importance": 0.0008098387929312345,
+    "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where left.last_log_idx == right.last_log_idx)\" > 0",
+    "support": 59
+  },
+  {
+    "group": 25,
+    "importance": 0.001110231915930439,
+    "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where left.last_log_idx < right.last_log_idx)\" > 0",
+    "support": 2
+  },
+  {
+    "group": 26,
+    "importance": 0.0003956867441285988,
+    "predicate": "\"Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where left.reject == right.reject)\" > 0",
+    "support": 36
+  },
+  {
+    "group": 27,
+    "importance": 0.0009931366459492276,
+    "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where left.term > right.term)\" > 0",
+    "support": 33
+  },
+  {
+    "group": 28,
+    "importance": 3.3075078708702964e-05,
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVote where left.peers == right.peers)\" > 0",
+    "support": 58
+  },
+  {
+    "group": 29,
+    "importance": 0.000371988317970209,
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVote where left.peers isdisjoint right.peers)\" > 0",
+    "support": 3
+  },
+  {
+    "group": 30,
+    "importance": 8.937893456750865e-06,
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where left.term == right.term)\" > 0",
+    "support": 164
+  },
+  {
+    "group": 31,
+    "importance": 5.980140138316698e-06,
+    "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where left.leader_commit == right.prev_log_idx)\" > 0",
+    "support": 25
+  }
+]

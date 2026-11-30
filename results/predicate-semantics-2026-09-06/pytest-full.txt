@@ -1,0 +1,92 @@
+F...............................................................ssssssss [ 51%]
+......................FF.....................................F..F..F     [100%]
+================================== FAILURES ===================================
+_________________________ test_stats_returns_agg_dict _________________________
+
+    def test_stats_returns_agg_dict():
+        protocol = XRPLProtocol()
+        # Pass empty filters = treat all runs as not predicted (all FN for buggy, TN for correct)
+>       agg = stats([], protocol=protocol, return_agg=True)
+
+tests\test_analyze_protocol.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\analyze.py:132: in stats
+    for config_label, run_paths in config_iter:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.protocols.xrpl.XRPLProtocol object at 0x000001F7B41F91F0>
+
+    def iter_run_configs(self):
+>       for config in sorted(os.listdir(self.get_data_dir())):
+E       FileNotFoundError: [WinError 3] The system cannot find the path specified: 'data'
+
+src\protocols\xrpl.py:128: FileNotFoundError
+____________________________ test_required_methods ____________________________
+
+    def test_required_methods():
+        required = {
+            'get_fields', 'parse_log', 'get_num_nodes',
+            'filter_messages', 'is_successful', 'classify_run',
+            'get_bug_types', 'wrap_observations'
+        }
+        abstract_methods = ConsensusProtocol.__abstractmethods__
+>       assert required == abstract_methods
+E       AssertionError: assert {'classify_ru...cessful', ...} == frozenset({'c...essful', ...})
+E         
+E         Extra items in the right set:
+E         'parse_baseline_observations'
+E         Use -v to get more diff
+
+tests\test_protocols_base.py:14: AssertionError
+___________________ test_filter_aggregation_default_is_noop ___________________
+
+    def test_filter_aggregation_default_is_noop():
+        """filter_aggregation has a default implementation so subclasses need not override it."""
+        class MinimalProtocol(ConsensusProtocol):
+            def get_fields(self): return []
+            def parse_log(self, path): return []
+            def get_num_nodes(self): return 1
+            def filter_messages(self, msgs, node_id): return msgs
+            def is_successful(self, run_dir): return True
+            def classify_run(self, run_dir): return set()
+            def get_bug_types(self): return []
+            def wrap_observations(self, pred, observed_nodes): return {}
+>       p = MinimalProtocol()
+E       TypeError: Can't instantiate abstract class MinimalProtocol without an implementation for abstract method 'parse_baseline_observations'
+
+tests\test_protocols_base.py:27: TypeError
+_______________________ test_parse_log_returns_messages _______________________
+
+    def test_parse_log_returns_messages():
+        path = os.path.join(SAMPLE_RUN, 'validator_0.txt')
+        if not os.path.exists(path):
+>           pytest.fail('sample data not present')
+E           Failed: sample data not present
+
+tests\test_xrpl_protocol.py:29: Failed
+_______________________ test_is_successful_correct_run ________________________
+
+    def test_is_successful_correct_run():
+        path = os.path.join(SAMPLE_RUN)
+        if not os.path.exists(path):
+>           pytest.fail('sample data not present')
+E           Failed: sample data not present
+
+tests\test_xrpl_protocol.py:55: Failed
+________________________ test_classify_run_returns_set ________________________
+
+    def test_classify_run_returns_set():
+        path = SAMPLE_RUN
+        if not os.path.exists(path):
+>           pytest.fail('sample data not present')
+E           Failed: sample data not present
+
+tests\test_xrpl_protocol.py:77: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_analyze_protocol.py::test_stats_returns_agg_dict - FileNotF...
+FAILED tests/test_protocols_base.py::test_required_methods - AssertionError: ...
+FAILED tests/test_protocols_base.py::test_filter_aggregation_default_is_noop
+FAILED tests/test_xrpl_protocol.py::test_parse_log_returns_messages - Failed:...
+FAILED tests/test_xrpl_protocol.py::test_is_successful_correct_run - Failed: ...
+FAILED tests/test_xrpl_protocol.py::test_classify_run_returns_set - Failed: s...
+6 failed, 126 passed, 8 skipped in 2.43s

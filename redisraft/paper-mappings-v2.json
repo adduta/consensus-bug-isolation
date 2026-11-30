@@ -1,0 +1,69 @@
+{
+  "version": "rr-paper-mapping-v2",
+  "examples": [
+    {
+      "campaign": "run_0",
+      "iteration": 14412,
+      "node": 3,
+      "paper_id": 4,
+      "issue_url": "https://github.com/RedisLabs/redisraft/issues/644",
+      "confidence": "strong_symptom_match",
+      "root_cause_confirmed": false,
+      "note": "ConnIsConnected -> HandleNodeStates; root-cause identity not established",
+      "log": "redisraft\\results\\paper-examples\\tlc_14412.log",
+      "sha256": "8c976680036aae7deb83c5121155e2871015273a28279ff2f1c6a4a1aa951ce1"
+    },
+    {
+      "campaign": "run_0",
+      "iteration": 10253,
+      "node": 1,
+      "paper_id": 5,
+      "issue_url": "https://github.com/RedisLabs/redisraft/issues/645",
+      "confidence": "strong_symptom_match",
+      "root_cause_confirmed": false,
+      "note": "raft_node_set_addition_committed -> raft_handle_apply_cfg_change; offsets/build differ",
+      "log": "redisraft\\results\\paper-examples\\tlc_10253.log",
+      "sha256": "d977192586ed77084534acc42680b280e71c8491261a958d7fe1efc4e414250e"
+    },
+    {
+      "campaign": "run_0",
+      "iteration": 11670,
+      "node": 1,
+      "paper_id": 8,
+      "issue_url": null,
+      "confidence": "paper_description_match_only",
+      "root_cause_confirmed": false,
+      "note": "log.c:509 ety != NULL; raft_get_entry_from_idx -> raft_send_appendentries. Issue 648 does NOT substantiate this path: its report is handleBeforeSleep.",
+      "log": "redisraft\\results\\paper-examples\\tlc_11670.log",
+      "sha256": "2b62b0c4d90aeb08fd42db9e69d859b21677e1a0b799eddd443d7460378c3890"
+    },
+    {
+      "campaign": "run_0",
+      "iteration": 14602,
+      "node": 1,
+      "paper_id": 3,
+      "issue_url": "https://github.com/RedisLabs/redisraft/issues/643",
+      "confidence": "compatible_restoration_path",
+      "root_cause_confirmed": false,
+      "note": "configuration-change assertion -> raft_restore_log; not confirmed same defect",
+      "log": "redisraft\\results\\paper-examples\\tlc_14602.log",
+      "sha256": "36299130e14296a9afec139c304b63a8368c3176a24e85c877629a90f5446127"
+    }
+  ],
+  "unconfirmed_ids": [
+    1,
+    2,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "issue_646": "matches first-log-index assertion diagnostic; not evidence that every such failure is ID 3",
+  "issue_647": "deletion path raft_delete_entry_from_idx -> raft_recv_appendentries; not established in audited examples",
+  "issue_648": "published path handleBeforeSleep, correcting prior claimed log-read correspondence",
+  "issue_649": "clientsCronResizeQueryBuffer -> clientsCron; not established in audited examples",
+  "build_limit": "Issue logs show c259f3d2; archive sample logs show b0eed5de. Exact binaries and debug symbols not archived. Current local source is read-only corroboration, not executable equivalence."
+}
