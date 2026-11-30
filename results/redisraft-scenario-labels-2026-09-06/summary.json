@@ -1,0 +1,89 @@
+{
+  "run_2": {
+    "totals": {
+      "scenarios": 25000,
+      "empty_label_set": 22208,
+      "nonempty_label_set": 2792,
+      "multiple_labels": 48
+    },
+    "labels": {
+      "first_log_index_assertion": 1245,
+      "log_entry_read": 1457,
+      "log_file_write": 21,
+      "startup_infrastructure_failure": 8,
+      "configuration_change_assertion": 37,
+      "test_network_instrumentation": 6,
+      "before_sleep_assertion": 39,
+      "entry_cache": 2,
+      "node_addition_flag": 15,
+      "peer_connection": 6,
+      "unclassified": 4
+    },
+    "combinations": {
+      "[\"first_log_index_assertion\"]": 1205,
+      "[]": 22208,
+      "[\"log_entry_read\"]": 1412,
+      "[\"log_file_write\"]": 19,
+      "[\"startup_infrastructure_failure\"]": 8,
+      "[\"configuration_change_assertion\"]": 34,
+      "[\"log_entry_read\", \"log_file_write\"]": 2,
+      "[\"test_network_instrumentation\"]": 5,
+      "[\"before_sleep_assertion\"]": 36,
+      "[\"first_log_index_assertion\", \"log_entry_read\"]": 37,
+      "[\"entry_cache\"]": 2,
+      "[\"node_addition_flag\"]": 14,
+      "[\"peer_connection\"]": 6,
+      "[\"before_sleep_assertion\", \"first_log_index_assertion\"]": 1,
+      "[\"unclassified\"]": 3,
+      "[\"configuration_change_assertion\", \"log_entry_read\"]": 2,
+      "[\"log_entry_read\", \"node_addition_flag\"]": 1,
+      "[\"first_log_index_assertion\", \"unclassified\"]": 1,
+      "[\"configuration_change_assertion\", \"first_log_index_assertion\"]": 1,
+      "[\"log_entry_read\", \"test_network_instrumentation\"]": 1,
+      "[\"before_sleep_assertion\", \"log_entry_read\"]": 2
+    }
+  },
+  "run_5": {
+    "totals": {
+      "scenarios": 25000,
+      "empty_label_set": 22174,
+      "nonempty_label_set": 2826,
+      "multiple_labels": 45
+    },
+    "labels": {
+      "first_log_index_assertion": 1229,
+      "log_entry_read": 1502,
+      "node_addition_flag": 23,
+      "configuration_change_assertion": 45,
+      "test_network_instrumentation": 11,
+      "before_sleep_assertion": 39,
+      "entry_cache": 1,
+      "log_file_write": 6,
+      "startup_infrastructure_failure": 9,
+      "unclassified": 2,
+      "peer_connection": 4
+    },
+    "combinations": {
+      "[]": 22174,
+      "[\"first_log_index_assertion\"]": 1195,
+      "[\"log_entry_read\"]": 1461,
+      "[\"log_entry_read\", \"node_addition_flag\"]": 2,
+      "[\"first_log_index_assertion\", \"log_entry_read\"]": 30,
+      "[\"configuration_change_assertion\"]": 39,
+      "[\"first_log_index_assertion\", \"test_network_instrumentation\"]": 2,
+      "[\"test_network_instrumentation\"]": 8,
+      "[\"node_addition_flag\"]": 21,
+      "[\"configuration_change_assertion\", \"first_log_index_assertion\"]": 1,
+      "[\"before_sleep_assertion\"]": 36,
+      "[\"configuration_change_assertion\", \"log_entry_read\"]": 5,
+      "[\"entry_cache\", \"log_entry_read\"]": 1,
+      "[\"before_sleep_assertion\", \"first_log_index_assertion\"]": 1,
+      "[\"log_file_write\"]": 6,
+      "[\"before_sleep_assertion\", \"log_entry_read\"]": 2,
+      "[\"log_entry_read\", \"test_network_instrumentation\"]": 1,
+      "[\"startup_infrastructure_failure\"]": 9,
+      "[\"unclassified\"]": 2,
+      "[\"peer_connection\"]": 4
+    }
+  }
+}

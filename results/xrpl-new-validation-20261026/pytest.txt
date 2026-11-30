@@ -1,0 +1,36 @@
+...............................F..F..F...ssssssss....................... [ 42%]
+........................................................................ [ 84%]
+...........................                                              [100%]
+================================== FAILURES ===================================
+_______________________ test_parse_log_returns_messages _______________________
+
+    def test_parse_log_returns_messages():
+        path = os.path.join(SAMPLE_RUN, 'validator_0.txt')
+        if not os.path.exists(path):
+>           pytest.fail('sample data not present')
+E           Failed: sample data not present
+
+tests\test_xrpl_protocol.py:29: Failed
+_______________________ test_is_successful_correct_run ________________________
+
+    def test_is_successful_correct_run():
+        path = os.path.join(SAMPLE_RUN)
+        if not os.path.exists(path):
+>           pytest.fail('sample data not present')
+E           Failed: sample data not present
+
+tests\test_xrpl_protocol.py:55: Failed
+________________________ test_classify_run_returns_set ________________________
+
+    def test_classify_run_returns_set():
+        path = SAMPLE_RUN
+        if not os.path.exists(path):
+>           pytest.fail('sample data not present')
+E           Failed: sample data not present
+
+tests\test_xrpl_protocol.py:77: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_xrpl_protocol.py::test_parse_log_returns_messages - Failed:...
+FAILED tests/test_xrpl_protocol.py::test_is_successful_correct_run - Failed: ...
+FAILED tests/test_xrpl_protocol.py::test_classify_run_returns_set - Failed: s...
+3 failed, 160 passed, 8 skipped in 8.50s

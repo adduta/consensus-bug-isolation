@@ -1,0 +1,46 @@
+{
+  "status": "complete",
+  "started_at": "2026-09-06T14:22:59.261808+00:00",
+  "command": [
+    "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+    "-m",
+    "scripts.test_redisraft_observations",
+    "--smoke",
+    "--per-campaign",
+    "10",
+    "--out",
+    "results/redisraft-observations-smoke-2026-09-06"
+  ],
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "foobar",
+  "commit": "a3e58aa7442692082b329f506ed74fc0e7ce2796",
+  "seed": 20260906,
+  "per_campaign": 10,
+  "smoke": true,
+  "policy": "Uniform sampling within campaigns before observing ablation scores; unchanged native grouping and frozen outcome/symptom labels. Additions tested individually and together; no cross-family extra interactions.",
+  "git_dirty": true,
+  "hashes": {
+    "results\\redisraft-runs-2-5-pred-2026-09-06\\metadata.json": "91ba4047c498b425d95d9a369a8e83a0894b73ff7f81dfd0a84e59f229b0f4df",
+    "results\\redisraft-runs-2-5-pred-2026-09-06\\manifest.jsonl": "7968bf859cc09e6c6656829ec8de870023950b0c05ee3cc5357a81a739da0ecd",
+    "results\\redisraft-runs-2-5-pred-2026-09-06\\scheduler-features.jsonl": "d60f53ffefcb6b97a9c7a0ab7a1084e8e7e3a1c224903381088534cdddc0c068",
+    "results\\redisraft-runs-2-5-pred-2026-09-06\\scheduler-grammar.json": "ef8c6c9d6676d7445127b447e56906afadcbfaad406e696dad6bf82f613feccb",
+    "C:\\thesis\\consensus-bug-isolation\\scripts\\test_redisraft_observations.py": "2e727aaacb696c65a390f663e6bf32db678d87683f487b410482ae621ae7e225",
+    "src\\analysis\\redisraft_observation_test.py": "265a991b4f11b534c4ba0beac50f4e7429da9e560a764adc94289772afd0b5fe",
+    "src\\analysis\\redisraft_grammar.py": "c2e3154e57e4c77821128ea293f42a1fd870b86507ebd16756c6f1d35ccf6d84",
+    "src\\protocols\\redisraft.py": "d3fde4d072d172feae91059bd224cea31fea15a4b3598b299c15fc0b390411af",
+    "src\\analysis\\group_quality.py": "77fa8c4ac6696a63bb04b5a701a0e139cf7af5f8705877caafda21ec06a3e78a",
+    "src\\analysis\\fault_localization.py": "63ae1ec4bff48e2218c3ca843d5ede4ee7e1fd975acb0377e7fcdc57aae143c2",
+    "scripts\\rq2_evaluate.py": "30e84dfbf272705e249c83cfed72a2c66b0cac21d6f896d0a4f684acfc9ef340"
+  },
+  "raw_baseline_checks": [
+    "run_2/01288",
+    "run_2/03209",
+    "run_2/08326",
+    "run_5/00421",
+    "run_5/01745",
+    "run_5/03793"
+  ],
+  "seconds": 16.203000000008615,
+  "finished_at": "2026-09-06T14:23:15.468303+00:00"
+}

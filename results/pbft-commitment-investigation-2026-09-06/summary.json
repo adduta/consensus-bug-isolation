@@ -1,0 +1,119 @@
+{
+  "cohorts": {
+    "successful_control": {
+      "n": 2380,
+      "progress": {
+        "every_request_has_at_least_three_committers": 2380
+      },
+      "minimum_committers": {
+        "4": 1492,
+        "3": 888
+      },
+      "minimum_committers_excluding_designated": {
+        "3": 1722,
+        "2": 658
+      },
+      "minimum_reply_senders_after_logged_faults": {
+        "4": 1339,
+        "3": 1041
+      },
+      "minimum_matching_reply_senders_single_view": {
+        "4": 1318,
+        "3": 1017,
+        "2": 45
+      },
+      "request_inventory_shapes": {
+        "[('client-0', 0, [1, 1]), ('client-0', 1, [2, 2])]": 2380
+      },
+      "unmatched_reply_faults": 0,
+      "lost_reply_sends": 73,
+      "mutated_reply_sends": 225,
+      "three_committers_each_and_two_matching_reply_senders_each": 2380,
+      "examples": {
+        "every_request_has_at_least_three_committers": [
+          "out copy/tests-D0-C1-as/out1.txt",
+          "out copy/tests-D0-C1-as/out10.txt",
+          "out copy/tests-D0-C1-as/out100.txt",
+          "out copy/tests-D0-C1-as/out101.txt"
+        ]
+      }
+    },
+    "execution_timeout": {
+      "n": 342,
+      "progress": {
+        "every_request_has_commit_but_some_have_fewer_than_three_committers": 214,
+        "every_request_has_at_least_three_committers": 55,
+        "some_request_without_logged_commit": 73
+      },
+      "minimum_committers": {
+        "1": 87,
+        "3": 51,
+        "2": 127,
+        "0": 73,
+        "4": 4
+      },
+      "minimum_committers_excluding_designated": {
+        "1": 133,
+        "3": 15,
+        "2": 96,
+        "0": 98
+      },
+      "minimum_reply_senders_after_logged_faults": {
+        "1": 88,
+        "3": 45,
+        "2": 132,
+        "0": 73,
+        "4": 4
+      },
+      "minimum_matching_reply_senders_single_view": {
+        "1": 100,
+        "3": 34,
+        "2": 135,
+        "0": 73
+      },
+      "request_inventory_shapes": {
+        "[('client-0', 0, [1, 1]), ('client-0', 1, [2, 2])]": 342
+      },
+      "unmatched_reply_faults": 0,
+      "lost_reply_sends": 5,
+      "mutated_reply_sends": 15,
+      "three_committers_each_and_two_matching_reply_senders_each": 55,
+      "examples": {
+        "every_request_has_commit_but_some_have_fewer_than_three_committers": [
+          "out copy/tests-D0-C2-ss/out191.txt",
+          "out copy/tests-D1-C0/out11.txt",
+          "out copy/tests-D1-C0/out115.txt",
+          "out copy/tests-D1-C0/out123.txt"
+        ],
+        "every_request_has_at_least_three_committers": [
+          "out copy/tests-D1-C0/out107.txt",
+          "out copy/tests-D1-C0/out116.txt",
+          "out copy/tests-D1-C0/out15.txt",
+          "out copy/tests-D1-C0/out182.txt"
+        ],
+        "some_request_without_logged_commit": [
+          "out copy/tests-D1-C0/out136.txt",
+          "out copy/tests-D1-C0/out141.txt",
+          "out copy/tests-D1-C0/out166.txt",
+          "out copy/tests-D1-C1-as/out157.txt"
+        ]
+      }
+    }
+  },
+  "provenance": {
+    "python": "3.12.10",
+    "git_commit": "32167ad5c1dfc2395ea7e26e5a9a3f6d46c59796",
+    "git_dirty": true,
+    "input_census_sha256": "6c78128e293a66e4dc2ad7cef872a7938f773c647aab51f54112510deba493e3",
+    "parser_sha256": "74c6aaf3552d4b587f0329ab53abd5d00a5672d6d62656bcb5fbd6a37fa84764",
+    "script_sha256": "e5f3611dfe63bf8282776b55b526b0f114912658f6cd4fa724f512039e461dd8"
+  },
+  "limitations": [
+    "Inferred requests from pre-mutation PRE-PREPARE sends across all views; not a client ledger.",
+    "Three distinct committers is a descriptive threshold, not a newly validated commitment oracle.",
+    "Matching reply result assumes the logged AddOp adds its two operands.",
+    "Reply sends without logged loss are not proof of delivery, acceptance or client completion.",
+    "Reply counts deduplicate transport senders; fields claiming replica identity are preserved.",
+    "Classification labels are unchanged. No defect attribution or protocol replay."
+  ]
+}

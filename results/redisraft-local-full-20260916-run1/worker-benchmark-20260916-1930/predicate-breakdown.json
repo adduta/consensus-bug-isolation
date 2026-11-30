@@ -1,0 +1,350 @@
+{
+  "base": 42800,
+  "final": 128400,
+  "comparison_counts": {
+    "0": 80,
+    "1": 2156,
+    "2": 40564
+  },
+  "matrix_base": {
+    "AppendEntries": {
+      "AppendEntries": 510,
+      "AppendEntriesResp": 126,
+      "RequestVote": 198,
+      "RequestVoteResp": 70,
+      "LogRestore": 365,
+      "RestoreResult": 761,
+      "LogRead": 613,
+      "LogDecode": 613
+    },
+    "AppendEntriesResp": {
+      "AppendEntries": 252,
+      "AppendEntriesResp": 196,
+      "RequestVote": 140,
+      "RequestVoteResp": 196,
+      "LogRestore": 226,
+      "RestoreResult": 362,
+      "LogRead": 362,
+      "LogDecode": 362
+    },
+    "RequestVote": {
+      "AppendEntries": 198,
+      "AppendEntriesResp": 70,
+      "RequestVote": 126,
+      "RequestVoteResp": 70,
+      "LogRestore": 113,
+      "RestoreResult": 181,
+      "LogRead": 181,
+      "LogDecode": 181
+    },
+    "RequestVoteResp": {
+      "AppendEntries": 140,
+      "AppendEntriesResp": 196,
+      "RequestVote": 140,
+      "RequestVoteResp": 484,
+      "LogRestore": 50,
+      "RestoreResult": 50,
+      "LogRead": 50,
+      "LogDecode": 50
+    },
+    "LogRestore": {
+      "AppendEntries": 365,
+      "AppendEntriesResp": 113,
+      "RequestVote": 113,
+      "RequestVoteResp": 25,
+      "LogRestore": 843,
+      "RestoreResult": 1301,
+      "LogRead": 1407,
+      "LogDecode": 1407
+    },
+    "RestoreResult": {
+      "AppendEntries": 761,
+      "AppendEntriesResp": 181,
+      "RequestVote": 181,
+      "RequestVoteResp": 25,
+      "LogRestore": 1301,
+      "RestoreResult": 2667,
+      "LogRead": 2245,
+      "LogDecode": 2245
+    },
+    "LogRead": {
+      "AppendEntries": 613,
+      "AppendEntriesResp": 181,
+      "RequestVote": 181,
+      "RequestVoteResp": 25,
+      "LogRestore": 1407,
+      "RestoreResult": 2245,
+      "LogRead": 2671,
+      "LogDecode": 2671
+    },
+    "LogDecode": {
+      "AppendEntries": 613,
+      "AppendEntriesResp": 181,
+      "RequestVote": 181,
+      "RequestVoteResp": 25,
+      "LogRestore": 1407,
+      "RestoreResult": 2245,
+      "LogRead": 2671,
+      "LogDecode": 2671
+    }
+  },
+  "category_base": {
+    "network -> network": 3112,
+    "network -> local": 4520,
+    "local -> network": 3764,
+    "local -> local": 31404
+  },
+  "fields": {
+    "AppendEntries": [
+      [
+        "peers",
+        "set[int]",
+        5
+      ],
+      [
+        "term",
+        "term",
+        4
+      ],
+      [
+        "index",
+        "log_index",
+        4
+      ],
+      [
+        "log_term",
+        "log_term",
+        4
+      ],
+      [
+        "commit",
+        "log_index",
+        4
+      ],
+      [
+        "entries_count",
+        "count",
+        4
+      ]
+    ],
+    "AppendEntriesResp": [
+      [
+        "peers",
+        "set[int]",
+        5
+      ],
+      [
+        "term",
+        "term",
+        4
+      ],
+      [
+        "index",
+        "log_index",
+        4
+      ],
+      [
+        "reject",
+        "reject",
+        2
+      ]
+    ],
+    "RequestVote": [
+      [
+        "peers",
+        "set[int]",
+        5
+      ],
+      [
+        "term",
+        "term",
+        4
+      ],
+      [
+        "index",
+        "log_index",
+        4
+      ],
+      [
+        "log_term",
+        "log_term",
+        4
+      ]
+    ],
+    "RequestVoteResp": [
+      [
+        "peers",
+        "set[int]",
+        5
+      ],
+      [
+        "term",
+        "term",
+        4
+      ],
+      [
+        "reject",
+        "reject",
+        2
+      ],
+      [
+        "request_term",
+        "term",
+        4
+      ]
+    ],
+    "LogRestore": [
+      [
+        "index",
+        "log_index",
+        4
+      ],
+      [
+        "term",
+        "term",
+        4
+      ],
+      [
+        "commit",
+        "log_index",
+        4
+      ],
+      [
+        "applied",
+        "log_index",
+        4
+      ],
+      [
+        "phase",
+        "flags",
+        2
+      ]
+    ],
+    "RestoreResult": [
+      [
+        "index",
+        "log_index",
+        4
+      ],
+      [
+        "term",
+        "term",
+        4
+      ],
+      [
+        "commit",
+        "log_index",
+        4
+      ],
+      [
+        "applied",
+        "log_index",
+        4
+      ],
+      [
+        "first",
+        "log_index",
+        4
+      ],
+      [
+        "count",
+        "count",
+        4
+      ],
+      [
+        "outcome",
+        "action",
+        2
+      ]
+    ],
+    "LogRead": [
+      [
+        "index",
+        "log_index",
+        4
+      ],
+      [
+        "term",
+        "term",
+        4
+      ],
+      [
+        "commit",
+        "log_index",
+        4
+      ],
+      [
+        "applied",
+        "log_index",
+        4
+      ],
+      [
+        "target",
+        "log_index",
+        4
+      ],
+      [
+        "phase",
+        "flags",
+        2
+      ],
+      [
+        "context",
+        "op",
+        2
+      ],
+      [
+        "outcome",
+        "op_second",
+        2
+      ]
+    ],
+    "LogDecode": [
+      [
+        "index",
+        "log_index",
+        4
+      ],
+      [
+        "term",
+        "term",
+        4
+      ],
+      [
+        "commit",
+        "log_index",
+        4
+      ],
+      [
+        "applied",
+        "log_index",
+        4
+      ],
+      [
+        "target",
+        "log_index",
+        4
+      ],
+      [
+        "phase",
+        "flags",
+        2
+      ],
+      [
+        "context",
+        "op",
+        2
+      ],
+      [
+        "outcome",
+        "op_second",
+        2
+      ]
+    ]
+  },
+  "views": {
+    "ReceiverProtocol": 9336,
+    "LocalNetworkProtocol": 15975,
+    "LocalAugmentedProtocol": 128400
+  }
+}

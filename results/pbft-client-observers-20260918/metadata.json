@@ -1,0 +1,30 @@
+{
+  "cohort_run": "results\\pbft-full-omissions-20260918",
+  "command": [
+    "scripts/compare_pbft_clients.py",
+    "--cohort-run",
+    "results/pbft-full-omissions-20260918",
+    "--out",
+    "results/pbft-client-observers-20260918"
+  ],
+  "comparisons": 3,
+  "git_dirty": true,
+  "git_head": "3e0a3d8e5716d809e66f500a3194f72e2a146c8a",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "ranking": "Native Increase and Importance, greedy failure removal, lexical predicate ties.",
+  "semantics": "Per-client received histories. Client OR truth, separate observed context. Replica tolerance unchanged.",
+  "sources": {
+    "scripts/analyze_pbft_full.py": "ceac675ef9dac935098b986e82e5b014b8dee5b9da2afbb97118686eca936942",
+    "scripts/compare_pbft_clients.py": "6661ec0cf35c821e484954eb0420257cbc66fee26c4de4a8ee7d03541cd7b8d1",
+    "scripts/compare_pbft_full.py": "1708404229fdfb722b3ba25a5e6af7f151acc73a9167885a78f2424d5711b48c",
+    "scripts/main.py": "a01edaa7b5b941b6f07e223c2a9d853256515d786d3ba18e65eba35efc4b9d07",
+    "src/analysis/cache.py": "8e8cb65fdf49e73b20662346b7d8768c35af7f1747ffe302b2cd0981941b69c6",
+    "src/analysis/fault_localization.py": "63ae1ec4bff48e2218c3ca843d5ede4ee7e1fd975acb0377e7fcdc57aae143c2",
+    "src/analysis/rq2_metrics.py": "87c087f26709bacbe871b4e1b382189cc9263722c776932d42548fc6e39fb499",
+    "src/models/predicates.py": "c79811f8fccd73f3decf0999cd1bb52b827878ea58e971c6cdf1a91956e89c7c",
+    "src/protocols/base.py": "c66046f9572d967e43d92a0b5b7cb2151573702761c173cea0ed763b1107e825",
+    "src/protocols/pbft.py": "9f76dc7bedde6f0abfd00b8cd9550174bdff66dab3715cc379e24c70410cc570"
+  },
+  "started": "2026-09-18T13:03:58.405617+00:00"
+}

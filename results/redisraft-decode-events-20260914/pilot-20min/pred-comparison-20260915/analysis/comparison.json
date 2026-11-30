@@ -1,0 +1,866 @@
+{
+  "control": {
+    "bcubed": {
+      "f0_5": 0.6637738302094217,
+      "f1": 0.5251508814111299,
+      "precision": 0.805529811553908,
+      "recall": 0.3895582329317269
+    },
+    "excluded_from_partition": {
+      "incomplete_diagnosis": 14,
+      "zero_or_multiple_primary_diagnoses": 30
+    },
+    "fragmentation": {
+      "model_fuzz_message_id_registry_concurrency_failure": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "redisraft_appendentries_receive_log_entry_decode_failure": {
+        "assigned_groups": 2,
+        "support": 2,
+        "unassigned": 0
+      },
+      "redisraft_flush_error_assertion": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "redisraft_peer_connection_state_failure": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "redisraft_post_restore_empty_log_index_failure": {
+        "assigned_groups": 1,
+        "support": 13,
+        "unassigned": 0
+      },
+      "redisraft_requestvote_last_log_entry_decode_failure": {
+        "assigned_groups": 14,
+        "support": 54,
+        "unassigned": 0
+      },
+      "redisraft_restore_log_entry_decode_failure": {
+        "assigned_groups": 6,
+        "support": 10,
+        "unassigned": 0
+      },
+      "redisraft_restore_membership_reconstruction_failure": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      }
+    },
+    "fragmentation_rate": 0.74983922829582,
+    "matched_fraction": 0.5060240963855421,
+    "matching": [
+      {
+        "family": "redisraft_post_restore_empty_log_index_failure",
+        "group": 1,
+        "overlap": 13
+      },
+      {
+        "family": "redisraft_restore_log_entry_decode_failure",
+        "group": 3,
+        "overlap": 2
+      },
+      {
+        "family": "redisraft_restore_membership_reconstruction_failure",
+        "group": 9,
+        "overlap": 1
+      },
+      {
+        "family": "redisraft_flush_error_assertion",
+        "group": 10,
+        "overlap": 1
+      },
+      {
+        "family": "redisraft_requestvote_last_log_entry_decode_failure",
+        "group": 17,
+        "overlap": 23
+      },
+      {
+        "family": "redisraft_appendentries_receive_log_entry_decode_failure",
+        "group": 18,
+        "overlap": 1
+      },
+      {
+        "family": "model_fuzz_message_id_registry_concurrency_failure",
+        "group": 19,
+        "overlap": 1
+      }
+    ],
+    "merge_rate": 0.049783549783549784,
+    "merged_pair_fraction": 0.19126819126819128,
+    "n": 83,
+    "selected": [
+      {
+        "assigned_failures": 20,
+        "importance": 0.7325687161735651,
+        "increase": 0.8984,
+        "predicate": "\"Predicate(at least 1 LogRestore -> LogRestore where applied eq index)\" > 0",
+        "rank": 1,
+        "remaining_false_failures": 107,
+        "successful_false": 1123,
+        "successful_true": 0
+      },
+      {
+        "assigned_failures": 4,
+        "importance": 0.303819556944366,
+        "increase": 0.3113207547169811,
+        "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntries where peers isdisjoint peers, term eq term)\" > 0",
+        "rank": 2,
+        "remaining_false_failures": 16,
+        "successful_false": 82,
+        "successful_true": 4
+      },
+      {
+        "assigned_failures": 4,
+        "importance": 0.2932326454553228,
+        "increase": 0.2875816993464052,
+        "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntries where term ne term, request_term gt term)\" > 0",
+        "rank": 3,
+        "remaining_false_failures": 12,
+        "successful_false": 81,
+        "successful_true": 5
+      },
+      {
+        "assigned_failures": 2,
+        "importance": 0.2576963464790449,
+        "increase": 0.8836140888208269,
+        "predicate": "\"Predicate(at least 1 AppendEntriesResp -> LogRestore where index gt index)\" > 0",
+        "rank": 4,
+        "remaining_false_failures": 74,
+        "successful_false": 577,
+        "successful_true": 0
+      },
+      {
+        "assigned_failures": 3,
+        "importance": 0.19945694573002773,
+        "increase": 0.17055692055692057,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where commit gt index, commit lt commit)\" > 1",
+        "rank": 5,
+        "remaining_false_failures": 94,
+        "successful_false": 1115,
+        "successful_true": 9
+      },
+      {
+        "assigned_failures": 12,
+        "importance": 0.18412577821274645,
+        "increase": 0.1106955871353777,
+        "predicate": "\"Predicate(at least 1 RequestVote -> LogRestore where index eq index)\" > 0",
+        "rank": 6,
+        "remaining_false_failures": 76,
+        "successful_false": 94,
+        "successful_true": 9
+      },
+      {
+        "assigned_failures": 4,
+        "importance": 0.19122013086401254,
+        "increase": 0.1373555840821566,
+        "predicate": "\"Predicate(at least 2 AppendEntriesResp -> RequestVote where index gt index)\" > 0",
+        "rank": 7,
+        "remaining_false_failures": 11,
+        "successful_false": 175,
+        "successful_true": 15
+      },
+      {
+        "assigned_failures": 2,
+        "importance": 0.1582096499519178,
+        "increase": 0.1573303753004252,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where log_term gt log_term, entries_count eq entries_count)\" > 1",
+        "rank": 8,
+        "remaining_false_failures": 76,
+        "successful_false": 1117,
+        "successful_true": 7
+      },
+      {
+        "assigned_failures": 9,
+        "importance": 0.14444180081297175,
+        "increase": 0.08420765027322404,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where index lt index, commit gt index)\" > 0",
+        "rank": 9,
+        "remaining_false_failures": 67,
+        "successful_false": 1072,
+        "successful_true": 52
+      },
+      {
+        "assigned_failures": 2,
+        "importance": 0.14201793730358112,
+        "increase": 0.12474055624740557,
+        "predicate": "\"Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where term lt term, reject ne reject)\" > 0",
+        "rank": 10,
+        "remaining_false_failures": 23,
+        "successful_false": 404,
+        "successful_true": 9
+      },
+      {
+        "assigned_failures": 2,
+        "importance": 0.1337700601264858,
+        "increase": 0.11199887860947574,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where index gt commit, entries_count gt entries_count)\" > 1",
+        "rank": 11,
+        "remaining_false_failures": 63,
+        "successful_false": 1114,
+        "successful_true": 10
+      },
+      {
+        "assigned_failures": 13,
+        "importance": 0.12254764252497961,
+        "increase": 0.06800456908775801,
+        "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntriesResp where peers eq peers, index gt index)\" > 0",
+        "rank": 12,
+        "remaining_false_failures": 33,
+        "successful_false": 456,
+        "successful_true": 75
+      },
+      {
+        "assigned_failures": 2,
+        "importance": 0.10718813515539029,
+        "increase": 0.0768348623853211,
+        "predicate": "\"Predicate(at least 1 LogRestore -> AppendEntries where applied eq index)\" > 1",
+        "rank": 13,
+        "remaining_false_failures": 40,
+        "successful_false": 816,
+        "successful_true": 14
+      },
+      {
+        "assigned_failures": 4,
+        "importance": 0.09091622397581088,
+        "increase": 0.05206762441463608,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where index gt index, commit eq index)\" > 1",
+        "rank": 14,
+        "remaining_false_failures": 44,
+        "successful_false": 1085,
+        "successful_true": 39
+      },
+      {
+        "assigned_failures": 2,
+        "importance": 0.10591344043052243,
+        "increase": 0.07449392712550607,
+        "predicate": "\"Predicate(at least 1 RequestVoteResp -> RequestVoteResp where peers eq peers, request_term eq term)\" > 0",
+        "rank": 15,
+        "remaining_false_failures": 0,
+        "successful_false": 46,
+        "successful_true": 17
+      },
+      {
+        "assigned_failures": 2,
+        "importance": 0.0666957637665816,
+        "increase": 0.040659340659340654,
+        "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where index gt index)\" > 0",
+        "rank": 16,
+        "remaining_false_failures": 0,
+        "successful_false": 37,
+        "successful_true": 26
+      },
+      {
+        "assigned_failures": 36,
+        "importance": 0.035210643763547836,
+        "increase": 0.017930271167681255,
+        "predicate": "\"Predicate(at least 1 RequestVote -> LogRestore where index ne index)\" > 0",
+        "rank": 17,
+        "remaining_false_failures": 0,
+        "successful_false": 9,
+        "successful_true": 94
+      },
+      {
+        "assigned_failures": 2,
+        "importance": 0.017241379310344827,
+        "increase": 0.008771929824561403,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where term eq term, term lt request_term)\" > 0",
+        "rank": 18,
+        "remaining_false_failures": 0,
+        "successful_false": 38,
+        "successful_true": 74
+      },
+      {
+        "assigned_failures": 2,
+        "importance": 0.003937276559555244,
+        "increase": 0.0019725214610334958,
+        "predicate": "\"Predicate(at least 1 LogRestore -> AppendEntries where index lt index, index lt commit)\" > 0",
+        "rank": 19,
+        "remaining_false_failures": 0,
+        "successful_false": 375,
+        "successful_true": 455
+      }
+    ],
+    "summary": {
+      "exclusion_reasons": {},
+      "failed": 127,
+      "groups": 19,
+      "labelled_failures": 61,
+      "outcomes": {
+        "no_recorded_failure": 1125,
+        "paper_matched": 25,
+        "partial_paper_match": 36,
+        "unmatched_failure": 66
+      },
+      "per_bug_support": {
+        "3": 59,
+        "4": 1,
+        "8": 1
+      },
+      "predicate_count": 15975,
+      "requested": 1252,
+      "selected": 1252,
+      "successful": 1125,
+      "unassigned": []
+    },
+    "unassigned": 0
+  },
+  "extended": {
+    "bcubed": {
+      "f0_5": 0.7607955727043278,
+      "f1": 0.8299986279311393,
+      "precision": 0.7207336809926271,
+      "recall": 0.9783132530120482
+    },
+    "excluded_from_partition": {
+      "incomplete_diagnosis": 14,
+      "zero_or_multiple_primary_diagnoses": 30
+    },
+    "fragmentation": {
+      "model_fuzz_message_id_registry_concurrency_failure": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "redisraft_appendentries_receive_log_entry_decode_failure": {
+        "assigned_groups": 1,
+        "support": 2,
+        "unassigned": 0
+      },
+      "redisraft_flush_error_assertion": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "redisraft_peer_connection_state_failure": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "redisraft_post_restore_empty_log_index_failure": {
+        "assigned_groups": 1,
+        "support": 13,
+        "unassigned": 0
+      },
+      "redisraft_requestvote_last_log_entry_decode_failure": {
+        "assigned_groups": 1,
+        "support": 54,
+        "unassigned": 0
+      },
+      "redisraft_restore_log_entry_decode_failure": {
+        "assigned_groups": 2,
+        "support": 10,
+        "unassigned": 0
+      },
+      "redisraft_restore_membership_reconstruction_failure": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      }
+    },
+    "fragmentation_rate": 0.005787781350482315,
+    "matched_fraction": 0.8313253012048193,
+    "matching": [
+      {
+        "family": "redisraft_requestvote_last_log_entry_decode_failure",
+        "group": 1,
+        "overlap": 54
+      },
+      {
+        "family": "redisraft_post_restore_empty_log_index_failure",
+        "group": 2,
+        "overlap": 13
+      },
+      {
+        "family": "model_fuzz_message_id_registry_concurrency_failure",
+        "group": 3,
+        "overlap": 1
+      },
+      {
+        "family": "redisraft_peer_connection_state_failure",
+        "group": 4,
+        "overlap": 1
+      }
+    ],
+    "merge_rate": 0.4025974025974026,
+    "merged_pair_fraction": 0.32489082969432315,
+    "n": 83,
+    "selected": [
+      {
+        "assigned_failures": 105,
+        "importance": 0.9285205816156455,
+        "increase": 0.8984,
+        "predicate": "\"Predicate(at least 1 LogRestore -> LogRead where applied eq target)\" > 0",
+        "rank": 1,
+        "remaining_false_failures": 22,
+        "successful_false": 1123,
+        "successful_true": 0
+      },
+      {
+        "assigned_failures": 18,
+        "importance": 0.9573877809838209,
+        "increase": 0.9807860262008734,
+        "predicate": "\"Predicate(at least 1 LogDecode -> LogRead where applied eq index, context ne context)\" > 0",
+        "rank": 2,
+        "remaining_false_failures": 4,
+        "successful_false": 1123,
+        "successful_true": 0
+      },
+      {
+        "assigned_failures": 2,
+        "importance": 0.07236300590182308,
+        "increase": 0.03900394570409107,
+        "predicate": "\"Predicate(at least 1 LogRead -> LogDecode where index lt index, applied gt target)\" > 0",
+        "rank": 3,
+        "remaining_false_failures": 2,
+        "successful_false": 1078,
+        "successful_true": 45
+      },
+      {
+        "assigned_failures": 2,
+        "importance": 0.024139275042224243,
+        "increase": 0.012217093410134007,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> LogRead where index lt index, index eq target)\" > 1",
+        "rank": 4,
+        "remaining_false_failures": 0,
+        "successful_false": 929,
+        "successful_true": 140
+      }
+    ],
+    "summary": {
+      "exclusion_reasons": {},
+      "failed": 127,
+      "groups": 4,
+      "labelled_failures": 61,
+      "outcomes": {
+        "no_recorded_failure": 1125,
+        "paper_matched": 25,
+        "partial_paper_match": 36,
+        "unmatched_failure": 66
+      },
+      "per_bug_support": {
+        "3": 59,
+        "4": 1,
+        "8": 1
+      },
+      "predicate_count": 128400,
+      "requested": 1252,
+      "selected": 1252,
+      "successful": 1125,
+      "unassigned": []
+    },
+    "unassigned": 0
+  },
+  "pred-current": {
+    "bcubed": {
+      "f0_5": 0.5192038765488308,
+      "f1": 0.6334060702241618,
+      "precision": 0.46349252431412397,
+      "recall": 1.0
+    },
+    "excluded_from_partition": {
+      "incomplete_diagnosis": 14,
+      "zero_or_multiple_primary_diagnoses": 30
+    },
+    "fragmentation": {
+      "model_fuzz_message_id_registry_concurrency_failure": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "redisraft_appendentries_receive_log_entry_decode_failure": {
+        "assigned_groups": 1,
+        "support": 2,
+        "unassigned": 0
+      },
+      "redisraft_flush_error_assertion": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "redisraft_peer_connection_state_failure": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "redisraft_post_restore_empty_log_index_failure": {
+        "assigned_groups": 1,
+        "support": 13,
+        "unassigned": 0
+      },
+      "redisraft_requestvote_last_log_entry_decode_failure": {
+        "assigned_groups": 1,
+        "support": 54,
+        "unassigned": 0
+      },
+      "redisraft_restore_log_entry_decode_failure": {
+        "assigned_groups": 1,
+        "support": 10,
+        "unassigned": 0
+      },
+      "redisraft_restore_membership_reconstruction_failure": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      }
+    },
+    "fragmentation_rate": 0.0,
+    "matched_fraction": 0.6506024096385542,
+    "matching": [
+      {
+        "family": "redisraft_requestvote_last_log_entry_decode_failure",
+        "group": 1,
+        "overlap": 54
+      }
+    ],
+    "merge_rate": 1.0,
+    "merged_pair_fraction": 0.5430502497796063,
+    "n": 83,
+    "selected": [
+      {
+        "assigned_failures": 126,
+        "built_source_line": 1782,
+        "built_source_path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\redisraft.c",
+        "importance": 0.9458395950542562,
+        "increase": 0.8985623003194888,
+        "predicate": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+        "rank": 1,
+        "remaining_false_failures": 1,
+        "source_excerpt": "    RedisModule_InfoAddFieldCString(ctx, \"state\", getStateStr(rr));\n    RedisModule_InfoAddFieldCString(ctx, \"role\", rr->raft ? raft_get_state_str(rr->raft) : \"(none)\");\n\n    char *voting = \"-\";\n    if (RR_PREDICATE(1253, \"BRANCH\", \"redisraft/src/redisraft.c\", 1782, 5, (rr->raft))) {\n        voting = raft_node_is_voting(raft_get_my_node(rr->raft)) ? \"yes\" : \"no\";\n    }\n    RedisModule_InfoAddFieldCString(ctx, \"is_voting\", voting);\n    RedisModule_InfoAddFieldLongLong(ctx, \"voted_for\", rr->raft ? raft_get_voted_for(rr->raft) : -1);",
+        "source_site": {
+          "column": 5,
+          "condition": "rr->raft",
+          "file": "redisraft/src/redisraft.c",
+          "id": 1253,
+          "kind": "BRANCH",
+          "line": 1782
+        },
+        "successful_false": 1125,
+        "successful_true": 0
+      },
+      {
+        "assigned_failures": 1,
+        "built_source_line": 106,
+        "built_source_path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\deps\\raft\\src\\raft_node.c",
+        "importance": 0.0,
+        "increase": 6.337531877785346e-05,
+        "predicate": "PRED BRANCH redisraft/deps/raft/src/raft_node.c:106:5 0",
+        "rank": 2,
+        "remaining_false_failures": 0,
+        "source_excerpt": "}\n\nvoid raft_node_update_max_seen_msg_id(raft_node_t *node, raft_msg_id_t msg_id)\n{\n    if (RR_PREDICATE(27, \"BRANCH\", \"redisraft/deps/raft/src/raft_node.c\", 106, 5, (node->max_seen_msgid < msg_id))) {\n        node->max_seen_msgid = msg_id;\n    }\n}\n",
+        "source_site": {
+          "column": 5,
+          "condition": "node->max_seen_msgid < msg_id",
+          "file": "redisraft/deps/raft/src/raft_node.c",
+          "id": 27,
+          "kind": "BRANCH",
+          "line": 106
+        },
+        "successful_false": 75,
+        "successful_true": 1050
+      }
+    ],
+    "summary": {
+      "exclusion_reasons": {},
+      "failed": 127,
+      "groups": 2,
+      "labelled_failures": 61,
+      "outcomes": {
+        "no_recorded_failure": 1125,
+        "paper_matched": 25,
+        "partial_paper_match": 36,
+        "unmatched_failure": 66
+      },
+      "per_bug_support": {
+        "3": 59,
+        "4": 1,
+        "8": 1
+      },
+      "predicate_count": 3042,
+      "requested": 1252,
+      "selected": 1252,
+      "successful": 1125,
+      "unassigned": []
+    },
+    "unassigned": 0
+  },
+  "pred-site-observed": {
+    "bcubed": {
+      "f0_5": 0.7985303693340997,
+      "f1": 0.7937805032831653,
+      "precision": 0.8017286537454165,
+      "recall": 0.7859883980365908
+    },
+    "excluded_from_partition": {
+      "incomplete_diagnosis": 14,
+      "zero_or_multiple_primary_diagnoses": 30
+    },
+    "fragmentation": {
+      "model_fuzz_message_id_registry_concurrency_failure": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "redisraft_appendentries_receive_log_entry_decode_failure": {
+        "assigned_groups": 1,
+        "support": 2,
+        "unassigned": 0
+      },
+      "redisraft_flush_error_assertion": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "redisraft_peer_connection_state_failure": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "redisraft_post_restore_empty_log_index_failure": {
+        "assigned_groups": 1,
+        "support": 13,
+        "unassigned": 0
+      },
+      "redisraft_requestvote_last_log_entry_decode_failure": {
+        "assigned_groups": 4,
+        "support": 54,
+        "unassigned": 0
+      },
+      "redisraft_restore_log_entry_decode_failure": {
+        "assigned_groups": 2,
+        "support": 10,
+        "unassigned": 0
+      },
+      "redisraft_restore_membership_reconstruction_failure": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      }
+    },
+    "fragmentation_rate": 0.2829581993569132,
+    "matched_fraction": 0.7349397590361446,
+    "matching": [
+      {
+        "family": "redisraft_requestvote_last_log_entry_decode_failure",
+        "group": 1,
+        "overlap": 45
+      },
+      {
+        "family": "redisraft_post_restore_empty_log_index_failure",
+        "group": 2,
+        "overlap": 13
+      },
+      {
+        "family": "redisraft_appendentries_receive_log_entry_decode_failure",
+        "group": 6,
+        "overlap": 2
+      },
+      {
+        "family": "model_fuzz_message_id_registry_concurrency_failure",
+        "group": 8,
+        "overlap": 1
+      }
+    ],
+    "merge_rate": 0.11255411255411256,
+    "merged_pair_fraction": 0.15721844293272866,
+    "n": 83,
+    "selected": [
+      {
+        "assigned_failures": 70,
+        "built_source_line": 256,
+        "built_source_path": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\overlay-final\\redis-instrumented\\redisraft\\src\\log.c",
+        "importance": 0.8875861615994652,
+        "increase": 0.8984,
+        "predicate": "PRED BRANCH redisraft/src/log.c:235:5 1",
+        "rank": 1,
+        "remaining_false_failures": 57,
+        "source_excerpt": "    char crlf[2];\n    raft_entry_t *e = raft_entry_new(length);\n\n    /* data */\n    if (RR_PREDICATE(750, \"BRANCH\", \"redisraft/src/log.c\", 235, 5, (FileRead(&p->file, e->data, length) != length ||\n        FileRead(&p->file, crlf, 2) != 2 ||\n        crlf[0] != '\\r' || crlf[1] != '\\n'))) {\n        goto error;\n    }",
+        "source_site": {
+          "column": 5,
+          "condition": "FileRead(&p->file, e->data, length) != length || FileRead(&p->file, crlf, 2) != 2 || crlf[0] != '\\r' || crlf[1] != '\\n'",
+          "file": "redisraft/src/log.c",
+          "id": 750,
+          "kind": "BRANCH",
+          "line": 235
+        },
+        "successful_false": 1123,
+        "successful_true": 0
+      },
+      {
+        "assigned_failures": 29,
+        "built_source_line": 407,
+        "built_source_path": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\overlay-final\\redis-instrumented\\redisraft\\src\\test_network_wrapper.c",
+        "importance": 0.88835642771923,
+        "increase": 0.9517766497461929,
+        "predicate": "PRED WHILE redisraft/src/test_network_wrapper.c:407:5 0",
+        "rank": 2,
+        "remaining_false_failures": 28,
+        "source_excerpt": "    LOG_NOTICE(\"Test network starting message polling thread\");\n\n    TestNetworkWrapper *n_wrapper = (TestNetworkWrapper*) arg;\n    redis_test_client *n_client = n_wrapper->client;\n    while(RR_PREDICATE(1457, \"WHILE\", \"redisraft/src/test_network_wrapper.c\", 407, 5, (n_wrapper->signal == 0))) {\n        if (RR_PREDICATE(1458, \"BRANCH\", \"redisraft/src/test_network_wrapper.c\", 408, 9, (redis_test_have_message(n_client)))) {\n            redis_test_message *message = redis_test_receive_message(n_client);\n            if(RR_PREDICATE(1459, \"BRANCH\", \"redisraft/src/test_network_wrapper.c\", 410, 13, (message != NULL))) {\n                handleTestNetworkMessage(n_wrapper, message, n_wrapper->user_data);",
+        "source_site": {
+          "column": 5,
+          "condition": "n_wrapper->signal == 0",
+          "file": "redisraft/src/test_network_wrapper.c",
+          "id": 1457,
+          "kind": "WHILE",
+          "line": 407
+        },
+        "successful_false": 1125,
+        "successful_true": 0
+      },
+      {
+        "assigned_failures": 12,
+        "built_source_line": 244,
+        "built_source_path": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\overlay-final\\redis-instrumented\\redisraft\\src\\log.c",
+        "importance": 0.8453403513704767,
+        "increase": 0.9756733275412685,
+        "predicate": "PRED BRANCH redisraft/src/log.c:223:5 1",
+        "rank": 3,
+        "remaining_false_failures": 16,
+        "source_excerpt": "    raft_session_t session_id;\n    int type, length;\n\n    /* header */\n    if (RR_PREDICATE(749, \"BRANCH\", \"redisraft/src/log.c\", 223, 5, (!multibulkReadLong(&p->file, &term) ||\n        !multibulkReadInt(&p->file, &id) ||\n        !multibulkReadUInt64(&p->file, &session_id) ||\n        !multibulkReadInt(&p->file, &type) ||\n        !multibulkReadLen(&p->file, '$', &length)))) {",
+        "source_site": {
+          "column": 5,
+          "condition": "!multibulkReadLong(&p->file, &term) || !multibulkReadInt(&p->file, &id) || !multibulkReadUInt64(&p->file, &session_id) || !multibulkReadInt(&p->file, &type) || !multibulkReadLen(&p->file, '$', &length)",
+          "file": "redisraft/src/log.c",
+          "id": 749,
+          "kind": "BRANCH",
+          "line": 223
+        },
+        "successful_false": 1123,
+        "successful_true": 0
+      },
+      {
+        "assigned_failures": 5,
+        "built_source_line": 393,
+        "built_source_path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\util.c",
+        "importance": 0.7307394125762502,
+        "increase": 0.9859525899912204,
+        "predicate": "PRED BRANCH redisraft/src/util.c:393:5 1",
+        "rank": 4,
+        "remaining_false_failures": 11,
+        "source_excerpt": "{\n    int len;\n    char crlf[2];\n\n    if (RR_PREDICATE(1502, \"BRANCH\", \"redisraft/src/util.c\", 393, 5, (!multibulkReadLen(fp, '$', &len) ||\n        len > (int) size))) {\n        return false;\n    }\n",
+        "source_site": {
+          "column": 5,
+          "condition": "!multibulkReadLen(fp, '$', &len) || len > (int) size",
+          "file": "redisraft/src/util.c",
+          "id": 1502,
+          "kind": "BRANCH",
+          "line": 393
+        },
+        "successful_false": 1123,
+        "successful_true": 0
+      },
+      {
+        "assigned_failures": 2,
+        "built_source_line": 181,
+        "built_source_path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\connection.c",
+        "importance": 0.05234551496082939,
+        "increase": 0.028778439869989167,
+        "predicate": "PRED BRANCH redisraft/src/connection.c:181:5 1",
+        "rank": 5,
+        "remaining_false_failures": 9,
+        "source_excerpt": "{\n    Connection *conn = privdata;\n\n    redisReply *reply = r;\n    if (RR_PREDICATE(649, \"BRANCH\", \"redisraft/src/connection.c\", 181, 5, (!reply))) {\n        LOG_WARNING(\"Redis connection authentication failed: connection died\");\n        ConnMarkDisconnected(conn);\n    } else if (RR_PREDICATE(650, \"BRANCH\", \"redisraft/src/connection.c\", 184, 12, (reply->type == REDIS_REPLY_ERROR))) {\n        LOG_WARNING(\"Redis connection authentication failed: %s\", reply->str);",
+        "source_site": {
+          "column": 5,
+          "condition": "!reply",
+          "file": "redisraft/src/connection.c",
+          "id": 649,
+          "kind": "BRANCH",
+          "line": 181
+        },
+        "successful_false": 1075,
+        "successful_true": 50
+      },
+      {
+        "assigned_failures": 4,
+        "built_source_line": 385,
+        "built_source_path": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\overlay-final\\redis-instrumented\\redisraft\\src\\test_network_wrapper.c",
+        "importance": 0.037937331863317214,
+        "increase": 0.01955662862159789,
+        "predicate": "PRED BRANCH redisraft/src/test_network_wrapper.c:385:12 0",
+        "rank": 6,
+        "remaining_false_failures": 3,
+        "source_excerpt": "        raft_appendentries_resp_t req;\n        if(RR_PREDICATE(1451, \"BRANCH\", \"redisraft/src/test_network_wrapper.c\", 382, 9, (deserializeAEResp(message->data, &req) == 0))) {\n            return raft_recv_appendentries_response(me, node, &req);\n        }\n    } else if(RR_PREDICATE(1452, \"BRANCH\", \"redisraft/src/test_network_wrapper.c\", 385, 12, (strcmp(message->type, \"request_vote_request\") == 0))) {\n        raft_requestvote_req_t req;\n        if(RR_PREDICATE(1453, \"BRANCH\", \"redisraft/src/test_network_wrapper.c\", 387, 9, (deserializeRVReq(message->data, &req) == 0))) {\n            raft_requestvote_resp_t resp = {0};\n            if(RR_PREDICATE(1454, \"BRANCH\", \"redisraft/src/test_network_wrapper.c\", 389, 13, (raft_recv_requestvote(me, node, &req, &resp) == 0))) {",
+        "source_site": {
+          "column": 12,
+          "condition": "strcmp(message->type, \"request_vote_request\") == 0",
+          "file": "redisraft/src/test_network_wrapper.c",
+          "id": 1452,
+          "kind": "BRANCH",
+          "line": 385
+        },
+        "successful_false": 543,
+        "successful_true": 130
+      },
+      {
+        "assigned_failures": 3,
+        "built_source_line": 1011,
+        "built_source_path": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\overlay-final\\redis-instrumented\\redisraft\\deps\\raft\\src\\raft_server.c",
+        "importance": 0.007792616759545112,
+        "increase": 0.003918676138517579,
+        "predicate": "PRED BRANCH redisraft/deps/raft/src/raft_server.c:998:5 0",
+        "rank": 7,
+        "remaining_false_failures": 0,
+        "source_excerpt": "    resp->request_term = req->term;\n    resp->vote_granted = 0;\n\n    /* Reject request if we have a leader, during prevote */\n    if (RR_PREDICATE(129, \"BRANCH\", \"redisraft/deps/raft/src/raft_server.c\", 998, 5, (req->prevote &&\n        me->leader_id != RAFT_NODE_ID_NONE &&\n        me->leader_id != req->candidate_id &&\n        me->timeout_elapsed < me->election_timeout))) {\n        goto done;",
+        "source_site": {
+          "column": 5,
+          "condition": "req->prevote && me->leader_id != RAFT_NODE_ID_NONE && me->leader_id != req->candidate_id && me->timeout_elapsed < me->election_timeout",
+          "file": "redisraft/deps/raft/src/raft_server.c",
+          "id": 129,
+          "kind": "BRANCH",
+          "line": 998
+        },
+        "successful_false": 317,
+        "successful_true": 356
+      },
+      {
+        "assigned_failures": 2,
+        "built_source_line": 479,
+        "built_source_path": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\overlay-final\\redis-instrumented\\redisraft\\deps\\raft\\src\\raft_server.c",
+        "importance": 0.003145965373605647,
+        "increase": 0.0015754608594584873,
+        "predicate": "PRED BRANCH redisraft/deps/raft/src/raft_server.c:466:5 1",
+        "rank": 8,
+        "remaining_false_failures": 0,
+        "source_excerpt": "    raft_node_set_match_idx(me->node, current_idx);\n    me->next_sync_index = current_idx + 1;\n\n    /* Commit noop immediately if this is a single node cluster. */\n    if (RR_PREDICATE(70, \"BRANCH\", \"redisraft/deps/raft/src/raft_server.c\", 466, 5, (raft_is_single_node_voting_cluster(me)))) {\n        raft_set_commit_idx(me, current_idx);\n    }\n\n    raft_set_state(me, RAFT_STATE_LEADER);",
+        "source_site": {
+          "column": 5,
+          "condition": "raft_is_single_node_voting_cluster(me)",
+          "file": "redisraft/deps/raft/src/raft_server.c",
+          "id": 70,
+          "kind": "BRANCH",
+          "line": 466
+        },
+        "successful_false": 530,
+        "successful_true": 595
+      }
+    ],
+    "summary": {
+      "exclusion_reasons": {},
+      "failed": 127,
+      "groups": 8,
+      "labelled_failures": 61,
+      "outcomes": {
+        "no_recorded_failure": 1125,
+        "paper_matched": 25,
+        "partial_paper_match": 36,
+        "unmatched_failure": 66
+      },
+      "per_bug_support": {
+        "3": 59,
+        "4": 1,
+        "8": 1
+      },
+      "predicate_count": 3042,
+      "requested": 1252,
+      "selected": 1252,
+      "successful": 1125,
+      "unassigned": []
+    },
+    "unassigned": 0
+  }
+}

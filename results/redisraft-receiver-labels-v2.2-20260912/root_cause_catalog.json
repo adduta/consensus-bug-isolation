@@ -1,0 +1,297 @@
+{
+  "model_fuzz_appendentries_deserialization_failure": {
+    "description": "The test-network AppendEntries deserializer fails while allocating or decoding a request.",
+    "paper_bug_ids": [],
+    "support": [
+      "src/raft.c handleTestNetworkMessage",
+      "deps/test_network/http_server.c:25-86"
+    ]
+  },
+  "model_fuzz_http_handler_lifecycle_failure": {
+    "description": "A detached test-network HTTP handler fails during creation, dispatch, or teardown.",
+    "paper_bug_ids": [],
+    "support": [
+      "deps/test_network/http_server.c:25-140"
+    ]
+  },
+  "model_fuzz_http_poll_memory_failure": {
+    "description": "The test-network HTTP polling thread fails inside Mongoose allocation or timer dispatch.",
+    "paper_bug_ids": [],
+    "support": [
+      "deps/test_network/http_server.c:88-140"
+    ]
+  },
+  "model_fuzz_message_id_registry_concurrency_failure": {
+    "description": "The unsynchronised test-network message counter/map fails during message-ID allocation.",
+    "paper_bug_ids": [],
+    "support": [
+      "deps/test_network/client.c:113-130"
+    ]
+  },
+  "model_fuzz_message_queue_mutex_corruption": {
+    "description": "The test-network queue/map fails a pthread mutex invariant.",
+    "paper_bug_ids": [],
+    "support": [
+      "deps/test_network/http_server.c:25-86",
+      "deps/test_network/client.c:1-27"
+    ]
+  },
+  "model_fuzz_status_failure_without_crash_witness": {
+    "description": "ModelFuzz records failure, but no crash/assertion witness is present in the retained log.",
+    "paper_bug_ids": [],
+    "support": [
+      "scenario status.json"
+    ]
+  },
+  "process_heap_corruption_detected_by_allocator": {
+    "description": "glibc/jemalloc detects corrupted heap metadata without a recoverable owning call chain.",
+    "paper_bug_ids": [],
+    "support": [
+      "allocator assertion captured in the crash report"
+    ]
+  },
+  "redis_client_query_buffer_poll_failure": {
+    "description": "Redis client polling fails while resizing a client query buffer.",
+    "paper_bug_ids": [
+      6
+    ],
+    "support": [
+      "RedisLabs/redisraft issue 649"
+    ]
+  },
+  "redis_crash_report_memory_test_failure": {
+    "description": "A nested Redis crash occurs in the crash reporter's fast memory test.",
+    "paper_bug_ids": [],
+    "support": [
+      "Redis crash-report memtest_test_linux_anonymous_maps stack"
+    ]
+  },
+  "redis_crash_report_thread_shutdown_failure": {
+    "description": "A nested Redis crash occurs while the crash reporter stops background threads.",
+    "paper_bug_ids": [],
+    "support": [
+      "Redis crash-report bioKillThreads stack"
+    ]
+  },
+  "redis_module_info_callback_failure": {
+    "description": "A nested Redis crash occurs while collecting the RedisRaft module INFO callback.",
+    "paper_bug_ids": [],
+    "support": [
+      "Redis crash-report handleInfo/modulesCollectInfo stack"
+    ]
+  },
+  "redis_process_crash_without_recoverable_backtrace": {
+    "description": "The log records a Redis crash/assertion but contains no recoverable causal backtrace.",
+    "paper_bug_ids": [],
+    "support": [
+      "campaign crash marker without named frames"
+    ]
+  },
+  "redisraft_appendentries_log_file_write_failure": {
+    "description": "AppendEntries crashes in FileWrite while appending a Raft entry; affected logs also report bad file state/write errors.",
+    "paper_bug_ids": [],
+    "support": [
+      "src/file.c:245-300",
+      "src/log.c:141-190",
+      "deps/raft/src/raft_server.c:846-936"
+    ]
+  },
+  "redisraft_appendentries_receive_log_entry_decode_failure": {
+    "description": "AppendEntries receive-side conflict handling cannot decode a local log entry.",
+    "paper_bug_ids": [],
+    "support": [
+      "src/log.c:502-511",
+      "deps/raft/src/raft_server.c:846-936"
+    ]
+  },
+  "redisraft_appendentries_send_log_entry_decode_failure": {
+    "description": "Preparing AppendEntries cannot decode the preceding persisted log entry.",
+    "paper_bug_ids": [
+      8
+    ],
+    "support": [
+      "src/log.c:502-511",
+      "deps/raft/src/raft_server.c:1532-1590"
+    ]
+  },
+  "redisraft_apply_log_entry_decode_failure": {
+    "description": "The apply/flush path cannot decode the next committed log entry.",
+    "paper_bug_ids": [],
+    "support": [
+      "src/log.c:502-511",
+      "deps/raft/src/raft_server.c:1212-1241"
+    ]
+  },
+  "redisraft_committed_entry_delete_conflict": {
+    "description": "AppendEntries attempts to delete or replace an entry at or below commit_idx.",
+    "paper_bug_ids": [
+      2,
+      7
+    ],
+    "support": [
+      "deps/raft/src/raft_server.c:375-397",
+      "deps/raft/src/raft_server.c:846-936"
+    ]
+  },
+  "redisraft_empty_log_first_index_invariant": {
+    "description": "raft_get_first_entry_idx is called with current_idx equal to zero outside the confirmed post-restore witness.",
+    "paper_bug_ids": [],
+    "support": [
+      "deps/raft/src/raft_server.c:1700-1704"
+    ]
+  },
+  "redisraft_entry_cache_contiguity_invariant": {
+    "description": "EntryCacheAppend receives an index that is not contiguous with the cache tail.",
+    "paper_bug_ids": [],
+    "support": [
+      "src/entrycache.c:35-45"
+    ]
+  },
+  "redisraft_flush_error_assertion": {
+    "description": "handleBeforeSleep asserts instead of handling a non-zero raft_flush result.",
+    "paper_bug_ids": [
+      8
+    ],
+    "support": [
+      "src/raft.c:2160-2185",
+      "RedisLabs/redisraft issue 648"
+    ]
+  },
+  "redisraft_higher_term_follower_transition_failure": {
+    "description": "A higher-term receive path crashes while becoming follower.",
+    "paper_bug_ids": [
+      10
+    ],
+    "support": [
+      "deps/raft/src/raft_server.c"
+    ]
+  },
+  "redisraft_info_log_entry_decode_failure": {
+    "description": "RedisRaft INFO enumeration cannot decode an entry that the in-memory log says exists.",
+    "paper_bug_ids": [],
+    "support": [
+      "src/redisraft.c:1829-1845",
+      "src/log.c:502-511"
+    ]
+  },
+  "redisraft_leader_message_follower_transition_failure": {
+    "description": "Processing a leader message crashes while becoming follower.",
+    "paper_bug_ids": [
+      9
+    ],
+    "support": [
+      "deps/raft/src/raft_server.c"
+    ]
+  },
+  "redisraft_membership_append_missing_node": {
+    "description": "A configuration append references a node absent from the membership table.",
+    "paper_bug_ids": [],
+    "support": [
+      "deps/raft/src/raft_server.c:263-309"
+    ]
+  },
+  "redisraft_membership_append_voting_invariant": {
+    "description": "A configuration append attempts to add an already-voting node.",
+    "paper_bug_ids": [],
+    "support": [
+      "deps/raft/src/raft_server.c:263-309"
+    ]
+  },
+  "redisraft_membership_node_allocation_failure": {
+    "description": "A configuration append fails while allocating a new membership node.",
+    "paper_bug_ids": [],
+    "support": [
+      "deps/raft/src/raft_server.c:272-296"
+    ]
+  },
+  "redisraft_membership_reply_type_invariant": {
+    "description": "A Redis module call made by the membership path returns a non-integer reply.",
+    "paper_bug_ids": [],
+    "support": [
+      "src/raft.c:1288-1304"
+    ]
+  },
+  "redisraft_missing_membership_node_on_apply": {
+    "description": "Applying a membership entry calls raft_node_set_addition_committed for a missing node.",
+    "paper_bug_ids": [
+      5
+    ],
+    "support": [
+      "deps/raft/src/raft_server.c:345-373"
+    ]
+  },
+  "redisraft_native_crash_unresolved_symbol": {
+    "description": "RedisRaft crashes at an unsymbolised native offset and no causal named frame is recoverable.",
+    "paper_bug_ids": [],
+    "support": [
+      "campaign crash stack and source/binary provenance"
+    ]
+  },
+  "redisraft_peer_connection_state_failure": {
+    "description": "Peer polling dereferences or queries an invalid connection state.",
+    "paper_bug_ids": [
+      4
+    ],
+    "support": [
+      "src/raft.c:751-769",
+      "src/connection.c:425-428"
+    ]
+  },
+  "redisraft_persisted_log_entry_decode_failure_unknown_caller": {
+    "description": "pageGet/pageReadEntry returned no entry, but output interleaving removed the caller frames.",
+    "paper_bug_ids": [],
+    "support": [
+      "src/log.c:502-511"
+    ]
+  },
+  "redisraft_post_restore_empty_log_index_failure": {
+    "description": "The post-restore notice requests the first entry index while the restored log is empty.",
+    "paper_bug_ids": [
+      3
+    ],
+    "support": [
+      "src/raft.c:1522-1530",
+      "deps/raft/src/raft_server.c:1700-1704"
+    ]
+  },
+  "redisraft_requestvote_last_log_entry_decode_failure": {
+    "description": "RequestVote comparison cannot decode the local last log entry.",
+    "paper_bug_ids": [],
+    "support": [
+      "src/log.c:502-511",
+      "deps/raft/src/raft_server_properties.c:225-233",
+      "deps/raft/src/raft_server.c:979-1033"
+    ]
+  },
+  "redisraft_restore_log_entry_decode_failure": {
+    "description": "A persisted entry cannot be decoded while raft_restore_log replays the log.",
+    "paper_bug_ids": [
+      3
+    ],
+    "support": [
+      "src/log.c:502-511",
+      "deps/raft/src/raft_server.c:2289-2313"
+    ]
+  },
+  "redisraft_restore_membership_reconstruction_failure": {
+    "description": "A membership entry violates raft_handle_append_cfg_change invariants during log restoration.",
+    "paper_bug_ids": [
+      3
+    ],
+    "support": [
+      "deps/raft/src/raft_server.c:263-309",
+      "deps/raft/src/raft_server.c:2289-2313"
+    ]
+  },
+  "redisraft_term_persistence_failure": {
+    "description": "A receive path crashes while updating/persisting the current term.",
+    "paper_bug_ids": [
+      11,
+      12,
+      13
+    ],
+    "support": [
+      "deps/raft/src/raft_server.c"
+    ]
+  }
+}

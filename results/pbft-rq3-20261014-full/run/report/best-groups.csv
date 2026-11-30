@@ -1,0 +1,11 @@
+view,label,support,rank,predicate,assigned,tp,known,unknown,precision,recall,f1,f0_5
+P-N,Agreement Violation in Later View,8,7,"""Predicate(at least 1 PrePrepare -> PrePrepare where seq_no eq seq_no, operation_first ne operation_first, peers eq peers)"" > 0",5,3,5,0,0.6,0.375,0.46153846153846156,0.5357142857142857
+P-N,Operation Corruption,45,4,"""Predicate(at least 1 PrePrepare -> PrePrepare where operation_first ne operation_second, operation_second eq operation_first, peers eq peers)"" > 0",19,19,19,0,1.0,0.4222222222222222,0.59375,0.7851239669421488
+P-N,Split Brain,46,4,"""Predicate(at least 1 PrePrepare -> PrePrepare where operation_first ne operation_second, operation_second eq operation_first, peers eq peers)"" > 0",19,16,19,0,0.8421052631578947,0.34782608695652173,0.49230769230769234,0.6557377049180327
+P-N,Timeout after View Change,366,1,"""Predicate(at least 1 PrePrepare -> Commit where view_no gt view_no, seq_no gt seq_no, peers issubset peers)"" > 2",150,150,150,0,1.0,0.4098360655737705,0.5813953488372093,0.7763975155279503
+P-N,Unclassified Failure,0,,,0,0,0,0,,,,
+P-NC,Agreement Violation in Later View,8,12,"""Predicate(at least 1 ReplicaCommit -> PrePrepare where seq_no eq seq_no, operation_first ne operation_first)"" > 1",2,2,2,0,1.0,0.25,0.4,0.625
+P-NC,Operation Corruption,45,2,"""Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no eq view_no, seq_no eq seq_no, operation_first ne operation_second)"" > 0",59,44,59,0,0.7457627118644068,0.9777777777777777,0.8461538461538461,0.7829181494661922
+P-NC,Split Brain,46,2,"""Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no eq view_no, seq_no eq seq_no, operation_first ne operation_second)"" > 0",59,42,59,0,0.711864406779661,0.9130434782608695,0.8,0.7446808510638298
+P-NC,Timeout after View Change,366,1,"""Predicate(at least 1 PrePrepare -> Commit where view_no gt view_no, seq_no gt seq_no, peers issubset peers)"" > 2",150,150,150,0,1.0,0.4098360655737705,0.5813953488372093,0.7763975155279503
+P-NC,Unclassified Failure,0,,,0,0,0,0,,,,

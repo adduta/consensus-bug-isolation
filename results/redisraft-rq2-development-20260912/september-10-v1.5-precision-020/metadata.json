@@ -1,0 +1,197 @@
+{
+  "algorithm": "src.analysis.fault_localization.isolate (unchanged)",
+  "baseline": false,
+  "command": [
+    "scripts/redisraft_isolation.py",
+    "--data-dir",
+    "redisraft/full-25000-20260910/run",
+    "--labels",
+    "results/redisraft-new-campaign-20260911/labels-v1.3/scenarios.jsonl",
+    "--out",
+    "results/redisraft-rq2-development-20260912/september-10-v14",
+    "--receiver",
+    "--receipt-validation",
+    "redisraft/full-25000-20260910/validation.json",
+    "--workers",
+    "4",
+    "--limit",
+    "3000",
+    "--save-observations"
+  ],
+  "data_dir": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run",
+  "elapsed_seconds": 3.1719999999986612,
+  "evaluation": "Per-group confusion matrices; incomplete absent IDs excluded as unknown; no group matching",
+  "excluded_pred_sites": [],
+  "extraction_elapsed_seconds": 120.875,
+  "failure_boundary": "complete_certified_scenario",
+  "git_branch": "codex/redisraft-failure-labeling",
+  "git_commit": "47d96c338d50952830ddc717d99d1e7ade0b3900",
+  "git_dirty": true,
+  "grammar_ablation": "v1.5",
+  "grammar_version": "receiver-handoff-v3-response-identity-intra-relations-v2",
+  "intra_message_relations": [
+    {
+      "left": "commit",
+      "message_type": "AppendEntries",
+      "relation": "lt",
+      "right": "index",
+      "threshold": 1
+    },
+    {
+      "left": "request_term",
+      "message_type": "RequestVoteResp",
+      "relation": "eq",
+      "right": "term",
+      "threshold": 1
+    },
+    {
+      "left": "request_term",
+      "message_type": "RequestVoteResp",
+      "relation": "ne",
+      "right": "term",
+      "threshold": 1
+    },
+    {
+      "left": "request_term",
+      "message_type": "RequestVoteResp",
+      "relation": "lt",
+      "right": "term",
+      "threshold": 1
+    },
+    {
+      "left": "request_term",
+      "message_type": "RequestVoteResp",
+      "relation": "gt",
+      "right": "term",
+      "threshold": 1
+    },
+    {
+      "left": "request_term",
+      "message_type": "RequestVoteResp",
+      "relation": "eq",
+      "right": "term",
+      "threshold": 2
+    },
+    {
+      "left": "request_term",
+      "message_type": "RequestVoteResp",
+      "relation": "ne",
+      "right": "term",
+      "threshold": 2
+    },
+    {
+      "left": "request_term",
+      "message_type": "RequestVoteResp",
+      "relation": "lt",
+      "right": "term",
+      "threshold": 2
+    },
+    {
+      "left": "request_term",
+      "message_type": "RequestVoteResp",
+      "relation": "gt",
+      "right": "term",
+      "threshold": 2
+    }
+  ],
+  "labels": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-new-campaign-20260911\\labels-v1.3\\scenarios.jsonl",
+  "labels_sha256": "a0993a431773da148c1f831172111209ab6991a543d27a699c192c87074c167c",
+  "limit": 3000,
+  "machine": "foobar",
+  "max_comparisons": 1,
+  "message_identity": "Complete decoded request payload; response payload excludes msg_id; envelope routing/transport ID excluded; repeated occurrences preserved",
+  "observation_semantics": "Threshold-qualified ordered pair, plus explicitly configured within-message relations; process count strictly greater than tolerance",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "process_tolerances": [
+    0,
+    1,
+    2
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "receipt_boundary_caveat": "Handoff is not proof of completed enqueue or handler execution",
+  "receipt_validation": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\validation.json",
+  "receipt_validation_sha256": "99ea595fdcc70b1ac047f7d42903e25a4a7fbf6912cfc82173a9dbf824ce8586",
+  "receiver": true,
+  "receiver_grammar": "v1.4",
+  "repetitions": 1,
+  "replay_source_sha256": {
+    "scripts\\redisraft_rq2_replay.py": "077e9066fd8807984e6c5dd9839c25de4c561925cad490edd3fc8e2f2e3e8793",
+    "src\\analysis\\fault_localization.py": "63ae1ec4bff48e2218c3ca843d5ede4ee7e1fd975acb0377e7fcdc57aae143c2",
+    "src\\analysis\\isolation_stopping.py": "94df6f82815bf2e3b2e5e62a1b6d0344f9fe2d518b015c1a1aac01208c732585"
+  },
+  "representation": "Schema-v3 pre-enqueue receiver handoff histories; network messages only; boot-local evaluation",
+  "restart_semantics": "Fresh evaluator per boot; existential truth across boots per physical node; tolerances count at most three nodes",
+  "seed": null,
+  "sender_thresholds": [
+    1,
+    2
+  ],
+  "sender_thresholds_by_left_type": {
+    "AppendEntries": [
+      1
+    ],
+    "AppendEntriesResp": [
+      1,
+      2
+    ],
+    "RequestVote": [
+      1
+    ],
+    "RequestVoteResp": [
+      1,
+      2
+    ]
+  },
+  "source": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-rq2-development-20260912\\september-10-v14",
+  "source_files_sha256": {
+    "cohort.jsonl": "e45342eeafb7aaac7c9f443a879e8790a3bff9b152fcf3ccbf7c56ad83efeaab",
+    "metadata.json": "dbc6b53de9c0eb1a1758972dfa83cde314c2b9ef340f0ce56c382d20fa738377",
+    "observations.jsonl.gz": "f40180049fd2db9fe88fb6304eb3bbc5d3ef94820958680e845ba05251d7b859",
+    "predicates.json": "195924e76127225557a2b377d9928241f62a30e1f091f1460d880e626d5cbb4e"
+  },
+  "source_sha256": {
+    "scripts/label_redisraft.py": "027f46e69e9fd87cd9fd0b6aa453d41b603facf3f4ffc24e72db95ff66ae80ee",
+    "scripts/main.py": "6e64a874b97cddddae5c89ea628415fc27f53246d043b2f6448ba23a6a05366a",
+    "scripts/redisraft_isolation.py": "9a43c90052ecb3ac276d7537564c8af92b724fd5ecd271f49f52b6884fd18b79",
+    "scripts/run_analysis.py": "1ae26f9029a86ed78ae5f602962ec6fd7206bd06636db0d61972d1ed126a9069",
+    "src/__init__.py": "875a117954124a360e786139b87a02f35969497567a19d8714707e82e71bb121",
+    "src/analysis/__init__.py": "b40c5787bbc65ca9c8e2348f32913df1d2f4b38a0e9235965ffae73cdc691253",
+    "src/analysis/cache.py": "b4cd7ee82e784d37aed92fde0aa6c93aa6150c93617aff25754a02898c06422b",
+    "src/analysis/fault_localization.py": "63ae1ec4bff48e2218c3ca843d5ede4ee7e1fd975acb0377e7fcdc57aae143c2",
+    "src/analysis/isolation_stopping.py": "e1e0dc3a73301cd9cd4559b0f06ba4765196e62570780fe440619b885d583ec9",
+    "src/analysis/redisraft_grammar.py": "309c863ee918869a10efce235f8cb22be6ade57aafc24a8f162e439008718578",
+    "src/analysis/rq2_metrics.py": "87c087f26709bacbe871b4e1b382189cc9263722c776932d42548fc6e39fb499",
+    "src/models/__init__.py": "667a386f69f726f6cbe5add246c91884b6b5e4dde0f77e213b00d40666fa2308",
+    "src/models/messages.py": "a7289a3d3771853864d34f204838a6550f942bf63e1428ea6bda613f195384ec",
+    "src/models/predicates.py": "c79811f8fccd73f3decf0999cd1bb52b827878ea58e971c6cdf1a91956e89c7c",
+    "src/protocols/__init__.py": "3cdd7f1a001286f98163bb97ad8c06ce3ff5ec638427185cab6716745b2f1b5c",
+    "src/protocols/base.py": "0cf3dd43547b7cbf0d4ccfafff345a63b06fc634eaa0c79d1c9a02ff66443905",
+    "src/protocols/consensus_protocol.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/protocols/pbft.py": "16f546617daf201bb0346add673291084bd16d0313ead7d2efb1a647cb2d8f9e",
+    "src/protocols/redisraft.py": "34f3d08266c461bca9eca678d32229e2cb86568f40b727d25977da5a4fedafd7",
+    "src/protocols/redisraft_evidence.py": "d2e04ad4db1b249ad82d86ccc63695396ee9a89f01f25087ea847e42e03224d1",
+    "src/protocols/redisraft_labels.py": "f508e07a8daf1588cf0f4932892da3a08fd830e795668c052b7dbffe9091b2cd",
+    "src/protocols/redisraft_receipts.py": "cfea2da3ef9e0d8e4d1b9748e175f15c14895c1fa5810c00e633c52031e9bd4a",
+    "src/protocols/xrpl.py": "2162c5f7d4687f93f4f1f6d13d69d14e7377edff0f6c93d159d825d50eddbf63",
+    "src/utils/__init__.py": "e7bb5ad5d2149ca50357b830e24aa157ad99e29c4fe794bd9583f99b5367e65e",
+    "src/utils/config.py": "f6c63757025092d164fa8bb1299c164ab01ebea9a3351c6b47a693f81e6d80c5"
+  },
+  "started_at": "2026-09-12T14:15:14.941356+00:00",
+  "status": "complete",
+  "stopping": "supported",
+  "stopping_config": {
+    "equivalence_jaccard": 0.95,
+    "max_groups": 50,
+    "min_importance": 0.05,
+    "min_increase": 0.02,
+    "min_precision": 0.2,
+    "min_residual": 20,
+    "min_stability": 0.6,
+    "min_support": 20,
+    "resamples": 20,
+    "sample_fraction": 0.8,
+    "seed": 20260912
+  },
+  "temporal_boundary": "all records through collector finalization; no first-failure truncation",
+  "workers": 4
+}

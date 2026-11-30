@@ -1,0 +1,1938 @@
+{
+  "purpose": "Inventory normal event log lines; this does not infer order or evaluate ISOLATION.",
+  "sampling": "evenly spaced sorted retained iteration IDs",
+  "script_sha256": "b49e8502afaf3a9ea6ed26c36498a4de1ae5a87d1223057e0d128a7dcf6e4011",
+  "patterns": {
+    "application_attempt": "applying log: \\d+, id:",
+    "role_change": "State change:.*term \\d+",
+    "restoration_summary": "Raft state after loading log:",
+    "membership_snapshot": "Cluster Membership:",
+    "handler_receive": "recv (?:appendentries|requestvote)_(?:req|resp) ",
+    "rpc_send": "sent (?:appendentries|requestvote)_(?:req|resp) ",
+    "snapshot_begin_load": "begin loading snapshot lii:",
+    "snapshot_loaded": "loaded snapshot sli:"
+  },
+  "campaigns": {
+    "sep08": {
+      "sample_size": 100,
+      "source_directory": "redisraft/receiver-logging-run-20260908/full-25000/run/0",
+      "labels": "results/redisraft-receiver-labels-v2.3-20260912/scenarios.jsonl",
+      "labels_sha256": "661f8bad1efc635d6d90bd6335887929e4ecc08e87f5b5bf6a0ea5deed3efbe0",
+      "scenarios_with_event": {
+        "application_attempt": 0,
+        "role_change": 100,
+        "restoration_summary": 100,
+        "membership_snapshot": 100,
+        "handler_receive": 0,
+        "rpc_send": 0,
+        "snapshot_begin_load": 0,
+        "snapshot_loaded": 0
+      },
+      "examples": {
+        "application_attempt": [],
+        "role_change": [
+          {
+            "iteration": 0,
+            "line": 21,
+            "text": "32926:M 07 Sep 2026 22:36:28.257 * <raft> State change: Node is now a leader, term 1"
+          },
+          {
+            "iteration": 0,
+            "line": 2294,
+            "text": "32981:M 07 Sep 2026 22:36:29.197 * <raft> State change: Election starting, node is now a pre-candidate, term 1"
+          }
+        ],
+        "restoration_summary": [
+          {
+            "iteration": 0,
+            "line": 59,
+            "text": "33304:M 07 Sep 2026 22:36:30.814 * <raft> Raft state after loading log: log_count=6, first_idx=1, current_idx=6, last_applied_idx=0"
+          },
+          {
+            "iteration": 0,
+            "line": 85,
+            "text": "33397:M 07 Sep 2026 22:36:31.098 * <raft> Raft state after loading log: log_count=6, first_idx=1, current_idx=6, last_applied_idx=0"
+          }
+        ],
+        "membership_snapshot": [
+          {
+            "iteration": 0,
+            "line": 20,
+            "text": "32926:M 07 Sep 2026 22:36:28.242 * <raft> Cluster Membership: term:0 index:0 nodes: id=1,voting=0,active=1,addr=-"
+          },
+          {
+            "iteration": 0,
+            "line": 22,
+            "text": "32926:M 07 Sep 2026 22:36:28.258 * <raft> Cluster Membership: term:1 index:1 nodes: id=1,voting=0,active=1,addr=-"
+          }
+        ],
+        "handler_receive": [],
+        "rpc_send": [],
+        "snapshot_begin_load": [],
+        "snapshot_loaded": []
+      },
+      "files": [
+        {
+          "iteration": 0,
+          "sha256": "e0e0183d095f18776013dad0bc9e1007d31fe572bd7c82a9d753db67c98ca528",
+          "line_counts": {
+            "membership_snapshot": 38,
+            "role_change": 11,
+            "restoration_summary": 6
+          }
+        },
+        {
+          "iteration": 250,
+          "sha256": "6d9602872ade674774517229bbce070fdadc96bb734f3a89f4bcfd55681d55e8",
+          "line_counts": {
+            "membership_snapshot": 20,
+            "role_change": 9,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 511,
+          "sha256": "f77bb28605011f0fc9a6125cbd2119c4fd867bfca75397b0acb7003bfcf34c7a",
+          "line_counts": {
+            "membership_snapshot": 32,
+            "role_change": 9,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 761,
+          "sha256": "c5bf076148e28ea67f0d21dd67c52830afd94db05af455408d70a99a21499314",
+          "line_counts": {
+            "membership_snapshot": 29,
+            "role_change": 11,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 1012,
+          "sha256": "8dd2dce58b70be37ce51e61787619aee049b02cd1cfee2975cc41857b71ca4e8",
+          "line_counts": {
+            "membership_snapshot": 21,
+            "restoration_summary": 3,
+            "role_change": 5
+          }
+        },
+        {
+          "iteration": 1267,
+          "sha256": "07cb5e689b82ff69340c0450f4d5ac8480bd9c1c5cfbe4a737e21c606ed45627",
+          "line_counts": {
+            "membership_snapshot": 29,
+            "role_change": 8,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 1520,
+          "sha256": "b6f41e0b601f1b5075c93b44284e8e28de3027bb1461f827916f9d7f7aebe0e0",
+          "line_counts": {
+            "membership_snapshot": 21,
+            "role_change": 8,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 1772,
+          "sha256": "45a589c4ff9490487d786a095c0109efbb370b0831105bdbca516d1de2463b05",
+          "line_counts": {
+            "membership_snapshot": 38,
+            "role_change": 11,
+            "restoration_summary": 6
+          }
+        },
+        {
+          "iteration": 2022,
+          "sha256": "697629bb0b5dc1d7bac12577dd98da3cf0ae78f1878022055906e22dc1be9d91",
+          "line_counts": {
+            "membership_snapshot": 24,
+            "role_change": 11,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 2276,
+          "sha256": "7bed5d34f34c801cb85f4f855e446341e97eda7eac0e1e9611db34af27ef4bd5",
+          "line_counts": {
+            "membership_snapshot": 30,
+            "role_change": 15,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 2532,
+          "sha256": "c4c10da8b0c51a35cbc637961bf83dc0b723f62bdbc9c52aeb5089240760f48c",
+          "line_counts": {
+            "membership_snapshot": 30,
+            "restoration_summary": 4,
+            "role_change": 10
+          }
+        },
+        {
+          "iteration": 2784,
+          "sha256": "7186184eda1d0830eb4789ec6d69c025075bf4d0aae70e8adfb568bc233a83a3",
+          "line_counts": {
+            "membership_snapshot": 26,
+            "role_change": 8,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 3035,
+          "sha256": "26feab506174013d22e99791b4752dcb38ae152f233a749e5ee8ca4ab57ed813",
+          "line_counts": {
+            "membership_snapshot": 25,
+            "role_change": 9,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 3288,
+          "sha256": "ab36476899f5451fb5d0b1b4ead10a5f300e39d262dc40322e5986be1d3f0ab0",
+          "line_counts": {
+            "membership_snapshot": 33,
+            "role_change": 9,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 3539,
+          "sha256": "fcf6854ae01fc773b31a7cd542f3085855bcb9a57e6d40d8ba4d8eaeacd1d74c",
+          "line_counts": {
+            "membership_snapshot": 33,
+            "role_change": 11,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 3791,
+          "sha256": "d296b137c10fff28a24e4eeb65850db88675de0bcba3786a28e2d5a0793ed450",
+          "line_counts": {
+            "membership_snapshot": 34,
+            "role_change": 8,
+            "restoration_summary": 6
+          }
+        },
+        {
+          "iteration": 4043,
+          "sha256": "8d0795c0448e860d46b25c2652a0204740fab5de16124ef01fa549db7d1f356a",
+          "line_counts": {
+            "membership_snapshot": 16,
+            "role_change": 6,
+            "restoration_summary": 1
+          }
+        },
+        {
+          "iteration": 4294,
+          "sha256": "e4967ceab74c579c74165e011c20f502a52078e2b5b77b339a51f61b532af14b",
+          "line_counts": {
+            "membership_snapshot": 26,
+            "role_change": 10,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 4547,
+          "sha256": "5554a61e9a1ea3ea552bcb043c4870c660774da070285afdca388158baba760e",
+          "line_counts": {
+            "membership_snapshot": 22,
+            "role_change": 6,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 4798,
+          "sha256": "8c18850d1d11f20123c409269a0639f984c3f0b4672e0c620302f7ac2bd7e040",
+          "line_counts": {
+            "membership_snapshot": 23,
+            "role_change": 10,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 5052,
+          "sha256": "2a1096a8ce79881862230f1a459b59e4b3f159c6f38f6313c8cb840059c8a942",
+          "line_counts": {
+            "membership_snapshot": 27,
+            "role_change": 8,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 5305,
+          "sha256": "b86dddddaa356c0dfd74d3a95273b41de52f837e618895aa7377c2db87073117",
+          "line_counts": {
+            "membership_snapshot": 27,
+            "role_change": 5,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 5556,
+          "sha256": "19f2a4ac211a5f149715f3859d560df2ec3baa6afea9fcaebcdebc5cc32e6cdd",
+          "line_counts": {
+            "membership_snapshot": 20,
+            "role_change": 4,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 5808,
+          "sha256": "0ed8b164a09aef1fa265158a3dd9966dcaf1f1ef384fd6619531d37482d72388",
+          "line_counts": {
+            "membership_snapshot": 20,
+            "role_change": 7,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 6060,
+          "sha256": "b76c80c019af66089120a9151871ede955876b3287ea795addffe1f060db8ac2",
+          "line_counts": {
+            "membership_snapshot": 30,
+            "restoration_summary": 5,
+            "role_change": 6
+          }
+        },
+        {
+          "iteration": 6313,
+          "sha256": "a0eefd621c2ce25fbd69e824977524c6afea8650efa58e72e8582b1f7b9205db",
+          "line_counts": {
+            "membership_snapshot": 19,
+            "role_change": 4,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 6567,
+          "sha256": "30733b17504018741e5323709dafd94fc90eff776bf58740984adae2deae1ef2",
+          "line_counts": {
+            "membership_snapshot": 25,
+            "role_change": 6,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 6818,
+          "sha256": "a3782aa8bcdfd338fdc08ce0513804e250d9263e4bd3b4d449c9d1a2c4b8669d",
+          "line_counts": {
+            "membership_snapshot": 31,
+            "role_change": 11,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 7071,
+          "sha256": "6af9b588513a21d6bd3f136fb94ab33e7873de2bf8debc9efb60e9b2d9e4d889",
+          "line_counts": {
+            "membership_snapshot": 35,
+            "role_change": 11,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 7325,
+          "sha256": "13273b1036c557bd53f35a8fff814ba0813a994923139bc257ab61ed760a75b3",
+          "line_counts": {
+            "membership_snapshot": 28,
+            "role_change": 7,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 7577,
+          "sha256": "e60ff2ff1f9a7820e4d31d6523a98c3b57d49b4403a1e3717a1efa343f5c30b8",
+          "line_counts": {
+            "membership_snapshot": 38,
+            "role_change": 11,
+            "restoration_summary": 6
+          }
+        },
+        {
+          "iteration": 7827,
+          "sha256": "20f515ba5e3c5c1c99844d43b030e60962d88c6ba98282758293e99a109cf2fa",
+          "line_counts": {
+            "membership_snapshot": 30,
+            "role_change": 11,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 8082,
+          "sha256": "2cb2d7af7ca2c6ec3e315e8c05ac3c9e6776d36277a449d1ed15bce219602ee6",
+          "line_counts": {
+            "membership_snapshot": 25,
+            "role_change": 13,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 8333,
+          "sha256": "1becb2fd0a87b8ba019360b669029a7a623ddfccd059c8628881f3adaad5e525",
+          "line_counts": {
+            "membership_snapshot": 31,
+            "role_change": 7,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 8588,
+          "sha256": "d4c51da12331022a773c7503893d1ffbb1cc918fcffebbd5479716cd6a7dfee8",
+          "line_counts": {
+            "membership_snapshot": 33,
+            "role_change": 9,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 8845,
+          "sha256": "47d29f1d314fecfa235130b897b2a0a3faf2e220df4f9b9c123116c3194abc6b",
+          "line_counts": {
+            "membership_snapshot": 16,
+            "role_change": 6,
+            "restoration_summary": 1
+          }
+        },
+        {
+          "iteration": 9095,
+          "sha256": "266d0e807c4355e0866dc72ce9f774289151d5809c420649e9320534c5ebc24a",
+          "line_counts": {
+            "membership_snapshot": 23,
+            "role_change": 8,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 9346,
+          "sha256": "5b4d78d51a5fa8b00b47269ed1cee45f3d5b6f9879fdbf0e80509c5e59a74933",
+          "line_counts": {
+            "membership_snapshot": 34,
+            "restoration_summary": 6,
+            "role_change": 7
+          }
+        },
+        {
+          "iteration": 9596,
+          "sha256": "74aab46d0798d740267dba0e839987590f001042f6e91e05e957f422f2a6644a",
+          "line_counts": {
+            "membership_snapshot": 26,
+            "role_change": 7,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 9850,
+          "sha256": "281bee19edb9ae8cffa4feaf7cba88e18e8e8dd25aa36655e6de223202efaa37",
+          "line_counts": {
+            "membership_snapshot": 35,
+            "role_change": 11,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 10103,
+          "sha256": "15b81546ee3b20f0e88d04008dd3c4c8a2a7374cb4b845983416377ab494f0ca",
+          "line_counts": {
+            "membership_snapshot": 35,
+            "role_change": 10,
+            "restoration_summary": 6
+          }
+        },
+        {
+          "iteration": 10354,
+          "sha256": "d2d6f82b821620a54a234e541de67f75a3f0415b7563a129eb348a1d58b0bf92",
+          "line_counts": {
+            "membership_snapshot": 28,
+            "role_change": 6,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 10607,
+          "sha256": "71f37c60673ef9b0a4bd9a67700a5d8dbb3f93ff3c966c3232fa9786d06a3dc6",
+          "line_counts": {
+            "membership_snapshot": 36,
+            "restoration_summary": 5,
+            "role_change": 12
+          }
+        },
+        {
+          "iteration": 10859,
+          "sha256": "acb06b5a0e2e2ffb6b853c37df3591f11536b8336c05eae2fd086e8b4cca42e4",
+          "line_counts": {
+            "membership_snapshot": 24,
+            "role_change": 8,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 11111,
+          "sha256": "ad77743597182972255721e4f082f2ca5811d162d2ee4691191c5fbf91379acf",
+          "line_counts": {
+            "membership_snapshot": 37,
+            "role_change": 13,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 11361,
+          "sha256": "79c0d4e7f6e7067193b34bb80866a1abf909e843665468c04dd53e4684db4198",
+          "line_counts": {
+            "membership_snapshot": 29,
+            "role_change": 8,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 11614,
+          "sha256": "7f05d82dbf6ba19a96f8e53744318c2e0b181aa1f05a513fea9306265da3fdd6",
+          "line_counts": {
+            "membership_snapshot": 16,
+            "role_change": 3,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 11867,
+          "sha256": "d72688e02370f9cd4e58086a8b0329f558bfe24e1f23e6441b738c4567771684",
+          "line_counts": {
+            "membership_snapshot": 23,
+            "role_change": 8,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 12120,
+          "sha256": "628e9d20c5414e50929f70e268606fbaf22007263df1388afccc2c91258c64d7",
+          "line_counts": {
+            "membership_snapshot": 19,
+            "role_change": 6,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 12373,
+          "sha256": "861468a9d6b97b782320c357e5108bf7343a0fae028b749063df41255c3e6ad9",
+          "line_counts": {
+            "membership_snapshot": 29,
+            "role_change": 8,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 12624,
+          "sha256": "ecfe2a4bf9406210318237f55dd4f1b1acc13150b295bf83e20b6b80226a04ca",
+          "line_counts": {
+            "membership_snapshot": 19,
+            "role_change": 6,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 12876,
+          "sha256": "2a509722b633c96668e8eb25d365d8ec2b51d037dd395e13845dbc03fd2fbfd9",
+          "line_counts": {
+            "membership_snapshot": 33,
+            "role_change": 9,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 13126,
+          "sha256": "d4bf3a2a11d1c3f3562abd1e46bee1efaef0b0c992bec10be67e88b318cc324a",
+          "line_counts": {
+            "membership_snapshot": 37,
+            "role_change": 10,
+            "restoration_summary": 6
+          }
+        },
+        {
+          "iteration": 13377,
+          "sha256": "b0d95bde58f5d33de5c456177894505165a185e57cfaf190a314bc991228d114",
+          "line_counts": {
+            "membership_snapshot": 42,
+            "role_change": 17,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 13629,
+          "sha256": "5e8816bd9356b7bfbe346a45b881573ee91a8afc7c43b3171513e544a0d286f9",
+          "line_counts": {
+            "membership_snapshot": 20,
+            "restoration_summary": 3,
+            "role_change": 4
+          }
+        },
+        {
+          "iteration": 13879,
+          "sha256": "ab0dd2da3c1900643ca75f5036793e62ba95081fff83048e4a1f85e93c4df45e",
+          "line_counts": {
+            "membership_snapshot": 33,
+            "role_change": 11,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 14133,
+          "sha256": "787d8f08c71f23f5c14891962241405c810cded0f559fff21b6defee518ee680",
+          "line_counts": {
+            "membership_snapshot": 30,
+            "role_change": 12,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 14386,
+          "sha256": "43cdbbe05b4c7df255d78f798d3b8f242066dc330655b9891ecf8aed245341c3",
+          "line_counts": {
+            "membership_snapshot": 33,
+            "role_change": 9,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 14638,
+          "sha256": "a56db5aaa5f830b89f05e317d00ae285ed6c90554dbca6243100b8a4f622f868",
+          "line_counts": {
+            "membership_snapshot": 34,
+            "role_change": 10,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 14888,
+          "sha256": "9702cc7bb8e3d0dc84948c48751a5ed676e6b1e98de1c486e309cdccda59c447",
+          "line_counts": {
+            "membership_snapshot": 24,
+            "role_change": 5,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 15140,
+          "sha256": "f4ca9e90b42ef6b40948361ffd1e5c8a4e8c709f5b708a57deae4f4cc829b1be",
+          "line_counts": {
+            "membership_snapshot": 39,
+            "role_change": 15,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 15392,
+          "sha256": "ba5baa8de139f966b8e514675a6e01ef51ef5f5364e1fa1bcdec2265dfbb1eac",
+          "line_counts": {
+            "membership_snapshot": 27,
+            "role_change": 9,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 15643,
+          "sha256": "314f93e83138a500c362d91d0426aa13bc4aedd879c2bc1f30f3d475ff7f7ffb",
+          "line_counts": {
+            "membership_snapshot": 33,
+            "role_change": 12,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 15900,
+          "sha256": "c15dc6e7c6427979a9bfcfe999da88c4e56e3f60f29ce3d9325a2a2c5dc185dc",
+          "line_counts": {
+            "membership_snapshot": 28,
+            "role_change": 7,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 16153,
+          "sha256": "e50e447d7c82ca59b365c6c886cb69a30d77a58ffb60235218240eda290f0a37",
+          "line_counts": {
+            "membership_snapshot": 32,
+            "role_change": 5,
+            "restoration_summary": 6
+          }
+        },
+        {
+          "iteration": 16407,
+          "sha256": "b1739238a0c5efa851f7617c60a3edcd55c55933a68bc45ee42c60e7073baa35",
+          "line_counts": {
+            "membership_snapshot": 29,
+            "role_change": 13,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 16660,
+          "sha256": "432a8d621511296385bf7e6fe3a7e021208bb46a0904400559753454ceada265",
+          "line_counts": {
+            "membership_snapshot": 34,
+            "role_change": 10,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 16913,
+          "sha256": "951b50e1501022a79f81a813b96607b322b7953c346240b6dc846051d06f3611",
+          "line_counts": {
+            "membership_snapshot": 35,
+            "role_change": 11,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 17170,
+          "sha256": "ce51ad241d92bf0cb04c971a0db78c96ba749860f0fa6e10a8a5c84ed791e72c",
+          "line_counts": {
+            "membership_snapshot": 27,
+            "role_change": 9,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 17427,
+          "sha256": "3cd6a4f4a1d4651c0e041ef56f9e0ee56f37f7d63ddbb251a8eb4d55354b0832",
+          "line_counts": {
+            "membership_snapshot": 25,
+            "role_change": 11,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 17680,
+          "sha256": "2e2e0b7dff47bac85760f56bd9046a43ff34b2c1683f96d2d9867ab7c59d68f6",
+          "line_counts": {
+            "membership_snapshot": 22,
+            "role_change": 6,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 17933,
+          "sha256": "58a5bde4a71e04e3977cf297f75b0f622bd0b5b9b95b94b48ba161d51e47d932",
+          "line_counts": {
+            "membership_snapshot": 25,
+            "role_change": 8,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 18186,
+          "sha256": "5364233a5a17027b92cd991ae141167ba006b40454055dab08bbbb0f22616567",
+          "line_counts": {
+            "membership_snapshot": 27,
+            "role_change": 11,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 18441,
+          "sha256": "f43eaa28c8939dffcb8f3e46ef1730f79ad0be9ecba9769ac02dcec4717adbb8",
+          "line_counts": {
+            "membership_snapshot": 27,
+            "role_change": 14,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 18691,
+          "sha256": "8d7f5b932cf014e54cb067fee0a8b714820d8d0965b2fa76af6190d67321e747",
+          "line_counts": {
+            "membership_snapshot": 29,
+            "role_change": 11,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 18942,
+          "sha256": "cad252c87bcdfd09829d4c1ebe5aca1e2e7a1b2e6c231a5072f88b366727f028",
+          "line_counts": {
+            "membership_snapshot": 21,
+            "role_change": 5,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 19193,
+          "sha256": "b48ce6815e2e21412e0e53d9e7b7471e4d28f09d82b0ab64b8bb168c8f2124b0",
+          "line_counts": {
+            "membership_snapshot": 27,
+            "role_change": 14,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 19447,
+          "sha256": "ccc04fe1d069b79a605da25832b84c3cd87715186853a3789d2bfb0828493910",
+          "line_counts": {
+            "membership_snapshot": 10,
+            "role_change": 2,
+            "restoration_summary": 1
+          }
+        },
+        {
+          "iteration": 19698,
+          "sha256": "cee92816421f8f72dda48d69cc5e0a73e1c7cf22c2ecc9f1e97463181054dd1d",
+          "line_counts": {
+            "membership_snapshot": 20,
+            "role_change": 4,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 19951,
+          "sha256": "8c0854b069cfa70db90d980870402f186dfd998e8b305fcc3d68ad673f6d69a8",
+          "line_counts": {
+            "membership_snapshot": 20,
+            "restoration_summary": 3,
+            "role_change": 2
+          }
+        },
+        {
+          "iteration": 20203,
+          "sha256": "74fd110a7be0b9307f169cecff98025a83e6506a10d6a1a11c79b8aa70d1b3bb",
+          "line_counts": {
+            "membership_snapshot": 24,
+            "role_change": 5,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 20458,
+          "sha256": "0e92561a24f906b8abff3b83591dc43752ae2429b4a850453f8ad2db8277c94d",
+          "line_counts": {
+            "membership_snapshot": 29,
+            "role_change": 11,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 20710,
+          "sha256": "e00c0f9ef3d3ae89b254d1887bf0475d7e41656cebef01c5348d92f16a9bb0f0",
+          "line_counts": {
+            "membership_snapshot": 31,
+            "role_change": 7,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 20963,
+          "sha256": "8b68b351671b6d29105cafb1ab59e9f33378d8b37b37a279968a0ccaf8acd488",
+          "line_counts": {
+            "membership_snapshot": 29,
+            "role_change": 9,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 21217,
+          "sha256": "571170532bfadd31e024e3a2ddb3947d328acaf80ca127b5e688e13d2bdca8ba",
+          "line_counts": {
+            "membership_snapshot": 36,
+            "role_change": 10,
+            "restoration_summary": 6
+          }
+        },
+        {
+          "iteration": 21468,
+          "sha256": "b8443f5fc399ea018fedc58f6d82a1941e1e9bbc1a478e919f0c8830f1248dc5",
+          "line_counts": {
+            "membership_snapshot": 27,
+            "role_change": 9,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 21720,
+          "sha256": "2468ef19682d88189be3d91be1f5a5111e8c7c60eb0bf95b9687f7fe686613ba",
+          "line_counts": {
+            "membership_snapshot": 19,
+            "role_change": 4,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 21973,
+          "sha256": "73a3491225af2fe4ccb0f610a0ea4149850f9955967b8331616b8a8af888a342",
+          "line_counts": {
+            "membership_snapshot": 30,
+            "role_change": 12,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 22225,
+          "sha256": "a4b0d52f3112c64057de1ed1f1ee903409d8277fc90e3c0c0acfbf65f5b3d8fe",
+          "line_counts": {
+            "membership_snapshot": 36,
+            "role_change": 15,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 22478,
+          "sha256": "6352d32a30af264c3fd5b9660026c3a2d3a3c2fbfc1423c78b313ac86f335fe1",
+          "line_counts": {
+            "membership_snapshot": 40,
+            "role_change": 16,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 22729,
+          "sha256": "0d3e586ea6560428058eabccee702c7abd61357fbc278aab122dcdb80033d70f",
+          "line_counts": {
+            "membership_snapshot": 36,
+            "role_change": 16,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 22981,
+          "sha256": "49cfa7e8a1f18f24c602f9af467842d25b0967c97ead6d57404d569751c04238",
+          "line_counts": {
+            "membership_snapshot": 31,
+            "role_change": 10,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 23233,
+          "sha256": "192bb509098f5870351a43f9e1fe69ca8528e1abd1335fc5ad8ba76e922334eb",
+          "line_counts": {
+            "membership_snapshot": 37,
+            "role_change": 12,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 23486,
+          "sha256": "8501e02bbe13e55d175b44666dc9e2609826552b742e8af88ee6d73e1000ddbf",
+          "line_counts": {
+            "membership_snapshot": 15,
+            "role_change": 4,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 23742,
+          "sha256": "eec15a8e173aafd0b0dfb6dbb3106ceeaa4a248e84c0bf20bfeb798d8c62bb53",
+          "line_counts": {
+            "membership_snapshot": 36,
+            "role_change": 13,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 23992,
+          "sha256": "c3bed2dabce980985753b0e96a1f46b83d5637b74e2509ae60d6097bcc696a88",
+          "line_counts": {
+            "membership_snapshot": 28,
+            "role_change": 10,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 24245,
+          "sha256": "66b062719aded59f5fb429c3c31705263d92f7304cf15732b9645ec0d2ce983e",
+          "line_counts": {
+            "membership_snapshot": 30,
+            "role_change": 15,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 24496,
+          "sha256": "6dce0a52f998099ab04288c1776d6425530cf564b4c81e36747a0dce50002f47",
+          "line_counts": {
+            "membership_snapshot": 29,
+            "restoration_summary": 4,
+            "role_change": 8
+          }
+        },
+        {
+          "iteration": 24748,
+          "sha256": "00248ef9818c08c1e7304d50d48511e84bfb588866550992a1eab67b3630a90a",
+          "line_counts": {
+            "membership_snapshot": 18,
+            "role_change": 5,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 24999,
+          "sha256": "1437c4217e5abf65910858d6a46ee34cbbfe8a8077a34848f4279fc5ada68797",
+          "line_counts": {
+            "membership_snapshot": 22,
+            "role_change": 6,
+            "restoration_summary": 3
+          }
+        }
+      ]
+    },
+    "sep10": {
+      "sample_size": 100,
+      "source_directory": "redisraft/full-25000-20260910/run/0",
+      "labels": "results/redisraft-new-campaign-20260911/labels-v2.3/scenarios.jsonl",
+      "labels_sha256": "ac5dd741877d5bdc003bd0cedf08d35cf5064aac666ec190366c92d553fd0006",
+      "scenarios_with_event": {
+        "application_attempt": 0,
+        "role_change": 100,
+        "restoration_summary": 99,
+        "membership_snapshot": 100,
+        "handler_receive": 0,
+        "rpc_send": 0,
+        "snapshot_begin_load": 0,
+        "snapshot_loaded": 0
+      },
+      "examples": {
+        "application_attempt": [],
+        "role_change": [
+          {
+            "iteration": 0,
+            "line": 29,
+            "text": "84771:M 09 Sep 2026 22:01:10.281 * <raft> State change: Election starting, node is now a pre-candidate, term 1"
+          },
+          {
+            "iteration": 0,
+            "line": 31,
+            "text": "84771:M 09 Sep 2026 22:01:10.684 * <raft> State change: Election starting, node is now a pre-candidate, term 1"
+          }
+        ],
+        "restoration_summary": [
+          {
+            "iteration": 0,
+            "line": 61,
+            "text": "85112:M 09 Sep 2026 22:01:12.579 * <raft> Raft state after loading log: log_count=5, first_idx=1, current_idx=5, last_applied_idx=0"
+          },
+          {
+            "iteration": 0,
+            "line": 1191,
+            "text": "84907:M 09 Sep 2026 22:01:11.049 * <raft> Raft state after loading log: log_count=4, first_idx=1, current_idx=4, last_applied_idx=0"
+          }
+        ],
+        "membership_snapshot": [
+          {
+            "iteration": 0,
+            "line": 22,
+            "text": "84771:M 09 Sep 2026 22:01:09.886 * <raft> Cluster Membership: term:0 index:0 nodes: id=3,voting=0,active=1,addr=-"
+          },
+          {
+            "iteration": 0,
+            "line": 24,
+            "text": "84771:M 09 Sep 2026 22:01:09.904 * <raft> Cluster Membership: term:1 index:2 nodes: id=3,voting=0,active=1,addr=- id=1,voting=1,active=1,addr=localhost:5031"
+          }
+        ],
+        "handler_receive": [],
+        "rpc_send": [],
+        "snapshot_begin_load": [],
+        "snapshot_loaded": []
+      },
+      "files": [
+        {
+          "iteration": 0,
+          "sha256": "1cde110978f0d94c233c5b3dccece89bfeb4d0114874d06aed8d0e41ae7ad7ce",
+          "line_counts": {
+            "membership_snapshot": 32,
+            "role_change": 11,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 253,
+          "sha256": "902bb1e36c4fe72de0c539d8b2059effe954fda4673aa8517b80200c839009c7",
+          "line_counts": {
+            "membership_snapshot": 27,
+            "role_change": 11,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 503,
+          "sha256": "9b3ec9c55903e564ed53b49249f9e4dc6b40a2e11b0f819a7a1aede206643e32",
+          "line_counts": {
+            "membership_snapshot": 35,
+            "role_change": 8,
+            "restoration_summary": 6
+          }
+        },
+        {
+          "iteration": 751,
+          "sha256": "2a78d426e50b350bb63dfad8d095d7837b63d9f7134828162f6b2a92f9297304",
+          "line_counts": {
+            "membership_snapshot": 38,
+            "role_change": 8,
+            "restoration_summary": 7
+          }
+        },
+        {
+          "iteration": 1002,
+          "sha256": "9d14dbf77298cf33d1801c22717f2d8e3afef8c57bbe09f5c8338abdd3b9ae7f",
+          "line_counts": {
+            "membership_snapshot": 38,
+            "restoration_summary": 7,
+            "role_change": 8
+          }
+        },
+        {
+          "iteration": 1253,
+          "sha256": "e1b9fc9c2191b640d0cf78ba212f24e9e893195e290c725d4c35fcd5b7c1537d",
+          "line_counts": {
+            "membership_snapshot": 23,
+            "role_change": 5,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 1504,
+          "sha256": "ec9903dea49c1622500c7ea2186622637000c704d8e210bd2ad62b6012970395",
+          "line_counts": {
+            "membership_snapshot": 21,
+            "role_change": 8,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 1756,
+          "sha256": "ae1665c7bb36c6a493551b941daba82f333d2f6ffd4094c7e66184ae97b92a3b",
+          "line_counts": {
+            "membership_snapshot": 32,
+            "role_change": 14,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 2008,
+          "sha256": "79948046558e753de4127d178aa38b3e7050ab4f8e333eabdb8efb494d007639",
+          "line_counts": {
+            "membership_snapshot": 20,
+            "role_change": 7,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 2257,
+          "sha256": "9a5a788af469573076c70bfb3b3e0783cf174c5988d948d9242d21de0b566b65",
+          "line_counts": {
+            "membership_snapshot": 32,
+            "role_change": 14,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 2506,
+          "sha256": "674a00d5ac27598a9e4c27169e3d18d4c83ebf33869427b4eecd09dd3fe803de",
+          "line_counts": {
+            "membership_snapshot": 29,
+            "role_change": 4,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 2757,
+          "sha256": "e952142c3a8dd73a29617a8290d95f0725cec92ee62b0a260f5ae30cb3571514",
+          "line_counts": {
+            "membership_snapshot": 36,
+            "role_change": 9,
+            "restoration_summary": 6
+          }
+        },
+        {
+          "iteration": 3012,
+          "sha256": "bc2c69f7eb98c6ea0fd8cc0df298689becd00dc00da9e7c88f616798585a6f5c",
+          "line_counts": {
+            "membership_snapshot": 27,
+            "role_change": 9,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 3263,
+          "sha256": "bd411f94ae5f325af8118646f32141422a26c5143838f3bb798abd786faa3371",
+          "line_counts": {
+            "membership_snapshot": 24,
+            "role_change": 8,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 3521,
+          "sha256": "44a380c998770b70e3e86052ae55ce5076324397e9b4e385779a804915a83f7d",
+          "line_counts": {
+            "membership_snapshot": 33,
+            "role_change": 12,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 3775,
+          "sha256": "b5f5f74d003ad8b42d7dd7571deeeb19324ca2e9018c1ae024ba954e9ecc7bc6",
+          "line_counts": {
+            "membership_snapshot": 24,
+            "role_change": 9,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 4024,
+          "sha256": "eeb2047455c0145d26edc91d402c9e19039cc188a557260bac92d19d987c76c2",
+          "line_counts": {
+            "membership_snapshot": 23,
+            "role_change": 7,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 4278,
+          "sha256": "12ce1273a891a88ace1602a20d60df7df6574ebe44c5fc0274eef6f2ae3e29ec",
+          "line_counts": {
+            "membership_snapshot": 31,
+            "role_change": 9,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 4529,
+          "sha256": "adc04eb9d324999e16975835d6f5e179275ba74702702449cab1e2639452cf4d",
+          "line_counts": {
+            "membership_snapshot": 46,
+            "role_change": 19,
+            "restoration_summary": 6
+          }
+        },
+        {
+          "iteration": 4780,
+          "sha256": "7a694d7b396ce37591bbc24b02796da852d3202184c843d2463c5d18a9312eae",
+          "line_counts": {
+            "membership_snapshot": 35,
+            "role_change": 17,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 5028,
+          "sha256": "5ed4e48d2ac9bf7c0088b12b973e66a33da30df807bdcebba3e92c9636ffbe95",
+          "line_counts": {
+            "membership_snapshot": 33,
+            "role_change": 12,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 5282,
+          "sha256": "f324fe30f19e7242e2493bc94e3fb4ccd3f03a910217398e5b992253b0d7445c",
+          "line_counts": {
+            "membership_snapshot": 34,
+            "role_change": 15,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 5531,
+          "sha256": "0c60f4999b2254d93548f5ff0b447f715d0a167e0d89f00723111388550c2c1f",
+          "line_counts": {
+            "membership_snapshot": 31,
+            "role_change": 7,
+            "restoration_summary": 6
+          }
+        },
+        {
+          "iteration": 5781,
+          "sha256": "37675322b49751e964e5b08c266d2389f277ef18791c4d3268cb0df0b26c8cc4",
+          "line_counts": {
+            "membership_snapshot": 33,
+            "role_change": 9,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 6036,
+          "sha256": "67bbb84475681486c6fccfff44d63b1d54328c20a750bfa8ded080ee98f97fd9",
+          "line_counts": {
+            "membership_snapshot": 34,
+            "role_change": 9,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 6287,
+          "sha256": "bc6fc90b8c82d62007573501f19a31d80f3e711258d36fff7d81a3e7cb99aecf",
+          "line_counts": {
+            "membership_snapshot": 36,
+            "role_change": 14,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 6542,
+          "sha256": "740115ede973b56b12543d75a767739e08993d3adc479b9ae7b6ff23a74a84b2",
+          "line_counts": {
+            "membership_snapshot": 26,
+            "role_change": 10,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 6794,
+          "sha256": "99293e88cd6356a406a4e32205e48e43474c0b97213d894d390fe562aca16efd",
+          "line_counts": {
+            "membership_snapshot": 36,
+            "role_change": 9,
+            "restoration_summary": 6
+          }
+        },
+        {
+          "iteration": 7043,
+          "sha256": "69ed422261a8d792cc2363e6d540964e6018289481ed3bf26bb3630dca5cfc26",
+          "line_counts": {
+            "membership_snapshot": 34,
+            "restoration_summary": 6,
+            "role_change": 8
+          }
+        },
+        {
+          "iteration": 7295,
+          "sha256": "37cfcbc45b473cff01494a0def146f2c13e294d7444440ccd7931f2c24ee0529",
+          "line_counts": {
+            "membership_snapshot": 33,
+            "role_change": 13,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 7546,
+          "sha256": "49933512c089144be038252720fc80f75a1ee6cb87d193a2dcf5621a131ae68d",
+          "line_counts": {
+            "membership_snapshot": 19,
+            "role_change": 3,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 7797,
+          "sha256": "df7c7b54a1ae7313098be9901c772a14fd24c56c3055d672ef3a5afa0e118dfe",
+          "line_counts": {
+            "membership_snapshot": 26,
+            "restoration_summary": 4,
+            "role_change": 7
+          }
+        },
+        {
+          "iteration": 8045,
+          "sha256": "0e85201ec442843124afaf21e5c7877f4b8f5a41010691f7831255d91800f714",
+          "line_counts": {
+            "membership_snapshot": 27,
+            "role_change": 6,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 8298,
+          "sha256": "b3f9f3c4a8fa5ac8725f4a74c57f41b919378454170b98197ab87a304067f122",
+          "line_counts": {
+            "membership_snapshot": 33,
+            "role_change": 12,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 8550,
+          "sha256": "b5f4feddb1372856308e364d520aa1dd19bc05aca6dd3e524d786f9b2d6d2eb5",
+          "line_counts": {
+            "membership_snapshot": 32,
+            "role_change": 12,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 8804,
+          "sha256": "04ab3afdaac9a18ff71f197dadb5b8c6c35a95b29189fd56dd91a7edac6266a7",
+          "line_counts": {
+            "membership_snapshot": 26,
+            "role_change": 7,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 9055,
+          "sha256": "8641db8c93f0e79bc49f8e642d1f55426e67b3a2c3c41d88acb5aa77dcaa2407",
+          "line_counts": {
+            "membership_snapshot": 30,
+            "role_change": 9,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 9306,
+          "sha256": "485c12a21e317ada9e57b709d7358917d91dd34eec16e0f47ff473b832051ba4",
+          "line_counts": {
+            "membership_snapshot": 21,
+            "role_change": 11,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 9560,
+          "sha256": "7e8303ffe2faabb1a086a0e3c44dc09742000ab138b3388a4d0680a816b4edc1",
+          "line_counts": {
+            "membership_snapshot": 39,
+            "restoration_summary": 5,
+            "role_change": 15
+          }
+        },
+        {
+          "iteration": 9813,
+          "sha256": "2281ddd4a43eebd0eba5a6afba7014985ecf5c6af7f9345db65e56be788e8cdf",
+          "line_counts": {
+            "membership_snapshot": 18,
+            "role_change": 5,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 10064,
+          "sha256": "6e307290ff4b8f355a3656f25faaabeb5c3a78154ded9fc062bb80958e5c0623",
+          "line_counts": {
+            "membership_snapshot": 24,
+            "role_change": 11,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 10317,
+          "sha256": "5596bad832ac56cf02bee7cd289ddea06e69ba0d3873d86d8e50c707e35410b6",
+          "line_counts": {
+            "membership_snapshot": 36,
+            "role_change": 14,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 10565,
+          "sha256": "5f528b64a771dc8ad22eebd699f80cfa4d924ba32b3aabec13adbbddc4cbba43",
+          "line_counts": {
+            "membership_snapshot": 26,
+            "role_change": 7,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 10820,
+          "sha256": "945dbdfbc8673e38ca0b336f3f90eccaa812ebb3170bf2665075a8578deedc0e",
+          "line_counts": {
+            "membership_snapshot": 35,
+            "role_change": 14,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 11069,
+          "sha256": "b94344e025dcc85a93837d23ca0a7e9d9b4a9ef1afc004613275b20957b710e6",
+          "line_counts": {
+            "membership_snapshot": 29,
+            "role_change": 10,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 11323,
+          "sha256": "4b67ab5fe3179ebb82e6b0135b8632298cbb09dfedb540315d4a51d2d23e8ee3",
+          "line_counts": {
+            "membership_snapshot": 46,
+            "role_change": 13,
+            "restoration_summary": 8
+          }
+        },
+        {
+          "iteration": 11575,
+          "sha256": "2240f3ebf0326994d1a156bf81030fd9a88ea8f322255a22235591e1d59c2802",
+          "line_counts": {
+            "membership_snapshot": 18,
+            "role_change": 6,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 11825,
+          "sha256": "24347a8364912b681395d6408b6b4d45d4e559da9a5991dd8e835bdd69a1003e",
+          "line_counts": {
+            "membership_snapshot": 34,
+            "role_change": 12,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 12079,
+          "sha256": "91097d3ca0822c9d1658a7b2b588fbd0d819f14bfcf717e8ee9c982f9af2b284",
+          "line_counts": {
+            "membership_snapshot": 25,
+            "role_change": 7,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 12332,
+          "sha256": "a8f36022749a1c4fe5cda4221765c12620286dc29a82cb8f4c580a6252d7afef",
+          "line_counts": {
+            "membership_snapshot": 27,
+            "role_change": 8,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 12583,
+          "sha256": "136e8c3b92a6000fb728e6c8db4331fd101be9e6354e8a23b363ab701a7365c1",
+          "line_counts": {
+            "membership_snapshot": 33,
+            "role_change": 14,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 12837,
+          "sha256": "147b684e4d16050aa46a26fd98997a38b9adf3268f00184e479c945e2c0c094e",
+          "line_counts": {
+            "membership_snapshot": 30,
+            "role_change": 6,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 13086,
+          "sha256": "907f26803e6ee2f0dc3c2f71c9051cc61d3d1d3ed036244fed06757a1fe1b577",
+          "line_counts": {
+            "membership_snapshot": 40,
+            "role_change": 10,
+            "restoration_summary": 7
+          }
+        },
+        {
+          "iteration": 13338,
+          "sha256": "d42aad57c36ba5d6cadbdcf99c383f08c32a8d4a95f542b5c99e5ba2b0a03250",
+          "line_counts": {
+            "membership_snapshot": 18,
+            "role_change": 6,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 13587,
+          "sha256": "91707b3c95522e0faffd48ed3146abc375bbe9fdac55f1233f806eb7e76c3561",
+          "line_counts": {
+            "membership_snapshot": 32,
+            "role_change": 11,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 13841,
+          "sha256": "783ee0d2262ac20e582b46182c92790b709288821fb5a596953ba690e5ba8064",
+          "line_counts": {
+            "membership_snapshot": 26,
+            "role_change": 8,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 14095,
+          "sha256": "77034a0d391e4fc1a2c83ea12963989dc532095f1ae7acc152a292c429134acd",
+          "line_counts": {
+            "membership_snapshot": 25,
+            "restoration_summary": 4,
+            "role_change": 5
+          }
+        },
+        {
+          "iteration": 14345,
+          "sha256": "e64d8afb5561b9545288657c40ad49602d823faced10d83af631ce6819fcbdde",
+          "line_counts": {
+            "membership_snapshot": 30,
+            "role_change": 14,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 14598,
+          "sha256": "98c0e9396fb0bc60e40fadb1b4a18a49351e11613c32aa41991ecd868a4536ec",
+          "line_counts": {
+            "membership_snapshot": 11,
+            "role_change": 3,
+            "restoration_summary": 1
+          }
+        },
+        {
+          "iteration": 14852,
+          "sha256": "cfed0a00b42c4444f445d7463a5b54a53059f7be474afa8700cb47793f1c2bcc",
+          "line_counts": {
+            "membership_snapshot": 32,
+            "role_change": 11,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 15107,
+          "sha256": "9e59a03458a3d09dc5b93ea330955f082db745aabcf160452d31e598573efc88",
+          "line_counts": {
+            "membership_snapshot": 10,
+            "role_change": 2,
+            "restoration_summary": 1
+          }
+        },
+        {
+          "iteration": 15362,
+          "sha256": "b2c1f97593aab2c750d73d925c0b362a898530fb8a179b666492a54c387c43fe",
+          "line_counts": {
+            "membership_snapshot": 22,
+            "role_change": 7,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 15619,
+          "sha256": "518d44f5ccb1a732a5c3205f404b3ec8b973ed200db579ba01ac0fa93cb483cf",
+          "line_counts": {
+            "membership_snapshot": 26,
+            "role_change": 11,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 15870,
+          "sha256": "632ace7b81f6741abbd540ca6c94c7f0b92720832cdf7f920d12edcaacf42d44",
+          "line_counts": {
+            "membership_snapshot": 30,
+            "role_change": 9,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 16131,
+          "sha256": "a6f6208f649d9c2508f666be8b7368bc758ec7e52f9cfdee621fa112e0e75111",
+          "line_counts": {
+            "membership_snapshot": 17,
+            "role_change": 10
+          }
+        },
+        {
+          "iteration": 16387,
+          "sha256": "f66d6342599ebad94860a8026f5eed92d066e13dea2be29b521c28628d0aa588",
+          "line_counts": {
+            "membership_snapshot": 30,
+            "role_change": 14,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 16641,
+          "sha256": "213c2e578f02a82e51ae80b56e6fb5cca5769ae4811c948b54493324e3ec94cd",
+          "line_counts": {
+            "membership_snapshot": 32,
+            "role_change": 12,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 16891,
+          "sha256": "5e6d9628969bde9bc41a1c745ccbe96d04115b48ec42498cb8cfca50269e69ad",
+          "line_counts": {
+            "membership_snapshot": 22,
+            "role_change": 9,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 17146,
+          "sha256": "cb47365388ef82fa088da505c0d771dd47687a8a52cf8f862225499768d2a8ab",
+          "line_counts": {
+            "membership_snapshot": 24,
+            "role_change": 11,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 17400,
+          "sha256": "5d885e97dca2d354c04bb80cf0e7eb12127721f5a304835b530682bb8a7ae118",
+          "line_counts": {
+            "membership_snapshot": 35,
+            "role_change": 8,
+            "restoration_summary": 6
+          }
+        },
+        {
+          "iteration": 17659,
+          "sha256": "ba9b5b6bf8b99ca33caa04e97c2cb2b1563c8693f214507884b5668b2f6fcc8f",
+          "line_counts": {
+            "membership_snapshot": 24,
+            "role_change": 8,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 17911,
+          "sha256": "c155736214d69a89957ca1d3c5fac2e9d4c9b192fa8e6b205ce45c69df0a61a1",
+          "line_counts": {
+            "membership_snapshot": 34,
+            "restoration_summary": 5,
+            "role_change": 13
+          }
+        },
+        {
+          "iteration": 18165,
+          "sha256": "dcb96db7eb390404670afe34dcd220f3121a1c37612759987e15f82884e82296",
+          "line_counts": {
+            "membership_snapshot": 22,
+            "role_change": 9,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 18417,
+          "sha256": "ccadc0867af9d82f0abf11b0d47a51604020ea64164eba23d708b0873560987d",
+          "line_counts": {
+            "membership_snapshot": 16,
+            "restoration_summary": 2,
+            "role_change": 5
+          }
+        },
+        {
+          "iteration": 18672,
+          "sha256": "e8d2dacad3a735e14737461d0d260f3cc65efd46ba9fcb6a180bb02cd2eee7d5",
+          "line_counts": {
+            "membership_snapshot": 36,
+            "role_change": 9,
+            "restoration_summary": 6
+          }
+        },
+        {
+          "iteration": 18925,
+          "sha256": "077dac5a37271602e8c081bf092e61188d8330f6d73fe988d004c0f12c2c84c7",
+          "line_counts": {
+            "membership_snapshot": 19,
+            "role_change": 4,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 19177,
+          "sha256": "816007d427ae4bc6e4e93407610f266097f052cc12ad4f8b0fcb7a7fe7a610be",
+          "line_counts": {
+            "membership_snapshot": 37,
+            "role_change": 13,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 19434,
+          "sha256": "9945d67dc6e4ff2c2f36683992b142642d4c3a7b2aac4c75b8b1bcdb6b9c8195",
+          "line_counts": {
+            "membership_snapshot": 29,
+            "restoration_summary": 5,
+            "role_change": 5
+          }
+        },
+        {
+          "iteration": 19691,
+          "sha256": "f17e22a813844b26b7fea7a888baa96ce5dd826a23dcbd9ce99645f43bc1e6ff",
+          "line_counts": {
+            "membership_snapshot": 35,
+            "role_change": 11,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 19942,
+          "sha256": "bf05d1c027ec03bda40b54f4d76b89bc3e621e3d4a43be8006419650cb0c8da8",
+          "line_counts": {
+            "membership_snapshot": 36,
+            "role_change": 9,
+            "restoration_summary": 6
+          }
+        },
+        {
+          "iteration": 20193,
+          "sha256": "8a04809a77245e4376d0eed1bc57276f6d04a3f62ca8437e3400f35a4a036109",
+          "line_counts": {
+            "membership_snapshot": 22,
+            "role_change": 4,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 20450,
+          "sha256": "e8adee1874d8126336e4ede7118cd41c27838e3a1e6f3b971ff71737dcb7f292",
+          "line_counts": {
+            "membership_snapshot": 18,
+            "role_change": 5,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 20702,
+          "sha256": "ec87f5de4a09cc4b56db6490c7b8b4937ab654aa19d7c09162e86cbe37c2a135",
+          "line_counts": {
+            "membership_snapshot": 24,
+            "role_change": 8,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 20956,
+          "sha256": "b70b0a16324122d2d17c424fb903537d1585a2cad7e2203d5555775588eadd78",
+          "line_counts": {
+            "membership_snapshot": 25,
+            "role_change": 4,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 21205,
+          "sha256": "c1914e0dc7467e0e21a349e32bfeb1203cff65f61360f8b96c8d0bc96bed1e3c",
+          "line_counts": {
+            "membership_snapshot": 33,
+            "role_change": 7,
+            "restoration_summary": 6
+          }
+        },
+        {
+          "iteration": 21458,
+          "sha256": "944a573249b69c5961971ecec30987cfc82bddb643bb616171b2aa1d99e60824",
+          "line_counts": {
+            "membership_snapshot": 23,
+            "role_change": 7,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 21707,
+          "sha256": "8fb835a872c8bc02406d6472f62dc25c90a2ae1435fd29ab1c3d6c13b3f59424",
+          "line_counts": {
+            "membership_snapshot": 34,
+            "role_change": 10,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 21965,
+          "sha256": "a6b7e841a88ccb36fdc82f4d914ecbc421f7af980c00eb0d3e84c7bee74a4b93",
+          "line_counts": {
+            "membership_snapshot": 39,
+            "role_change": 17,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 22214,
+          "sha256": "b655d9c8ef465a35ae609d02e8177db52e580c4f5767b9c2ef9ef84e275968f8",
+          "line_counts": {
+            "membership_snapshot": 31,
+            "role_change": 10,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 22466,
+          "sha256": "2aeed5246127a18b0f90c2ed627a6a608235a5b12a9d5d33ee1de5801f2ced9e",
+          "line_counts": {
+            "membership_snapshot": 31,
+            "role_change": 8,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 22716,
+          "sha256": "4495dcfb262d02daec45f50d465274a9afad5fbab7c1d4ef05058e42c5972d6d",
+          "line_counts": {
+            "membership_snapshot": 14,
+            "role_change": 3,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 22971,
+          "sha256": "4e217a13d1eee7ef2f48afdac30ede7d873b45ba197864f3de268118f2aae0a2",
+          "line_counts": {
+            "membership_snapshot": 31,
+            "role_change": 10,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 23228,
+          "sha256": "2f6226e8b07c2b54ec12959f14abb96aa1f561ccdf01067c242008a85212468e",
+          "line_counts": {
+            "membership_snapshot": 27,
+            "role_change": 10,
+            "restoration_summary": 3
+          }
+        },
+        {
+          "iteration": 23485,
+          "sha256": "3ddaa44f413c227bef0aeed478099869d545e1ebe0ebf22e7e9a323e852c921c",
+          "line_counts": {
+            "membership_snapshot": 35,
+            "role_change": 11,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 23739,
+          "sha256": "042da3cc8e218d348880f9697233d6945210ed92d1b9601046212716fc63854c",
+          "line_counts": {
+            "membership_snapshot": 28,
+            "role_change": 9,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 23991,
+          "sha256": "93a8cf0e07097ac1c9326904e4b00d82feec2ea6d12d9a2abe45f0e94af55249",
+          "line_counts": {
+            "membership_snapshot": 21,
+            "role_change": 9,
+            "restoration_summary": 2
+          }
+        },
+        {
+          "iteration": 24242,
+          "sha256": "575b42b22ced6c3204b22b8a9e62c4be0b097f1a0d76686e764868b4efe26b5a",
+          "line_counts": {
+            "membership_snapshot": 33,
+            "role_change": 9,
+            "restoration_summary": 5
+          }
+        },
+        {
+          "iteration": 24495,
+          "sha256": "571aca7f3c214e8ffd9b8d533137d1cf3b934b5219cd786e02be0d7a933580ef",
+          "line_counts": {
+            "membership_snapshot": 31,
+            "role_change": 10,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 24746,
+          "sha256": "27e5c428900fb6434441b789aa0325f5bed6f5e63d3ef305034d3a214557c13e",
+          "line_counts": {
+            "membership_snapshot": 30,
+            "role_change": 11,
+            "restoration_summary": 4
+          }
+        },
+        {
+          "iteration": 24999,
+          "sha256": "6fa1a8c3beeb66ad67ff6f2014893496f4fd7d82ba3793aef14c5420703ae7a3",
+          "line_counts": {
+            "membership_snapshot": 21,
+            "role_change": 8,
+            "restoration_summary": 2
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "scores": {
+    "best": {
+      "Agreement Violation in Later View": {
+        "assigned": 0,
+        "f0_5": null,
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "known": 0,
+        "label": "Agreement Violation in Later View",
+        "precision": null,
+        "predicate": null,
+        "rank": null,
+        "recall": null,
+        "support": 0,
+        "tn": 2,
+        "tp": 0,
+        "unknown": 0
+      },
+      "Operation Corruption": {
+        "assigned": 0,
+        "f0_5": null,
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "known": 0,
+        "label": "Operation Corruption",
+        "precision": null,
+        "predicate": null,
+        "rank": null,
+        "recall": null,
+        "support": 0,
+        "tn": 2,
+        "tp": 0,
+        "unknown": 0
+      },
+      "Split Brain": {
+        "assigned": 0,
+        "f0_5": null,
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "known": 0,
+        "label": "Split Brain",
+        "precision": null,
+        "predicate": null,
+        "rank": null,
+        "recall": null,
+        "support": 0,
+        "tn": 2,
+        "tp": 0,
+        "unknown": 0
+      },
+      "Timeout after View Change": {
+        "assigned": 2,
+        "f0_5": 1.0,
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "known": 2,
+        "label": "Timeout after View Change",
+        "precision": 1.0,
+        "predicate": "\"Predicate(at least 1 Commit -> Commit where seq_no gt seq_no, peers isdisjoint peers)\" > 3",
+        "rank": 1,
+        "recall": 1.0,
+        "support": 2,
+        "tn": 0,
+        "tp": 2,
+        "unknown": 0
+      },
+      "Unclassified Failure": {
+        "assigned": 0,
+        "f0_5": null,
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "known": 0,
+        "label": "Unclassified Failure",
+        "precision": null,
+        "predicate": null,
+        "rank": null,
+        "recall": null,
+        "support": 0,
+        "tn": 2,
+        "tp": 0,
+        "unknown": 0
+      }
+    },
+    "per_group": [
+      {
+        "assigned": 2,
+        "f0_5": null,
+        "f1": null,
+        "fn": 0,
+        "fp": 2,
+        "known": 2,
+        "label": "Operation Corruption",
+        "precision": null,
+        "predicate": "\"Predicate(at least 1 Commit -> Commit where seq_no gt seq_no, peers isdisjoint peers)\" > 3",
+        "rank": 1,
+        "recall": null,
+        "support": 0,
+        "tn": 0,
+        "tp": 0,
+        "unknown": 0
+      },
+      {
+        "assigned": 2,
+        "f0_5": null,
+        "f1": null,
+        "fn": 0,
+        "fp": 2,
+        "known": 2,
+        "label": "Split Brain",
+        "precision": null,
+        "predicate": "\"Predicate(at least 1 Commit -> Commit where seq_no gt seq_no, peers isdisjoint peers)\" > 3",
+        "rank": 1,
+        "recall": null,
+        "support": 0,
+        "tn": 0,
+        "tp": 0,
+        "unknown": 0
+      },
+      {
+        "assigned": 2,
+        "f0_5": 1.0,
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "known": 2,
+        "label": "Timeout after View Change",
+        "precision": 1.0,
+        "predicate": "\"Predicate(at least 1 Commit -> Commit where seq_no gt seq_no, peers isdisjoint peers)\" > 3",
+        "rank": 1,
+        "recall": 1.0,
+        "support": 2,
+        "tn": 0,
+        "tp": 2,
+        "unknown": 0
+      },
+      {
+        "assigned": 2,
+        "f0_5": null,
+        "f1": null,
+        "fn": 0,
+        "fp": 2,
+        "known": 2,
+        "label": "Agreement Violation in Later View",
+        "precision": null,
+        "predicate": "\"Predicate(at least 1 Commit -> Commit where seq_no gt seq_no, peers isdisjoint peers)\" > 3",
+        "rank": 1,
+        "recall": null,
+        "support": 0,
+        "tn": 0,
+        "tp": 0,
+        "unknown": 0
+      },
+      {
+        "assigned": 2,
+        "f0_5": null,
+        "f1": null,
+        "fn": 0,
+        "fp": 2,
+        "known": 2,
+        "label": "Unclassified Failure",
+        "precision": null,
+        "predicate": "\"Predicate(at least 1 Commit -> Commit where seq_no gt seq_no, peers isdisjoint peers)\" > 3",
+        "rank": 1,
+        "recall": null,
+        "support": 0,
+        "tn": 0,
+        "tp": 0,
+        "unknown": 0
+      }
+    ]
+  },
+  "selection": {
+    "groups": [
+      {
+        "all_failure_hits": [
+          "out copy/tests-D2-C0/out99.txt",
+          "out copy/tests-D2-C1-ss/out99.txt"
+        ],
+        "assigned": [
+          "out copy/tests-D2-C0/out99.txt",
+          "out copy/tests-D2-C1-ss/out99.txt"
+        ],
+        "failure_false": 0,
+        "failure_true": 2,
+        "importance": 0.8571428571428572,
+        "increase": 0.75,
+        "predicate": "\"Predicate(at least 1 Commit -> Commit where seq_no gt seq_no, peers isdisjoint peers)\" > 3",
+        "rank": 1,
+        "successful_false": 6,
+        "successful_matches": [],
+        "successful_true": 0
+      }
+    ],
+    "unassigned": []
+  }
+}

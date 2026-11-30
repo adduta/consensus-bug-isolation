@@ -1,0 +1,452 @@
+{
+  "status": "complete_verified_and_interpreted",
+  "completed_review_at": "2026-09-16T18:45:06.267863+00:00",
+  "configuration": {
+    "view": "read-decode",
+    "max_comparisons": 1,
+    "workers": 6,
+    "candidate_count": 6708
+  },
+  "runtime_seconds": {
+    "native": 1526.3279999999795,
+    "pipeline_including_scoring_verification": 1560.805629
+  },
+  "cohort": {
+    "attempted": 25000,
+    "collection_excluded": 32,
+    "retained": 24968,
+    "recorded_failures": 2618,
+    "successful": 22350,
+    "additional_analysis_exclusions": 0,
+    "partition_scored": 1609,
+    "partition_exclusions": {
+      "incomplete_diagnosis": 347,
+      "zero_or_multiple_primary_diagnoses": 662
+    }
+  },
+  "current": {
+    "partition": {
+      "bcubed": {
+        "f0_5": 0.7222355978666575,
+        "f1": 0.7958197361447915,
+        "precision": 0.680300375103138,
+        "recall": 0.958595369770775
+      },
+      "fragmentation": {
+        "model_fuzz_http_handler_lifecycle_failure": {
+          "assigned_groups": 1,
+          "support": 1,
+          "unassigned": 0
+        },
+        "model_fuzz_message_id_registry_concurrency_failure": {
+          "assigned_groups": 3,
+          "support": 6,
+          "unassigned": 0
+        },
+        "redisraft_appendentries_log_file_write_failure": {
+          "assigned_groups": 1,
+          "support": 13,
+          "unassigned": 0
+        },
+        "redisraft_appendentries_receive_log_entry_decode_failure": {
+          "assigned_groups": 1,
+          "support": 9,
+          "unassigned": 0
+        },
+        "redisraft_appendentries_send_log_entry_decode_failure": {
+          "assigned_groups": 1,
+          "support": 3,
+          "unassigned": 0
+        },
+        "redisraft_apply_log_entry_decode_failure": {
+          "assigned_groups": 1,
+          "support": 39,
+          "unassigned": 0
+        },
+        "redisraft_flush_error_assertion": {
+          "assigned_groups": 1,
+          "support": 6,
+          "unassigned": 0
+        },
+        "redisraft_missing_membership_node_on_apply": {
+          "assigned_groups": 1,
+          "support": 21,
+          "unassigned": 0
+        },
+        "redisraft_peer_connection_state_failure": {
+          "assigned_groups": 1,
+          "support": 1,
+          "unassigned": 0
+        },
+        "redisraft_post_restore_empty_log_index_failure": {
+          "assigned_groups": 2,
+          "support": 201,
+          "unassigned": 0
+        },
+        "redisraft_requestvote_last_log_entry_decode_failure": {
+          "assigned_groups": 1,
+          "support": 1109,
+          "unassigned": 0
+        },
+        "redisraft_restore_log_entry_decode_failure": {
+          "assigned_groups": 3,
+          "support": 173,
+          "unassigned": 0
+        },
+        "redisraft_restore_membership_reconstruction_failure": {
+          "assigned_groups": 1,
+          "support": 27,
+          "unassigned": 0
+        }
+      },
+      "fragmentation_rate": 0.00917467844065807,
+      "matched_fraction": 0.8135487880671224,
+      "matching": [
+        {
+          "family": "redisraft_requestvote_last_log_entry_decode_failure",
+          "group": 1,
+          "overlap": 1109
+        },
+        {
+          "family": "redisraft_post_restore_empty_log_index_failure",
+          "group": 2,
+          "overlap": 183
+        },
+        {
+          "family": "redisraft_restore_log_entry_decode_failure",
+          "group": 3,
+          "overlap": 16
+        },
+        {
+          "family": "model_fuzz_message_id_registry_concurrency_failure",
+          "group": 4,
+          "overlap": 1
+        }
+      ],
+      "merge_rate": 0.5489924909345185,
+      "merged_pair_fraction": 0.35370189035897875,
+      "n": 1609,
+      "unassigned": 0
+    },
+    "selected": [
+      {
+        "assigned_failures": 2383,
+        "importance": 0.9329744573407401,
+        "increase": 0.8837149369666574,
+        "predicate": "\"Predicate(at least 1 LogRestore -> LogRead where applied eq target)\" > 0",
+        "rank": 1,
+        "remaining_false_failures": 235,
+        "successful_false": 22173,
+        "successful_true": 26
+      },
+      {
+        "assigned_failures": 210,
+        "importance": 0.9844354081247723,
+        "increase": 0.9895248283854863,
+        "predicate": "\"Predicate(at least 1 LogDecode -> LogRestore where applied eq index)\" > 0",
+        "rank": 2,
+        "remaining_false_failures": 25,
+        "successful_false": 22199,
+        "successful_true": 0
+      },
+      {
+        "assigned_failures": 21,
+        "importance": 0.24077871143129548,
+        "increase": 0.13794788705574113,
+        "predicate": "\"Predicate(at least 1 LogRead -> LogDecode where index lt target)\" > 0",
+        "rank": 3,
+        "remaining_false_failures": 4,
+        "successful_false": 22068,
+        "successful_true": 130
+      },
+      {
+        "assigned_failures": 2,
+        "importance": 0.02113528748009872,
+        "increase": 0.010795816423747637,
+        "predicate": "\"Predicate(at least 2 AppendEntriesResp -> LogDecode where index lt applied)\" > 0",
+        "rank": 4,
+        "remaining_false_failures": 0,
+        "successful_false": 2051,
+        "successful_true": 169
+      },
+      {
+        "assigned_failures": 2,
+        "importance": 0.0013293243995736415,
+        "increase": 0.0006651042694536434,
+        "predicate": "\"Predicate(at least 1 RestoreResult -> AppendEntries where count eq entries_count)\" > 0",
+        "rank": 5,
+        "remaining_false_failures": 0,
+        "successful_false": 14185,
+        "successful_true": 2547
+      }
+    ],
+    "groups": [
+      {
+        "all_diagnoses": {
+          "model_fuzz_http_handler_lifecycle_failure": 9,
+          "model_fuzz_http_poll_memory_failure": 13,
+          "model_fuzz_message_queue_mutex_corruption": 2,
+          "process_heap_corruption_detected_by_allocator": 3,
+          "redis_crash_report_memory_test_failure": 7,
+          "redis_crash_report_thread_shutdown_failure": 1,
+          "redisraft_appendentries_log_file_write_failure": 14,
+          "redisraft_appendentries_receive_log_entry_decode_failure": 12,
+          "redisraft_appendentries_send_log_entry_decode_failure": 6,
+          "redisraft_apply_log_entry_decode_failure": 49,
+          "redisraft_flush_error_assertion": 8,
+          "redisraft_info_log_entry_decode_failure": 467,
+          "redisraft_membership_node_allocation_failure": 1,
+          "redisraft_missing_membership_node_on_apply": 24,
+          "redisraft_peer_connection_state_failure": 1,
+          "redisraft_persisted_log_entry_decode_failure_unknown_caller": 336,
+          "redisraft_post_restore_empty_log_index_failure": 84,
+          "redisraft_requestvote_last_log_entry_decode_failure": 2055,
+          "redisraft_restore_log_entry_decode_failure": 1011,
+          "redisraft_restore_membership_reconstruction_failure": 150
+        },
+        "group": 1,
+        "primary_diagnoses": {
+          "redisraft_appendentries_log_file_write_failure": 13,
+          "redisraft_appendentries_receive_log_entry_decode_failure": 9,
+          "redisraft_appendentries_send_log_entry_decode_failure": 3,
+          "redisraft_apply_log_entry_decode_failure": 39,
+          "redisraft_flush_error_assertion": 6,
+          "redisraft_missing_membership_node_on_apply": 21,
+          "redisraft_post_restore_empty_log_index_failure": 18,
+          "redisraft_requestvote_last_log_entry_decode_failure": 1109,
+          "redisraft_restore_log_entry_decode_failure": 156,
+          "redisraft_restore_membership_reconstruction_failure": 27
+        },
+        "size": 2383
+      },
+      {
+        "all_diagnoses": {
+          "model_fuzz_appendentries_deserialization_failure": 2,
+          "model_fuzz_http_handler_lifecycle_failure": 7,
+          "model_fuzz_http_poll_memory_failure": 9,
+          "model_fuzz_message_queue_mutex_corruption": 1,
+          "process_heap_corruption_detected_by_allocator": 8,
+          "redisraft_post_restore_empty_log_index_failure": 209
+        },
+        "group": 2,
+        "primary_diagnoses": {
+          "model_fuzz_http_handler_lifecycle_failure": 1,
+          "redisraft_post_restore_empty_log_index_failure": 183
+        },
+        "size": 210
+      },
+      {
+        "all_diagnoses": {
+          "model_fuzz_message_id_registry_concurrency_failure": 4,
+          "redisraft_peer_connection_state_failure": 1,
+          "redisraft_restore_log_entry_decode_failure": 16
+        },
+        "group": 3,
+        "primary_diagnoses": {
+          "model_fuzz_message_id_registry_concurrency_failure": 4,
+          "redisraft_peer_connection_state_failure": 1,
+          "redisraft_restore_log_entry_decode_failure": 16
+        },
+        "size": 21
+      },
+      {
+        "all_diagnoses": {
+          "model_fuzz_message_id_registry_concurrency_failure": 2,
+          "redisraft_appendentries_send_log_entry_decode_failure": 1,
+          "redisraft_info_log_entry_decode_failure": 1
+        },
+        "group": 4,
+        "primary_diagnoses": {
+          "model_fuzz_message_id_registry_concurrency_failure": 1
+        },
+        "size": 2
+      },
+      {
+        "all_diagnoses": {
+          "model_fuzz_message_id_registry_concurrency_failure": 1,
+          "redisraft_restore_log_entry_decode_failure": 1
+        },
+        "group": 5,
+        "primary_diagnoses": {
+          "model_fuzz_message_id_registry_concurrency_failure": 1,
+          "redisraft_restore_log_entry_decode_failure": 1
+        },
+        "size": 2
+      }
+    ]
+  },
+  "reference": {
+    "view": "original restoration plus network",
+    "max_comparisons": 2,
+    "partition": {
+      "bcubed": {
+        "f0_5": 0.6344066414577388,
+        "f1": 0.5133896063629744,
+        "precision": 0.7526902185035497,
+        "recall": 0.38954325287450897
+      },
+      "fragmentation": {
+        "model_fuzz_http_handler_lifecycle_failure": {
+          "assigned_groups": 1,
+          "support": 1,
+          "unassigned": 0
+        },
+        "model_fuzz_message_id_registry_concurrency_failure": {
+          "assigned_groups": 5,
+          "support": 6,
+          "unassigned": 0
+        },
+        "redisraft_appendentries_log_file_write_failure": {
+          "assigned_groups": 1,
+          "support": 13,
+          "unassigned": 0
+        },
+        "redisraft_appendentries_receive_log_entry_decode_failure": {
+          "assigned_groups": 4,
+          "support": 9,
+          "unassigned": 0
+        },
+        "redisraft_appendentries_send_log_entry_decode_failure": {
+          "assigned_groups": 2,
+          "support": 3,
+          "unassigned": 0
+        },
+        "redisraft_apply_log_entry_decode_failure": {
+          "assigned_groups": 16,
+          "support": 39,
+          "unassigned": 0
+        },
+        "redisraft_flush_error_assertion": {
+          "assigned_groups": 5,
+          "support": 6,
+          "unassigned": 0
+        },
+        "redisraft_missing_membership_node_on_apply": {
+          "assigned_groups": 6,
+          "support": 21,
+          "unassigned": 0
+        },
+        "redisraft_peer_connection_state_failure": {
+          "assigned_groups": 1,
+          "support": 1,
+          "unassigned": 0
+        },
+        "redisraft_post_restore_empty_log_index_failure": {
+          "assigned_groups": 1,
+          "support": 201,
+          "unassigned": 0
+        },
+        "redisraft_requestvote_last_log_entry_decode_failure": {
+          "assigned_groups": 26,
+          "support": 1109,
+          "unassigned": 0
+        },
+        "redisraft_restore_log_entry_decode_failure": {
+          "assigned_groups": 30,
+          "support": 173,
+          "unassigned": 0
+        },
+        "redisraft_restore_membership_reconstruction_failure": {
+          "assigned_groups": 10,
+          "support": 27,
+          "unassigned": 0
+        }
+      },
+      "fragmentation_rate": 0.6659701020108695,
+      "matched_fraction": 0.526413921690491,
+      "matching": [
+        {
+          "family": "redisraft_post_restore_empty_log_index_failure",
+          "group": 1,
+          "overlap": 201
+        },
+        {
+          "family": "redisraft_appendentries_receive_log_entry_decode_failure",
+          "group": 9,
+          "overlap": 4
+        },
+        {
+          "family": "redisraft_appendentries_log_file_write_failure",
+          "group": 10,
+          "overlap": 13
+        },
+        {
+          "family": "redisraft_missing_membership_node_on_apply",
+          "group": 21,
+          "overlap": 4
+        },
+        {
+          "family": "redisraft_restore_log_entry_decode_failure",
+          "group": 23,
+          "overlap": 28
+        },
+        {
+          "family": "redisraft_requestvote_last_log_entry_decode_failure",
+          "group": 29,
+          "overlap": 579
+        },
+        {
+          "family": "redisraft_restore_membership_reconstruction_failure",
+          "group": 30,
+          "overlap": 4
+        },
+        {
+          "family": "redisraft_appendentries_send_log_entry_decode_failure",
+          "group": 32,
+          "overlap": 2
+        },
+        {
+          "family": "redisraft_flush_error_assertion",
+          "group": 33,
+          "overlap": 1
+        },
+        {
+          "family": "model_fuzz_message_id_registry_concurrency_failure",
+          "group": 36,
+          "overlap": 2
+        },
+        {
+          "family": "redisraft_apply_log_entry_decode_failure",
+          "group": 38,
+          "overlap": 9
+        }
+      ],
+      "merge_rate": 0.10353705452356247,
+      "merged_pair_fraction": 0.2343958555645948,
+      "n": 1609,
+      "unassigned": 0
+    },
+    "groups": 45
+  },
+  "comparison_limit": "The cohort and labels are identical, but the vocabulary and comparison bound both differ. This is not a controlled event-only ablation.",
+  "interpretation": [
+    "One comparison makes the full read/decode analysis tractable on this machine: pipeline finished in approximately 26 minutes.",
+    "B-cubed recall and F1 are higher and fragmentation much lower than the available restoration reference, while precision decreases.",
+    "The first group contains 2383 of 2618 failures. Within the 1609-case scoring subset it includes 1109 RequestVote decode cases and 292 cases from nine other diagnoses. Thus it preserves same-diagnosis groups well but merges distinct diagnoses.",
+    "The second group contains 183 of 201 single-primary empty-log cases plus one differently diagnosed scored case; the other 18 empty-log cases are absorbed into group 1.",
+    "The first predicate matches LogRestore.applied=0 followed by LogRead.target=0 in all four inspected representative diagnosis cases, after preceding LogDecode NULL returns. This is a shared local signature, not evidence establishing why the persisted log became invalid.",
+    "Diagnostic callbacks after a crash may generate reads and inherit restoration context. The raw sequence audit does not prove the timing of every witness relative to a fatal crash. Retrospective signatures remain valid for clustering, with merged diagnoses reflected in precision.",
+    "Small residual groups and predicates matching successful runs should not be overinterpreted as root-cause-specific.",
+    "Diagnoses describe failure manifestations and are not independently repaired defects."
+  ],
+  "verification": {
+    "saved_pipeline_verification": "analysis/verification.json",
+    "independent_partition_and_raw_witness_audit": "completion-audit.json",
+    "raw_witness_cases": 12,
+    "independent_metrics": {
+      "precision": 0.680300375103138,
+      "recall": 0.958595369770775,
+      "f1": 0.7958197361447915,
+      "f0_5": 0.7222355978666575
+    },
+    "independent_fragmentation": 0.00917467844065807,
+    "sources_and_paired_cohort_verified": true
+  },
+  "artifact_sha256": {
+    "analysis/results.json": "66a29fd520eed7655cb54b2d19ca7aceb320532e9b9fe37b17fc08bb9a0134b8",
+    "analysis/verification.json": "492eb5e92075e8d9368919ce138f2c320dd4389f4c390dd07ca4cfaeb908ace6",
+    "analysis/selected-scores.csv": "8c3f53a1093f58b7e754aea67d0ab89506d78fe154fe5d3c60dee2f6bfaba6ee",
+    "final-results.json": "7ee30d14d678ea406560ad2483de9215668d9c9681b34312028503576f5d19c5",
+    "completion-audit.json": "56187ed2552de801f07734bdbe7eaf354016cdfaef4f57f040c2ae4a4b286480"
+  }
+}

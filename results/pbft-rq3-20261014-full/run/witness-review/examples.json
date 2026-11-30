@@ -1,0 +1,3350 @@
+{
+  "seed": 20261014,
+  "source_sha256": "31d5640af6cd698cc384541aff9d5248461704727939042d46f32cc9a7d7dc3f",
+  "sampling": "All assigned members if group <=5; otherwise up to 3 label positives and 3 known label negatives, plus first saved successful match.",
+  "examples": [
+    {
+      "view": "P-N",
+      "label": "Operation Corruption",
+      "stratum": "label-positive",
+      "run": "out copy/tests-D0-C1-ss/out121.txt",
+      "rank": 4,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where operation_first ne operation_second, operation_second eq operation_first, peers eq peers)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Operation Corruption",
+        "Split Brain"
+      ],
+      "pairs": [
+        {
+          "node": 2,
+          "left_index": 0,
+          "right_index": 7,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        },
+        {
+          "node": 3,
+          "left_index": 0,
+          "right_index": 7,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-N",
+      "label": "Operation Corruption",
+      "stratum": "label-positive",
+      "run": "out copy/tests-D0-C1-ss/out143.txt",
+      "rank": 4,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where operation_first ne operation_second, operation_second eq operation_first, peers eq peers)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Operation Corruption"
+      ],
+      "pairs": [
+        {
+          "node": 1,
+          "left_index": 0,
+          "right_index": 7,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        },
+        {
+          "node": 2,
+          "left_index": 0,
+          "right_index": 7,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        },
+        {
+          "node": 3,
+          "left_index": 0,
+          "right_index": 7,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-N",
+      "label": "Operation Corruption",
+      "stratum": "label-positive",
+      "run": "out copy/tests-D1-C1-ss/out109.txt",
+      "rank": 4,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where operation_first ne operation_second, operation_second eq operation_first, peers eq peers)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Operation Corruption",
+        "Split Brain"
+      ],
+      "pairs": [
+        {
+          "node": 2,
+          "left_index": 0,
+          "right_index": 10,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 0,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 2,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          }
+        },
+        {
+          "node": 3,
+          "left_index": 0,
+          "right_index": 10,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 0,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 2,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-N",
+      "label": "Operation Corruption",
+      "stratum": "successful-match",
+      "run": "out copy/tests-D1-C2-as/out35.txt",
+      "rank": 4,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where operation_first ne operation_second, operation_second eq operation_first, peers eq peers)\" > 0",
+      "successful": true,
+      "recorded_labels": [],
+      "pairs": [
+        {
+          "node": 1,
+          "left_index": 7,
+          "right_index": 11,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1353258448,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 2,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-N",
+      "label": "Split Brain",
+      "stratum": "label-positive",
+      "run": "out copy/tests-D0-C2-ss/out148.txt",
+      "rank": 4,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where operation_first ne operation_second, operation_second eq operation_first, peers eq peers)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Operation Corruption",
+        "Split Brain"
+      ],
+      "pairs": [
+        {
+          "node": 2,
+          "left_index": 0,
+          "right_index": 7,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-N",
+      "label": "Split Brain",
+      "stratum": "label-positive",
+      "run": "out copy/tests-D1-C2-ss/out120.txt",
+      "rank": 4,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where operation_first ne operation_second, operation_second eq operation_first, peers eq peers)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Operation Corruption",
+        "Split Brain"
+      ],
+      "pairs": [
+        {
+          "node": 1,
+          "left_index": 0,
+          "right_index": 7,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        },
+        {
+          "node": 3,
+          "left_index": 0,
+          "right_index": 7,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-N",
+      "label": "Split Brain",
+      "stratum": "label-positive",
+      "run": "out copy/tests-D2-C2-as/out181.txt",
+      "rank": 4,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where operation_first ne operation_second, operation_second eq operation_first, peers eq peers)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Operation Corruption",
+        "Split Brain"
+      ],
+      "pairs": [
+        {
+          "node": 3,
+          "left_index": 0,
+          "right_index": 9,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": -2073361584,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 2,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-N",
+      "label": "Split Brain",
+      "stratum": "known-label-negative",
+      "run": "out copy/tests-D0-C1-ss/out143.txt",
+      "rank": 4,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where operation_first ne operation_second, operation_second eq operation_first, peers eq peers)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Operation Corruption"
+      ],
+      "pairs": [
+        {
+          "node": 1,
+          "left_index": 0,
+          "right_index": 7,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        },
+        {
+          "node": 2,
+          "left_index": 0,
+          "right_index": 7,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        },
+        {
+          "node": 3,
+          "left_index": 0,
+          "right_index": 7,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-N",
+      "label": "Split Brain",
+      "stratum": "known-label-negative",
+      "run": "out copy/tests-D1-C2-ss/out130.txt",
+      "rank": 4,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where operation_first ne operation_second, operation_second eq operation_first, peers eq peers)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Operation Corruption"
+      ],
+      "pairs": [
+        {
+          "node": 1,
+          "left_index": 0,
+          "right_index": 7,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        },
+        {
+          "node": 2,
+          "left_index": 0,
+          "right_index": 7,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        },
+        {
+          "node": 3,
+          "left_index": 0,
+          "right_index": 7,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-N",
+      "label": "Split Brain",
+      "stratum": "known-label-negative",
+      "run": "out copy/tests-D2-C2-ss/out64.txt",
+      "rank": 4,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where operation_first ne operation_second, operation_second eq operation_first, peers eq peers)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Operation Corruption"
+      ],
+      "pairs": [
+        {
+          "node": 1,
+          "left_index": 0,
+          "right_index": 7,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        },
+        {
+          "node": 2,
+          "left_index": 0,
+          "right_index": 7,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        },
+        {
+          "node": 3,
+          "left_index": 0,
+          "right_index": 7,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-N",
+      "label": "Split Brain",
+      "stratum": "successful-match",
+      "run": "out copy/tests-D1-C2-as/out35.txt",
+      "rank": 4,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where operation_first ne operation_second, operation_second eq operation_first, peers eq peers)\" > 0",
+      "successful": true,
+      "recorded_labels": [],
+      "pairs": [
+        {
+          "node": 1,
+          "left_index": 7,
+          "right_index": 11,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1353258448,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 2,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-N",
+      "label": "Timeout after View Change",
+      "stratum": "label-positive",
+      "run": "out copy/tests-D1-C2-as/out145.txt",
+      "rank": 1,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> Commit where view_no gt view_no, seq_no gt seq_no, peers issubset peers)\" > 2",
+      "successful": false,
+      "recorded_labels": [
+        "Timeout after View Change"
+      ],
+      "pairs": [
+        {
+          "node": 0,
+          "left_index": 88,
+          "right_index": 95,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                1,
+                2,
+                3
+              ],
+              "seq_no": 3,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 1,
+          "left_index": 87,
+          "right_index": 97,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                0,
+                2,
+                3
+              ],
+              "seq_no": 3,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 2,
+          "left_index": 83,
+          "right_index": 89,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                1,
+                3
+              ],
+              "seq_no": 3,
+              "view_no": 2
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-N",
+      "label": "Timeout after View Change",
+      "stratum": "label-positive",
+      "run": "out copy/tests-D1-C2-ss/out41.txt",
+      "rank": 1,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> Commit where view_no gt view_no, seq_no gt seq_no, peers issubset peers)\" > 2",
+      "successful": false,
+      "recorded_labels": [
+        "Timeout after View Change"
+      ],
+      "pairs": [
+        {
+          "node": 0,
+          "left_index": 88,
+          "right_index": 89,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                1,
+                2,
+                3
+              ],
+              "seq_no": 3,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 1,
+          "left_index": 87,
+          "right_index": 94,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                0,
+                2,
+                3
+              ],
+              "seq_no": 3,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 2,
+          "left_index": 86,
+          "right_index": 87,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                1,
+                3
+              ],
+              "seq_no": 3,
+              "view_no": 2
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-N",
+      "label": "Timeout after View Change",
+      "stratum": "label-positive",
+      "run": "out copy/tests-D2-C1-as/out19.txt",
+      "rank": 1,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> Commit where view_no gt view_no, seq_no gt seq_no, peers issubset peers)\" > 2",
+      "successful": false,
+      "recorded_labels": [
+        "Timeout after View Change"
+      ],
+      "pairs": [
+        {
+          "node": 0,
+          "left_index": 86,
+          "right_index": 94,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                1,
+                2,
+                3
+              ],
+              "seq_no": 3,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 1,
+          "left_index": 87,
+          "right_index": 90,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                0,
+                2,
+                3
+              ],
+              "seq_no": 3,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 2,
+          "left_index": 85,
+          "right_index": 89,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                0,
+                3
+              ],
+              "seq_no": 3,
+              "view_no": 2
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-N",
+      "label": "Timeout after View Change",
+      "stratum": "successful-match",
+      "run": "out copy/tests-D1-C2-ss/out182.txt",
+      "rank": 1,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> Commit where view_no gt view_no, seq_no gt seq_no, peers issubset peers)\" > 2",
+      "successful": true,
+      "recorded_labels": [],
+      "pairs": [
+        {
+          "node": 0,
+          "left_index": 81,
+          "right_index": 93,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                1,
+                2,
+                3
+              ],
+              "seq_no": 3,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 1,
+          "left_index": 81,
+          "right_index": 90,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                0,
+                2,
+                3
+              ],
+              "seq_no": 3,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 2,
+          "left_index": 78,
+          "right_index": 85,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                0,
+                3
+              ],
+              "seq_no": 3,
+              "view_no": 2
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-N",
+      "label": "Agreement Violation in Later View",
+      "stratum": "small-group",
+      "run": "out copy/tests-D1-C1-ss/out143.txt",
+      "rank": 7,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where seq_no eq seq_no, operation_first ne operation_first, peers eq peers)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Split Brain"
+      ],
+      "pairs": [
+        {
+          "node": 1,
+          "left_index": 0,
+          "right_index": 6,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-N",
+      "label": "Agreement Violation in Later View",
+      "stratum": "small-group",
+      "run": "out copy/tests-D1-C2-ss/out167.txt",
+      "rank": 7,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where seq_no eq seq_no, operation_first ne operation_first, peers eq peers)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Agreement Violation in Later View",
+        "Split Brain"
+      ],
+      "pairs": [
+        {
+          "node": 1,
+          "left_index": 0,
+          "right_index": 4,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        },
+        {
+          "node": 2,
+          "left_index": 0,
+          "right_index": 4,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-N",
+      "label": "Agreement Violation in Later View",
+      "stratum": "small-group",
+      "run": "out copy/tests-D2-C2-ss/out100.txt",
+      "rank": 7,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where seq_no eq seq_no, operation_first ne operation_first, peers eq peers)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Agreement Violation in Later View",
+        "Split Brain"
+      ],
+      "pairs": [
+        {
+          "node": 1,
+          "left_index": 0,
+          "right_index": 4,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        },
+        {
+          "node": 3,
+          "left_index": 0,
+          "right_index": 4,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-N",
+      "label": "Agreement Violation in Later View",
+      "stratum": "small-group",
+      "run": "out copy/tests-D2-C2-ss/out16.txt",
+      "rank": 7,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where seq_no eq seq_no, operation_first ne operation_first, peers eq peers)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Split Brain"
+      ],
+      "pairs": [
+        {
+          "node": 1,
+          "left_index": 0,
+          "right_index": 6,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-N",
+      "label": "Agreement Violation in Later View",
+      "stratum": "small-group",
+      "run": "out copy/tests-D2-C2-ss/out40.txt",
+      "rank": 7,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where seq_no eq seq_no, operation_first ne operation_first, peers eq peers)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Agreement Violation in Later View",
+        "Split Brain"
+      ],
+      "pairs": [
+        {
+          "node": 2,
+          "left_index": 0,
+          "right_index": 1,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Operation Corruption",
+      "stratum": "label-positive",
+      "run": "out copy/tests-D0-C1-as/out95.txt",
+      "rank": 2,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no eq view_no, seq_no eq seq_no, operation_first ne operation_second)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Operation Corruption",
+        "Split Brain"
+      ],
+      "pairs": [
+        {
+          "node": 1,
+          "left_index": 0,
+          "right_index": 6,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": -694650256,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": -694650256,
+              "operation_second": 1,
+              "peers": [
+                1
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Operation Corruption",
+      "stratum": "label-positive",
+      "run": "out copy/tests-D0-C1-ss/out108.txt",
+      "rank": 2,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no eq view_no, seq_no eq seq_no, operation_first ne operation_second)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Operation Corruption",
+        "Split Brain"
+      ],
+      "pairs": [
+        {
+          "node": 3,
+          "left_index": 7,
+          "right_index": 12,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                3
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Operation Corruption",
+      "stratum": "label-positive",
+      "run": "out copy/tests-D0-C2-ss/out100.txt",
+      "rank": 2,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no eq view_no, seq_no eq seq_no, operation_first ne operation_second)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Operation Corruption",
+        "Split Brain"
+      ],
+      "pairs": [
+        {
+          "node": 1,
+          "left_index": 7,
+          "right_index": 13,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                1
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Operation Corruption",
+      "stratum": "known-label-negative",
+      "run": "out copy/tests-D1-C2-ss/out7.txt",
+      "rank": 2,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no eq view_no, seq_no eq seq_no, operation_first ne operation_second)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Agreement Violation in Later View",
+        "Split Brain"
+      ],
+      "pairs": [
+        {
+          "node": 0,
+          "left_index": 29,
+          "right_index": 38,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                1
+              ],
+              "seq_no": 2,
+              "timestamp": 0,
+              "view_no": 1
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 2,
+              "timestamp": 1,
+              "view_no": 1
+            }
+          }
+        },
+        {
+          "node": 2,
+          "left_index": 29,
+          "right_index": 30,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                1
+              ],
+              "seq_no": 2,
+              "timestamp": 0,
+              "view_no": 1
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                2
+              ],
+              "seq_no": 2,
+              "timestamp": 1,
+              "view_no": 1
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Operation Corruption",
+      "stratum": "known-label-negative",
+      "run": "out copy/tests-D2-C2-as/out48.txt",
+      "rank": 2,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no eq view_no, seq_no eq seq_no, operation_first ne operation_second)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Timeout after View Change"
+      ],
+      "pairs": [
+        {
+          "node": 1,
+          "left_index": 82,
+          "right_index": 84,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                3
+              ],
+              "seq_no": 2,
+              "timestamp": 1,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                1
+              ],
+              "seq_no": 2,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Operation Corruption",
+      "stratum": "known-label-negative",
+      "run": "out copy/tests-D2-C2-ss/out176.txt",
+      "rank": 2,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no eq view_no, seq_no eq seq_no, operation_first ne operation_second)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Timeout after View Change"
+      ],
+      "pairs": [
+        {
+          "node": 0,
+          "left_index": 38,
+          "right_index": 55,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                2
+              ],
+              "seq_no": 2,
+              "timestamp": 1,
+              "view_no": 2
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 2,
+              "timestamp": 0,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 1,
+          "left_index": 38,
+          "right_index": 63,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                2
+              ],
+              "seq_no": 2,
+              "timestamp": 1,
+              "view_no": 2
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                1
+              ],
+              "seq_no": 2,
+              "timestamp": 0,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 3,
+          "left_index": 37,
+          "right_index": 54,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                2
+              ],
+              "seq_no": 2,
+              "timestamp": 1,
+              "view_no": 2
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 2,
+              "timestamp": 0,
+              "view_no": 2
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Operation Corruption",
+      "stratum": "successful-match",
+      "run": "out copy/tests-D2-C1-as/out48.txt",
+      "rank": 2,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no eq view_no, seq_no eq seq_no, operation_first ne operation_second)\" > 0",
+      "successful": true,
+      "recorded_labels": [],
+      "pairs": [
+        {
+          "node": 0,
+          "left_index": 87,
+          "right_index": 101,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                3
+              ],
+              "seq_no": 2,
+              "timestamp": 1,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 2,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          }
+        },
+        {
+          "node": 1,
+          "left_index": 82,
+          "right_index": 87,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                3
+              ],
+              "seq_no": 2,
+              "timestamp": 1,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                1
+              ],
+              "seq_no": 2,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          }
+        },
+        {
+          "node": 2,
+          "left_index": 98,
+          "right_index": 110,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                3
+              ],
+              "seq_no": 2,
+              "timestamp": 1,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                2
+              ],
+              "seq_no": 2,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Split Brain",
+      "stratum": "label-positive",
+      "run": "out copy/tests-D0-C1-ss/out121.txt",
+      "rank": 2,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no eq view_no, seq_no eq seq_no, operation_first ne operation_second)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Operation Corruption",
+        "Split Brain"
+      ],
+      "pairs": [
+        {
+          "node": 2,
+          "left_index": 7,
+          "right_index": 12,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                2
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        },
+        {
+          "node": 3,
+          "left_index": 7,
+          "right_index": 12,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 2,
+              "peers": [
+                3
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Split Brain",
+      "stratum": "label-positive",
+      "run": "out copy/tests-D0-C2-as/out100.txt",
+      "rank": 2,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no eq view_no, seq_no eq seq_no, operation_first ne operation_second)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Operation Corruption",
+        "Split Brain"
+      ],
+      "pairs": [
+        {
+          "node": 1,
+          "left_index": 7,
+          "right_index": 13,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": -791011736,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": -791011736,
+              "operation_second": 2,
+              "peers": [
+                1
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Split Brain",
+      "stratum": "label-positive",
+      "run": "out copy/tests-D0-C2-as/out126.txt",
+      "rank": 2,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no eq view_no, seq_no eq seq_no, operation_first ne operation_second)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Operation Corruption",
+        "Split Brain"
+      ],
+      "pairs": [
+        {
+          "node": 2,
+          "left_index": 7,
+          "right_index": 12,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": -30502084,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": -30502084,
+              "operation_second": 2,
+              "peers": [
+                2
+              ],
+              "seq_no": 1,
+              "timestamp": 1,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Split Brain",
+      "stratum": "known-label-negative",
+      "run": "out copy/tests-D1-C2-as/out126.txt",
+      "rank": 2,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no eq view_no, seq_no eq seq_no, operation_first ne operation_second)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Operation Corruption"
+      ],
+      "pairs": [
+        {
+          "node": 1,
+          "left_index": 0,
+          "right_index": 6,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1360787308,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1360787308,
+              "operation_second": 1,
+              "peers": [
+                1
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          }
+        },
+        {
+          "node": 2,
+          "left_index": 0,
+          "right_index": 6,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1360787308,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1360787308,
+              "operation_second": 1,
+              "peers": [
+                2
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          }
+        },
+        {
+          "node": 3,
+          "left_index": 0,
+          "right_index": 6,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1360787308,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1360787308,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Split Brain",
+      "stratum": "known-label-negative",
+      "run": "out copy/tests-D2-C1-as/out121.txt",
+      "rank": 2,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no eq view_no, seq_no eq seq_no, operation_first ne operation_second)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Timeout after View Change"
+      ],
+      "pairs": [
+        {
+          "node": 0,
+          "left_index": 52,
+          "right_index": 88,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                2
+              ],
+              "seq_no": 4,
+              "timestamp": 1,
+              "view_no": 2
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 1,
+          "left_index": 44,
+          "right_index": 77,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                2
+              ],
+              "seq_no": 4,
+              "timestamp": 1,
+              "view_no": 2
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                1
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 3,
+          "left_index": 53,
+          "right_index": 111,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                2
+              ],
+              "seq_no": 4,
+              "timestamp": 1,
+              "view_no": 2
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 2
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Split Brain",
+      "stratum": "known-label-negative",
+      "run": "out copy/tests-D2-C2-as/out73.txt",
+      "rank": 2,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no eq view_no, seq_no eq seq_no, operation_first ne operation_second)\" > 0",
+      "successful": false,
+      "recorded_labels": [
+        "Timeout after View Change"
+      ],
+      "pairs": [
+        {
+          "node": 0,
+          "left_index": 48,
+          "right_index": 78,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                2
+              ],
+              "seq_no": 2,
+              "timestamp": 0,
+              "view_no": 2
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                0
+              ],
+              "seq_no": 2,
+              "timestamp": 1,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 1,
+          "left_index": 44,
+          "right_index": 108,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                2
+              ],
+              "seq_no": 2,
+              "timestamp": 0,
+              "view_no": 2
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                1
+              ],
+              "seq_no": 2,
+              "timestamp": 1,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 3,
+          "left_index": 48,
+          "right_index": 96,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                2
+              ],
+              "seq_no": 2,
+              "timestamp": 0,
+              "view_no": 2
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                3
+              ],
+              "seq_no": 2,
+              "timestamp": 1,
+              "view_no": 2
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Split Brain",
+      "stratum": "successful-match",
+      "run": "out copy/tests-D2-C1-as/out48.txt",
+      "rank": 2,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no eq view_no, seq_no eq seq_no, operation_first ne operation_second)\" > 0",
+      "successful": true,
+      "recorded_labels": [],
+      "pairs": [
+        {
+          "node": 0,
+          "left_index": 87,
+          "right_index": 101,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                3
+              ],
+              "seq_no": 2,
+              "timestamp": 1,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 2,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          }
+        },
+        {
+          "node": 1,
+          "left_index": 82,
+          "right_index": 87,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                3
+              ],
+              "seq_no": 2,
+              "timestamp": 1,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                1
+              ],
+              "seq_no": 2,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          }
+        },
+        {
+          "node": 2,
+          "left_index": 98,
+          "right_index": 110,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                3
+              ],
+              "seq_no": 2,
+              "timestamp": 1,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                2
+              ],
+              "seq_no": 2,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Timeout after View Change",
+      "stratum": "label-positive",
+      "run": "out copy/tests-D1-C2-as/out103.txt",
+      "rank": 1,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> Commit where view_no gt view_no, seq_no gt seq_no, peers issubset peers)\" > 2",
+      "successful": false,
+      "recorded_labels": [
+        "Timeout after View Change"
+      ],
+      "pairs": [
+        {
+          "node": 0,
+          "left_index": 96,
+          "right_index": 119,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                1,
+                2,
+                3
+              ],
+              "seq_no": 3,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 1,
+          "left_index": 97,
+          "right_index": 116,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                0,
+                2,
+                3
+              ],
+              "seq_no": 3,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 2,
+          "left_index": 96,
+          "right_index": 111,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                0,
+                3
+              ],
+              "seq_no": 3,
+              "view_no": 2
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Timeout after View Change",
+      "stratum": "label-positive",
+      "run": "out copy/tests-D1-C2-ss/out11.txt",
+      "rank": 1,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> Commit where view_no gt view_no, seq_no gt seq_no, peers issubset peers)\" > 2",
+      "successful": false,
+      "recorded_labels": [
+        "Timeout after View Change"
+      ],
+      "pairs": [
+        {
+          "node": 0,
+          "left_index": 90,
+          "right_index": 97,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                1,
+                2,
+                3
+              ],
+              "seq_no": 2,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 1,
+          "left_index": 91,
+          "right_index": 93,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                0,
+                2,
+                3
+              ],
+              "seq_no": 2,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 2,
+          "left_index": 89,
+          "right_index": 90,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                0,
+                3
+              ],
+              "seq_no": 2,
+              "view_no": 2
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Timeout after View Change",
+      "stratum": "label-positive",
+      "run": "out copy/tests-D2-C1-as/out192.txt",
+      "rank": 1,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> Commit where view_no gt view_no, seq_no gt seq_no, peers issubset peers)\" > 2",
+      "successful": false,
+      "recorded_labels": [
+        "Timeout after View Change"
+      ],
+      "pairs": [
+        {
+          "node": 0,
+          "left_index": 79,
+          "right_index": 90,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                3
+              ],
+              "seq_no": 1,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 1,
+          "left_index": 92,
+          "right_index": 106,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                0,
+                3
+              ],
+              "seq_no": 1,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 2,
+          "left_index": 99,
+          "right_index": 112,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                0,
+                3
+              ],
+              "seq_no": 1,
+              "view_no": 2
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Timeout after View Change",
+      "stratum": "successful-match",
+      "run": "out copy/tests-D1-C2-ss/out182.txt",
+      "rank": 1,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> Commit where view_no gt view_no, seq_no gt seq_no, peers issubset peers)\" > 2",
+      "successful": true,
+      "recorded_labels": [],
+      "pairs": [
+        {
+          "node": 0,
+          "left_index": 81,
+          "right_index": 93,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                1,
+                2,
+                3
+              ],
+              "seq_no": 3,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 1,
+          "left_index": 81,
+          "right_index": 90,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                0,
+                2,
+                3
+              ],
+              "seq_no": 3,
+              "view_no": 2
+            }
+          }
+        },
+        {
+          "node": 2,
+          "left_index": 78,
+          "right_index": 85,
+          "left": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 4,
+              "timestamp": 0,
+              "view_no": 3
+            }
+          },
+          "right": {
+            "type": "Commit",
+            "fields": {
+              "peers": [
+                0,
+                3
+              ],
+              "seq_no": 3,
+              "view_no": 2
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Agreement Violation in Later View",
+      "stratum": "small-group",
+      "run": "out copy/tests-D2-C2-as/out112.txt",
+      "rank": 12,
+      "predicate": "\"Predicate(at least 1 ReplicaCommit -> PrePrepare where seq_no eq seq_no, operation_first ne operation_first)\" > 1",
+      "successful": false,
+      "recorded_labels": [
+        "Agreement Violation in Later View",
+        "Split Brain"
+      ],
+      "pairs": [
+        {
+          "node": 0,
+          "left_index": 4,
+          "right_index": 16,
+          "left": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                1
+              ],
+              "seq_no": 0,
+              "timestamp": 1,
+              "view_no": 1
+            }
+          }
+        },
+        {
+          "node": 2,
+          "left_index": 4,
+          "right_index": 20,
+          "left": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                2
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                1
+              ],
+              "seq_no": 0,
+              "timestamp": 1,
+              "view_no": 1
+            }
+          }
+        },
+        {
+          "node": 3,
+          "left_index": 4,
+          "right_index": 16,
+          "left": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                1
+              ],
+              "seq_no": 0,
+              "timestamp": 1,
+              "view_no": 1
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Agreement Violation in Later View",
+      "stratum": "small-group",
+      "run": "out copy/tests-D2-C2-ss/out15.txt",
+      "rank": 12,
+      "predicate": "\"Predicate(at least 1 ReplicaCommit -> PrePrepare where seq_no eq seq_no, operation_first ne operation_first)\" > 1",
+      "successful": false,
+      "recorded_labels": [
+        "Agreement Violation in Later View",
+        "Split Brain"
+      ],
+      "pairs": [
+        {
+          "node": 0,
+          "left_index": 4,
+          "right_index": 13,
+          "left": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                1
+              ],
+              "seq_no": 0,
+              "timestamp": 1,
+              "view_no": 1
+            }
+          }
+        },
+        {
+          "node": 3,
+          "left_index": 4,
+          "right_index": 13,
+          "left": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                1
+              ],
+              "seq_no": 0,
+              "timestamp": 1,
+              "view_no": 1
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    },
+    {
+      "view": "P-NC",
+      "label": "Agreement Violation in Later View",
+      "stratum": "successful-match",
+      "run": "out copy/tests-D0-C1-as/out81.txt",
+      "rank": 12,
+      "predicate": "\"Predicate(at least 1 ReplicaCommit -> PrePrepare where seq_no eq seq_no, operation_first ne operation_first)\" > 1",
+      "successful": true,
+      "recorded_labels": [],
+      "pairs": [
+        {
+          "node": 0,
+          "left_index": 6,
+          "right_index": 16,
+          "left": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                0
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                1
+              ],
+              "seq_no": 0,
+              "timestamp": 1,
+              "view_no": 1
+            }
+          }
+        },
+        {
+          "node": 2,
+          "left_index": 6,
+          "right_index": 16,
+          "left": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                2
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                1
+              ],
+              "seq_no": 0,
+              "timestamp": 1,
+              "view_no": 1
+            }
+          }
+        },
+        {
+          "node": 3,
+          "left_index": 6,
+          "right_index": 16,
+          "left": {
+            "type": "ReplicaCommit",
+            "fields": {
+              "operation_first": 1,
+              "operation_second": 1,
+              "peers": [
+                3
+              ],
+              "seq_no": 0,
+              "timestamp": 0,
+              "view_no": 0
+            }
+          },
+          "right": {
+            "type": "PrePrepare",
+            "fields": {
+              "operation_first": 2,
+              "operation_second": 2,
+              "peers": [
+                1
+              ],
+              "seq_no": 0,
+              "timestamp": 1,
+              "view_no": 1
+            }
+          }
+        }
+      ],
+      "timing": "Not established relative to failure evidence by this extraction."
+    }
+  ],
+  "limitation": "Samples can overlap between labels. No causal or global-timing claim."
+}

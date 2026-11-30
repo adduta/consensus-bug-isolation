@@ -1,0 +1,39 @@
+{
+  "previous": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-receiver-labels-v1.3-20260912",
+  "current": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-receiver-labels-v2.2-20260912",
+  "scenario_count": 24808,
+  "failure_count": 2010,
+  "multi_root_cause_scenarios": 518,
+  "identity_preserved": true,
+  "outcomes_preserved": true,
+  "paper_bug_ids_preserved": true,
+  "all_failures_have_root_causes": true,
+  "successful_scenarios_have_no_failure_labels": true,
+  "deterministic_files": null,
+  "source_inventory_preserved": true,
+  "classification_preserved": true,
+  "audited_files_sha256": {
+    "scenarios.jsonl": "be5e090085de0c2af6f6d10597eaa39d99b3b4506e31dec98f39a9700ec39fba",
+    "validation.json": "5f4ffc05573ddf264495183fd09b79693bb14da78bc7e1bad18791fa9918e67a",
+    "root_cause_catalog.json": "cb1254fc16c75c057ebd2a46f79bbfa53d294788356a68eaebfdec7f4b32ab04"
+  },
+  "reference": {
+    "excluded_primary": {
+      "incomplete_review": 85,
+      "multiple_primary_families": 409
+    },
+    "review_statuses": {
+      "confirmed": 1818,
+      "partial": 77,
+      "supported": 107,
+      "unresolved": 8
+    },
+    "secondary_finding_support": {
+      "redisraft_info_log_entry_decode_failure": 156,
+      "redis_crash_report_memory_test_failure": 8,
+      "redis_crash_report_thread_shutdown_failure": 2
+    },
+    "complete_single_primary": 1516,
+    "complete_primary_signatures": 1925
+  }
+}

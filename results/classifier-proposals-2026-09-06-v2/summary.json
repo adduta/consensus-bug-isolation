@@ -1,0 +1,113 @@
+{
+  "pbft": {
+    "input_sha256": "f72db68f060ed3844a19697dde68c30cfa1bb3ab228efcbcf860cf61b4365964",
+    "outcomes": {
+      "completed_without_observed_failure": 2380,
+      "observed_failure": 417,
+      "incomplete_unknown": 3
+    },
+    "proposed_memberships": {
+      "Agreement violation": 41,
+      "Committed proposal mutation": 52,
+      "Unattributed timeout": 342,
+      "View-change-associated failure": 20
+    },
+    "transitions": {
+      " -> completed_without_observed_failure": 2380,
+      "Operation Corruption -> Agreement violation + Committed proposal mutation": 35,
+      "Operation Corruption -> Committed proposal mutation": 14,
+      "Non-PP Mutation -> Unattributed timeout": 8,
+      "Partition Timeout -> Unattributed timeout": 334,
+      "Operation Corruption + Split Brain -> Agreement violation + Committed proposal mutation": 2,
+      "Operation Corruption + Split Brain -> Committed proposal mutation": 1,
+      "View-Change Fault -> View-change-associated failure": 19,
+      "Split Brain -> Agreement violation": 1,
+      "Partition Timeout -> Agreement violation": 2,
+      "View-Change Fault -> incomplete_unknown": 2,
+      "Non-PP Mutation -> incomplete_unknown": 1,
+      "Split Brain + View-Change Fault -> Agreement violation + View-change-associated failure": 1
+    },
+    "unchanged_logged_vc_mutation_current_vcf": [
+      "out copy/tests-D1-C2-as/out49.txt",
+      "out copy/tests-D1-C2-ss/out157.txt",
+      "out copy/tests-D2-C1-as/out175.txt",
+      "out copy/tests-D2-C1-ss/out175.txt",
+      "out copy/tests-D2-C2-as/out175.txt",
+      "out copy/tests-D2-C2-as/out48.txt",
+      "out copy/tests-D2-C2-as/out73.txt",
+      "out copy/tests-D2-C2-ss/out175.txt",
+      "out copy/tests-D2-C2-ss/out31.txt",
+      "out copy/tests-D2-C2-ss/out48.txt",
+      "out copy/tests-D2-C2-ss/out58.txt",
+      "out copy/tests-D2-C2-ss/out87.txt"
+    ],
+    "committed_proposal_stronger_match_count": 52,
+    "incomplete": [
+      "out copy/tests-D2-C2-as/out186.txt",
+      "out copy/tests-D2-C2-as/out42.txt",
+      "out copy/tests-D2-C2-as/out48.txt"
+    ],
+    "note": "OC matching unchanged for this simulation. VC label explicitly association-only. Not defect IDs."
+  },
+  "redisraft": {
+    "input_sha256": "737a36802b7712fa2a3fe2d06e251d5b54223cedef22618311780ee16f9c1b24",
+    "episodes": 100000,
+    "eligible_episodes": 97054,
+    "saved_current_matcher_disagreements": 0,
+    "counts": {
+      "all_reports": {
+        "log_entry_read": 4345,
+        "node_addition_flag": 227,
+        "first_log_index_assertion": 7691,
+        "configuration_change_assertion": 113,
+        "before_sleep_assertion": 99,
+        "unclassified": 10,
+        "peer_connection": 19,
+        "test_network_instrumentation": 29,
+        "appendentries_response_assertion": 3,
+        "log_file_write": 31,
+        "entry_cache": 4
+      },
+      "eligible_reports": {
+        "log_entry_read": 4278,
+        "node_addition_flag": 213,
+        "first_log_index_assertion": 7445,
+        "configuration_change_assertion": 112,
+        "before_sleep_assertion": 97,
+        "peer_connection": 18,
+        "appendentries_response_assertion": 3,
+        "log_file_write": 31,
+        "entry_cache": 4,
+        "unclassified": 2
+      },
+      "all_flags": {
+        "truncated": 6160,
+        "first_index_node_context_only": 7691,
+        "interleaved": 1033,
+        "first_index_multiple_reports_in_node_section": 5176,
+        "first_index_mixed_family_node_section": 5
+      },
+      "eligible_flags": {
+        "truncated": 5965,
+        "first_index_node_context_only": 7445,
+        "interleaved": 1004,
+        "first_index_multiple_reports_in_node_section": 5004,
+        "first_index_mixed_family_node_section": 5
+      }
+    },
+    "eligible_episode_flag_counts": {
+      "truncated": 4304,
+      "first_index_node_context_only": 4631,
+      "interleaved": 996,
+      "first_index_multiple_reports_in_node_section": 2237,
+      "first_index_mixed_family_node_section": 3
+    },
+    "note": "Report counts and episode counts differ. Flags are association limitations, not proven wrong labels."
+  },
+  "provenance": {
+    "src/protocols/pbft.py": "cc525b6aa4bf35bb61705f6a3184b3188b88b438322dd64a2ba5f87b6e265b9f",
+    "src/protocols/redisraft.py": "d3fde4d072d172feae91059bd224cea31fea15a4b3598b299c15fc0b390411af",
+    "src/protocols/redisraft_evidence.py": "0918194cb1033cc392ad8f846cb25e5d8fdf4e0e5507f768cd6414542a52d44e",
+    "C:\\thesis\\consensus-bug-isolation\\scripts\\audit_classifier_proposals.py": "f97de70aa56a27e6196c653f34b30279269d8c29803bde32c1b0645448b65d43"
+  }
+}

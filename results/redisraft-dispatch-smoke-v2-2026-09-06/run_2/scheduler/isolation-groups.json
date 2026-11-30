@@ -1,0 +1,24 @@
+{
+  "groups": [
+    {
+      "predicate": "AppendEntries->AppendEntries:commit eq index AND commit lt commit",
+      "importance": 0,
+      "increase": 0.0111111111111111,
+      "failure": 0.1111111111111111,
+      "context": 0.1,
+      "failure_true": 1,
+      "failure_false": 0,
+      "successful_true": 8,
+      "successful_false": 1,
+      "assigned": [
+        "run_2/00000"
+      ],
+      "all_failure_hits": [
+        "run_2/00000"
+      ],
+      "previously_assigned_hits": []
+    }
+  ],
+  "unassigned": [],
+  "failures": 1
+}

@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-10-21T22:34:41.1096217+02:00",
+  "status": "completed",
+  "authorization": "User explicitly requested deletion of these four older RedisRaft files",
+  "scope": "Four obsolete derived observation/feature files only",
+  "file_count": 4,
+  "bytes": 4745295685.0,
+  "files": [
+    {
+      "path": "results\\redisraft-local-full-20260916-run1\\read-decode\\observations.jsonl.gz",
+      "bytes": 1643949749,
+      "sha256": "91977ccfbc3a1d5841466688c05576161a5de8137650503393d10240913d8ee9"
+    },
+    {
+      "path": "results\\redisraft-runs-2-5-pred-2026-09-06\\pred-features.jsonl",
+      "bytes": 1103463870,
+      "sha256": "2233b658bf010ee867d2c7b69720b97c290f9e71e5685441782eb7a280972aa9"
+    },
+    {
+      "path": "results\\redisraft-decode-events-20260914\\pilot-20min\\processed\\all\\observations.jsonl",
+      "bytes": 1004609984,
+      "sha256": "6e6127f1469171c18d6136ebbda1b50980cf26c180e9ae526f86f4d6ef605330"
+    },
+    {
+      "path": "results\\redisraft-two-comparisons-2026-09-06\\data\\features.jsonl",
+      "bytes": 993272082,
+      "sha256": "1b3eccb823c6ad53be99b702623d82b0b0048d08b8da09edf50772a1538dbaf3"
+    }
+  ],
+  "protected_rq3_manifest": "results/redisraft-rq3-20261017-full/run/REQUIRED-INPUTS.json",
+  "protected_pred_input": {
+    "path": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\pred-comparison-20260916-full\\pred-current\\observations.jsonl",
+    "sha256": "202011511b3316d6edeaa680c0016730b84b4bc7851407848f93fa8554376cb5"
+  },
+  "historical_effect": "Rerunning historical analyses from the removed intermediates requires regeneration where raw sources remain; the unfinished two-comparison local-event observations cannot currently be rebuilt from missing raw recordings.",
+  "protected_inputs_sha256_verified_after_cleanup": true
+}

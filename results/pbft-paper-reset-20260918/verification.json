@@ -1,0 +1,187 @@
+{
+  "adapter_methods_match_historical_ast": true,
+  "unchanged_redisraft_files": 27,
+  "raw_hashes_checked": 2800,
+  "binary_outcomes_unchanged": true,
+  "historical_label_supports": {
+    "Operation Corruption": 54,
+    "Quorum Stall": 344,
+    "View-Change Fault": 22,
+    "Split Brain": 2
+  },
+  "base_predicates": 19864,
+  "wrapped_predicates": 79456,
+  "table_predicates": [
+    {
+      "rank": 1,
+      "predicate": "Predicate(at least 2 ViewChange -> NewView where new_view_no gt new_view_no)",
+      "tolerance": 0,
+      "expected_size": 233,
+      "actual_size": 233,
+      "exact_archived_membership": true,
+      "missing": [],
+      "extra": [],
+      "passing_matches": 13,
+      "diagnosis_counts": {
+        "Quorum Stall": 219,
+        "View-Change Fault": 13,
+        "Operation Corruption": 2
+      },
+      "metrics": {
+        "Operation Corruption": {
+          "precision": 0.008583690987124463,
+          "recall": 0.037037037037037035,
+          "f1": 0.013937282229965157,
+          "f05": 0.010141987829614604
+        },
+        "Quorum Stall": {
+          "precision": 0.9399141630901288,
+          "recall": 0.6366279069767442,
+          "f1": 0.7590987868284228,
+          "f05": 0.8581504702194357
+        },
+        "View-Change Fault": {
+          "precision": 0.055793991416309016,
+          "recall": 0.5909090909090909,
+          "f1": 0.1019607843137255,
+          "f05": 0.06813417190775682
+        },
+        "Split Brain": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0,
+          "f05": 0
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "predicate": "Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no eq view_no, seq_no eq seq_no, operation_first ne operation_first)",
+      "tolerance": 0,
+      "expected_size": 49,
+      "actual_size": 49,
+      "exact_archived_membership": true,
+      "missing": [],
+      "extra": [],
+      "passing_matches": 3,
+      "diagnosis_counts": {
+        "Operation Corruption": 43,
+        "Quorum Stall": 5,
+        "View-Change Fault": 1
+      },
+      "metrics": {
+        "Operation Corruption": {
+          "precision": 0.8775510204081632,
+          "recall": 0.7962962962962963,
+          "f1": 0.8349514563106796,
+          "f05": 0.8599999999999999
+        },
+        "Quorum Stall": {
+          "precision": 0.10204081632653061,
+          "recall": 0.014534883720930232,
+          "f1": 0.02544529262086514,
+          "f05": 0.0462962962962963
+        },
+        "View-Change Fault": {
+          "precision": 0.02040816326530612,
+          "recall": 0.045454545454545456,
+          "f1": 0.02816901408450704,
+          "f05": 0.02293577981651376
+        },
+        "Split Brain": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0,
+          "f05": 0
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "predicate": "Predicate(at least 1 NewView -> PrePrepare where peers ne peers)",
+      "tolerance": 3,
+      "expected_size": 45,
+      "actual_size": 45,
+      "exact_archived_membership": true,
+      "missing": [],
+      "extra": [],
+      "passing_matches": 18,
+      "diagnosis_counts": {
+        "Quorum Stall": 40,
+        "View-Change Fault": 4,
+        "Split Brain": 1
+      },
+      "metrics": {
+        "Operation Corruption": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0,
+          "f05": 0
+        },
+        "Quorum Stall": {
+          "precision": 0.8888888888888888,
+          "recall": 0.11627906976744186,
+          "f1": 0.20565552699228792,
+          "f05": 0.3816793893129772
+        },
+        "View-Change Fault": {
+          "precision": 0.08888888888888889,
+          "recall": 0.18181818181818182,
+          "f1": 0.11940298507462685,
+          "f05": 0.09900990099009901
+        },
+        "Split Brain": {
+          "precision": 0.022222222222222223,
+          "recall": 0.5,
+          "f1": 0.0425531914893617,
+          "f05": 0.027472527472527476
+        }
+      }
+    },
+    {
+      "rank": 4,
+      "predicate": "Predicate(at least 1 ReplicaCommit -> Commit where view_no ne view_no, seq_no gt seq_no)",
+      "tolerance": 3,
+      "expected_size": 9,
+      "actual_size": 9,
+      "exact_archived_membership": true,
+      "missing": [],
+      "extra": [],
+      "passing_matches": 3,
+      "diagnosis_counts": {
+        "Quorum Stall": 7,
+        "View-Change Fault": 2,
+        "Split Brain": 1
+      },
+      "metrics": {
+        "Operation Corruption": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0,
+          "f05": 0
+        },
+        "Quorum Stall": {
+          "precision": 0.7777777777777778,
+          "recall": 0.020348837209302327,
+          "f1": 0.0396600566572238,
+          "f05": 0.09210526315789475
+        },
+        "View-Change Fault": {
+          "precision": 0.2222222222222222,
+          "recall": 0.09090909090909091,
+          "f1": 0.1290322580645161,
+          "f05": 0.1724137931034483
+        },
+        "Split Brain": {
+          "precision": 0.1111111111111111,
+          "recall": 0.5,
+          "f1": 0.1818181818181818,
+          "f05": 0.13157894736842105
+        }
+      }
+    }
+  ],
+  "all_four_archived_groups_match": true,
+  "full_ranking_rerun": false,
+  "note": "Only the four paper predicates evaluated, not a fresh full search."
+}

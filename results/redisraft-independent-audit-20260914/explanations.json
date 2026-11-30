@@ -1,0 +1,702 @@
+{
+  "selected_conditions": {
+    "08-PRED-site": [
+      {
+        "predicate": "PRED BRANCH redisraft/src/log.c:235:5 1",
+        "importance": 0.9110095446042135,
+        "increase": 0.9187578546235862,
+        "assigned": 964,
+        "true_failures": 964,
+        "true_successes": 0,
+        "tied_maxima": 1,
+        "primary_family_scores": [
+          {
+            "family": "redisraft_requestvote_last_log_entry_decode_failure",
+            "support": 885,
+            "tp": 755,
+            "all_known_precision": 0.984354628422425,
+            "all_known_f1": 0.914043583535109,
+            "failing_only_f1": 0.914043583535109
+          },
+          {
+            "family": "redisraft_appendentries_send_log_entry_decode_failure",
+            "support": 6,
+            "tp": 5,
+            "all_known_precision": 0.00651890482398957,
+            "all_known_f1": 0.0129366106080207,
+            "failing_only_f1": 0.0129366106080207
+          },
+          {
+            "family": "redisraft_restore_log_entry_decode_failure",
+            "support": 146,
+            "tp": 3,
+            "all_known_precision": 0.003911342894393742,
+            "all_known_f1": 0.0065717415115005475,
+            "failing_only_f1": 0.0065717415115005475
+          },
+          {
+            "family": "redisraft_apply_log_entry_decode_failure",
+            "support": 20,
+            "tp": 3,
+            "all_known_precision": 0.003911342894393742,
+            "all_known_f1": 0.007623888182973317,
+            "failing_only_f1": 0.007623888182973317
+          }
+        ],
+        "complete_failures_true": 767,
+        "excluded_failures_true": 197
+      },
+      {
+        "predicate": "PRED WHILE redisraft/src/test_network_wrapper.c:407:5 0",
+        "importance": 0.936364882318329,
+        "increase": 0.9561315215567858,
+        "assigned": 589,
+        "true_failures": 604,
+        "true_successes": 0,
+        "tied_maxima": 1,
+        "primary_family_scores": [
+          {
+            "family": "redisraft_post_restore_empty_log_index_failure",
+            "support": 331,
+            "tp": 319,
+            "all_known_precision": 0.5768535262206148,
+            "all_known_f1": 0.7217194570135747,
+            "failing_only_f1": 0.7217194570135747
+          },
+          {
+            "family": "redisraft_restore_log_entry_decode_failure",
+            "support": 146,
+            "tp": 136,
+            "all_known_precision": 0.24593128390596744,
+            "all_known_f1": 0.38912732474964234,
+            "failing_only_f1": 0.38912732474964234
+          },
+          {
+            "family": "redisraft_restore_membership_reconstruction_failure",
+            "support": 40,
+            "tp": 38,
+            "all_known_precision": 0.06871609403254973,
+            "all_known_f1": 0.1281618887015177,
+            "failing_only_f1": 0.1281618887015177
+          },
+          {
+            "family": "redisraft_flush_error_assertion",
+            "support": 38,
+            "tp": 36,
+            "all_known_precision": 0.0650994575045208,
+            "all_known_f1": 0.1218274111675127,
+            "failing_only_f1": 0.1218274111675127
+          }
+        ],
+        "complete_failures_true": 553,
+        "excluded_failures_true": 51
+      },
+      {
+        "predicate": "PRED BRANCH redisraft/src/util.c:393:5 1",
+        "importance": 0.9066406330915441,
+        "increase": 0.9803042709994397,
+        "assigned": 175,
+        "true_failures": 233,
+        "true_successes": 0,
+        "tied_maxima": 1,
+        "primary_family_scores": [
+          {
+            "family": "redisraft_requestvote_last_log_entry_decode_failure",
+            "support": 885,
+            "tp": 16,
+            "all_known_precision": 0.5,
+            "all_known_f1": 0.03489640130861505,
+            "failing_only_f1": 0.03489640130861505
+          },
+          {
+            "family": "redisraft_apply_log_entry_decode_failure",
+            "support": 20,
+            "tp": 8,
+            "all_known_precision": 0.25,
+            "all_known_f1": 0.3076923076923077,
+            "failing_only_f1": 0.3076923076923077
+          },
+          {
+            "family": "redisraft_restore_log_entry_decode_failure",
+            "support": 146,
+            "tp": 4,
+            "all_known_precision": 0.125,
+            "all_known_f1": 0.0449438202247191,
+            "failing_only_f1": 0.0449438202247191
+          },
+          {
+            "family": "redisraft_appendentries_receive_log_entry_decode_failure",
+            "support": 9,
+            "tp": 2,
+            "all_known_precision": 0.0625,
+            "all_known_f1": 0.0975609756097561,
+            "failing_only_f1": 0.0975609756097561
+          }
+        ],
+        "complete_failures_true": 32,
+        "excluded_failures_true": 201
+      }
+    ],
+    "08-ISOLATION-1": [
+      {
+        "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where log_term gt log_term)\" > 0",
+        "importance": 0.22122687807889135,
+        "increase": 0.14329419254438705,
+        "assigned": 40,
+        "true_failures": 40,
+        "true_successes": 94,
+        "tied_maxima": 1,
+        "primary_family_scores": [
+          {
+            "family": "redisraft_appendentries_log_file_write_failure",
+            "support": 16,
+            "tp": 16,
+            "all_known_precision": 0.12403100775193798,
+            "all_known_f1": 0.2206896551724138,
+            "failing_only_f1": 0.6274509803921569
+          },
+          {
+            "family": "redisraft_requestvote_last_log_entry_decode_failure",
+            "support": 885,
+            "tp": 14,
+            "all_known_precision": 0.10852713178294573,
+            "all_known_f1": 0.027613412228796843,
+            "failing_only_f1": 0.030434782608695653
+          },
+          {
+            "family": "redisraft_restore_log_entry_decode_failure",
+            "support": 146,
+            "tp": 3,
+            "all_known_precision": 0.023255813953488372,
+            "all_known_f1": 0.02181818181818182,
+            "failing_only_f1": 0.03314917127071823
+          },
+          {
+            "family": "redisraft_post_restore_empty_log_index_failure",
+            "support": 331,
+            "tp": 1,
+            "all_known_precision": 0.007751937984496124,
+            "all_known_f1": 0.004347826086956522,
+            "failing_only_f1": 0.00546448087431694
+          }
+        ],
+        "complete_failures_true": 35,
+        "excluded_failures_true": 5
+      },
+      {
+        "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where term gt term)\" > 0",
+        "importance": 0.18018711469046722,
+        "increase": 0.23839662447257381,
+        "assigned": 3,
+        "true_failures": 3,
+        "true_successes": 6,
+        "tied_maxima": 1,
+        "primary_family_scores": [
+          {
+            "family": "redisraft_restore_log_entry_decode_failure",
+            "support": 146,
+            "tp": 2,
+            "all_known_precision": 0.25,
+            "all_known_f1": 0.025974025974025976,
+            "failing_only_f1": 0.02702702702702703
+          }
+        ],
+        "complete_failures_true": 2,
+        "excluded_failures_true": 1
+      },
+      {
+        "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where peers eq peers)\" > 1",
+        "importance": 0.1278502933121468,
+        "increase": 0.07083542695428686,
+        "assigned": 144,
+        "true_failures": 153,
+        "true_successes": 706,
+        "tied_maxima": 3,
+        "primary_family_scores": [
+          {
+            "family": "redisraft_requestvote_last_log_entry_decode_failure",
+            "support": 885,
+            "tp": 90,
+            "all_known_precision": 0.10922330097087378,
+            "all_known_f1": 0.1053247513165594,
+            "failing_only_f1": 0.1794616151545364
+          },
+          {
+            "family": "redisraft_restore_log_entry_decode_failure",
+            "support": 146,
+            "tp": 19,
+            "all_known_precision": 0.023058252427184466,
+            "all_known_f1": 0.03917525773195876,
+            "failing_only_f1": 0.14393939393939395
+          },
+          {
+            "family": "redisraft_restore_membership_reconstruction_failure",
+            "support": 40,
+            "tp": 5,
+            "all_known_precision": 0.006067961165048544,
+            "all_known_f1": 0.011574074074074073,
+            "failing_only_f1": 0.06329113924050633
+          },
+          {
+            "family": "redisraft_appendentries_log_file_write_failure",
+            "support": 16,
+            "tp": 2,
+            "all_known_precision": 0.0024271844660194173,
+            "all_known_f1": 0.004761904761904762,
+            "failing_only_f1": 0.029850746268656716
+          }
+        ],
+        "complete_failures_true": 118,
+        "excluded_failures_true": 35
+      }
+    ],
+    "10-PRED-site": [
+      {
+        "predicate": "PRED BRANCH redisraft/src/log.c:235:5 1",
+        "importance": 0.9102413293704129,
+        "increase": 0.9040809636974514,
+        "assigned": 1228,
+        "true_failures": 1228,
+        "true_successes": 0,
+        "tied_maxima": 1,
+        "primary_family_scores": [
+          {
+            "family": "redisraft_requestvote_last_log_entry_decode_failure",
+            "support": 1108,
+            "tp": 961,
+            "all_known_precision": 0.987667009249743,
+            "all_known_f1": 0.9235944257568477,
+            "failing_only_f1": 0.9235944257568477
+          },
+          {
+            "family": "redisraft_restore_log_entry_decode_failure",
+            "support": 193,
+            "tp": 6,
+            "all_known_precision": 0.006166495375128468,
+            "all_known_f1": 0.010291595197255575,
+            "failing_only_f1": 0.010291595197255575
+          },
+          {
+            "family": "redisraft_appendentries_send_log_entry_decode_failure",
+            "support": 5,
+            "tp": 4,
+            "all_known_precision": 0.0041109969167523125,
+            "all_known_f1": 0.0081799591002045,
+            "failing_only_f1": 0.0081799591002045
+          },
+          {
+            "family": "redisraft_apply_log_entry_decode_failure",
+            "support": 21,
+            "tp": 1,
+            "all_known_precision": 0.0010277492291880781,
+            "all_known_f1": 0.002012072434607646,
+            "failing_only_f1": 0.002012072434607646
+          }
+        ],
+        "complete_failures_true": 973,
+        "excluded_failures_true": 255
+      },
+      {
+        "predicate": "PRED WHILE redisraft/src/test_network_wrapper.c:407:5 0",
+        "importance": 0.9271142689552768,
+        "increase": 0.9519437054835664,
+        "assigned": 569,
+        "true_failures": 589,
+        "true_successes": 0,
+        "tied_maxima": 1,
+        "primary_family_scores": [
+          {
+            "family": "redisraft_post_restore_empty_log_index_failure",
+            "support": 257,
+            "tp": 249,
+            "all_known_precision": 0.47884615384615387,
+            "all_known_f1": 0.640926640926641,
+            "failing_only_f1": 0.640926640926641
+          },
+          {
+            "family": "redisraft_restore_log_entry_decode_failure",
+            "support": 193,
+            "tp": 169,
+            "all_known_precision": 0.325,
+            "all_known_f1": 0.4740532959326788,
+            "failing_only_f1": 0.4740532959326788
+          },
+          {
+            "family": "redisraft_flush_error_assertion",
+            "support": 41,
+            "tp": 40,
+            "all_known_precision": 0.07692307692307693,
+            "all_known_f1": 0.14260249554367202,
+            "failing_only_f1": 0.14260249554367202
+          },
+          {
+            "family": "redisraft_restore_membership_reconstruction_failure",
+            "support": 42,
+            "tp": 37,
+            "all_known_precision": 0.07115384615384615,
+            "all_known_f1": 0.13167259786476868,
+            "failing_only_f1": 0.13167259786476868
+          }
+        ],
+        "complete_failures_true": 520,
+        "excluded_failures_true": 69
+      },
+      {
+        "predicate": "PRED BRANCH redisraft/src/util.c:393:5 1",
+        "importance": 0.9029028611525483,
+        "increase": 0.975679731638418,
+        "assigned": 201,
+        "true_failures": 283,
+        "true_successes": 0,
+        "tied_maxima": 1,
+        "primary_family_scores": [
+          {
+            "family": "redisraft_requestvote_last_log_entry_decode_failure",
+            "support": 1108,
+            "tp": 18,
+            "all_known_precision": 0.5806451612903226,
+            "all_known_f1": 0.03160667251975417,
+            "failing_only_f1": 0.03160667251975417
+          },
+          {
+            "family": "redisraft_restore_log_entry_decode_failure",
+            "support": 193,
+            "tp": 6,
+            "all_known_precision": 0.1935483870967742,
+            "all_known_f1": 0.05357142857142857,
+            "failing_only_f1": 0.05357142857142857
+          },
+          {
+            "family": "redisraft_apply_log_entry_decode_failure",
+            "support": 21,
+            "tp": 5,
+            "all_known_precision": 0.16129032258064516,
+            "all_known_f1": 0.19230769230769232,
+            "failing_only_f1": 0.19230769230769232
+          },
+          {
+            "family": "redisraft_restore_membership_reconstruction_failure",
+            "support": 42,
+            "tp": 1,
+            "all_known_precision": 0.03225806451612903,
+            "all_known_f1": 0.0273972602739726,
+            "failing_only_f1": 0.0273972602739726
+          }
+        ],
+        "complete_failures_true": 31,
+        "excluded_failures_true": 252
+      }
+    ],
+    "10-ISOLATION-1": [
+      {
+        "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where log_term gt log_term)\" > 0",
+        "importance": 0.26447642454922204,
+        "increase": 0.18186484829911123,
+        "assigned": 43,
+        "true_failures": 43,
+        "true_successes": 87,
+        "tied_maxima": 1,
+        "primary_family_scores": [
+          {
+            "family": "redisraft_appendentries_log_file_write_failure",
+            "support": 19,
+            "tp": 19,
+            "all_known_precision": 0.15966386554621848,
+            "all_known_f1": 0.2753623188405797,
+            "failing_only_f1": 0.7450980392156863
+          },
+          {
+            "family": "redisraft_requestvote_last_log_entry_decode_failure",
+            "support": 1108,
+            "tp": 9,
+            "all_known_precision": 0.07563025210084033,
+            "all_known_f1": 0.014669926650366748,
+            "failing_only_f1": 0.015789473684210527
+          },
+          {
+            "family": "redisraft_restore_log_entry_decode_failure",
+            "support": 193,
+            "tp": 3,
+            "all_known_precision": 0.025210084033613446,
+            "all_known_f1": 0.019230769230769232,
+            "failing_only_f1": 0.02666666666666667
+          },
+          {
+            "family": "redisraft_appendentries_receive_log_entry_decode_failure",
+            "support": 8,
+            "tp": 1,
+            "all_known_precision": 0.008403361344537815,
+            "all_known_f1": 0.015748031496062992,
+            "failing_only_f1": 0.05
+          }
+        ],
+        "complete_failures_true": 32,
+        "excluded_failures_true": 11
+      },
+      {
+        "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where term gt term)\" > 0",
+        "importance": 0.19598281739321227,
+        "increase": 0.2164642375168691,
+        "assigned": 4,
+        "true_failures": 4,
+        "true_successes": 9,
+        "tied_maxima": 1,
+        "primary_family_scores": [
+          {
+            "family": "redisraft_requestvote_last_log_entry_decode_failure",
+            "support": 1108,
+            "tp": 1,
+            "all_known_precision": 0.08333333333333333,
+            "all_known_f1": 0.0017857142857142857,
+            "failing_only_f1": 0.0018001800180018
+          },
+          {
+            "family": "redisraft_restore_log_entry_decode_failure",
+            "support": 193,
+            "tp": 1,
+            "all_known_precision": 0.08333333333333333,
+            "all_known_f1": 0.00975609756097561,
+            "failing_only_f1": 0.01020408163265306
+          },
+          {
+            "family": "redisraft_restore_membership_reconstruction_failure",
+            "support": 42,
+            "tp": 1,
+            "all_known_precision": 0.08333333333333333,
+            "all_known_f1": 0.037037037037037035,
+            "failing_only_f1": 0.044444444444444446
+          }
+        ],
+        "complete_failures_true": 3,
+        "excluded_failures_true": 1
+      },
+      {
+        "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntries where request_term eq term)\" > 1",
+        "importance": 0.1764980782538875,
+        "increase": 0.1314252769427171,
+        "assigned": 8,
+        "true_failures": 8,
+        "true_successes": 27,
+        "tied_maxima": 1,
+        "primary_family_scores": [
+          {
+            "family": "redisraft_requestvote_last_log_entry_decode_failure",
+            "support": 1108,
+            "tp": 5,
+            "all_known_precision": 0.14705882352941177,
+            "all_known_f1": 0.008756567425569177,
+            "failing_only_f1": 0.008968609865470852
+          },
+          {
+            "family": "redisraft_restore_membership_reconstruction_failure",
+            "support": 42,
+            "tp": 2,
+            "all_known_precision": 0.058823529411764705,
+            "all_known_f1": 0.05263157894736842,
+            "failing_only_f1": 0.08163265306122448
+          }
+        ],
+        "complete_failures_true": 7,
+        "excluded_failures_true": 1
+      }
+    ]
+  },
+  "source": {
+    "08": {
+      "scripts/label_redisraft.py": {
+        "snapshot_sha256": "def99830dbc9afc42fe9ce199c4cb92089ff287d348f41247a84fc4ceeffef46",
+        "current_matches": true
+      },
+      "scripts/main.py": {
+        "snapshot_sha256": "6e64a874b97cddddae5c89ea628415fc27f53246d043b2f6448ba23a6a05366a",
+        "current_matches": true
+      },
+      "scripts/redisraft_isolation.py": {
+        "snapshot_sha256": "a931b870ee4d9ca9817d3e7665ff7e089f0d7b4b91f16bdaeded442abe15fa33",
+        "current_matches": true
+      },
+      "scripts/run_analysis.py": {
+        "snapshot_sha256": "1ae26f9029a86ed78ae5f602962ec6fd7206bd06636db0d61972d1ed126a9069",
+        "current_matches": true
+      },
+      "src/__init__.py": {
+        "snapshot_sha256": "875a117954124a360e786139b87a02f35969497567a19d8714707e82e71bb121",
+        "current_matches": true
+      },
+      "src/analysis/__init__.py": {
+        "snapshot_sha256": "b40c5787bbc65ca9c8e2348f32913df1d2f4b38a0e9235965ffae73cdc691253",
+        "current_matches": true
+      },
+      "src/analysis/cache.py": {
+        "snapshot_sha256": "8e8cb65fdf49e73b20662346b7d8768c35af7f1747ffe302b2cd0981941b69c6",
+        "current_matches": true
+      },
+      "src/analysis/fault_localization.py": {
+        "snapshot_sha256": "63ae1ec4bff48e2218c3ca843d5ede4ee7e1fd975acb0377e7fcdc57aae143c2",
+        "current_matches": true
+      },
+      "src/analysis/redisraft_grammar.py": {
+        "snapshot_sha256": "340ef720962630fb98c24b2d401d0bf53b34e5e07c7fe6ec2c2369fc31e2d27c",
+        "current_matches": true
+      },
+      "src/analysis/rq2_metrics.py": {
+        "snapshot_sha256": "87c087f26709bacbe871b4e1b382189cc9263722c776932d42548fc6e39fb499",
+        "current_matches": true
+      },
+      "src/models/__init__.py": {
+        "snapshot_sha256": "667a386f69f726f6cbe5add246c91884b6b5e4dde0f77e213b00d40666fa2308",
+        "current_matches": true
+      },
+      "src/models/messages.py": {
+        "snapshot_sha256": "a7289a3d3771853864d34f204838a6550f942bf63e1428ea6bda613f195384ec",
+        "current_matches": true
+      },
+      "src/models/predicates.py": {
+        "snapshot_sha256": "c79811f8fccd73f3decf0999cd1bb52b827878ea58e971c6cdf1a91956e89c7c",
+        "current_matches": true
+      },
+      "src/protocols/__init__.py": {
+        "snapshot_sha256": "3cdd7f1a001286f98163bb97ad8c06ce3ff5ec638427185cab6716745b2f1b5c",
+        "current_matches": true
+      },
+      "src/protocols/base.py": {
+        "snapshot_sha256": "0cf3dd43547b7cbf0d4ccfafff345a63b06fc634eaa0c79d1c9a02ff66443905",
+        "current_matches": true
+      },
+      "src/protocols/consensus_protocol.py": {
+        "snapshot_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "current_matches": true
+      },
+      "src/protocols/pbft.py": {
+        "snapshot_sha256": "16f546617daf201bb0346add673291084bd16d0313ead7d2efb1a647cb2d8f9e",
+        "current_matches": true
+      },
+      "src/protocols/redisraft.py": {
+        "snapshot_sha256": "34f3d08266c461bca9eca678d32229e2cb86568f40b727d25977da5a4fedafd7",
+        "current_matches": true
+      },
+      "src/protocols/redisraft_evidence.py": {
+        "snapshot_sha256": "d2e04ad4db1b249ad82d86ccc63695396ee9a89f01f25087ea847e42e03224d1",
+        "current_matches": true
+      },
+      "src/protocols/redisraft_labels.py": {
+        "snapshot_sha256": "c90c8ffde8f1ffdf63a85c3c6498dd88b20c5319af19c2f17f5e2eb4f81b77e4",
+        "current_matches": true
+      },
+      "src/protocols/redisraft_receipts.py": {
+        "snapshot_sha256": "0ccc80339da760c25e5e62fe1d664d0dd4e00aedf499b389601b22ced18be9f8",
+        "current_matches": true
+      },
+      "src/protocols/xrpl.py": {
+        "snapshot_sha256": "2162c5f7d4687f93f4f1f6d13d69d14e7377edff0f6c93d159d825d50eddbf63",
+        "current_matches": true
+      },
+      "src/utils/__init__.py": {
+        "snapshot_sha256": "e7bb5ad5d2149ca50357b830e24aa157ad99e29c4fe794bd9583f99b5367e65e",
+        "current_matches": true
+      },
+      "src/utils/config.py": {
+        "snapshot_sha256": "f6c63757025092d164fa8bb1299c164ab01ebea9a3351c6b47a693f81e6d80c5",
+        "current_matches": true
+      }
+    },
+    "10": {
+      "scripts/label_redisraft.py": {
+        "snapshot_sha256": "def99830dbc9afc42fe9ce199c4cb92089ff287d348f41247a84fc4ceeffef46",
+        "current_matches": true
+      },
+      "scripts/main.py": {
+        "snapshot_sha256": "6e64a874b97cddddae5c89ea628415fc27f53246d043b2f6448ba23a6a05366a",
+        "current_matches": true
+      },
+      "scripts/redisraft_isolation.py": {
+        "snapshot_sha256": "a931b870ee4d9ca9817d3e7665ff7e089f0d7b4b91f16bdaeded442abe15fa33",
+        "current_matches": true
+      },
+      "scripts/run_analysis.py": {
+        "snapshot_sha256": "1ae26f9029a86ed78ae5f602962ec6fd7206bd06636db0d61972d1ed126a9069",
+        "current_matches": true
+      },
+      "src/__init__.py": {
+        "snapshot_sha256": "875a117954124a360e786139b87a02f35969497567a19d8714707e82e71bb121",
+        "current_matches": true
+      },
+      "src/analysis/__init__.py": {
+        "snapshot_sha256": "b40c5787bbc65ca9c8e2348f32913df1d2f4b38a0e9235965ffae73cdc691253",
+        "current_matches": true
+      },
+      "src/analysis/cache.py": {
+        "snapshot_sha256": "8e8cb65fdf49e73b20662346b7d8768c35af7f1747ffe302b2cd0981941b69c6",
+        "current_matches": true
+      },
+      "src/analysis/fault_localization.py": {
+        "snapshot_sha256": "63ae1ec4bff48e2218c3ca843d5ede4ee7e1fd975acb0377e7fcdc57aae143c2",
+        "current_matches": true
+      },
+      "src/analysis/redisraft_grammar.py": {
+        "snapshot_sha256": "340ef720962630fb98c24b2d401d0bf53b34e5e07c7fe6ec2c2369fc31e2d27c",
+        "current_matches": true
+      },
+      "src/analysis/rq2_metrics.py": {
+        "snapshot_sha256": "87c087f26709bacbe871b4e1b382189cc9263722c776932d42548fc6e39fb499",
+        "current_matches": true
+      },
+      "src/models/__init__.py": {
+        "snapshot_sha256": "667a386f69f726f6cbe5add246c91884b6b5e4dde0f77e213b00d40666fa2308",
+        "current_matches": true
+      },
+      "src/models/messages.py": {
+        "snapshot_sha256": "a7289a3d3771853864d34f204838a6550f942bf63e1428ea6bda613f195384ec",
+        "current_matches": true
+      },
+      "src/models/predicates.py": {
+        "snapshot_sha256": "c79811f8fccd73f3decf0999cd1bb52b827878ea58e971c6cdf1a91956e89c7c",
+        "current_matches": true
+      },
+      "src/protocols/__init__.py": {
+        "snapshot_sha256": "3cdd7f1a001286f98163bb97ad8c06ce3ff5ec638427185cab6716745b2f1b5c",
+        "current_matches": true
+      },
+      "src/protocols/base.py": {
+        "snapshot_sha256": "0cf3dd43547b7cbf0d4ccfafff345a63b06fc634eaa0c79d1c9a02ff66443905",
+        "current_matches": true
+      },
+      "src/protocols/consensus_protocol.py": {
+        "snapshot_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "current_matches": true
+      },
+      "src/protocols/pbft.py": {
+        "snapshot_sha256": "16f546617daf201bb0346add673291084bd16d0313ead7d2efb1a647cb2d8f9e",
+        "current_matches": true
+      },
+      "src/protocols/redisraft.py": {
+        "snapshot_sha256": "34f3d08266c461bca9eca678d32229e2cb86568f40b727d25977da5a4fedafd7",
+        "current_matches": true
+      },
+      "src/protocols/redisraft_evidence.py": {
+        "snapshot_sha256": "d2e04ad4db1b249ad82d86ccc63695396ee9a89f01f25087ea847e42e03224d1",
+        "current_matches": true
+      },
+      "src/protocols/redisraft_labels.py": {
+        "snapshot_sha256": "c90c8ffde8f1ffdf63a85c3c6498dd88b20c5319af19c2f17f5e2eb4f81b77e4",
+        "current_matches": true
+      },
+      "src/protocols/redisraft_receipts.py": {
+        "snapshot_sha256": "0ccc80339da760c25e5e62fe1d664d0dd4e00aedf499b389601b22ced18be9f8",
+        "current_matches": true
+      },
+      "src/protocols/xrpl.py": {
+        "snapshot_sha256": "2162c5f7d4687f93f4f1f6d13d69d14e7377edff0f6c93d159d825d50eddbf63",
+        "current_matches": true
+      },
+      "src/utils/__init__.py": {
+        "snapshot_sha256": "e7bb5ad5d2149ca50357b830e24aa157ad99e29c4fe794bd9583f99b5367e65e",
+        "current_matches": true
+      },
+      "src/utils/config.py": {
+        "snapshot_sha256": "f6c63757025092d164fa8bb1299c164ab01ebea9a3351c6b47a693f81e6d80c5",
+        "current_matches": true
+      }
+    }
+  }
+}

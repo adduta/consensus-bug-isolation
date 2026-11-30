@@ -1,0 +1,24 @@
+{
+  "status": "input_discrepancy_detected",
+  "schema_checked_sample_episodes": 4000,
+  "schema_checked_send_events": 241343,
+  "group_equivalence": "Lifecycle and payload equal baseline; combined equals sends, in all three cohorts.",
+  "full_census_direction_type_counts_match": false,
+  "discrepancies": [
+    {
+      "campaign": "run_2",
+      "direction": "send",
+      "type": "append_entries_request",
+      "raw": 874435,
+      "normalized": 874434
+    },
+    {
+      "campaign": "run_5",
+      "direction": "send",
+      "type": "append_entries_request",
+      "raw": 870948,
+      "normalized": 870947
+    }
+  ],
+  "script_sha256": "39a8f0b8a4c9d93bb2153dcef04c0b7b4e9b6d5756735708e77285b677fc7725"
+}

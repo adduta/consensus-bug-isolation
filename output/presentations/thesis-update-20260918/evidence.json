@@ -1,0 +1,243 @@
+{
+  "completed_datasets": {
+    "labeler_sha256": "def99830dbc9afc42fe9ce199c4cb92089ff287d348f41247a84fc4ceeffef46",
+    "differential_checks": 25,
+    "datasets": {
+      "1": {
+        "cohort_sha256": "41f17584c88e8cf3788915a458162d7540a8e553b5d7ecf8965041bcd8afbad4",
+        "counts": {
+          "scenarios": 25000,
+          "failures": 2621,
+          "status_redis_bug": 728,
+          "status_failure": 728,
+          "failure_markers_with_success_true": 1893,
+          "zero_or_multiple_primary": 662,
+          "incomplete_diagnosis": 349
+        },
+        "paper_signatures": {
+          "3": 1225,
+          "5": 24,
+          "8": 12,
+          "4": 2
+        },
+        "overlapping_diagnoses": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 2058,
+          "redisraft_restore_log_entry_decode_failure": 1030,
+          "redisraft_info_log_entry_decode_failure": 469,
+          "redisraft_persisted_log_entry_decode_failure_unknown_caller": 338,
+          "redisraft_missing_membership_node_on_apply": 24,
+          "redisraft_appendentries_log_file_write_failure": 14,
+          "redisraft_post_restore_empty_log_index_failure": 293,
+          "redisraft_appendentries_receive_log_entry_decode_failure": 12,
+          "redisraft_apply_log_entry_decode_failure": 49,
+          "redisraft_restore_membership_reconstruction_failure": 150,
+          "redisraft_flush_error_assertion": 8,
+          "redis_crash_report_memory_test_failure": 7,
+          "model_fuzz_http_poll_memory_failure": 22,
+          "redisraft_membership_node_allocation_failure": 1,
+          "process_heap_corruption_detected_by_allocator": 11,
+          "model_fuzz_http_handler_lifecycle_failure": 16,
+          "model_fuzz_message_queue_mutex_corruption": 3,
+          "redisraft_appendentries_send_log_entry_decode_failure": 7,
+          "redisraft_peer_connection_state_failure": 2,
+          "model_fuzz_message_id_registry_concurrency_failure": 7,
+          "redis_crash_report_thread_shutdown_failure": 1,
+          "model_fuzz_appendentries_deserialization_failure": 2
+        },
+        "single_primary": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 1110,
+          "redisraft_restore_log_entry_decode_failure": 173,
+          "redisraft_missing_membership_node_on_apply": 21,
+          "redisraft_appendentries_log_file_write_failure": 13,
+          "redisraft_post_restore_empty_log_index_failure": 201,
+          "redisraft_appendentries_receive_log_entry_decode_failure": 9,
+          "redisraft_apply_log_entry_decode_failure": 39,
+          "redisraft_flush_error_assertion": 6,
+          "redisraft_restore_membership_reconstruction_failure": 27,
+          "redisraft_peer_connection_state_failure": 1,
+          "model_fuzz_message_id_registry_concurrency_failure": 6,
+          "model_fuzz_http_handler_lifecycle_failure": 1,
+          "redisraft_appendentries_send_log_entry_decode_failure": 3
+        }
+      },
+      "2": {
+        "cohort_sha256": "e8794d1db0384f0292a229c4b42970b016996b25272357a83bb49d98ff0e0409",
+        "counts": {
+          "scenarios": 25000,
+          "failures": 2807,
+          "status_redis_bug": 799,
+          "status_failure": 799,
+          "failure_markers_with_success_true": 2008,
+          "incomplete_diagnosis": 364,
+          "zero_or_multiple_primary": 693
+        },
+        "paper_signatures": {
+          "3": 1324,
+          "8": 21,
+          "5": 15,
+          "4": 4
+        },
+        "overlapping_diagnoses": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 2149,
+          "redisraft_post_restore_empty_log_index_failure": 343,
+          "redisraft_persisted_log_entry_decode_failure_unknown_caller": 350,
+          "redisraft_restore_log_entry_decode_failure": 1100,
+          "redisraft_info_log_entry_decode_failure": 464,
+          "redisraft_appendentries_send_log_entry_decode_failure": 7,
+          "redisraft_restore_membership_reconstruction_failure": 152,
+          "redisraft_apply_log_entry_decode_failure": 35,
+          "process_heap_corruption_detected_by_allocator": 9,
+          "model_fuzz_http_handler_lifecycle_failure": 26,
+          "model_fuzz_http_poll_memory_failure": 15,
+          "redisraft_appendentries_receive_log_entry_decode_failure": 16,
+          "redisraft_flush_error_assertion": 15,
+          "model_fuzz_appendentries_deserialization_failure": 6,
+          "redisraft_missing_membership_node_on_apply": 15,
+          "redis_process_crash_without_recoverable_backtrace": 4,
+          "model_fuzz_message_queue_mutex_corruption": 4,
+          "redisraft_peer_connection_state_failure": 4,
+          "model_fuzz_message_id_registry_concurrency_failure": 11,
+          "redisraft_appendentries_log_file_write_failure": 10,
+          "redisraft_membership_node_allocation_failure": 1,
+          "redis_crash_report_thread_shutdown_failure": 1,
+          "redis_crash_report_memory_test_failure": 15,
+          "redisraft_entry_cache_contiguity_invariant": 1,
+          "redisraft_native_crash_unresolved_symbol": 1
+        },
+        "single_primary": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 1167,
+          "redisraft_post_restore_empty_log_index_failure": 259,
+          "redisraft_restore_log_entry_decode_failure": 211,
+          "redisraft_appendentries_send_log_entry_decode_failure": 5,
+          "redisraft_apply_log_entry_decode_failure": 24,
+          "redisraft_restore_membership_reconstruction_failure": 22,
+          "redisraft_flush_error_assertion": 13,
+          "redisraft_missing_membership_node_on_apply": 15,
+          "redisraft_appendentries_receive_log_entry_decode_failure": 11,
+          "redisraft_peer_connection_state_failure": 4,
+          "model_fuzz_message_id_registry_concurrency_failure": 11,
+          "redisraft_appendentries_log_file_write_failure": 7,
+          "redisraft_entry_cache_contiguity_invariant": 1
+        }
+      }
+    }
+  },
+  "independently_recomputed": {
+    "isolation-read-decode-one-comparison": {
+      "n": 1609,
+      "bcubed": {
+        "precision": 0.680300375103138,
+        "recall": 0.9585953697707749,
+        "f1": 0.7958197361447915,
+        "f0_5": 0.7222355978666575
+      },
+      "fragmentation": 0.00917467844065807
+    },
+    "pred-current": {
+      "n": 1609,
+      "bcubed": {
+        "precision": 0.5041982443283891,
+        "recall": 0.9987641769382484,
+        "f1": 0.6701100937519917,
+        "f0_5": 0.5596205926021113
+      },
+      "fragmentation": 0.00026428482528775545
+    },
+    "pred-site-observed": {
+      "n": 1609,
+      "bcubed": {
+        "precision": 0.7737209083185929,
+        "recall": 0.7129133562134838,
+        "f1": 0.7420735317110022,
+        "f0_5": 0.7607434692671546
+      },
+      "fragmentation": 0.3063598913973753
+    },
+    "restoration": {
+      "n": 1609,
+      "bcubed": {
+        "precision": 0.7526902185035497,
+        "recall": 0.389543252874509,
+        "f1": 0.5133896063629745,
+        "f0_5": 0.634406641457739
+      },
+      "fragmentation": 0.6659701020108695
+    }
+  },
+  "sources": {
+    "old": [
+      "April review",
+      "C:/Users/Alexandra/OneDrive/Desktop/Alexandra Carutasu - First Stage Review.pdf"
+    ],
+    "research": [
+      "Research record",
+      "C:\\thesis\\consensus-bug-isolation\\RESEARCH.md"
+    ],
+    "paper": [
+      "ModelFuzz paper, \u00a75.4, Table 3 and Fig. 7",
+      "https://arxiv.org/html/2410.02307v3"
+    ],
+    "raft": [
+      "Raft paper, \u00a7\u00a75.2\u20135.4",
+      "https://raft.github.io/raft.pdf"
+    ],
+    "pbft": [
+      "PBFT repair, commit 8deae2d7",
+      "C:\\thesis\\consensus-bug-isolation\\results\\predicate-semantics-2026-09-06\\comparison\\summary.json"
+    ],
+    "source": [
+      "ModelFuzz cleanup and status source",
+      "C:/modelfuzz_artifact/redisraft-fuzzing/cluster.go"
+    ],
+    "bugaudit": [
+      "Historical raw-log audit",
+      "C:/modelfuzz_artifact/results/BUG_AUDIT.md"
+    ],
+    "logging": [
+      "Local recording specification",
+      "C:/modelfuzz_artifact/redisraft-fuzzing/LOCAL_EVENTS.md"
+    ],
+    "collection": [
+      "Completed dataset verification",
+      "C:\\modelfuzz_artifact\\results\\local-events-integration-20260915\\isolation_local_events_completion\\final-verification.json"
+    ],
+    "inventory": [
+      "Completed-cohort diagnosis inventory",
+      "C:\\thesis\\consensus-bug-isolation\\tmp\\presentation-update-20260918\\dataset-inventory.json"
+    ],
+    "network": [
+      "Network-only comparison",
+      "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-rq2-fresh-20260913\\REPORT.md"
+    ],
+    "express": [
+      "Controlled comparison-bound audit",
+      "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-two-comparison-controlled-20260913\\analysis\\comparison.csv"
+    ],
+    "pilot": [
+      "Controlled read/decode pilot",
+      "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\pilot-20min\\processed\\analysis\\comparison.json"
+    ],
+    "paired": [
+      "Paired final comparison",
+      "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\pred-comparison-20260916-full\\analysis\\comparison.json"
+    ],
+    "restore": [
+      "Original restoration result",
+      "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\restoration-analysis\\results.json"
+    ],
+    "raw18": [
+      "Run 1, scenario 18, node 1, boot 2",
+      "C:\\modelfuzz_artifact\\results\\local-events-integration-20260915\\isolation_local_events_run_1\\run\\0\\tlc_18.receipts\\node_1_boot_2.jsonl"
+    ],
+    "raw371": [
+      "Run 1, scenario 371, node 3, boot 2",
+      "C:\\modelfuzz_artifact\\results\\local-events-integration-20260915\\isolation_local_events_run_1\\run\\0\\tlc_371.receipts\\node_3_boot_2.jsonl"
+    ]
+  },
+  "evaluated_cohort": {
+    "scenarios": 24968,
+    "failures": 2618,
+    "partition_cases": 1609
+  },
+  "scope": "Completed-cohort inventory is new. Method metrics are preserved results on the original run-1 retained cohort. No collection or predicate mining was started."
+}

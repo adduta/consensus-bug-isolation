@@ -1,0 +1,80 @@
+{
+  "status": "complete",
+  "commands": [
+    {
+      "name": "go-test",
+      "args": [
+        "go",
+        "test",
+        "./..."
+      ],
+      "cwd": "/Fuzzing/redisraft-fuzzing"
+    },
+    {
+      "name": "go-build",
+      "args": [
+        "go",
+        "build",
+        "-o",
+        "redisraft-fuzzing",
+        "."
+      ],
+      "cwd": "/Fuzzing/redisraft-fuzzing"
+    },
+    {
+      "name": "transport-build",
+      "args": [
+        "gcc",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-discarded-qualifiers",
+        "-I/Fuzzing/redis-instrumented/redisraft/deps/test_network",
+        "-I/usr/local/include",
+        "/output/transport_test.c",
+        "/Fuzzing/redis-instrumented/redisraft/deps/test_network/receipts.c",
+        "-pthread",
+        "-o",
+        "/tmp/local-transport-test"
+      ],
+      "cwd": "/Fuzzing/redis-instrumented/redisraft/deps/test_network"
+    },
+    {
+      "name": "transport-test",
+      "args": [
+        "python3",
+        "/output/transport_test.py"
+      ],
+      "cwd": "/output"
+    },
+    {
+      "name": "cmake",
+      "args": [
+        "cmake",
+        "-S",
+        "/Fuzzing/redis-instrumented/redisraft",
+        "-B",
+        "/Fuzzing/redis-instrumented/redisraft/build",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+      ],
+      "cwd": "/Fuzzing/redis-instrumented/redisraft"
+    },
+    {
+      "name": "module-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Fuzzing/redis-instrumented/redisraft/build",
+        "--target",
+        "redisraft",
+        "-j4"
+      ],
+      "cwd": "/Fuzzing/redis-instrumented/redisraft"
+    }
+  ],
+  "binary_sha256": {
+    "/Fuzzing/redisraft-fuzzing/redisraft-fuzzing": "7abbf094e88a698b5414633f704c0623098da0c8f6816faa2d1184124e4a40ad",
+    "/Fuzzing/redis-instrumented/redisraft/redisraft.so": "05e34fc4fbfc321bf3ce6def11a1efcc468556c31f7dbdb10edc424d2d07f0a6",
+    "/Fuzzing/redis-instrumented/bin/redis-server": "082682f16f5a2920f3a00ed21abef1d04696e736624ace258f81fd9f1446ea06"
+  }
+}

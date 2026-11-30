@@ -1,0 +1,26 @@
+{
+  "groups": [
+    {
+      "predicate": "AppendEntriesResp->AppendEntriesResp:from_ ne from_ AND index eq index",
+      "importance": 0.3333333333333333,
+      "increase": 0.2,
+      "failure": 0.4,
+      "context": 0.2,
+      "failure_true": 2,
+      "failure_false": 0,
+      "successful_true": 3,
+      "successful_false": 5,
+      "assigned": [
+        "run_2/08326",
+        "run_2/19289"
+      ],
+      "all_failure_hits": [
+        "run_2/08326",
+        "run_2/19289"
+      ],
+      "previously_assigned_hits": []
+    }
+  ],
+  "unassigned": [],
+  "failures": 2
+}

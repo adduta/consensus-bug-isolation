@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "episodes": [
+    "run_2/00007",
+    "run_2/00011",
+    "run_2/00021",
+    "run_2/00033",
+    "run_2/00034",
+    "run_2/00038",
+    "run_2/00045",
+    "run_2/00046",
+    "run_2/00053",
+    "run_2/00056",
+    "run_5/00005",
+    "run_5/00029",
+    "run_5/00049",
+    "run_5/00053",
+    "run_5/00065",
+    "run_5/00073",
+    "run_5/00077",
+    "run_5/00098",
+    "run_5/00103",
+    "run_5/00117"
+  ],
+  "matched_records": {
+    "send/append_entries_request": 590,
+    "deliver/append_entries_request": 477,
+    "send/append_entries_response": 386,
+    "send/request_vote_request": 125,
+    "send/request_vote_response": 48,
+    "deliver/append_entries_response": 204,
+    "deliver/request_vote_request": 62,
+    "deliver/request_vote_response": 17
+  },
+  "prevote_values": {
+    "request_vote_request/prevote=1": 187,
+    "request_vote_response/prevote=1": 65
+  },
+  "scope": "First 10 sampled episodes per campaign; order/envelope/common fields and filtered entry terms checked. No score computation or feature change. Not a full-corpus identity guarantee.",
+  "script_sha256": "007aad6c67ad9cc59dba14212d99c4aafd11a183468a11a2127bf8aa87c37af6"
+}

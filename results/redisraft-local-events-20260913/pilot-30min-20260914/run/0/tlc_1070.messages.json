@@ -1,0 +1,2503 @@
+[
+	{
+		"direction": "send",
+		"time_ms": 269,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_0",
+		"data": {
+			"entries": [
+				{
+					"data": "",
+					"data_len": 0,
+					"id": 0,
+					"session": 0,
+					"term": 1,
+					"type": 4
+				},
+				{
+					"data": "AQAAAIkTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 1616892590,
+					"session": 0,
+					"term": 1,
+					"type": 2
+				},
+				{
+					"data": "AgAAAIoTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 559310466,
+					"session": 0,
+					"term": 1,
+					"type": 1
+				}
+			],
+			"leader_commit": 3,
+			"leader_id": 1,
+			"msg_id": 2,
+			"prev_log_idx": 0,
+			"prev_log_term": 0,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 349,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_1",
+		"data": {
+			"entries": [],
+			"leader_commit": 3,
+			"leader_id": 1,
+			"msg_id": 4,
+			"prev_log_idx": 3,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 402,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_2",
+		"data": {
+			"entries": [
+				{
+					"data": "AwAAAIsTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 1798931945,
+					"session": 0,
+					"term": 1,
+					"type": 1
+				}
+			],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 5,
+			"prev_log_idx": 3,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 402,
+		"from": 1,
+		"to": 3,
+		"type": "append_entries_request",
+		"id": "1_3_0",
+		"data": {
+			"entries": [
+				{
+					"data": "",
+					"data_len": 0,
+					"id": 0,
+					"session": 0,
+					"term": 1,
+					"type": 4
+				},
+				{
+					"data": "AQAAAIkTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 1616892590,
+					"session": 0,
+					"term": 1,
+					"type": 2
+				},
+				{
+					"data": "AgAAAIoTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 559310466,
+					"session": 0,
+					"term": 1,
+					"type": 1
+				},
+				{
+					"data": "AwAAAIsTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 1798931945,
+					"session": 0,
+					"term": 1,
+					"type": 1
+				}
+			],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 6,
+			"prev_log_idx": 0,
+			"prev_log_term": 0,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 440,
+		"from": 1,
+		"to": 3,
+		"type": "append_entries_request",
+		"id": "1_3_0",
+		"data": {
+			"entries": [
+				{
+					"data": "",
+					"data_len": 0,
+					"id": 0,
+					"session": 0,
+					"term": 1,
+					"type": 4
+				},
+				{
+					"data": "AQAAAIkTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 1616892590,
+					"session": 0,
+					"term": 1,
+					"type": 2
+				},
+				{
+					"data": "AgAAAIoTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 559310466,
+					"session": 0,
+					"term": 1,
+					"type": 1
+				},
+				{
+					"data": "AwAAAIsTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 1798931945,
+					"session": 0,
+					"term": 1,
+					"type": 1
+				}
+			],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 6,
+			"prev_log_idx": 0,
+			"prev_log_term": 0,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 449,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_3",
+		"data": {
+			"entries": [],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 8,
+			"prev_log_idx": 4,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 449,
+		"from": 1,
+		"to": 3,
+		"type": "append_entries_request",
+		"id": "1_3_1",
+		"data": {
+			"entries": [],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 9,
+			"prev_log_idx": 4,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 450,
+		"from": 3,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "3_1_0",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 6,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 471,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_0",
+		"data": {
+			"entries": [
+				{
+					"data": "",
+					"data_len": 0,
+					"id": 0,
+					"session": 0,
+					"term": 1,
+					"type": 4
+				},
+				{
+					"data": "AQAAAIkTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 1616892590,
+					"session": 0,
+					"term": 1,
+					"type": 2
+				},
+				{
+					"data": "AgAAAIoTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 559310466,
+					"session": 0,
+					"term": 1,
+					"type": 1
+				}
+			],
+			"leader_commit": 3,
+			"leader_id": 1,
+			"msg_id": 2,
+			"prev_log_idx": 0,
+			"prev_log_term": 0,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 471,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_1",
+		"data": {
+			"entries": [],
+			"leader_commit": 3,
+			"leader_id": 1,
+			"msg_id": 4,
+			"prev_log_idx": 3,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 479,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_0",
+		"data": {
+			"current_idx": 0,
+			"msg_id": 4,
+			"success": 0,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 482,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_1",
+		"data": {
+			"current_idx": 3,
+			"msg_id": 2,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 503,
+		"from": 1,
+		"to": 3,
+		"type": "append_entries_request",
+		"id": "1_3_1",
+		"data": {
+			"entries": [],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 9,
+			"prev_log_idx": 4,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 505,
+		"from": 3,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "3_1_1",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 9,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 534,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_1",
+		"data": {
+			"entries": [],
+			"leader_commit": 3,
+			"leader_id": 1,
+			"msg_id": 4,
+			"prev_log_idx": 3,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 534,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_2",
+		"data": {
+			"entries": [
+				{
+					"data": "AwAAAIsTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 1798931945,
+					"session": 0,
+					"term": 1,
+					"type": 1
+				}
+			],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 5,
+			"prev_log_idx": 3,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 534,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_3",
+		"data": {
+			"entries": [],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 8,
+			"prev_log_idx": 4,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 537,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_2",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 5,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 538,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_3",
+		"data": {
+			"current_idx": 3,
+			"msg_id": 4,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 539,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_4",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 8,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 549,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_4",
+		"data": {
+			"entries": [],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 11,
+			"prev_log_idx": 4,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 550,
+		"from": 1,
+		"to": 3,
+		"type": "append_entries_request",
+		"id": "1_3_2",
+		"data": {
+			"entries": [],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 12,
+			"prev_log_idx": 4,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 565,
+		"from": 3,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "3_1_0",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 6,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 565,
+		"from": 3,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "3_1_1",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 9,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 570,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_5",
+		"data": {
+			"entries": [
+				{
+					"data": "AwAAAIsTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 1253825287,
+					"session": 0,
+					"term": 1,
+					"type": 2
+				}
+			],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 13,
+			"prev_log_idx": 4,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 570,
+		"from": 1,
+		"to": 3,
+		"type": "append_entries_request",
+		"id": "1_3_3",
+		"data": {
+			"entries": [
+				{
+					"data": "AwAAAIsTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 1253825287,
+					"session": 0,
+					"term": 1,
+					"type": 2
+				}
+			],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 14,
+			"prev_log_idx": 4,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 595,
+		"from": 1,
+		"to": 3,
+		"type": "append_entries_request",
+		"id": "1_3_2",
+		"data": {
+			"entries": [],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 12,
+			"prev_log_idx": 4,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 595,
+		"from": 1,
+		"to": 3,
+		"type": "append_entries_request",
+		"id": "1_3_3",
+		"data": {
+			"entries": [
+				{
+					"data": "AwAAAIsTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 1253825287,
+					"session": 0,
+					"term": 1,
+					"type": 2
+				}
+			],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 14,
+			"prev_log_idx": 4,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 598,
+		"from": 3,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "3_1_2",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 14,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 599,
+		"from": 3,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "3_1_3",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 12,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 650,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_6",
+		"data": {
+			"entries": [],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 16,
+			"prev_log_idx": 5,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 651,
+		"from": 1,
+		"to": 3,
+		"type": "append_entries_request",
+		"id": "1_3_4",
+		"data": {
+			"entries": [],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 17,
+			"prev_log_idx": 5,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 656,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_0",
+		"data": {
+			"current_idx": 0,
+			"msg_id": 4,
+			"success": 0,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 656,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_1",
+		"data": {
+			"current_idx": 3,
+			"msg_id": 2,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 659,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_7",
+		"data": {
+			"entries": [
+				{
+					"data": "",
+					"data_len": 0,
+					"id": 0,
+					"session": 0,
+					"term": 1,
+					"type": 4
+				},
+				{
+					"data": "AQAAAIkTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 1616892590,
+					"session": 0,
+					"term": 1,
+					"type": 2
+				},
+				{
+					"data": "AgAAAIoTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 559310466,
+					"session": 0,
+					"term": 1,
+					"type": 1
+				},
+				{
+					"data": "AwAAAIsTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 1798931945,
+					"session": 0,
+					"term": 1,
+					"type": 1
+				},
+				{
+					"data": "AwAAAIsTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 1253825287,
+					"session": 0,
+					"term": 1,
+					"type": 2
+				}
+			],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 18,
+			"prev_log_idx": 0,
+			"prev_log_term": 0,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 718,
+		"from": 3,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "3_1_2",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 14,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 718,
+		"from": 3,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "3_1_3",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 12,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 748,
+		"from": 1,
+		"to": 3,
+		"type": "append_entries_request",
+		"id": "1_3_4",
+		"data": {
+			"entries": [],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 17,
+			"prev_log_idx": 5,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 750,
+		"from": 3,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "3_1_4",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 17,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 751,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_8",
+		"data": {
+			"entries": [],
+			"leader_commit": 5,
+			"leader_id": 1,
+			"msg_id": 20,
+			"prev_log_idx": 5,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 752,
+		"from": 1,
+		"to": 3,
+		"type": "append_entries_request",
+		"id": "1_3_5",
+		"data": {
+			"entries": [],
+			"leader_commit": 5,
+			"leader_id": 1,
+			"msg_id": 21,
+			"prev_log_idx": 5,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 770,
+		"from": 2,
+		"to": 1,
+		"type": "request_vote_request",
+		"id": "2_1_5",
+		"data": {
+			"candidate_id": 2,
+			"last_log_idx": 4,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 1072,
+		"from": 2,
+		"to": 1,
+		"type": "request_vote_request",
+		"id": "2_1_6",
+		"data": {
+			"candidate_id": 2,
+			"last_log_idx": 4,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 1350,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_1",
+		"data": {
+			"current_idx": 3,
+			"msg_id": 2,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 1350,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_2",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 5,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 1373,
+		"from": 2,
+		"to": 1,
+		"type": "request_vote_request",
+		"id": "2_1_7",
+		"data": {
+			"candidate_id": 2,
+			"last_log_idx": 4,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 1380,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_2",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 5,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 1380,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_3",
+		"data": {
+			"current_idx": 3,
+			"msg_id": 4,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 1380,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_4",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 8,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 1380,
+		"from": 2,
+		"to": 1,
+		"type": "request_vote_request",
+		"id": "2_1_5",
+		"data": {
+			"candidate_id": 2,
+			"last_log_idx": 4,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 1410,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_4",
+		"data": {
+			"entries": [],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 11,
+			"prev_log_idx": 4,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 1412,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_8",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 11,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 1441,
+		"from": 2,
+		"to": 1,
+		"type": "request_vote_request",
+		"id": "2_1_5",
+		"data": {
+			"candidate_id": 2,
+			"last_log_idx": 4,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 1441,
+		"from": 2,
+		"to": 1,
+		"type": "request_vote_request",
+		"id": "2_1_6",
+		"data": {
+			"candidate_id": 2,
+			"last_log_idx": 4,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 1445,
+		"from": 1,
+		"to": 2,
+		"type": "request_vote_response",
+		"id": "1_2_0",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 0,
+			"type": "request_vote_response",
+			"vote_granted": 0
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 1446,
+		"from": 1,
+		"to": 2,
+		"type": "request_vote_response",
+		"id": "1_2_1",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 1,
+			"type": "request_vote_response",
+			"vote_granted": 0
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 1447,
+		"from": 1,
+		"to": 2,
+		"type": "request_vote_response",
+		"id": "1_2_2",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 1,
+			"type": "request_vote_response",
+			"vote_granted": 0
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 1536,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_4",
+		"data": {
+			"entries": [],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 11,
+			"prev_log_idx": 4,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 1537,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_9",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 11,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 1567,
+		"from": 2,
+		"to": 1,
+		"type": "request_vote_request",
+		"id": "2_1_6",
+		"data": {
+			"candidate_id": 2,
+			"last_log_idx": 4,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 1567,
+		"from": 2,
+		"to": 1,
+		"type": "request_vote_request",
+		"id": "2_1_7",
+		"data": {
+			"candidate_id": 2,
+			"last_log_idx": 4,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 1567,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_8",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 11,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 1569,
+		"from": 1,
+		"to": 2,
+		"type": "request_vote_response",
+		"id": "1_2_3",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 1,
+			"type": "request_vote_response",
+			"vote_granted": 0
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 1569,
+		"from": 1,
+		"to": 2,
+		"type": "request_vote_response",
+		"id": "1_2_4",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 1,
+			"type": "request_vote_response",
+			"vote_granted": 0
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 1688,
+		"from": 3,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "3_1_4",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 17,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 1776,
+		"from": 2,
+		"to": 1,
+		"type": "request_vote_request",
+		"id": "2_1_10",
+		"data": {
+			"candidate_id": 2,
+			"last_log_idx": 4,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 1841,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_8",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 11,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 1841,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_9",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 11,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 1845,
+		"from": 1,
+		"to": 3,
+		"type": "request_vote_request",
+		"id": "1_3_0",
+		"data": {
+			"candidate_id": 1,
+			"last_log_idx": 5,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 1965,
+		"from": 3,
+		"to": 1,
+		"type": "request_vote_request",
+		"id": "3_1_0",
+		"data": {
+			"candidate_id": 3,
+			"last_log_idx": 5,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2026,
+		"from": 3,
+		"to": 1,
+		"type": "request_vote_request",
+		"id": "3_1_0",
+		"data": {
+			"candidate_id": 3,
+			"last_log_idx": 5,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2027,
+		"from": 1,
+		"to": 3,
+		"type": "request_vote_response",
+		"id": "1_3_1",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 1,
+			"type": "request_vote_response",
+			"vote_granted": 1
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2117,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_4",
+		"data": {
+			"entries": [],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 11,
+			"prev_log_idx": 4,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2117,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_5",
+		"data": {
+			"entries": [
+				{
+					"data": "AwAAAIsTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 1253825287,
+					"session": 0,
+					"term": 1,
+					"type": 2
+				}
+			],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 13,
+			"prev_log_idx": 4,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2120,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_11",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 11,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2122,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_12",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 13,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2147,
+		"from": 1,
+		"to": 3,
+		"type": "request_vote_request",
+		"id": "1_3_2",
+		"data": {
+			"candidate_id": 1,
+			"last_log_idx": 5,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2209,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_9",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 11,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2209,
+		"from": 2,
+		"to": 1,
+		"type": "request_vote_request",
+		"id": "2_1_10",
+		"data": {
+			"candidate_id": 2,
+			"last_log_idx": 4,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2209,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_11",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 11,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2211,
+		"from": 1,
+		"to": 2,
+		"type": "request_vote_response",
+		"id": "1_2_5",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 1,
+			"type": "request_vote_response",
+			"vote_granted": 0
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2240,
+		"from": 1,
+		"to": 3,
+		"type": "append_entries_request",
+		"id": "1_3_5",
+		"data": {
+			"entries": [],
+			"leader_commit": 5,
+			"leader_id": 1,
+			"msg_id": 21,
+			"prev_log_idx": 5,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2242,
+		"from": 3,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "3_1_1",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 21,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2301,
+		"from": 1,
+		"to": 3,
+		"type": "append_entries_request",
+		"id": "1_3_5",
+		"data": {
+			"entries": [],
+			"leader_commit": 5,
+			"leader_id": 1,
+			"msg_id": 21,
+			"prev_log_idx": 5,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2301,
+		"from": 1,
+		"to": 3,
+		"type": "request_vote_request",
+		"id": "1_3_0",
+		"data": {
+			"candidate_id": 1,
+			"last_log_idx": 5,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2301,
+		"from": 1,
+		"to": 3,
+		"type": "request_vote_response",
+		"id": "1_3_1",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 1,
+			"type": "request_vote_response",
+			"vote_granted": 1
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2301,
+		"from": 1,
+		"to": 3,
+		"type": "request_vote_request",
+		"id": "1_3_2",
+		"data": {
+			"candidate_id": 1,
+			"last_log_idx": 5,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2305,
+		"from": 3,
+		"to": 1,
+		"type": "request_vote_response",
+		"id": "3_1_2",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 1,
+			"type": "request_vote_response",
+			"vote_granted": 1
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2306,
+		"from": 3,
+		"to": 1,
+		"type": "request_vote_response",
+		"id": "3_1_3",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 1,
+			"type": "request_vote_response",
+			"vote_granted": 1
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2307,
+		"from": 3,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "3_1_4",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 21,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2331,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_11",
+		"data": {
+			"current_idx": 4,
+			"msg_id": 11,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2331,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_12",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 13,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2380,
+		"from": 2,
+		"to": 1,
+		"type": "request_vote_request",
+		"id": "2_1_13",
+		"data": {
+			"candidate_id": 2,
+			"last_log_idx": 5,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2380,
+		"from": 2,
+		"to": 3,
+		"type": "request_vote_request",
+		"id": "2_3_0",
+		"data": {
+			"candidate_id": 2,
+			"last_log_idx": 5,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2393,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_5",
+		"data": {
+			"entries": [
+				{
+					"data": "AwAAAIsTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 1253825287,
+					"session": 0,
+					"term": 1,
+					"type": 2
+				}
+			],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 13,
+			"prev_log_idx": 4,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2393,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_6",
+		"data": {
+			"entries": [],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 16,
+			"prev_log_idx": 5,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2395,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_14",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 16,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2396,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_15",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 13,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2449,
+		"from": 1,
+		"to": 3,
+		"type": "request_vote_request",
+		"id": "1_3_3",
+		"data": {
+			"candidate_id": 1,
+			"last_log_idx": 5,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2454,
+		"from": 2,
+		"to": 3,
+		"type": "request_vote_request",
+		"id": "2_3_0",
+		"data": {
+			"candidate_id": 2,
+			"last_log_idx": 5,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2456,
+		"from": 3,
+		"to": 2,
+		"type": "request_vote_response",
+		"id": "3_2_0",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 1,
+			"type": "request_vote_response",
+			"vote_granted": 0
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2516,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_6",
+		"data": {
+			"entries": [],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 16,
+			"prev_log_idx": 5,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2516,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_7",
+		"data": {
+			"entries": [
+				{
+					"data": "",
+					"data_len": 0,
+					"id": 0,
+					"session": 0,
+					"term": 1,
+					"type": 4
+				},
+				{
+					"data": "AQAAAIkTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 1616892590,
+					"session": 0,
+					"term": 1,
+					"type": 2
+				},
+				{
+					"data": "AgAAAIoTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 559310466,
+					"session": 0,
+					"term": 1,
+					"type": 1
+				},
+				{
+					"data": "AwAAAIsTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 1798931945,
+					"session": 0,
+					"term": 1,
+					"type": 1
+				},
+				{
+					"data": "AwAAAIsTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"data_len": 264,
+					"id": 1253825287,
+					"session": 0,
+					"term": 1,
+					"type": 2
+				}
+			],
+			"leader_commit": 4,
+			"leader_id": 1,
+			"msg_id": 18,
+			"prev_log_idx": 0,
+			"prev_log_term": 0,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2516,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_8",
+		"data": {
+			"entries": [],
+			"leader_commit": 5,
+			"leader_id": 1,
+			"msg_id": 20,
+			"prev_log_idx": 5,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2518,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_16",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 20,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2519,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_17",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 16,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2520,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_18",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 18,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2546,
+		"from": 1,
+		"to": 2,
+		"type": "append_entries_request",
+		"id": "1_2_8",
+		"data": {
+			"entries": [],
+			"leader_commit": 5,
+			"leader_id": 1,
+			"msg_id": 20,
+			"prev_log_idx": 5,
+			"prev_log_term": 1,
+			"term": 1,
+			"type": "append_entries_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2546,
+		"from": 1,
+		"to": 2,
+		"type": "request_vote_response",
+		"id": "1_2_0",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 0,
+			"type": "request_vote_response",
+			"vote_granted": 0
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2546,
+		"from": 1,
+		"to": 2,
+		"type": "request_vote_response",
+		"id": "1_2_1",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 1,
+			"type": "request_vote_response",
+			"vote_granted": 0
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2546,
+		"from": 1,
+		"to": 2,
+		"type": "request_vote_response",
+		"id": "1_2_2",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 1,
+			"type": "request_vote_response",
+			"vote_granted": 0
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2548,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_19",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 20,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2569,
+		"from": 3,
+		"to": 1,
+		"type": "request_vote_request",
+		"id": "3_1_5",
+		"data": {
+			"candidate_id": 3,
+			"last_log_idx": 5,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2577,
+		"from": 3,
+		"to": 2,
+		"type": "request_vote_response",
+		"id": "3_2_0",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 1,
+			"type": "request_vote_response",
+			"vote_granted": 0
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2752,
+		"from": 1,
+		"to": 3,
+		"type": "request_vote_request",
+		"id": "1_3_4",
+		"data": {
+			"candidate_id": 1,
+			"last_log_idx": 5,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2760,
+		"from": 2,
+		"to": 1,
+		"type": "request_vote_request",
+		"id": "2_1_13",
+		"data": {
+			"candidate_id": 2,
+			"last_log_idx": 5,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2760,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_14",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 16,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2760,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_15",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 13,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2760,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_16",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 20,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2763,
+		"from": 1,
+		"to": 2,
+		"type": "request_vote_response",
+		"id": "1_2_6",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 1,
+			"type": "request_vote_response",
+			"vote_granted": 1
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2798,
+		"from": 3,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "3_1_1",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 21,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2798,
+		"from": 3,
+		"to": 1,
+		"type": "request_vote_response",
+		"id": "3_1_2",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 1,
+			"type": "request_vote_response",
+			"vote_granted": 1
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2798,
+		"from": 3,
+		"to": 1,
+		"type": "request_vote_response",
+		"id": "3_1_3",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 1,
+			"type": "request_vote_response",
+			"vote_granted": 1
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 2812,
+		"from": 1,
+		"to": 3,
+		"type": "request_vote_request",
+		"id": "1_3_5",
+		"data": {
+			"candidate_id": 1,
+			"last_log_idx": 5,
+			"last_log_term": 1,
+			"prevote": 0,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2893,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_16",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 20,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2893,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_17",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 16,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 2893,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_18",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 18,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 3048,
+		"from": 3,
+		"to": 1,
+		"type": "request_vote_response",
+		"id": "3_1_3",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 1,
+			"type": "request_vote_response",
+			"vote_granted": 1
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 3053,
+		"from": 1,
+		"to": 3,
+		"type": "request_vote_request",
+		"id": "1_3_6",
+		"data": {
+			"candidate_id": 1,
+			"last_log_idx": 5,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 3,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 3139,
+		"from": 1,
+		"to": 3,
+		"type": "request_vote_request",
+		"id": "1_3_3",
+		"data": {
+			"candidate_id": 1,
+			"last_log_idx": 5,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 3174,
+		"from": 3,
+		"to": 1,
+		"type": "request_vote_response",
+		"id": "3_1_0",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 0,
+			"type": "request_vote_response",
+			"vote_granted": 1
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 3268,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_18",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 18,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 3268,
+		"from": 2,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "2_1_19",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 20,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 3358,
+		"from": 3,
+		"to": 1,
+		"type": "request_vote_response",
+		"id": "3_1_3",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 1,
+			"type": "request_vote_response",
+			"vote_granted": 1
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 3358,
+		"from": 3,
+		"to": 1,
+		"type": "append_entries_response",
+		"id": "3_1_4",
+		"data": {
+			"current_idx": 5,
+			"msg_id": 21,
+			"success": 1,
+			"term": 1,
+			"type": "append_entries_response"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 3358,
+		"from": 3,
+		"to": 1,
+		"type": "request_vote_request",
+		"id": "3_1_5",
+		"data": {
+			"candidate_id": 3,
+			"last_log_idx": 5,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 3360,
+		"from": 1,
+		"to": 3,
+		"type": "request_vote_response",
+		"id": "1_3_7",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 2,
+			"type": "request_vote_response",
+			"vote_granted": 0
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 3455,
+		"from": 1,
+		"to": 3,
+		"type": "request_vote_request",
+		"id": "1_3_8",
+		"data": {
+			"candidate_id": 1,
+			"last_log_idx": 5,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 3,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "deliver",
+		"time_ms": 3483,
+		"from": 1,
+		"to": 3,
+		"type": "request_vote_request",
+		"id": "1_3_3",
+		"data": {
+			"candidate_id": 1,
+			"last_log_idx": 5,
+			"last_log_term": 1,
+			"prevote": 1,
+			"term": 2,
+			"type": "request_vote_request"
+		}
+	},
+	{
+		"direction": "send",
+		"time_ms": 3485,
+		"from": 3,
+		"to": 1,
+		"type": "request_vote_response",
+		"id": "3_1_0",
+		"data": {
+			"prevote": 1,
+			"request_term": 2,
+			"term": 1,
+			"type": "request_vote_response",
+			"vote_granted": 1
+		}
+	}
+]

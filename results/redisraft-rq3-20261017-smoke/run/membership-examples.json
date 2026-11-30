@@ -1,0 +1,42 @@
+[
+  {
+    "assigned_example": "run_0/iter_04627",
+    "evidence_type": "saved predicate membership, not a raw-event witness",
+    "predicate": "\"Predicate(at least 2 AppendEntriesResp -> RequestVote where index lt index)\" > 0",
+    "rank": 1,
+    "successful_example": "run_0/iter_00927",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_14807",
+    "evidence_type": "saved predicate membership, not a raw-event witness",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where )\" > 1",
+    "rank": 2,
+    "successful_example": "run_0/iter_00000",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_04627",
+    "evidence_type": "saved predicate membership, not a raw-event witness",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> LogRestore where commit lt index)\" > 0",
+    "rank": 1,
+    "successful_example": "run_0/iter_00000",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_14807",
+    "evidence_type": "saved predicate membership, not a raw-event witness",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where )\" > 1",
+    "rank": 2,
+    "successful_example": "run_0/iter_00000",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_04627",
+    "evidence_type": "saved predicate membership, not a raw-event witness",
+    "predicate": "\"Predicate(at least 1 LogRestore -> LogRead where applied eq target)\" > 0",
+    "rank": 1,
+    "successful_example": null,
+    "view": "R-NRD"
+  }
+]

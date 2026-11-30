@@ -1,0 +1,14 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{X-S best labels (17-18), percent}
+\label{tab:xrpl-X-S-best-17}
+\begin{tabular}{lp{.36\textwidth}rp{.20\textwidth}rrrr}
+\toprule
+ID & Predicate & Assigned & Best label & Prec. & Recall & F1 & F0.5 \\
+\midrule
+X-S17 & \textbf{at least 3 Proposal$\rightarrow$Validation}\par $\mathrm{close\_\allowbreak{}time}_L = \mathrm{signing\_\allowbreak{}time}_R$\par $\mathrm{previous\_\allowbreak{}ledger}_L = \mathrm{ledger\_\allowbreak{}hash}_R$\par observers $>4$ & 3 & rare\_\allowbreak{}or\_\allowbreak{}unknown & 33.33 & 20.00 & 25.00 & 29.41 \\
+X-S18 & \textbf{at least 4 Validation$\rightarrow$Validation}\par $\mathrm{peers}_L = \mathrm{peers}_R$\par $\mathrm{flags}_L \ne \mathrm{flags}_R$\par observers $>6$ & 2 & byzzfuzz\_\allowbreak{}4424 & 100.00 & 1.02 & 2.01 & 4.88 \\
+\bottomrule
+\end{tabular}
+\end{table*}

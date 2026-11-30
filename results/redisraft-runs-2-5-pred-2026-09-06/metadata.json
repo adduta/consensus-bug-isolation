@@ -1,0 +1,84 @@
+{
+  "command": [
+    "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+    "-m",
+    "scripts.compare_redisraft_pred",
+    "--out",
+    "results/redisraft-runs-2-5-pred-2026-09-06"
+  ],
+  "started_at": "2026-09-06T12:47:03.017385+00:00",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "foobar",
+  "campaigns": [
+    "run_2",
+    "run_5"
+  ],
+  "commit": "a3e58aa7442692082b329f506ed74fc0e7ce2796",
+  "branch": "adduta/extend-to-more-consensus-protocols",
+  "repetitions": 1,
+  "seed": null,
+  "limit_per_campaign": null,
+  "policy": "Reuse verified saved scheduler observations; freshly parse raw PRED logs; rerun identical ISOLATION grouping on matched cohorts.",
+  "status": "complete",
+  "hashes": {
+    "results\\redisraft-two-comparisons-2026-09-06\\data\\metadata.json": "8120d4f1db0f410f14c3a06be74b0a0d8bab63e3b7776af4998415f89fe12e5a",
+    "results\\redisraft-two-comparisons-2026-09-06\\data\\manifest.jsonl": "737a36802b7712fa2a3fe2d06e251d5b54223cedef22618311780ee16f9c1b24",
+    "results\\redisraft-two-comparisons-2026-09-06\\data\\features.jsonl": "1b3eccb823c6ad53be99b702623d82b0b0048d08b8da09edf50772a1538dbaf3",
+    "C:\\thesis\\consensus-bug-isolation\\scripts\\compare_redisraft_pred.py": "85e2a4dfb370ed6edecc411ced5bc7bdda75f5a45c355f433f0b365b548da65d",
+    "scripts\\rq2_evaluate.py": "30e84dfbf272705e249c83cfed72a2c66b0cac21d6f896d0a4f684acfc9ef340",
+    "src\\analysis\\group_quality.py": "77fa8c4ac6696a63bb04b5a701a0e139cf7af5f8705877caafda21ec06a3e78a",
+    "src\\analysis\\fault_localization.py": "63ae1ec4bff48e2218c3ca843d5ede4ee7e1fd975acb0377e7fcdc57aae143c2",
+    "src\\protocols\\redisraft_evidence.py": "98bd6441f3d8f6f121a5f1224e7e5a7aaf68c44b7e12bde357681e78b309d0b6",
+    "redisraft\\run_2.tar.gz": "a008623ecea16b05de12618d3c480f624e0568276d0bdeda27b940142636513a",
+    "redisraft\\results\\audit-v2\\run_2_predicates.json": "07e8f9f6d9981e31155b3cd66a2d7e6d38244c98c968eda0505846e430d0a282",
+    "redisraft\\run_5.tar.gz": "db10ca9170c92cf5c79876e03856fa1de09abac16bb580a8e7e9f254e94bbc42",
+    "redisraft\\results\\audit-v2\\run_5_predicates.json": "07e8f9f6d9981e31155b3cd66a2d7e6d38244c98c968eda0505846e430d0a282"
+  },
+  "steps": {
+    "run_2": {
+      "logs": 24983,
+      "seconds": 227.21899999999732
+    },
+    "run_5": {
+      "logs": 24978,
+      "seconds": 180.90600000000268
+    },
+    "pooled/scheduler": {
+      "seconds": 27.531000000002678
+    },
+    "pooled/pred": {
+      "seconds": 58.59399999999732
+    },
+    "run_2/scheduler": {
+      "seconds": 19.530999999988126
+    },
+    "run_2/pred": {
+      "seconds": 36.469000000011874
+    },
+    "run_5/scheduler": {
+      "seconds": 17.875
+    },
+    "run_5/pred": {
+      "seconds": 38.15700000000652
+    }
+  },
+  "git_dirty": true,
+  "source_differences": {
+    "src\\protocols\\redisraft_evidence.py": {
+      "saved": "0918194cb1033cc392ad8f846cb25e5d8fdf4e0e5507f768cd6414542a52d44e",
+      "current": "98bd6441f3d8f6f121a5f1224e7e5a7aaf68c44b7e12bde357681e78b309d0b6",
+      "policy": "Keep saved audit labels; fresh PRED parsing and raw scheduler spot checks."
+    }
+  },
+  "raw_scheduler_checks": [
+    "run_2/00000",
+    "run_2/00001",
+    "run_2/00002",
+    "run_5/00000",
+    "run_5/00001",
+    "run_5/00002"
+  ],
+  "seconds": 646.9379999999946,
+  "finished_at": "2026-09-06T12:57:49.963809+00:00"
+}

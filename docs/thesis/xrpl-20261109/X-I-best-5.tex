@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{X-I best labels (5-8), percent}
+\label{tab:xrpl-X-I-best-5}
+\begin{tabular}{lp{.36\textwidth}rp{.20\textwidth}rrrr}
+\toprule
+ID & Predicate & Assigned & Best label & Prec. & Recall & F1 & F0.5 \\
+\midrule
+X-I5 & \textbf{at least 1 Validation$\rightarrow$Validation}\par $\mathrm{peers}_L = \mathrm{peers}_R$\par $\mathrm{ledger\_\allowbreak{}hash}_L = \mathrm{ledger\_\allowbreak{}hash}_R$\par $\mathrm{signing\_\allowbreak{}time}_L \ne \mathrm{signing\_\allowbreak{}time}_R$\par observers $>0$ & 27 & byzzfuzz\_\allowbreak{}4424 & 66.67 & 9.14 & 16.07 & 29.51 \\
+X-I6 & \textbf{at least 4 Proposal$\rightarrow$Proposal}\par $\mathrm{peers}_L \subseteq \mathrm{peers}_R$\par $\mathrm{previous\_\allowbreak{}ledger}_L \ne \mathrm{previous\_\allowbreak{}ledger}_R$\par $\mathrm{propose\_\allowbreak{}seq}_L < \mathrm{propose\_\allowbreak{}seq}_R$\par observers $>3$ & 79 & byzzfuzz\_\allowbreak{}4424 & 75.95 & 30.46 & 43.48 & 58.48 \\
+X-I7 & \textbf{at least 2 Validation$\rightarrow$Validation}\par $\mathrm{ledger\_\allowbreak{}hash}_L \ne \mathrm{ledger\_\allowbreak{}hash}_R$\par $\mathrm{ledger\_\allowbreak{}sequence}_L = \mathrm{ledger\_\allowbreak{}sequence}_R$\par $\mathrm{signing\_\allowbreak{}time}_L = \mathrm{signing\_\allowbreak{}time}_R$\par observers $>1$ & 60 & insufficient\_\allowbreak{}unl\_\allowbreak{}overlap & 61.67 & 11.90 & 19.95 & 33.58 \\
+X-I8 & \textbf{at least 1 Validation$\rightarrow$Validation}\par $\mathrm{ledger\_\allowbreak{}hash}_L \ne \mathrm{ledger\_\allowbreak{}hash}_R$\par $\mathrm{ledger\_\allowbreak{}sequence}_L \ne \mathrm{ledger\_\allowbreak{}sequence}_R$\par $\mathrm{signing\_\allowbreak{}time}_L = \mathrm{signing\_\allowbreak{}time}_R$\par observers $>0$ & 47 & close\_\allowbreak{}time\_\allowbreak{}zero & 59.57 & 14.07 & 22.76 & 36.18 \\
+\bottomrule
+\end{tabular}
+\end{table*}

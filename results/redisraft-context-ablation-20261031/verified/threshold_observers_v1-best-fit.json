@@ -1,0 +1,102 @@
+[
+  {
+    "assigned": 2383,
+    "f0_5": 0.891076229294944,
+    "f1": 0.9290235081374322,
+    "fn": 0,
+    "fp": 314,
+    "known": 2369,
+    "label": "redisraft_requestvote_last_log_entry_decode_failure",
+    "precision": 0.8674546222034614,
+    "predicate": "\"Predicate(at least 1 LogRestore -> LogRead where applied eq target)\" > 0",
+    "rank": 1,
+    "recall": 1.0,
+    "support": 2055,
+    "tied_best_labels": [
+      "redisraft_requestvote_last_log_entry_decode_failure"
+    ],
+    "tn": 227,
+    "tp": 2055,
+    "unknown": 14
+  },
+  {
+    "assigned": 210,
+    "f0_5": 0.9223300970873787,
+    "f1": 0.831013916500994,
+    "fn": 84,
+    "fp": 1,
+    "known": 210,
+    "label": "redisraft_post_restore_empty_log_index_failure",
+    "precision": 0.9952380952380953,
+    "predicate": "\"Predicate(at least 1 LogDecode -> LogRestore where applied eq index)\" > 0",
+    "rank": 2,
+    "recall": 0.7133105802047781,
+    "support": 293,
+    "tied_best_labels": [
+      "redisraft_post_restore_empty_log_index_failure"
+    ],
+    "tn": 2035,
+    "tp": 209,
+    "unknown": 0
+  },
+  {
+    "assigned": 21,
+    "f0_5": 0.21978021978021978,
+    "f1": 0.2857142857142857,
+    "fn": 3,
+    "fp": 17,
+    "known": 21,
+    "label": "model_fuzz_message_id_registry_concurrency_failure",
+    "precision": 0.19047619047619047,
+    "predicate": "\"Predicate(at least 1 LogRead -> LogDecode where index lt target)\" > 0",
+    "rank": 3,
+    "recall": 0.5714285714285714,
+    "support": 7,
+    "tied_best_labels": [
+      "model_fuzz_message_id_registry_concurrency_failure"
+    ],
+    "tn": 2247,
+    "tp": 4,
+    "unknown": 0
+  },
+  {
+    "assigned": 2,
+    "f0_5": 0.6666666666666666,
+    "f1": 0.4444444444444444,
+    "fn": 5,
+    "fp": 0,
+    "known": 2,
+    "label": "model_fuzz_message_id_registry_concurrency_failure",
+    "precision": 1.0,
+    "predicate": "\"Predicate(at least 2 AppendEntriesResp -> LogDecode where index lt applied)\" > 0",
+    "rank": 4,
+    "recall": 0.2857142857142857,
+    "support": 7,
+    "tied_best_labels": [
+      "model_fuzz_message_id_registry_concurrency_failure"
+    ],
+    "tn": 2264,
+    "tp": 2,
+    "unknown": 0
+  },
+  {
+    "assigned": 2,
+    "f0_5": 0.3333333333333333,
+    "f1": 0.2222222222222222,
+    "fn": 6,
+    "fp": 1,
+    "known": 2,
+    "label": "model_fuzz_message_id_registry_concurrency_failure",
+    "precision": 0.5,
+    "predicate": "\"Predicate(at least 1 RestoreResult -> AppendEntries where count eq entries_count)\" > 0",
+    "rank": 5,
+    "recall": 0.14285714285714285,
+    "support": 7,
+    "tied_best_labels": [
+      "model_fuzz_message_id_registry_concurrency_failure"
+    ],
+    "tn": 2263,
+    "tp": 1,
+    "unknown": 0
+  }
+]

@@ -1,0 +1,3851 @@
+diff --git a/scripts/analyze.py b/scripts/analyze.py
+index 2c520177..073d7115 100755
+--- a/scripts/analyze.py
++++ b/scripts/analyze.py
+@@ -103,7 +103,7 @@ def new_incompatible_ledger(path):
+     return len(nodes.intersection([0, 1, 2, 3, 4])) > 1 or len(nodes.intersection([2, 3, 4, 5, 6])) > 1
+ 
+ 
+-def stats(filters, protocol=None, return_agg=False, use_baseline_configs=False):
++def stats(filters, protocol=None, return_agg=False, use_baseline_configs=False, cohort_paths=None):
+     if protocol is None:
+         from src.protocols.xrpl import XRPLProtocol
+         protocol = XRPLProtocol()
+@@ -113,6 +113,7 @@ def stats(filters, protocol=None, return_agg=False, use_baseline_configs=False):
+     # Build agg dict dynamically from protocol's bug types
+     agg = {bt: {'TP': set(), 'FP': set(), 'TN': set(), 'FN': set()} for bt in bug_types}
+     all_runs = []
++    reference_excluded = []
+     filters = list(map(str, filters))
+ 
+     table = Table()
+@@ -134,18 +135,34 @@ def stats(filters, protocol=None, return_agg=False, use_baseline_configs=False):
+         correct = []
+         bug_counts = {bt: [] for bt in bug_types}
+         run_paths_capped = run_paths[:cap]
++        if cohort_paths is not None:
++            allowed = {str(p).replace(chr(92), '/') for p in cohort_paths}
++            run_paths_capped = [p for p in run_paths_capped if p.replace(chr(92), '/') in allowed]
+         all_runs += run_paths_capped
+         for run_path in run_paths_capped:
+             run_id = run_path.replace("\\", "/")
+             p = len(filters) == 0 or run_id in filters
+ 
+-            actual_bugs = protocol.classify_run(run_path)
+-
+-            if not actual_bugs:
++            decisions = protocol.reference_decisions(run_path) if hasattr(protocol, 'reference_decisions') else None
++            if decisions is not None:
++                actual_bugs = ({b for b,v in decisions.items() if v} if all(v is not None for v in decisions.values()) else None)
++            else:
++                actual_bugs = (protocol.reference_labels(run_path) if hasattr(protocol, 'reference_labels')
++                               else protocol.classify_run(run_path))
++            if actual_bugs is None:
++                reference_excluded.append(run_id)
++                if not hasattr(protocol, 'reference_for_bug'):
++                    continue
++
++            if actual_bugs == set():
+                 correct.append(run_id)
+ 
+             for bt in bug_types:
+-                if bt in actual_bugs:
++                value = (decisions[bt] if decisions is not None else protocol.reference_for_bug(run_path, bt) if hasattr(protocol, 'reference_for_bug')
++                         else bt in actual_bugs)
++                if value is None:
++                    continue
++                if value:
+                     agg[bt]['TP' if p else 'FN'].add(run_id)
+                     bug_counts[bt].append(run_id)
+                 else:
+@@ -156,6 +173,8 @@ def stats(filters, protocol=None, return_agg=False, use_baseline_configs=False):
+ 
+     console = Console()
+     console.print(table)
++    if reference_excluded:
++        console.print(f'Excluded {len(reference_excluded)} scenarios from one or more per-bug negative populations; known positives are retained.')
+ 
+     def safe_div(a, b):
+         return a / b if b > 0 else 0.0
+@@ -168,12 +187,15 @@ def stats(filters, protocol=None, return_agg=False, use_baseline_configs=False):
+     accuracy = lambda l: safe_div(len(agg[l]['TP']) + len(agg[l]['TN']),
+                                   len(agg[l]['TP']) + len(agg[l]['TN']) + len(agg[l]['FP']) + len(agg[l]['FN']))
+ 
+-    scores.add_row('Precision', *['{:.1%}'.format(precision(bt)) for bt in bug_types])
+-    scores.add_row('Recall', *['{:.1%}'.format(sensitivity(bt)) for bt in bug_types])
+-    scores.add_row('F1', *['{:.1%}'.format(f1(bt)) for bt in bug_types])
+-    scores.add_row('F0.5', *['{:.1%}'.format(f0_5(bt)) for bt in bug_types])
+-    scores.add_row('Specifity', *['{:.1%}'.format(specifity(bt)) for bt in bug_types])
+-    scores.add_row('Accuracy', *['{:.1%}'.format(accuracy(bt)) for bt in bug_types])
++    def cells(metric):
++        return [('N/A' if hasattr(protocol, 'reference_labels') and not (agg[bt]['TP'] or agg[bt]['FN'])
++                 else '{:.1%}'.format(metric(bt))) for bt in bug_types]
++    scores.add_row('Precision', *cells(precision))
++    scores.add_row('Recall', *cells(sensitivity))
++    scores.add_row('F1', *cells(f1))
++    scores.add_row('F0.5', *cells(f0_5))
++    scores.add_row('Specifity', *cells(specifity))
++    scores.add_row('Accuracy', *cells(accuracy))
+ 
+     console.print(scores)
+ 
+@@ -187,7 +209,19 @@ if __name__ == '__main__':
+     parser = argparse.ArgumentParser(description='Print the per-bug confusion matrix for a protocol.')
+     parser.add_argument('--protocol', choices=PROTOCOL_CHOICES, default='xrpl',
+                         help='Which consensus protocol adapter to use.')
+-    # Ignore the legacy positional `cap N` and `show <run>` forms — they are
++    # Ignore the legacy positional `cap N` and `show <run>` forms â€” they are
+     # consumed by module-top-level parsing.
++    parser.add_argument('--data-dir', default=None)
++    parser.add_argument('--limit', type=int, default=None)
+     args, _ = parser.parse_known_args()
+-    stats([], protocol=make_protocol(args.protocol))
++    from scripts.run_analysis import get_protocol
++    protocol = get_protocol(args.protocol, data_dir=args.data_dir)
++    if args.limit is not None:
++        if args.limit < 1:
++            parser.error('limit must be positive')
++        paths = protocol.get_run_paths()[:args.limit]
++        if hasattr(protocol, 'select_cohort'):
++            paths = protocol.select_cohort(paths)
++        stats([], protocol=protocol, cohort_paths=paths)
++    else:
++        stats([], protocol=protocol)
+diff --git a/scripts/baseline.py b/scripts/baseline.py
+index 310a9bba..2d7dc0f2 100644
+--- a/scripts/baseline.py
++++ b/scripts/baseline.py
+@@ -35,6 +35,8 @@ def run_baseline_analysis(protocol=None):
+ 
+     Works for any protocol that implements parse_baseline_observations().
+     """
++    if type(protocol).__name__ == 'RedisRaftProtocol' and not hasattr(protocol, 'selected_paths'):
++        raise ValueError('RedisRaft baseline requires a bounded cohort via run_analysis.py --limit')
+     if protocol is None:
+         from src.protocols.xrpl import XRPLProtocol
+         protocol = XRPLProtocol()
+@@ -55,7 +57,7 @@ def run_baseline_analysis(protocol=None):
+     print(f"\nProcessed {len(reports)} runs with PRED annotations")
+     print("Starting statistical fault localization...\n")
+     isolate(reports, stats_fn=lambda filters: stats(
+-        filters, protocol=protocol, use_baseline_configs=True
++        filters, protocol=protocol, use_baseline_configs=True, cohort_paths=[r.name for r in reports]
+     ))
+ 
+ 
+@@ -69,8 +71,4 @@ if __name__ == '__main__':
+     args = parser.parse_args()
+ 
+     protocol = make_protocol(args.protocol)
+-    if args.protocol == 'redisraft':
+-        # ModelFuzz traces do not carry PRED annotations.
+-        print('redisraft has no PRED-based baseline; skipping.')
+-    else:
+-        run_baseline_analysis(protocol)
++    run_baseline_analysis(protocol)
+diff --git a/scripts/compare_predicate_semantics.py b/scripts/compare_predicate_semantics.py
+new file mode 100644
+index 00000000..f33f82f9
+--- /dev/null
++++ b/scripts/compare_predicate_semantics.py
+@@ -0,0 +1,216 @@
++"""Recompute the complete PBFT vocabulary on a deterministic stratified cohort.
++
++Before sources must be preserved before editing. No existing experiment caches
++are read. Labels are frozen once and never passed to predicate selection.
++"""
++import argparse
++import gzip
++import hashlib
++import importlib.util
++import json
++from pathlib import Path
++import platform
++import sys
++import time
++from collections import defaultdict, Counter
++from datetime import datetime, timezone
++
++from src.analysis.cache import build_predicates, evaluate_messages
++from src.analysis.fault_localization import Aggregation, filter_increase, most_important
++from src.analysis.group_quality import quality
++from src.protocols.pbft import PBFTProtocol
++
++
++def digest(path):
++    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++
++
++def save(path, value):
++    path.write_text(json.dumps(value, indent=2, sort_keys=True))
++
++
++def old_modules(before):
++    modules = []
++    for name, rel in [('src.protocols._before_pbft', 'src/protocols/pbft.py'),
++                      ('src.analysis._before_cache', 'src/analysis/cache.py')]:
++        spec = importlib.util.spec_from_file_location(name, before / rel)
++        module = importlib.util.module_from_spec(spec)
++        sys.modules[name] = module
++        spec.loader.exec_module(module)
++        modules.append(module)
++    old_pbft, old_cache = modules
++    # Execute the preserved evaluator loop verbatim, with an in-memory return.
++    source = (before / 'src/analysis/cache.py').read_text()
++    start = source.index('    active_predicates_by_type: dict', source.index('def generate_predicate_cache'))
++    end = source.index('    output_lines = [', start)
++    exec('def evaluate_before(messages, predicates_by_type):\n' + source[start:end]
++         + '    return all_predicate_states\n', old_cache.__dict__)
++    return old_pbft.PBFTProtocol, old_cache.evaluate_before
++
++
++def masks(protocol, path, catalog, evaluator, names):
++    observed = bytearray(len(names))
++    true = bytearray(len(names))
++    parsed = protocol.parse_log(str(path))
++    for node in range(protocol.get_num_nodes()):
++        states = evaluator(protocol.filter_messages(parsed, node), catalog)
++        for state in states:
++            index = names[str(state)]
++            if state.observed:
++                observed[index] |= 1 << node
++            if state.observed_true:
++                true[index] |= 1 << node
++    return dict(observed=list(observed), true=list(true))
++
++
++def group(aggregations, failed, names):
++    remaining = set(failed)
++    original = {k: set(v.failure_true) for k, v in aggregations.items()}
++    groups = []
++    while remaining:
++        candidates = filter_increase(aggregations)
++        if not candidates:
++            break
++        key, value = most_important(dict(sorted(candidates.items())), len(remaining))
++        assigned = set(value.failure_true)
++        if not assigned:
++            raise RuntimeError('No grouping progress')
++        groups.append(dict(predicate=f'"{names[key // 4]}" > {key % 4}',
++                           importance=value.importance(len(remaining)),
++                           increase=value.increase(), failure=value.failure(), context=value.context(),
++                           assigned=sorted(assigned), all_failure_hits=sorted(original[key]),
++                           previously_assigned_hits=sorted(original[key] - assigned)))
++        remaining -= assigned
++        del aggregations[key]
++        for agg in aggregations.values():
++            agg.failure_true.difference_update(assigned)
++            agg.failure_false.difference_update(assigned)
++    return dict(groups=groups, unassigned=sorted(remaining), failures=len(failed))
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--out', type=Path, required=True)
++    parser.add_argument('--before', type=Path, required=True)
++    parser.add_argument('--after', type=Path, help='Fixed source snapshot; defaults to sibling after directory')
++    parser.add_argument('--data', type=Path, default=Path('out copy'))
++    parser.add_argument('--per-stratum', type=int, default=2,
++                        help='Runs per campaign/outcome; 0 selects all runs')
++    args = parser.parse_args()
++    if args.per_stratum < 0:
++        parser.error('--per-stratum must be nonnegative')
++    args.out.mkdir(parents=True, exist_ok=False)
++    started = time.monotonic()
++    after = args.after or args.before.parent / 'after'
++    fixed_modules = []
++    for name, rel in [('src.protocols._fixed_pbft', 'src/protocols/pbft.py'),
++                      ('src.analysis._fixed_cache', 'src/analysis/cache.py')]:
++        spec = importlib.util.spec_from_file_location(name, after / rel)
++        module = importlib.util.module_from_spec(spec)
++        sys.modules[name] = module
++        spec.loader.exec_module(module)
++        fixed_modules.append(module)
++    fixed_protocol = fixed_modules[0].PBFTProtocol
++    fixed_evaluator = fixed_modules[1].evaluate_messages
++    protocol = fixed_protocol()
++    strata = defaultdict(list)
++    for path in sorted(args.data.rglob('out*.txt')):
++        if path.stem[3:].isdigit():
++            successful = protocol.is_successful(str(path))
++            strata[path.parent.name, successful].append(path)
++    cohort = []
++    for key, paths in sorted(strata.items()):
++        paths.sort(key=lambda p: hashlib.sha256(p.as_posix().encode()).hexdigest())
++        for path in paths[:args.per_stratum or None]:
++            cohort.append(dict(path=path.as_posix(), successful=key[1], sha256=digest(path),
++                               labels=sorted(protocol.classify_run(str(path)))))
++    save(args.out / 'cohort.json', cohort)
++    source_files = ['src/protocols/pbft.py', 'src/analysis/cache.py', 'scripts/main.py',
++                    'src/analysis/fault_localization.py', 'src/analysis/group_quality.py',
++                    'scripts/compare_predicate_semantics.py']
++    metadata = dict(started=datetime.now(timezone.utc).isoformat(), command=sys.argv,
++                    python=sys.version, platform=platform.platform(),
++                    sources={p: digest(p) for p in source_files},
++                    before={str(p.relative_to(args.before)): digest(p)
++                            for p in args.before.rglob('*.py')},
++                    fixed_sources={str(p.relative_to(after)): digest(p) for p in after.rglob('*.py')},
++                    cohort_size=len(cohort), per_stratum=args.per_stratum,
++                    selection='SHA256(path) order within campaign and binary outcome; no predicate-based selection',
++                    ordering='Archived send-record order; receipt order unverified without matching harness',
++                    grammar='Full current 0-3 assertion grammar, thresholds 1-4, tolerances 0-3')
++    save(args.out / 'metadata.json', metadata)
++    old_protocol, old_evaluator = old_modules(args.before)
++    predicates, _ = build_predicates(protocol)
++    names = sorted(str(p) for p in predicates)
++    name_ids = {name: i for i, name in enumerate(names)}
++    assert len(name_ids) == len(names)
++    save(args.out / 'predicates.json', names)
++    for variant, cls, evaluator in [('before', old_protocol, old_evaluator),
++                                     ('fixed', fixed_protocol, fixed_evaluator)]:
++        adapter = cls()
++        ps, catalog = build_predicates(adapter)
++        assert sorted(str(p) for p in ps) == names
++        for index, row in enumerate(cohort):
++            result = masks(adapter, Path(row['path']), catalog, evaluator, name_ids)
++            with gzip.open(args.out / f'{variant}-{index:04d}.json.gz', 'wt') as f:
++                json.dump(result, f)
++            print(f'{variant}: {index + 1}/{len(cohort)}', flush=True)
++    changes = Counter()
++    changed_runs = []
++    for index, row in enumerate(cohort):
++        with gzip.open(args.out / f'before-{index:04d}.json.gz', 'rt') as f:
++            before = json.load(f)
++        with gzip.open(args.out / f'fixed-{index:04d}.json.gz', 'rt') as f:
++            fixed = json.load(f)
++        obs = sum(a != b for a, b in zip(before['observed'], fixed['observed']))
++        true = sum(a != b for a, b in zip(before['true'], fixed['true']))
++        changes.update(observed_masks=obs, true_masks=true)
++        if obs or true:
++            changed_runs.append(dict(path=row['path'], observed_masks=obs, true_masks=true))
++    save(args.out / 'changed-runs.json', changed_runs)
++    failed = {r['path'] for r in cohort if not r['successful']}
++    references = {r['path']: set(r['labels']) for r in cohort if not r['successful']}
++    summaries = {}
++    for variant in ('before', 'fixed_old_context', 'fixed'):
++        aggregations = {}
++        for index, row in enumerate(cohort):
++            prefix = 'before' if variant == 'before' else 'fixed'
++            with gzip.open(args.out / f'{prefix}-{index:04d}.json.gz', 'rt') as f:
++                data = json.load(f)
++            for pred_id, (obs, truth) in enumerate(zip(data['observed'], data['true'])):
++                if variant == 'fixed' and not obs:
++                    continue
++                count = truth.bit_count()
++                for tolerance in range(4):
++                    key = pred_id * 4 + tolerance
++                    if key not in aggregations:
++                        aggregations[key] = Aggregation()
++                    agg = aggregations[key]
++                    if row['successful']:
++                        if count > tolerance:
++                            agg.successful_true_count += 1
++                        else:
++                            agg.successful_false_count += 1
++                    elif count > tolerance:
++                        agg.failure_true.add(row['path'])
++                    else:
++                        agg.failure_false.add(row['path'])
++        result = group(aggregations, failed, names)
++        scores = quality(result, references, protocol.get_bug_types())
++        save(args.out / f'{variant}-groups.json', result)
++        save(args.out / f'{variant}-quality.json', scores)
++        summaries[variant] = dict(groups=len(result['groups']), unassigned=len(result['unassigned']),
++                                  first_predicate=result['groups'][0]['predicate'] if result['groups'] else None,
++                                  macro=scores['macro'])
++    for row in cohort:
++        assert digest(row['path']) == row['sha256']
++        assert sorted(protocol.classify_run(row['path'])) == row['labels']
++    save(args.out / 'summary.json', dict(variants=summaries, changes=dict(changes),
++         changed_runs=len(changed_runs), runs=len(cohort), failures=len(failed),
++         predicates=len(names), seconds=time.monotonic()-started,
++         interpretation='Exploratory stratified cohort; not a full-corpus performance estimate'))
++    print(json.dumps(summaries, indent=2), flush=True)
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/scripts/extract_redisraft.py b/scripts/extract_redisraft.py
+index 43e85182..05108277 100644
+--- a/scripts/extract_redisraft.py
++++ b/scripts/extract_redisraft.py
+@@ -14,8 +14,9 @@ script rewrites the layout into
+         trace.json    (from tlc_traces/tlc_<i>.json)
+         log           (from 0/tlc_<i>.log, kept binary)
+ 
+-`messages.json` is skipped: its content is redundant with `event_trace` in
+-`trace.json` for v1 predicate mining.
++`messages.json` is retained for identity, forwarding provenance and relative timing.
++An extraction manifest explicitly records incomplete episodes; existing mismatched
++files cause an error instead of being overwritten.
+ 
+ Usage:
+     python -m scripts.extract_redisraft redisraft/run_0.tar.gz
+@@ -26,12 +27,15 @@ Usage:
+ from __future__ import annotations
+ 
+ import argparse
++import hashlib
++import json
++from pathlib import Path
+ import os
+ import re
+ import sys
+ import tarfile
+ 
+-_ITER_RE = re.compile(r'tlc_(\d+)\.(status\.json|log)$')
++_ITER_RE = re.compile(r'tlc_(\d+)\.(status\.json|messages\.json|log)$')
+ _TRACE_RE = re.compile(r'tlc_(\d+)\.json$')
+ 
+ 
+@@ -50,13 +54,19 @@ def extract(
+             run_name = run_name[: -len(suffix)]
+             break
+ 
++    if limit is not None and limit < 1:
++        raise ValueError('limit must be positive')
++    with open(archive_path, 'rb') as stream:
++        archive_hash = hashlib.file_digest(stream, 'sha256').hexdigest()
++    provenance = {'archive_sha256': archive_hash, 'archive': str(Path(archive_path).resolve()), 'extractor': 'rr-extract-v2'}
++    available = {}
+     run_root = os.path.join(out_root, run_name)
+     os.makedirs(run_root, exist_ok=True)
+ 
+     files_written = 0
+     iters_seen: set[int] = set()
+ 
+-    with tarfile.open(archive_path, 'r:gz') as tar:
++    with tarfile.open(archive_path, 'r|gz') as tar:
+         for member in tar:
+             if not member.isfile():
+                 continue
+@@ -70,7 +80,7 @@ def extract(
+             if m and '/0/' in name:
+                 iter_id = int(m.group(1))
+                 ext = m.group(2)
+-                target_name = 'status.json' if ext == 'status.json' else 'log'
++                target_name = ext
+ 
+             # tlc_traces/tlc_<i>.json
+             if target_name is None:
+@@ -80,6 +90,13 @@ def extract(
+                     target_name = 'trace.json'
+ 
+             if target_name is None or iter_id is None:
++                if name == run_name + '/predicates.json':
++                    content = tar.extractfile(member).read()
++                    target = Path(run_root)/'predicates.json'
++                    if target.exists() and target.read_bytes() != content:
++                        raise ValueError('predicate manifest provenance mismatch')
++                    if not target.exists():
++                        target.write_bytes(content)
+                 continue
+ 
+             if limit is not None and iter_id >= limit:
+@@ -89,7 +106,14 @@ def extract(
+             os.makedirs(iter_dir, exist_ok=True)
+             target_path = os.path.join(iter_dir, target_name)
+ 
++            available.setdefault(iter_id, {})[target_name] = member.name
++            provenance_path = Path(iter_dir)/'provenance.json'
++            if provenance_path.exists() and json.loads(provenance_path.read_text()) != provenance:
++                raise ValueError('archive provenance mismatch: ' + iter_dir)
+             if os.path.exists(target_path):
++                if Path(target_path).read_bytes() != tar.extractfile(member).read():
++                    raise ValueError('existing extracted file differs: ' + target_path)
++                provenance_path.write_text(json.dumps(provenance))
+                 iters_seen.add(iter_id)
+                 continue
+ 
+@@ -102,9 +126,12 @@ def extract(
+                     if not chunk:
+                         break
+                     out.write(chunk)
++            provenance_path.write_text(json.dumps(provenance))
+             files_written += 1
+             iters_seen.add(iter_id)
+ 
++    manifest = [{'iteration': i, 'available': names, 'missing': sorted(set(('status.json','trace.json','messages.json','log'))-names.keys()), 'provenance': provenance} for i,names in sorted(available.items())]
++    Path(run_root, 'extraction-manifest.json').write_text(json.dumps(manifest, indent=2))
+     return len(iters_seen), files_written
+ 
+ 
+diff --git a/scripts/main.py b/scripts/main.py
+index 011e1ab9..1aa89b1b 100644
+--- a/scripts/main.py
++++ b/scripts/main.py
+@@ -53,7 +53,11 @@ def _cache_paths_for(protocol):
+     """Derive unique cache paths per protocol/scope so distinct runs don't clobber each other."""
+     name = type(protocol).__name__.lower().replace('protocol', '')
+     scope = getattr(protocol, 'scope', None)
+-    suffix = f'_{scope}' if scope else ''
++    suffix = (f'_{scope}' if scope else '') + '_observed-v2'
++    if hasattr(protocol, 'cache_identity'):
++        suffix += '_' + protocol.cache_identity(getattr(protocol, 'selected_paths', protocol.get_run_paths()))
++    elif getattr(protocol, 'CACHE_VERSION', None):
++        suffix += '_' + protocol.CACHE_VERSION
+     return (
+         f'cache/aggregation_cache_{name}{suffix}.pickle',
+         f'cache/reports_cache_{name}{suffix}.pickle',
+@@ -90,7 +94,9 @@ def process_run_to_report(args):
+     aggregated = {}
+     for node_id, results_per_node in enumerate(results):
+         for result in results_per_node:
+-            # Initialize entry even if not observed (needed for tracking)
++            # Unobserved predicates must not enter statistical context.
++            if not result.observed:
++                continue
+             aggregated.setdefault(str(result), set())
+             if result.observed_true:
+                 aggregated[str(result)].add(node_id)
+@@ -190,15 +196,22 @@ def run_message_based_analysis(protocol: ConsensusProtocol = None, limit: int |
+ 
+     num_nodes = protocol.get_num_nodes()
+ 
+-    # Initialize multiprocessing pool; initializer propagates _PROTOCOL to workers
+-    pool = Pool(initializer=set_protocol, initargs=(protocol,))
+ 
+     # Discover all run paths via protocol (handles protocol-specific data directory)
+     paths = protocol.get_run_paths()
+     if limit is not None:
++        if limit < 1:
++            raise ValueError('limit must be positive')
+         paths = paths[:limit]
+         print(f'limiting to first {len(paths)} runs (--limit)')
+ 
++    if hasattr(protocol, 'select_cohort'):
++        if limit is None:
++            raise ValueError('RedisRaft exhaustive mining requires an explicit bounded --limit; use scripts.redisraft_pilot first')
++        paths = protocol.select_cohort(paths)
++    if not paths:
++        raise ValueError('No eligible episodes selected')
++    pool = Pool(processes=2 if hasattr(protocol, 'select_cohort') else None, initializer=set_protocol, initargs=(protocol,))
+     reports = []
+     aggregation = {}
+ 
+@@ -235,7 +248,7 @@ def run_message_based_analysis(protocol: ConsensusProtocol = None, limit: int |
+         # silently fail for some runs when the same pool is reused.
+         pool.close()
+         pool.join()
+-        pool = Pool(initializer=set_protocol, initargs=(protocol,))
++        pool = Pool(processes=2 if hasattr(protocol, 'select_cohort') else None, initializer=set_protocol, initargs=(protocol,))
+ 
+         # Phase 2: Load caches and aggregate observations
+         print("\nPhase 2: Aggregating observations...")
+@@ -266,8 +279,8 @@ def run_message_based_analysis(protocol: ConsensusProtocol = None, limit: int |
+     aggregation = protocol.filter_aggregation(aggregation)
+ 
+     # Phase 3: Perform statistical fault localization
+-    print("\nPhase 3: Isolating failure-causing predicates...")
+-    isolate(reports, aggregations=aggregation, stats_fn=lambda filters: stats(filters, protocol=protocol))
++    print("\nPhase 3: Ranking failure-correlated predicates...")
++    isolate(reports, aggregations=aggregation, stats_fn=lambda filters: stats(filters, protocol=protocol, cohort_paths=[r.name for r in reports]))
+ 
+ 
+ if __name__ == '__main__':
+@@ -277,7 +290,9 @@ if __name__ == '__main__':
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--protocol', choices=PROTOCOL_CHOICES, default='xrpl',
+                         help='Which consensus protocol adapter to use.')
++    parser.add_argument('--data-dir', default=None)
+     parser.add_argument('--limit', type=int, default=None,
+                         help='Cap the number of discovered runs (quick prototyping).')
+     args = parser.parse_args()
+-    run_message_based_analysis(make_protocol(args.protocol), limit=args.limit)
++    from scripts.run_analysis import get_protocol
++    run_message_based_analysis(get_protocol(args.protocol, data_dir=args.data_dir), limit=args.limit)
+diff --git a/scripts/parse_baseline_log.py b/scripts/parse_baseline_log.py
+index 440c58ed..37efb87d 100644
+--- a/scripts/parse_baseline_log.py
++++ b/scripts/parse_baseline_log.py
+@@ -27,7 +27,7 @@ BUG_HEADER_RE = re.compile(r'┃ Configuration ┃')
+ SCORE_HEADER_RE = re.compile(r'┃ Metric')
+ PERCENT_CELL_RE = re.compile(r'^([\d.]+)%$')
+ 
+-# Bug classes in the order produced by PBFTProtocol.get_bug_types().
++# Historical five-class order; current classifier labels are intentionally rejected.
+ CLASS_ORDER = ['OC', 'VCF', 'PT', 'NPP', 'SB']
+ CLASS_LABEL = {
+     'OC': 'Operation Corruption',
+@@ -47,6 +47,9 @@ def _split_row(line: str) -> list[str] | None:
+ 
+ 
+ def parse(log_text: str):
++    if any(label in log_text for label in ('Execution Timeout', 'Agreement Violation', 'Unclassified Error')):
++        raise ValueError('This parser only supports historical PBFT five-class logs; '
++                         'current labels must not be mapped onto the old column order.')
+     lines = log_text.splitlines()
+     iterations = []
+     current = None
+diff --git a/scripts/parse_isolation_log.py b/scripts/parse_isolation_log.py
+index 11a9be7f..dd65e6cd 100644
+--- a/scripts/parse_isolation_log.py
++++ b/scripts/parse_isolation_log.py
+@@ -25,7 +25,7 @@ BUG_HEADER_RE = re.compile(r'┃ Configuration ┃')
+ SCORE_HEADER_RE = re.compile(r'┃ Metric')
+ PERCENT_CELL_RE = re.compile(r'^([\d.]+)%$')
+ 
+-# Bug classes in the order produced by PBFTProtocol.get_bug_types().
++# Historical five-class order; current classifier labels are intentionally rejected.
+ # Used to map positional rich-table columns onto class keys.
+ CLASS_ORDER = ['OC', 'VCF', 'PT', 'NPP', 'SB']
+ CLASS_LABEL = {
+@@ -46,6 +46,9 @@ def _split_row(line: str) -> list[str] | None:
+ 
+ 
+ def parse(log_text: str):
++    if any(label in log_text for label in ('Execution Timeout', 'Agreement Violation', 'Unclassified Error')):
++        raise ValueError('This parser only supports historical PBFT five-class logs; '
++                         'current labels must not be mapped onto the old column order.')
+     lines = log_text.splitlines()
+     iterations = []
+     current = None
+diff --git a/scripts/redisraft_pilot.py b/scripts/redisraft_pilot.py
+new file mode 100644
+index 00000000..74642366
+--- /dev/null
++++ b/scripts/redisraft_pilot.py
+@@ -0,0 +1,194 @@
++"""Historical symptom-family pilot; not the current Bug-ID evaluation.
++
++Frozen one-assertion grammar, run 2 development / run 5 evaluation. Labels are
++multi-label. Balanced sample metrics are NOT prevalence estimates. No i.i.d. CIs.
++"""
++import argparse
++import collections
++import itertools
++import json
++import operator
++import time
++import tracemalloc
++from pathlib import Path
++
++from src.analysis.cache import build_predicates, OPERATORS_BY_TYPE
++from src.protocols.redisraft import RedisRaftProtocol, _parse_events
++from src.protocols.redisraft_evidence import digest, pred_features
++
++TARGETS = ('first_log_index_assertion', 'log_entry_read')
++
++
++def catalog():
++    fields = [f for f in RedisRaftProtocol().get_scheduler_fields() if f[1] != 'peers']
++    types = sorted({f[0] for f in fields}, key=lambda t:t.__name__)
++    result = []
++    for l,r in itertools.product(types,repeat=2):
++        result.append((l,r,None,None,None,f'{l.__name__}->{r.__name__}:exists'))
++        for lf,rf in itertools.product([f for f in fields if f[0]==l],[f for f in fields if f[0]==r]):
++            if lf[2] == rf[2]:
++                for op in OPERATORS_BY_TYPE[lf[2]]:
++                    result.append((l,r,lf[1],rf[1],op,f'{l.__name__}->{r.__name__}:{lf[1]} {op.__name__} {rf[1]}'))
++    return result
++
++
++def evaluate(events, grammar):
++    p=RedisRaftProtocol()
++    messages=_parse_events(events)
++    true=set()
++    observed=set()
++    for node in range(3):
++        active=collections.defaultdict(list)
++        for l,r,lf,rf,op,name in grammar:
++            active[l,r].append((lf,rf,op,name))
++        previous=[]
++        for current in p.filter_messages(messages,node):
++            for left in previous:
++                key=(type(left),type(current))
++                remaining=[]
++                for lf,rf,op,name in active[key]:
++                    observed.add(name)
++                    if op is None or op(getattr(left,lf),getattr(current,rf)):
++                        true.add(name)
++                    else:
++                        remaining.append((lf,rf,op,name))
++                active[key]=remaining
++            previous.append(current)
++    return true,observed
++
++
++def metrics(rows, target, selected):
++    positives=[r for r in rows if target in r['families']]
++    hits=[r for r in rows if r['id'] in selected]
++    tp=sum(target in r['families'] for r in hits)
++    fp=len(hits)-tp;fn=len(positives)-tp;tn=len(rows)-tp-fp-fn
++    failures=[r for r in hits if r['outcome']=='observed_target_crash']
++    return dict(n=len(rows),support=len(positives),tp=tp,fp=fp,fn=fn,tn=tn,
++        family_precision=tp/len(hits) if hits else None,
++        family_recall=tp/len(positives) if positives else None,
++        binary_failure_precision=len(failures)/len(hits) if hits else None,
++        failure_cluster_purity=tp/len(failures) if failures else None,
++        balanced_accuracy=((tp/len(positives))+(tn/(len(rows)-len(positives))))/2 if positives and len(rows)>len(positives) else None)
++
++
++def rank(train,target,feature_sets):
++    best=None
++    for name,ids in sorted(feature_sets.items()):
++        m=metrics(train,target,ids)
++        # Development selection fixed in advance: balanced accuracy, minimum 10 hits.
++        if m['tp']+m['fp']<10 or m['balanced_accuracy'] is None:
++            continue
++        score=m['balanced_accuracy']
++        if best is None or score>best[0]:
++            best=(score,name,ids,m)
++    return best
++
++
++def main():
++    p=argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--audit',type=Path,required=True)
++    p.add_argument('--out',type=Path,required=True)
++    p.add_argument('--estimate-only',action='store_true')
++    p.add_argument('--historical-symptom-labels', action='store_true',
++                   help='Explicitly reproduce the superseded symptom-label study')
++    args=p.parse_args()
++    if not args.estimate_only and not args.historical_symptom_labels:
++        p.error('Use current Bug-ID evaluation, or --historical-symptom-labels for historical reproduction')
++    args.out.mkdir(parents=True,exist_ok=False)
++    samples=[]
++    for run in ((2,) if args.estimate_only else (2,5)):
++        for path in sorted((args.audit/'samples'/f'run_{run}').glob('iter_*')):
++            row=json.loads((path/'derived.json').read_text())
++            row['id']=f'run_{run}/{path.name}'
++            row['path']=path
++            samples.append(row)
++    train_all=[r for r in samples if r['campaign']=='run_2']
++    tracemalloc.start();start=time.perf_counter()
++    full,_=build_predicates(RedisRaftProtocol())
++    build_seconds=time.perf_counter()-start
++    _,peak=tracemalloc.get_traced_memory();tracemalloc.stop()
++    grammar=catalog()
++    pilot=[]
++    for category in ('first','read','contrast','mixed'):
++        row=next(r for r in train_all if r['sample_category']==category)
++        events=json.loads((row['path']/'trace.json').read_bytes())['event_trace']['Events']
++        start=time.perf_counter();truth,observed=evaluate(events,grammar);elapsed=time.perf_counter()-start
++        messages=_parse_events(events);pairs=0;predicate_visits=0
++        grouped=collections.Counter((x.typeL,x.typeR) for x in full)
++        for node in range(3):
++            msgs=RedisRaftProtocol().filter_messages(messages,node)
++            for i,m in enumerate(msgs):
++                for l in msgs[:i]:
++                    pairs+=1;predicate_visits+=grouped[type(l),type(m)]
++        pilot.append(dict(id=row['id'],category=category,events=len(events),selected_events=len(messages),pairs=pairs,
++                          full_grammar_max_visits=predicate_visits,bounded_seconds=elapsed,
++                          sparse_bytes=len(json.dumps(sorted(truth)))))
++    mean=sum(r['bounded_seconds'] for r in pilot)/len(pilot)
++    estimate=dict(grammar=len(grammar),full_grammar=len(full),full_build_seconds=build_seconds,
++                  full_catalog_tracemalloc_peak_bytes=peak,measurements=pilot,
++                  bounded_sample_seconds_linear=mean*len(samples),bounded_100000_seconds_linear=mean*100000,
++                  sparse_100000_bytes_linear=sum(r['sparse_bytes'] for r in pilot)/len(pilot)*100000,
++                  limitations='Four episodes, warm process; not a full mining runtime measurement. Exhaustive visits are upper bounds before early removal. No full mining authorized.')
++    (args.out/'estimate.json').write_text(json.dumps(estimate,indent=2))
++    print(json.dumps(estimate),flush=True)
++    if args.estimate_only:
++        return
++    del full
++    # An estimate must exist before traversing the bounded sample.
++    train_hashes={r['choices_hash'] for r in train_all}
++    train_events={r.get('event_hash') for r in train_all}
++    excluded=[];rows=[];sets=collections.defaultdict(set);predsets=collections.defaultdict(set)
++    manifests={}
++    for run in (2,5):
++        obj=json.loads((args.audit/f'run_{run}_predicates.json').read_text())
++        manifests[run]=obj if isinstance(obj,list) else obj['predicates']
++    if digest(manifests[2])!=digest(manifests[5]):
++        raise ValueError('PRED manifests differ: do not pool baseline vocabulary')
++    seen={run:{'choices':set(),'events':set()} for run in ('run_2','run_5')}
++    start=time.perf_counter()
++    invalid_pred=collections.Counter()
++    with (args.out/'features.jsonl').open('w') as f:
++        for r in samples:
++            reason=list(r['exclusions'])
++            if r['campaign']=='run_5' and (r['choices_hash'] in train_hashes or r.get('event_hash') in train_events):
++                reason.append('exact_train_schedule_or_event_duplicate')
++            group=seen[r['campaign']]
++            if r['choices_hash'] in group['choices'] or r.get('event_hash') in group['events']:
++                reason.append('within_campaign_exact_duplicate')
++            if reason:
++                excluded.append({'id':r['id'],'reasons':reason});continue
++            group['choices'].add(r['choices_hash']);group['events'].add(r.get('event_hash'))
++            events=json.loads((r['path']/'trace.json').read_bytes())['event_trace']['Events']
++            truth,observed=evaluate(events,grammar)
++            pred,unknown=pred_features((r['path']/'log').read_bytes(),manifests[int(r['campaign'][-1])])
++            invalid_pred.update(unknown)
++            for name in truth:sets[name].add(r['id'])
++            for name in pred:predsets[name].add(r['id'])
++            rows.append(r)
++            f.write(json.dumps({'id':r['id'],'families':r['families'],'true':sorted(truth),'observed':sorted(observed),'pred':sorted(pred)})+'\n')
++    train=[r for r in rows if r['campaign']=='run_2'];test=[r for r in rows if r['campaign']=='run_5']
++    baselines={}
++    for field in ('event_count','message_count','deliver_count','duration_ms'):
++        for threshold in sorted({r[field] for r in train}):
++            for direction in ('le','gt'):
++                baselines[f'{field} {direction} {threshold}']={r['id'] for r in rows if getattr(operator,direction)(r[field],threshold)}
++    results=[]
++    for target in TARGETS:
++        for group,features in [('scheduler_predicate',sets),('size_baseline',baselines),('PRED_baseline',predsets)]:
++            best=rank(train,target,features)
++            if best is None:continue
++            _,name,ids,development=best
++            results.append(dict(target=target,group=group,feature=name,development=development,
++                                evaluation=metrics(test,target,ids),
++                                exclusive_evaluation=metrics([r for r in test if not all(t in r['families'] for t in TARGETS)],target,ids)))
++    summary=dict(version='rr-pilot-v2-single-assert',selection_sha256=digest(json.loads((args.audit/'selection.json').read_text())),
++                 elapsed_seconds=time.perf_counter()-start,train=len(train),test=len(test),excluded=excluded,
++                 invalid_pred=dict(invalid_pred),pred_manifest_hash=digest(manifests[2]),results=results,
++                 uncertainty='Descriptive campaign transfer only: two dependent adaptive campaigns; no independent-episode confidence intervals or significance claims. Unknown lineage remains.',
++                 prefix_analysis='Unavailable: no verified common epoch linking untimestamped event trace to first implementation failure. Post-failure leakage cannot be ruled out.')
++    (args.out/'summary.json').write_text(json.dumps(summary,indent=2))
++    print(json.dumps(summary),flush=True)
++
++
++if __name__=='__main__':
++    main()
+diff --git a/scripts/rq2_compatibility.py b/scripts/rq2_compatibility.py
+new file mode 100644
+index 00000000..57fba6ee
+--- /dev/null
++++ b/scripts/rq2_compatibility.py
+@@ -0,0 +1,71 @@
++"""Check every selected raw event for fields used by the shared representation."""
++import argparse
++import collections
++import json
++import tarfile
++from pathlib import Path
++
++REQUIRED = {
++    'MsgApp': ('from','to','term','index','log_term','commit','entries'),
++    'MsgAppResp': ('from','to','term','index','reject'),
++    'MsgVote': ('from','to','term','index','log_term'),
++    'MsgVoteResp': ('from','to','term','reject'),
++    'BecomeLeader': ('node','term'), 'Timeout': ('node',),
++    'MembershipChange': ('node','action'), 'ClientRequest': ('leader','request'),
++}
++
++
++def errors(events):
++    result = []
++    for index, event in enumerate(events):
++        params = event.get('Params') or {}
++        kind = params.get('type') if event['Name']=='DeliverMessage' else event['Name']
++        if kind not in REQUIRED:
++            continue
++        for field in REQUIRED[kind]:
++            if field not in params:
++                result.append((index, kind, field, 'missing'))
++                continue
++            value = params[field]
++            valid = (value is None or isinstance(value, list)) if field=='entries' else (
++                isinstance(value, str) if field=='action' else (
++                isinstance(value, bool) if field=='reject' else type(value) is int))
++            if not valid:
++                result.append((index, kind, field, 'wrong_type'))
++    return result
++
++
++def main():
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--data', type=Path, required=True)
++    p.add_argument('--archives', type=Path, default=Path('redisraft'))
++    p.add_argument('--out', type=Path, required=True)
++    args = p.parse_args()
++    if args.out.exists():
++        raise ValueError('Output exists')
++    rows = [r for r in map(json.loads, (args.data/'manifest.jsonl').open()) if r['primary_eligible']]
++    summary = {}
++    for run in (0,1,2,5):
++        campaign = f'run_{run}'
++        wanted = {r['available']['trace.json']['member']:r['id'] for r in rows if r['campaign']==campaign}
++        checked = 0
++        failed = []
++        with tarfile.open(args.archives/f'{campaign}.tar.gz', 'r|gz') as tar:
++            for member in tar:
++                if member.name not in wanted:
++                    continue
++                events = json.loads(tar.extractfile(member).read())['event_trace']['Events']
++                problems = errors(events)
++                if problems:
++                    failed.append(dict(id=wanted[member.name], problems=problems))
++                checked += 1
++        assert checked == len(wanted)
++        summary[campaign] = dict(checked=checked, invalid=failed)
++        print(campaign, checked, 'checked', len(failed), 'invalid', flush=True)
++    args.out.write_text(json.dumps(summary, indent=2))
++    if any(v['invalid'] for v in summary.values()):
++        raise ValueError('Representation compatibility not established; review invalid rows')
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/scripts/rq2_evaluate.py b/scripts/rq2_evaluate.py
+new file mode 100644
+index 00000000..30c3586b
+--- /dev/null
++++ b/scripts/rq2_evaluate.py
+@@ -0,0 +1,169 @@
++"""Post-hoc RQ2 evaluation; reference labels never enter ISOLATION reports."""
++import argparse
++import collections
++import hashlib
++import json
++import math
++import random
++from pathlib import Path
++
++from src.analysis.fault_localization import Report
++from src.analysis.group_quality import isolate_groups, quality, quality_by_bug
++from src.protocols.redisraft_bugs import BUG_IDS, VERSION as BUG_VERSION, row_reference
++
++
++def load(path):
++    return [json.loads(line) for line in path.open(encoding='utf-8')]
++
++
++def feature_rows(features):
++    if isinstance(features, Path):
++        with features.open(encoding='utf-8') as stream:
++            for line in stream:
++                yield json.loads(line)
++    else:
++        yield from features
++
++
++def deduplicate(rows):
++    """Connected components under any exact schedule/event/normalized-message hash."""
++    parent = {r['id']: r['id'] for r in rows}
++    def find(x):
++        while parent[x] != x:
++            parent[x] = parent[parent[x]]
++            x = parent[x]
++        return x
++    seen = {}
++    for r in rows:
++        for field in ('choices_hash', 'event_hash', 'message_hash'):
++            value = r.get(field)
++            if value is None:
++                raise ValueError('Missing duplicate fingerprint')
++            key = field, value
++            if key in seen:
++                a, b = find(r['id']), find(seen[key])
++                parent[max(a,b)] = min(a,b)
++            else:
++                seen[key] = r['id']
++    return {i: find(i) for i in parent}
++
++
++def evaluate(rows, features, names, out, targets):
++    out.mkdir(parents=True, exist_ok=False)
++    ids = {r['id'] for r in rows}
++    (out/'cohort.json').write_text(json.dumps(sorted(ids)))
++    # This is the only information ISOLATION receives: ID, binary outcome, features.
++    sizes = []
++    def reports():
++        seen = set()
++        for f in feature_rows(features):
++            if f['id'] not in ids:
++                continue
++            if f['id'] in seen:
++                raise ValueError('Duplicate feature IDs')
++            seen.add(f['id'])
++            truth = set(f['true'])
++            if not f['successful']:
++                sizes.append({key: f[key] for key in ('id', 'event_count', 'message_count')})
++            yield Report(f['successful'], {names[i]: i in truth for i in f['observed']}, f['id'])
++        if seen != ids:
++            raise ValueError('Incomplete feature join')
++    result = isolate_groups(reports())
++    methods = {'isolation': result}
++    for field in ('event_count', 'message_count'):
++        bins = collections.defaultdict(list)
++        for f in sizes:
++            n = f[field]
++            bins['zero' if n == 0 else str(int(math.log2(n)))].append(f['id'])
++        methods[field] = dict(groups=[dict(predicate=f'{field}:floor(log2)={k}', assigned=sorted(v),
++            all_failure_hits=sorted(v), previously_assigned_hits=[]) for k,v in sorted(bins.items())],
++            unassigned=[], failures=sum(len(v) for v in bins.values()))
++    # Evidence is post-hoc only: no Bug IDs cross the grouping boundary above.
++    assessed = {r['id']: row_reference(r) for r in rows
++                if r['outcome'] in ('observed_target_crash', 'observed_target_failure')}
++    references = {i: set(v['bug_ids']) for i, v in assessed.items() if v['status'] == 'matched'}
++    all_labels = BUG_IDS
++    targets = [t for t in targets if t in BUG_IDS] or BUG_IDS
++    coverage = dict(total_failures=len(assessed), assessed_failures=len(references),
++                    excluded_failures=len(assessed)-len(references),
++                    fraction=len(references)/len(assessed) if assessed else None,
++                    statuses=dict(collections.Counter(r['status'] for r in assessed.values())))
++    (out/'bug-references.json').write_text(json.dumps(assessed, indent=2))
++    summaries = {}
++    for method, result in methods.items():
++        (out/f'{method}-groups.json').write_text(json.dumps(result, indent=2))
++        scores = quality_by_bug(result, assessed, all_labels)
++        scores['label_version'] = BUG_VERSION
++        scores['reference_coverage'] = coverage
++        scores['interpretation'] = 'Per-ID populations retain known positives and exclude unmatched failures from negatives. Unsupported IDs do not enter macro averages.'
++        scores['group_reference_coverage'] = [dict(total=len(g['assigned']),
++            assessed=sum(i in references for i in g['assigned'])) for g in result['groups']]
++        scores['frequent_macro'] = quality_by_bug(result, assessed, targets)['macro']
++        reliable = {r['id']: references[r['id']] for r in rows if r['id'] in references and
++                    r['reports'] and all(q['complete'] and not q['interleaving_suspected'] and
++                    q['family'] != 'unclassified' for q in r['reports'])}
++        scores['complete_unambiguous_reports_only'] = quality(result, reliable, all_labels)
++        scores['complete_unambiguous_reports_only']['assessed_failures'] = len(reliable)
++        scores['complete_unambiguous_reports_only']['excluded_failures'] = len(assessed)-len(reliable)
++        scores['campaigns'] = {campaign: quality_by_bug(result,
++            {r['id']: assessed[r['id']] for r in rows if r['campaign']==campaign and r['id'] in assessed}, targets)
++            for campaign in sorted({r['campaign'] for r in rows})}
++        (out/f'{method}-quality.json').write_text(json.dumps(scores, indent=2))
++        summaries[method] = dict(n=len(rows), failures=len(assessed), reference_coverage=coverage,
++            label_version=BUG_VERSION, groups=len(result['groups']),
++            unassigned=len(result['unassigned']), macro=scores['macro'], frequent_macro=scores['frequent_macro'],
++            merging_groups=scores['merging_groups'], per_label=scores['per_label'])
++    return summaries
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--data', type=Path, required=True)
++    parser.add_argument('--out', type=Path, required=True)
++    parser.add_argument('--stream-features', action='store_true',
++                        help='Read features once per variant without retaining the full table in memory')
++    args = parser.parse_args()
++    args.out.mkdir(parents=True, exist_ok=False)
++    meta = json.loads((args.data/'metadata.json').read_text())
++    if 'completed' not in meta:
++        raise ValueError('Feature extraction incomplete')
++    manifest = load(args.data/'manifest.jsonl')
++    rows = [r for r in manifest if r['primary_eligible']]
++    features = args.data/'features.jsonl' if args.stream_features else load(args.data/'features.jsonl')
++    if not args.stream_features and len({f['id'] for f in features}) != len(features):
++        raise ValueError('Duplicate feature IDs')
++    components = deduplicate(rows)
++    (args.out/'duplicates.json').write_text(json.dumps(components))
++    dedup = [r for r in rows if components[r['id']] == r['id']]
++    refs = {r['id']: row_reference(r) for r in rows}
++    counts = collections.Counter(label for ref in refs.values() if ref['status']=='matched' for label in ref['bug_ids'])
++    targets = sorted(label for label, count in counts.items() if count >= 200)
++    summary = dict(label_kind=BUG_VERSION, targets=targets, variants={})
++    for name, cohort in [('natural', rows), ('deduplicated', dedup)]:
++        print(name, len(cohort), flush=True)
++        summary['variants'][name] = evaluate(cohort, features, meta['grammar'], args.out/name, targets)
++    # Frequency balancing is declared benchmark sampling, before blind grouping.
++    # Mixed/other failures stay in natural results; do not assign them exclusively.
++    pools = {label: [r for r in dedup if refs[r['id']]['status']=='matched' and set(refs[r['id']]['bug_ids'])=={label}] for label in targets}
++    count = min((len(v) for v in pools.values()), default=0)
++    contrasts = [r for r in dedup if r['outcome']=='no_observed_target_failure']
++    for seed in (20260905, 20260906, 20260907):
++        if not count:
++            break
++        rng = random.Random(seed)
++        cohort = [r for label in targets for r in rng.sample(pools[label], count)]
++        cohort += rng.sample(contrasts, min(len(contrasts), len(cohort)))
++        name = f'balanced-{seed}'
++        print(name, len(cohort), flush=True)
++        summary['variants'][name] = evaluate(cohort, features, meta['grammar'], args.out/name, targets)
++    summary['balanced_per_family'] = count
++    summary['provenance'] = {}
++    for path in (args.data/'manifest.jsonl', args.data/'features.jsonl', Path(__file__), Path('src/analysis/group_quality.py')):
++        with path.open('rb') as stream:
++            summary['provenance'][str(path)] = hashlib.file_digest(stream, 'sha256').hexdigest()
++    (args.out/'summary.json').write_text(json.dumps(summary, indent=2))
++    print('Complete', flush=True)
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/scripts/rq2_redisraft_features.py b/scripts/rq2_redisraft_features.py
+new file mode 100644
+index 00000000..defd98c1
+--- /dev/null
++++ b/scripts/rq2_redisraft_features.py
+@@ -0,0 +1,104 @@
++"""Build a pooled, label-free feature table from immutable RedisRaft archives."""
++import argparse
++import collections
++import hashlib
++import json
++import platform
++import tarfile
++import time
++from pathlib import Path
++
++from src.analysis.redisraft_grammar import SchedulerGrammar
++
++
++def sha(path):
++    with Path(path).open('rb') as stream:
++        return hashlib.file_digest(stream, 'sha256').hexdigest()
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--audit', type=Path, default=Path('redisraft/results/audit-v2'))
++    parser.add_argument('--archives', type=Path, default=Path('redisraft'))
++    parser.add_argument('--out', type=Path, required=True)
++    parser.add_argument('--max-comparisons', type=int, choices=(1, 2), default=1,
++                        help='Maximum same-pair field comparisons (default: historical one-comparison grammar)')
++    args = parser.parse_args()
++    args.out.mkdir(parents=True, exist_ok=False)
++    grammar = SchedulerGrammar(args.max_comparisons)
++    names = grammar.names
++    index = {name: i for i, name in enumerate(names)}
++    metadata = dict(version=f'rq2-scheduler-conjunctions-{args.max_comparisons}-v1',
++                    max_comparisons=args.max_comparisons, python=platform.python_version(),
++                    grammar=names, sources={}, campaigns={}, started=time.time())
++    for path in (Path(__file__), Path('scripts/redisraft_pilot.py'),
++                 Path('src/analysis/redisraft_grammar.py'), Path('src/analysis/cache.py'),
++                 Path('src/protocols/redisraft.py'), Path('src/protocols/redisraft_evidence.py')):
++        metadata['sources'][str(path)] = sha(path)
++    (args.out/'metadata.json').write_text(json.dumps(metadata, indent=2))
++    with (args.out/'manifest.jsonl').open('w') as manifest, (args.out/'features.jsonl').open('w') as features:
++        for run in (0, 1, 2, 5):
++            campaign = f'run_{run}'
++            source = args.audit/f'{campaign}_episodes.jsonl'
++            rows = [json.loads(line) for line in source.open(encoding='utf-8')]
++            archive = args.archives/f'{campaign}.tar.gz'
++            actual = sha(archive)
++            if len(rows) != 25000 or any(r['archive_sha256'] != actual for r in rows):
++                raise ValueError('Archive identity or row count mismatch')
++            eligible = {}
++            for row in rows:
++                row['id'] = f"{campaign}/{row['iteration']:05d}"
++                row['rq2_version'] = 'rq2-reference-unresolved-v1'
++                row['root_causes'] = []
++                row['reference_status'] = 'unresolved' if row['reports'] else 'no_observed_target_failure'
++                row['reference_status'] = row['reference_status'] if row['primary_eligible'] else 'excluded'
++                if row['primary_eligible']:
++                    eligible[row['available']['trace.json']['member']] = row
++            schema = collections.Counter()
++            feature_errors = []
++            done = set()
++            start = time.time()
++            with tarfile.open(archive, 'r|gz') as tar:
++                for member in tar:
++                    if member.name not in eligible:
++                        continue
++                    if member.name in done:
++                        raise ValueError('Duplicate trace member')
++                    row = eligible[member.name]
++                    data = tar.extractfile(member).read()
++                    if hashlib.sha256(data).hexdigest() != row['available']['trace.json']['sha256']:
++                        raise ValueError('Derived trace digest mismatch')
++                    events = json.loads(data)['event_trace']['Events']
++                    for event in events:
++                        params = event.get('Params') or {}
++                        schema[event['Name']+'/'+str(params.get('type', ''))] += 1
++                    try:
++                        truth, observed = grammar.evaluate(events)
++                    except (ValueError, TypeError, KeyError) as error:
++                        row['primary_eligible'] = False
++                        row['reference_status'] = 'excluded'
++                        row['exclusions'].append('invalid_scheduler_observation')
++                        row['feature_error'] = str(error)
++                        feature_errors.append(dict(id=row['id'], error=str(error)))
++                        done.add(member.name)
++                        continue
++                    features.write(json.dumps(dict(id=row['id'], successful=row['outcome']=='no_observed_target_failure',
++                        true=sorted(index[x] for x in truth), observed=sorted(index[x] for x in observed),
++                        event_count=row['event_count'], message_count=row['message_count']))+'\n')
++                    done.add(member.name)
++                    if len(done) % 5000 == 0:
++                        print(campaign, len(done), 'features', round(time.time()-start, 1), 'seconds', flush=True)
++            if done != set(eligible):
++                raise ValueError('Missing eligible traces')
++            for row in rows:
++                manifest.write(json.dumps(row)+'\n')
++            metadata['campaigns'][campaign] = dict(archive_sha256=actual, audit_sha256=sha(source),
++                eligible=sum(r['primary_eligible'] for r in rows), event_schema=dict(schema), feature_errors=feature_errors)
++            (args.out/'metadata.json').write_text(json.dumps(metadata, indent=2))
++            print(campaign, 'complete', len(done), flush=True)
++    metadata['completed'] = time.time()
++    (args.out/'metadata.json').write_text(json.dumps(metadata, indent=2))
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/scripts/rq2_tables.py b/scripts/rq2_tables.py
+new file mode 100644
+index 00000000..6d5ab9f5
+--- /dev/null
++++ b/scripts/rq2_tables.py
+@@ -0,0 +1,34 @@
++"""Regenerate RQ2 numerical tables from the saved group-quality results."""
++import argparse
++import csv
++import json
++from pathlib import Path
++
++
++def main():
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--results', type=Path, required=True)
++    p.add_argument('--out', type=Path, required=True)
++    args = p.parse_args()
++    args.out.mkdir(parents=True, exist_ok=False)
++    result = json.loads((args.results/'summary.json').read_text())
++    lines = ['# Generated symptom-family results', '',
++             'These are not root-cause scores.', '',
++             '| Variant | Method | Groups | Unassigned | Macro precision | Macro recall | Macro F1 |',
++             '|---|---|---:|---:|---:|---:|---:|']
++    with (args.out/'per-family.csv').open('w', newline='') as stream:
++        writer = csv.writer(stream)
++        writer.writerow(['variant','method','family','support','precision','recall','f1','fragmentation','execution_coverage'])
++        for variant, methods in result['variants'].items():
++            for method, scores in methods.items():
++                macro = scores['frequent_macro']
++                lines.append(f"| {variant} | {method} | {scores['groups']} | {scores['unassigned']} | "
++                             + ' | '.join(f'{100*macro[k]:.2f}%' for k in ('precision','recall','f1'))+' |')
++                for family, values in scores['per_label'].items():
++                    writer.writerow([variant, method, family]+[values[k] for k in
++                        ('support','precision','recall','f1','fragmentation','execution_coverage')])
++    (args.out/'tables.md').write_text('\n'.join(lines)+'\n')
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/scripts/rq2_verify.py b/scripts/rq2_verify.py
+new file mode 100644
+index 00000000..e69773fb
+--- /dev/null
++++ b/scripts/rq2_verify.py
+@@ -0,0 +1,53 @@
++"""Check joins, blindness, eligibility and group accounting of RQ2 artifacts."""
++import argparse
++import json
++from pathlib import Path
++
++
++def main():
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--data', type=Path, required=True)
++    p.add_argument('--results', type=Path, required=True)
++    args = p.parse_args()
++    rows = {r['id']:r for r in map(json.loads, (args.data/'manifest.jsonl').open())}
++    assert len(rows) == 100000
++    eligible = {i:r for i,r in rows.items() if r['primary_eligible']}
++    features = {}
++    with (args.data/'features.jsonl').open() as stream:
++        for f in map(json.loads, stream):
++            i = f['id']
++            assert i not in features
++            assert set(f) == {'id','successful','true','observed','event_count','message_count'}
++            assert set(f['true']) <= set(f['observed'])
++            assert f['successful'] == (eligible[i]['outcome']=='no_observed_target_failure')
++            assert not eligible[i]['instrumentation']
++            assert eligible[i]['campaign'] != 'run_1' or eligible[i]['iteration'] < 22117
++            assert eligible[i]['root_causes'] == []
++            features[i] = {'successful': f['successful']}
++    assert features.keys() == eligible.keys()
++    checked = 0
++    for cohort_path in args.results.glob('*/cohort.json'):
++        ids = set(json.loads(cohort_path.read_text()))
++        assert ids <= eligible.keys()
++        failed = {i for i in ids if not features[i]['successful']}
++        for path in cohort_path.parent.glob('*-groups.json'):
++            result = json.loads(path.read_text())
++            assigned = set()
++            for group in result['groups']:
++                current = set(group['assigned'])
++                assert not assigned & current
++                assert current <= failed
++                assert set(group['all_failure_hits'])-current == set(group['previously_assigned_hits'])
++                assert set(group['previously_assigned_hits']) <= assigned
++                assigned |= current
++            assert not assigned & set(result['unassigned'])
++            assert assigned | set(result['unassigned']) == failed
++            checked += 1
++    assert (args.results/'natural/isolation-groups.json').read_bytes() == (args.results/'deduplicated/isolation-groups.json').read_bytes()
++    print(json.dumps(dict(manifest=len(rows), eligible=len(eligible), features=len(features),
++        failures=sum(not f['successful'] for f in features.values()), group_files_checked=checked,
++        result='all checks passed')))
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/scripts/run_analysis.py b/scripts/run_analysis.py
+index 26d4f299..f6a412f9 100644
+--- a/scripts/run_analysis.py
++++ b/scripts/run_analysis.py
+@@ -21,6 +21,9 @@ def get_protocol(name: str, scope: str | None = None, data_dir: str | None = Non
+     elif name == 'pbft':
+         from src.protocols.pbft import PBFTProtocol
+         return PBFTProtocol(scope=scope, data_dir=data_dir, filter_vc=filter_vc)
++    elif name == 'redisraft':
++        from src.protocols.redisraft import RedisRaftProtocol
++        return RedisRaftProtocol(data_dir=data_dir)
+     else:
+         print(f"Unknown protocol '{name}'. Choose from: xrpl, pbft", file=sys.stderr)
+         sys.exit(1)
+@@ -30,7 +33,7 @@ def main():
+         description='Run the ISOLATION fault-localization algorithm.'
+     )
+     parser.add_argument(
+-        '--protocol', required=True, choices=['xrpl', 'pbft'],
++        '--protocol', required=True, choices=['xrpl', 'pbft', 'redisraft'],
+         help='Consensus protocol to analyse.'
+     )
+     parser.add_argument(
+@@ -49,17 +52,22 @@ def main():
+         '--filter-vc', action='store_true',
+         help='PBFT only: exclude ViewChange/NewView predicates from isolation.'
+     )
++    parser.add_argument('--limit', type=int, default=None)
+     args = parser.parse_args()
+ 
+     protocol = get_protocol(args.protocol, scope=args.scope, data_dir=args.data_dir,
+                             filter_vc=args.filter_vc)
+ 
++    if args.baseline and args.protocol == 'redisraft':
++        if args.limit is None or args.limit < 1:
++            parser.error('RedisRaft requires a positive --limit')
++        protocol.select_cohort(protocol.get_run_paths()[:args.limit])
+     if args.baseline:
+         from scripts.baseline import run_baseline_analysis
+         run_baseline_analysis(protocol=protocol)
+     else:
+         from scripts.main import run_message_based_analysis
+-        run_message_based_analysis(protocol=protocol)
++        run_message_based_analysis(protocol=protocol, limit=args.limit)
+ 
+ if __name__ == '__main__':
+     main()
+\ No newline at end of file
+diff --git a/src/analysis/cache.py b/src/analysis/cache.py
+index 3d32657c..6fc5768e 100644
+--- a/src/analysis/cache.py
++++ b/src/analysis/cache.py
+@@ -13,6 +13,7 @@ Key responsibilities:
+ """
+ 
+ # Standard library imports
++import copy
+ import gzip
+ import itertools
+ import json
+@@ -200,6 +201,8 @@ OPERATORS_BY_TYPE = {
+     'vc_inner_last_seq_set': [op.eq, op.ne],
+     # RedisRaft response booleans (AppendEntriesResp.reject, RequestVoteResp.reject).
+     'reject':            [op.eq, op.ne],
++    'message_number':    [op.eq, op.ne, op.lt, op.gt],
++    'raft_entries':      [op.eq, op.ne],
+ }
+ 
+ def build_predicates(protocol) -> tuple[list[Predicate], dict]:
+@@ -217,7 +220,7 @@ def build_predicates(protocol) -> tuple[list[Predicate], dict]:
+ 
+     predicates: list[Predicate] = []
+ 
+-    for threshold in range(1, 5):
++    for threshold in getattr(protocol, 'predicate_thresholds', range(1, 5)):
+         for left_type, right_type in itertools.product(message_types, repeat=2):
+             if (left_type, right_type) in excluded:
+                 continue
+@@ -347,37 +350,7 @@ def generate_predicate_cache(args):
+     messages = _PROTOCOL.parse_log(log_path)
+     messages = _PROTOCOL.filter_messages(messages, node_id)
+ 
+-    predicates_by_type = get_predicates_by_type(_PROTOCOL)
+-    active_predicates_by_type: dict = {}
+-    all_predicate_states = []
+-
+-    for key, pred_list in predicates_by_type.items():
+-        states = [PredicateState(pred) for pred in pred_list]
+-        active_predicates_by_type[key] = states
+-        all_predicate_states.extend(states)
+-
+-    message_deduplication_map = {}
+-    for message in messages:
+-
+-        if message in message_deduplication_map:
+-            message.peers.update(message_deduplication_map[message])
+-
+-        for other_message, peers in message_deduplication_map.items():
+-            other_message.peers = peers
+-            type_key = (type(other_message), type(message))
+-
+-            if type_key not in active_predicates_by_type:
+-                continue
+-
+-            active_predicates = active_predicates_by_type[type_key]
+-
+-            to_remove = [i for i, p in enumerate(active_predicates) if p.eval(other_message, message)]
+-
+-            for i in reversed(to_remove):
+-                active_predicates.pop(i)
+-
+-        message_deduplication_map.setdefault(message, set())
+-        message_deduplication_map[message] = message.peers
++    all_predicate_states = evaluate_messages(messages, get_predicates_by_type(_PROTOCOL))
+ 
+     output_lines = [
+         f'{ps.observed} {ps.observed_true} {str(ps)}\n'
+@@ -386,3 +359,27 @@ def generate_predicate_cache(args):
+     opener = gzip.open if cache_path.endswith('.gz') else open
+     with opener(cache_path, 'wt') as f:
+         f.writelines(output_lines)
++
++
++def evaluate_messages(messages, predicates_by_type):
++    """Algorithm 2 per observer; never mutate the parsed message stream.
++
++    Sender snapshots on the left precede the current receipt. The right snapshot
++    includes it. Copies only adapt the existing assertion API to these snapshots.
++    """
++    active = {key: [PredicateState(p) for p in ps]
++              for key, ps in predicates_by_type.items()}
++    states = [p for ps in active.values() for p in ps]
++    seen = {}
++    for message in messages:
++        right = copy.copy(message)
++        right.peers = seen.get(message, set()) | message.peers
++        for previous, senders in seen.items():
++            key = (type(previous), type(message))
++            if not active.get(key):
++                continue
++            left = copy.copy(previous)
++            left.peers = senders
++            active[key] = [p for p in active[key] if not p.eval(left, right)]
++        seen[message] = right.peers
++    return states
+diff --git a/src/analysis/fault_localization.py b/src/analysis/fault_localization.py
+index baa0c678..7b9b1431 100644
+--- a/src/analysis/fault_localization.py
++++ b/src/analysis/fault_localization.py
+@@ -80,7 +80,7 @@ def aggregate(reports: list[Report]):
+ def filter_increase(aggregations: dict[str, Aggregation]):
+     filtered = {}
+     for (id, agg) in aggregations.items():
+-        if agg.increase() > 0:  # TODO use confidence interval
++        if agg.increase() > 0:  # Descriptive screening only; no significance claim
+             filtered[id] = agg
+     return filtered
+ 
+@@ -101,6 +101,8 @@ def most_important(aggregations, total_failures):
+ 
+ 
+ def isolate(reports: list[Report], aggregations:dict[str, Aggregation]={}, stats_fn=None):
++    if not reports:
++        return
+     print(len(reports), 'reports')
+     if isinstance(reports[0], Report):
+         aggregations = aggregate(reports)
+@@ -119,7 +121,7 @@ def isolate(reports: list[Report], aggregations:dict[str, Aggregation]={}, stats
+     total_failures = len(failed_reports)
+     print(total_failures, 'failed reports')
+ 
+-    if failed_reports == 0:
++    if not failed_reports:
+         return
+ 
+     predicate, agg = most_important(filtered, total_failures)
+diff --git a/src/analysis/group_quality.py b/src/analysis/group_quality.py
+new file mode 100644
+index 00000000..949cfe73
+--- /dev/null
++++ b/src/analysis/group_quality.py
+@@ -0,0 +1,108 @@
++"""Label-blind ISOLATION grouping and post-hoc, multi-label group evaluation."""
++from collections import Counter
++
++from .fault_localization import aggregate, filter_increase, most_important
++
++
++def isolate_groups(reports):
++    """Repository importance/increase rules, iterative removal, stable lexical ties.
++
++    Only Report(name, successful, observations) crosses this boundary. No reference
++    labels are accepted. All original predicate hits are retained to audit overlap.
++    As in the existing implementation, zero-importance singleton groups may remain.
++    """
++    failed = set()
++    def observations():
++        for report in reports:
++            if not report.successful:
++                failed.add(report.name)
++            yield report
++    aggregations = aggregate(observations())
++    remaining = set(failed)
++    original = {k: set(v.failure_true) for k, v in aggregations.items()}
++    groups = []
++    while remaining:
++        candidates = filter_increase(aggregations)
++        if not candidates:
++            break
++        name, value = most_important(dict(sorted(candidates.items())), len(remaining))
++        assigned = set(value.failure_true)
++        if not assigned:
++            raise ValueError('Selected predicate makes no progress')
++        groups.append(dict(predicate=name, importance=value.importance(len(remaining)),
++            increase=value.increase(), failure=value.failure(), context=value.context(),
++            failure_true=len(value.failure_true), failure_false=len(value.failure_false),
++            successful_true=value.successful_true_count, successful_false=value.successful_false_count,
++            assigned=sorted(assigned), all_failure_hits=sorted(original[name]),
++            previously_assigned_hits=sorted(original[name]-assigned)))
++        remaining -= assigned
++        del aggregations[name]
++        for value in aggregations.values():
++            value.failure_true.difference_update(assigned)
++            value.failure_false.difference_update(assigned)
++    return dict(groups=groups, unassigned=sorted(remaining), failures=len(failed))
++
++
++def quality(result, references, labels):
++    """Best-F1 group per label (many labels may match one group), after grouping.
++
++    Reference sets may overlap. Membership precision is not exclusive-class purity.
++    Unknown members remain in group denominators. Unmatched labels score zero.
++    """
++    groups = [set(g['assigned']) for g in result['groups']]
++    universe = set(references)
++    groups = [g & universe for g in groups]
++    scores = {}
++    covered = set().union(*groups) if groups else set()
++    for label in labels:
++        positives = {i for i, values in references.items() if label in values}
++        candidates = []
++        hits = []
++        for number, group in enumerate(groups):
++            tp = len(positives & group)
++            p = tp/len(group) if group else 0
++            r = tp/len(positives) if positives else 0
++            candidates.append((2*p*r/(p+r) if p+r else 0, -number, p, r, tp))
++            hits.append(tp)
++        best = max(candidates) if candidates else (0, 0, 0, 0, 0)
++        scores[label] = dict(support=len(positives), matched_group=-best[1] if best[0] else None,
++            precision=best[2], recall=best[3], f1=best[0], tp=best[4],
++            fragmentation=sum(n > 0 for n in hits),
++            largest_fragment_recall=max(hits, default=0)/len(positives) if positives else None,
++            execution_coverage=len(positives & covered)/len(positives) if positives else None,
++            unidentified=sorted(positives-covered))
++    details = []
++    for group in groups:
++        counts = Counter(label for i in group for label in references[i])
++        exclusive = Counter(next(iter(references[i])) for i in group if len(references[i]) == 1)
++        details.append(dict(n=len(group), label_counts=dict(counts),
++            membership_purity=max(counts.values(), default=0)/len(group) if group else None,
++            exclusive_labels_present=len(exclusive), merges_distinct_exclusive_labels=len(exclusive)>1,
++            exclusive_counts=dict(exclusive), multilabel=sum(len(references[i])>1 for i in group),
++            unknown=sum(not references[i] for i in group)))
++    supported = [v for v in scores.values() if v['support']]
++    return dict(per_label=scores, macro={key: sum(v[key] for v in supported)/len(supported) if supported else None
++        for key in ('precision', 'recall', 'f1', 'execution_coverage')}, groups=details,
++        matching='Independent maximum F1 per reference label; ties use earliest group; many-to-one allowed.',
++        merging_groups=sum(g['merges_distinct_exclusive_labels'] for g in details))
++
++
++def quality_by_bug(result, assessed, labels):
++    """Thirteen independent populations, retaining known positives in partial cases."""
++    from src.protocols.redisraft_bugs import reference_for_bug
++    complete = {i:set(r['bug_ids']) for i,r in assessed.items() if r['status'] in ('matched', 'no_observed_failure')}
++    scores = quality(result, complete, labels)
++    coverage = {}
++    for label in labels:
++        population = {i:({label} if value else set()) for i,r in assessed.items()
++                      if (value := reference_for_bug(r, label)) is not None}
++        scores['per_label'][label] = quality(result, population, [label])['per_label'][label]
++        coverage[label] = dict(total=len(assessed), assessed=len(population), excluded=len(assessed)-len(population),
++                              positives=sum(bool(v) for v in population.values()),
++                              group_assessed=[sum(i in population for i in g['assigned']) for g in result['groups']])
++    supported = [v for v in scores['per_label'].values() if v['support']]
++    scores['macro'] = {k:sum(v[k] for v in supported)/len(supported) if supported else None
++                       for k in ('precision', 'recall', 'f1', 'execution_coverage')}
++    scores['per_bug_reference_coverage'] = coverage
++    scores['group_details_population'] = 'Fully assessed scenarios only; per-label scores use their own populations.'
++    return scores
+diff --git a/src/analysis/redisraft_grammar.py b/src/analysis/redisraft_grammar.py
+new file mode 100644
+index 00000000..4d564727
+--- /dev/null
++++ b/src/analysis/redisraft_grammar.py
+@@ -0,0 +1,81 @@
++"""Bounded RedisRaft scheduler grammar with same-event-pair conjunctions.
++
++Existence and single comparisons retain the pilot names and semantics. Two
++comparisons use distinct (left field, right field) pairs, matching the shared
++full-grammar builder. Both must hold on ONE ordered pair in ONE node stream.
++"""
++import itertools
++
++from .cache import OPERATORS_BY_TYPE
++from ..protocols.redisraft import RedisRaftProtocol, _parse_events
++
++
++class SchedulerGrammar:
++    def __init__(self, max_comparisons=1, *, fields=None):
++        if max_comparisons not in (1, 2):
++            raise ValueError('max_comparisons must be 1 or 2')
++        self.max_comparisons = max_comparisons
++        self.tables = {}
++        fields = fields if fields is not None else RedisRaftProtocol().get_scheduler_fields()
++        fields = [f for f in fields if f[1] != 'peers']
++        types = sorted({f[0] for f in fields}, key=lambda t: t.__name__)
++        for left, right in itertools.product(types, repeat=2):
++            atoms = [(lf[1], rf[1], op)
++                     for lf, rf in itertools.product(
++                         [f for f in fields if f[0] == left],
++                         [f for f in fields if f[0] == right])
++                     if lf[2] == rf[2] for op in OPERATORS_BY_TYPE[lf[2]]]
++            combinations = [()] + [(i,) for i in range(len(atoms))]
++            if max_comparisons == 2:
++                combinations += [(i, j) for i, j in itertools.combinations(range(len(atoms)), 2)
++                                 if atoms[i][:2] != atoms[j][:2]]
++            prefix = f'{left.__name__}->{right.__name__}:'
++            names = [prefix + (' AND '.join(
++                f'{atoms[i][0]} {atoms[i][2].__name__} {atoms[i][1]}' for i in combo)
++                if combo else 'exists') for combo in combinations]
++            # A false atomic comparison eliminates every conjunction requiring it.
++            dependent = [sum(1 << k for k, combo in enumerate(combinations) if i in combo)
++                         for i in range(len(atoms))]
++            self.tables[left, right] = (atoms, names, dependent, (1 << len(names))-1)
++        self.names = sorted(name for _, names, _, _ in self.tables.values() for name in names)
++
++    def evaluate(self, events):
++        return self.evaluate_messages(_parse_events(events))
++
++    def evaluate_messages(self, messages):
++        protocol = RedisRaftProtocol()
++        truth = {}
++        for node in range(3):
++            stream = protocol.filter_messages(messages, node)
++            for position, right in enumerate(stream):
++                for left in stream[:position]:
++                    key = type(left), type(right)
++                    atoms, names, dependent, full = self.tables[key]
++                    # Preserve observation even when every nonempty predicate fails.
++                    previous = truth.setdefault(key, 0)
++                    if previous == full:
++                        continue
++                    hits = full
++                    for (lf, rf, op), mask in zip(atoms, dependent):
++                        if not op(getattr(left, lf), getattr(right, rf)):
++                            hits &= ~mask
++                    truth[key] = previous | hits
++        true, observed = set(), set()
++        for key, mask in truth.items():
++            names = self.tables[key][1]
++            observed.update(names)
++            while mask:
++                bit = mask & -mask
++                true.add(names[bit.bit_length()-1])
++                mask ^= bit
++        return true, observed
++
++
++class DispatchGrammar(SchedulerGrammar):
++    """Message-only grammar over raw dispatch records in recorder order."""
++    def __init__(self, max_comparisons=1):
++        super().__init__(max_comparisons, fields=RedisRaftProtocol().get_fields())
++
++    def evaluate(self, records):
++        from ..protocols.redisraft_messages import parse_dispatches
++        return self.evaluate_messages(parse_dispatches(records))
+diff --git a/src/protocols/pbft.py b/src/protocols/pbft.py
+index 4645363c..28e75056 100644
+--- a/src/protocols/pbft.py
++++ b/src/protocols/pbft.py
+@@ -4,11 +4,21 @@ import os
+ from .base import ConsensusProtocol
+ 
+ # ---- Message types ----
++def _body_key(msg):
++    """Exact JSON body identity except the outer sender; preserve proof list order.
++
++    Nested replica IDs are evidence and remain part of the identity. Missing and
++    explicit default fields remain distinct rather than silently normalizing them.
++    """
++    return json.dumps({k: v for k, v in msg.items() if k != 'replica-id'},
++                      sort_keys=True, separators=(',', ':'), allow_nan=False)
++
+ class PrePrepare:
+-    __slots__ = ['view_no', 'seq_no', 'digest', 'operation_first',
++    __slots__ = ['_body_key', 'view_no', 'seq_no', 'digest', 'operation_first',
+                  'operation_second', 'timestamp', 'replica_id', 'peers']
+ 
+     def __init__(self, sender: int, msg: dict) -> None:
++        self._body_key = _body_key(msg)
+         self.view_no          = msg.get('view-number', 0)
+         self.seq_no           = msg.get('seq-number', 0)
+         self.digest           = msg.get('digest', '')
+@@ -20,23 +30,20 @@ class PrePrepare:
+         self.peers            = {sender}
+ 
+     def __eq__(self, o):
+-        return isinstance(o, PrePrepare) and (
+-            self.view_no == o.view_no and self.seq_no == o.seq_no and
+-            self.operation_first == o.operation_first and
+-            self.operation_second == o.operation_second
+-        )
++        return isinstance(o, PrePrepare) and self._body_key == o._body_key
+ 
+     def __hash__(self):
+-        return hash((self.view_no, self.seq_no, self.operation_first, self.operation_second))
++        return hash(self._body_key)
+ 
+     def __str__(self):
+         return (f'PrePrepare(v={self.view_no}, s={self.seq_no}, '
+                 f'op=({self.operation_first},{self.operation_second}))')
+ 
+ class Prepare:
+-    __slots__ = ['view_no', 'seq_no', 'digest', 'replica_id', 'peers']
++    __slots__ = ['_body_key', 'view_no', 'seq_no', 'digest', 'replica_id', 'peers']
+ 
+     def __init__(self, sender: int, msg: dict) -> None:
++        self._body_key = _body_key(msg)
+         self.view_no    = msg.get('view-number', 0)
+         self.seq_no     = msg.get('seq-number', 0)
+         self.digest     = msg.get('digest', '')
+@@ -44,20 +51,19 @@ class Prepare:
+         self.peers      = {sender}
+ 
+     def __eq__(self, o):
+-        return isinstance(o, Prepare) and (
+-            self.view_no == o.view_no and self.seq_no == o.seq_no
+-        )
++        return isinstance(o, Prepare) and self._body_key == o._body_key
+ 
+     def __hash__(self):
+-        return hash((self.view_no, self.seq_no))
++        return hash(self._body_key)
+ 
+     def __str__(self):
+         return f'Prepare(v={self.view_no}, s={self.seq_no}, r={self.replica_id})'
+ 
+ class Commit:
+-    __slots__ = ['view_no', 'seq_no', 'digest', 'replica_id', 'peers']
++    __slots__ = ['_body_key', 'view_no', 'seq_no', 'digest', 'replica_id', 'peers']
+ 
+     def __init__(self, sender: int, msg: dict) -> None:
++        self._body_key = _body_key(msg)
+         self.view_no    = msg.get('view-number', 0)
+         self.seq_no     = msg.get('seq-number', 0)
+         self.digest     = msg.get('digest', '')
+@@ -65,20 +71,19 @@ class Commit:
+         self.peers      = {sender}
+ 
+     def __eq__(self, o):
+-        return isinstance(o, Commit) and (
+-            self.view_no == o.view_no and self.seq_no == o.seq_no
+-        )
++        return isinstance(o, Commit) and self._body_key == o._body_key
+ 
+     def __hash__(self):
+-        return hash((self.view_no, self.seq_no))
++        return hash(self._body_key)
+ 
+     def __str__(self):
+         return f'Commit(v={self.view_no}, s={self.seq_no}, r={self.replica_id})'
+ 
+ class Reply:
+-    __slots__ = ['view_no', 'seq_no', 'timestamp', 'result', 'replica_id', 'peers']
++    __slots__ = ['_body_key', 'view_no', 'seq_no', 'timestamp', 'result', 'replica_id', 'peers']
+ 
+     def __init__(self, sender: int, msg: dict) -> None:
++        self._body_key = _body_key(msg)
+         self.view_no = msg.get('view-number', 0)
+         self.seq_no = msg.get('seq-number', msg.get('timestamp', 0))
+         self.timestamp = msg.get('timestamp', 0)
+@@ -87,13 +92,10 @@ class Reply:
+         self.peers = {sender}
+ 
+     def __eq__(self, o):
+-        return isinstance(o, Reply) and (
+-            self.view_no == o.view_no and self.seq_no == o.seq_no and
+-            self.timestamp == o.timestamp and self.result == o.result
+-        )
++        return isinstance(o, Reply) and self._body_key == o._body_key
+ 
+     def __hash__(self):
+-        return hash((self.view_no, self.seq_no, self.timestamp, self.result))
++        return hash(self._body_key)
+ 
+     def __str__(self):
+         return f'Reply(v={self.view_no}, s={self.seq_no}, r={self.replica_id}, result={self.result})'
+@@ -142,13 +144,14 @@ def _extract_vc_proof_fields(prepared_proofs: list) -> dict:
+ 
+ 
+ class ViewChange:
+-    __slots__ = ['new_view_no', 'last_seq_no', 'replica_id', 'peers',
++    __slots__ = ['_body_key', 'new_view_no', 'last_seq_no', 'replica_id', 'peers',
+                  'proof_count',
+                  'proof_seq_set', 'pp_view_set', 'pp_seq_set',
+                  'prep_view_set', 'prep_seq_set', 'prep_replica_set',
+                  'prep_replica_total', 'prep_replica_distinct']
+ 
+     def __init__(self, sender: int, msg: dict) -> None:
++        self._body_key = _body_key(msg)
+         self.new_view_no = msg.get('new-view-number', 0)
+         self.last_seq_no = msg.get('last-seq-number', 0)
+         self.replica_id  = sender
+@@ -166,12 +169,10 @@ class ViewChange:
+         self.prep_replica_distinct = len(f['prep_replica_set'])
+ 
+     def __eq__(self, o):
+-        return isinstance(o, ViewChange) and (
+-            self.new_view_no == o.new_view_no and self.last_seq_no == o.last_seq_no
+-        )
++        return isinstance(o, ViewChange) and self._body_key == o._body_key
+ 
+     def __hash__(self):
+-        return hash((self.new_view_no, self.last_seq_no))
++        return hash(self._body_key)
+ 
+     def __str__(self):
+         return f'ViewChange(new_v={self.new_view_no}, last_s={self.last_seq_no})'
+@@ -197,12 +198,12 @@ class ReplicaCommit:
+         return isinstance(o, ReplicaCommit) and (
+             self.view_no == o.view_no and self.seq_no == o.seq_no and
+             self.operation_first == o.operation_first and
+-            self.operation_second == o.operation_second
++            self.operation_second == o.operation_second and self.timestamp == o.timestamp
+         )
+ 
+     def __hash__(self):
+         return hash((self.view_no, self.seq_no,
+-                      self.operation_first, self.operation_second))
++                      self.operation_first, self.operation_second, self.timestamp))
+ 
+     def __str__(self):
+         return (f'ReplicaCommit(v={self.view_no}, s={self.seq_no}, r={self.replica_id}, '
+@@ -212,22 +213,27 @@ class ReplicaCommit:
+ 
+ _SENT_RE    = re.compile(r'^Sent:\s+(\d+)\s+->\s+(\d+)\s+(\{.+\})\s+##(\d+)')
+ _SENT_REPLY_RE = re.compile(r'^Sent reply:\s+(\d+)\s+->\s+Client\s+(\{.+\})\s+##(\d+)')
+-_DROPPED_RE = re.compile(r'^\s+-\s+Dropped:\s+(\d+)\s+->\s+(\d+)\s*(\{.*\})?(?:\s+##(\d+))?')
++_DELIVERY_LOSS_RE = re.compile(
++    r'^\s*-\s*(Dropped|Omitted):\s*(\d+)\s*->\s*(\d+|client)\s*'
++    r'(\{.*\})?(?:\s*#+(\d+))?\s*$', re.IGNORECASE
++)
+ _MUTATED_RE = re.compile(r'^\s+-\s+Mutated:\s+(\d+)\s+->\s+(\d+|client)\s*(\{.+\})(?:\s+#(\d+))?')
+ _VIOLATION_RE = re.compile(r'Violation of (\w+) at Replica:\s*(\d+).*viewNo:\s*(\d+).*seqNo:\s*(\d+)')
++_COMMIT_CLIENT_RE = re.compile(r"clientId='([^']*)'")
+ _REPLICA_COMMIT_RE = re.compile(
+     r'^LOG-Replica-Commit:(\d+)\s+viewNo:\s*(\d+)\s+seqNo:\s*(\d+)\s+'
+     r'request:.*operation=AddOp\{first=(-?\d+),\s*second=(-?\d+)\},\s*timestamp=(-?\d+)'
+ )
+ 
+ class NewView:
+-    __slots__ = ['new_view_no', 'num_vc_proofs', 'num_prepared_proofs', 'replica_id', 'peers',
++    __slots__ = ['_body_key', 'new_view_no', 'num_vc_proofs', 'num_prepared_proofs', 'replica_id', 'peers',
+                  'vc_replica_set', 'vc_replica_distinct',
+                  'vc_inner_last_seq_set',
+                  'pp_view_set', 'pp_seq_set',
+                  'prep_view_set', 'prep_seq_set', 'prep_replica_set']
+ 
+     def __init__(self, sender: int, msg: dict) -> None:
++        self._body_key = _body_key(msg)
+         self.new_view_no         = msg.get('new-view-number', 0)
+         vc_proofs = msg.get('view-change-proofs', []) or []
+         outer_pp_proofs = msg.get('prepared-proofs', []) or []
+@@ -276,14 +282,10 @@ class NewView:
+         self.prep_replica_set      = prep_replica_set
+ 
+     def __eq__(self, o):
+-        return isinstance(o, NewView) and (
+-            self.new_view_no == o.new_view_no and
+-            self.num_vc_proofs == o.num_vc_proofs and
+-            self.num_prepared_proofs == o.num_prepared_proofs
+-        )
++        return isinstance(o, NewView) and self._body_key == o._body_key
+ 
+     def __hash__(self):
+-        return hash((self.new_view_no, self.num_vc_proofs, self.num_prepared_proofs))
++        return hash(self._body_key)
+ 
+     def __str__(self):
+         return f'NewView(new_v={self.new_view_no}, vc={self.num_vc_proofs}, prep={self.num_prepared_proofs})'
+@@ -297,29 +299,30 @@ _TYPE_CLASSES = {
+     'REPLY':        Reply,
+ }
+ 
+-def _parse_inboxes_from_log(text: str) -> dict[int, list]:
++def _parse_inboxes_from_log(text: str) -> dict[int | str, list]:
+     """Parse a PBFT log into per-replica inboxes.
+ 
+     Returns a dict mapping replica_id -> list of messages that replica received.
+-    Dropped deliveries are excluded.  LOG-Replica-Commit entries are placed into
++    Dropped and omitted deliveries are excluded. LOG-Replica-Commit entries are placed into
+     the committing replica's inbox only.
+     """
+-    # Collect line indices of Dropped and Mutated deliveries
++    # Associate losses with their send occurrence, retaining fault types separately.
+     lines = text.splitlines()
+-    dropped_lines: set[int] = set()
++    lost_sends = {event['send_line_no'] for event in _parse_delivery_losses_from_log(text)
++                  if event['send_line_no'] is not None}
+     mutated_lines: dict[int, re.Match] = {}
+     for i, line in enumerate(lines):
+-        if _DROPPED_RE.match(line):
+-            dropped_lines.add(i)
+         mm = _MUTATED_RE.match(line)
+         if mm:
+             mutated_lines[i] = mm
+ 
+-    # Parse Sent lines and assign to receiver inboxes (skipping dropped deliveries)
+-    inboxes: dict[int, list] = {}
++    # Parse Sent lines and assign to receiver inboxes (excluding delivery losses).
++    inboxes: dict[int | str, list] = {}
+     for i, line in enumerate(lines):
+         m = _SENT_RE.match(line)
+         if m:
++            if i in lost_sends:
++                continue
+             sender_str, receiver_str, json_str, _round_str = m.groups()
+             sender = int(sender_str)
+             receiver = int(receiver_str)
+@@ -328,11 +331,6 @@ def _parse_inboxes_from_log(text: str) -> dict[int, list]:
+             for j in range(i + 1, min(len(lines), i + 25)):
+                 if _SENT_RE.match(lines[j]) or _SENT_REPLY_RE.match(lines[j]):
+                     break
+-                if j in dropped_lines:
+-                    dm = _DROPPED_RE.match(lines[j])
+-                    if dm and int(dm.group(1)) == sender and int(dm.group(2)) == receiver:
+-                        json_str = None
+-                        break
+                 if j in mutated_lines:
+                     mm = mutated_lines[j]
+                     if (int(mm.group(1)) == sender and mm.group(2).isdigit()
+@@ -367,15 +365,21 @@ def _parse_inboxes_from_log(text: str) -> dict[int, list]:
+             continue
+ 
+         # Client replies are global client-observed messages. Store them in a
+-        # synthetic observer inbox so reply quorum events can be synthesized.
++        # separate client stream, never counted as a replica observer.
+         m = _SENT_REPLY_RE.match(line)
+         if m:
++            if i in lost_sends:
++                continue
+             sender = int(m.group(1))
+             try:
+                 msg = json.loads(m.group(2))
+             except json.JSONDecodeError:
+                 continue
+-            inboxes.setdefault(0, []).append(Reply(sender, msg))
++            client = msg.get('client-id', msg.get('client'))
++            # The endpoint is only "Client" when identity is absent. Preserve this
++            # limitation explicitly; client streams are excluded from replica mining.
++            observer = 'client:' + (str(client) if client is not None else 'unknown')
++            inboxes.setdefault(observer, []).append(Reply(sender, msg))
+ 
+     return inboxes
+ 
+@@ -419,47 +423,85 @@ def _parse_mutations_from_log(text: str) -> list[dict]:
+         mutations.append(msg)
+     return mutations
+ 
+-def _parse_drops_from_log(text: str) -> list[dict]:
+-    """Extract dropped deliveries, including message type and line/round data."""
+-    drops = []
+-    lines = text.splitlines()
+-    for i, line in enumerate(lines):
+-        m = _DROPPED_RE.match(line)
+-        if not m:
+-            continue
+-        msg_type = None
+-        round_no = int(m.group(4)) if m.group(4) is not None else None
+-        if m.group(3):
++def _parse_delivery_losses_from_log(text: str) -> list[dict]:
++    """Retain dropped/omitted events and associate the preceding send occurrence.
++
++    Line indices are zero-based. Association requires matching endpoints and,
++    when logged, round and message type. Intervening logging has no line limit;
++    a new Sent record always starts a new occurrence. Unmatched events remain
++    available as evidence with send_line_no=None and remove no inbox message.
++    """
++    events = []
++    last_send = None
++    for i, line in enumerate(text.splitlines()):
++        sent = _SENT_RE.match(line)
++        reply = _SENT_REPLY_RE.match(line)
++        if sent or reply:
++            if sent:
++                sender, receiver, body, round_no = sent.groups()
++            else:
++                sender, body, round_no = reply.groups()
++                receiver = 'client'
+             try:
+-                msg_type = json.loads(m.group(3)).get('type')
++                message = json.loads(body)
+             except json.JSONDecodeError:
+-                pass
+-        if msg_type is None and i > 0:
+-            sent = _SENT_RE.match(lines[i - 1])
+-            if sent and sent.group(1) == m.group(1) and sent.group(2) == m.group(2):
+-                try:
+-                    msg_type = json.loads(sent.group(3)).get('type')
+-                    round_no = int(sent.group(4))
+-                except json.JSONDecodeError:
+-                    pass
+-        view_no = seq_no = None
+-        if m.group(3):
++                message = {}
++            last_send = dict(sender=int(sender), receiver=receiver,
++                             round=int(round_no), body=message, line_no=i)
++        m = _DELIVERY_LOSS_RE.match(line)
++        if not m:
++            continue
++        kind, sender, receiver, body, round_no = m.groups()
++        sender = int(sender)
++        receiver = receiver.lower()
++        round_no = int(round_no) if round_no is not None else None
++        message = {}
++        if body:
+             try:
+-                drop_msg = json.loads(m.group(3))
+-                view_no = drop_msg.get('view-number')
+-                seq_no = drop_msg.get('seq-number')
++                message = json.loads(body)
+             except json.JSONDecodeError:
+                 pass
+-        drops.append({
+-            'sender': int(m.group(1)),
+-            'receiver': int(m.group(2)),
+-            'type': msg_type,
++        matches = last_send is not None and last_send['sender'] == sender
++        if matches:
++            endpoint_matches = receiver == last_send['receiver']
++            # Archived reply omissions sometimes print sender -> sender rather
++            # than sender -> client. Require REPLY bodies to recognize this form.
++            reply_alias = (last_send['receiver'] == 'client' and receiver == str(sender)
++                           and message.get('type') == 'REPLY'
++                           and last_send['body'].get('type') == 'REPLY')
++            matches = ((endpoint_matches or reply_alias)
++                       and (round_no is None or round_no == last_send['round'])
++                       and (message.get('type') is None
++                            or message.get('type') == last_send['body'].get('type')))
++        if matches:
++            if not message:
++                message = last_send['body']
++            if round_no is None:
++                round_no = last_send['round']
++        events.append({
++            'fault_type': kind.lower(),
++            'sender': sender,
++            'receiver': int(receiver) if receiver.isdigit() else receiver,
++            'type': message.get('type'),
+             'round': round_no,
+-            'view_no': view_no,
+-            'seq_no': seq_no,
++            'view_no': message.get('view-number'),
++            'seq_no': message.get('seq-number'),
+             'line_no': i,
++            'send_line_no': last_send['line_no'] if matches else None,
+         })
+-    return drops
++    return events
++
++
++def _parse_drops_from_log(text: str) -> list[dict]:
++    """Network-drop evidence only; omissions must not imply a network partition."""
++    return [event for event in _parse_delivery_losses_from_log(text)
++            if event['fault_type'] == 'dropped']
++
++
++def _parse_omissions_from_log(text: str) -> list[dict]:
++    """Process-omission evidence, distinct from network drops."""
++    return [event for event in _parse_delivery_losses_from_log(text)
++            if event['fault_type'] == 'omitted']
+ 
+ def _parse_replica_commits_from_log(text: str) -> list[dict]:
+     """Extract application-level commits from LOG-Replica-Commit lines."""
+@@ -468,12 +510,14 @@ def _parse_replica_commits_from_log(text: str) -> list[dict]:
+         m = _REPLICA_COMMIT_RE.match(line)
+         if not m:
+             continue
++        client = _COMMIT_CLIENT_RE.search(line)
+         commits.append({
+             'replica': int(m.group(1)),
+             'view_no': int(m.group(2)),
+             'seq_no': int(m.group(3)),
+             'operation': (int(m.group(4)), int(m.group(5))),
+             'timestamp': int(m.group(6)),
++            'client_id': client.group(1) if client else None,
+             'line_no': i,
+         })
+     return commits
+@@ -502,7 +546,7 @@ def _operation_tuple(msg: dict) -> tuple[int, int] | None:
+     return None
+ 
+ def _commit_split_brain(commits: list[dict]) -> bool:
+-    """Return True if a high-view commit conflicts with same-seq commits."""
++    """Legacy conflict candidate for inspection, not an agreement-violation oracle."""
+     by_seq: dict[int, dict[tuple[int, int], set[tuple[int, int]]]] = {}
+     for commit in commits:
+         by_seq.setdefault(commit['seq_no'], {}).setdefault(
+@@ -520,8 +564,13 @@ def _commit_split_brain(commits: list[dict]) -> bool:
+             return True
+     return False
+ 
+-def _preprepare_mutation_committed(mutation: dict, commits: list[dict]) -> bool:
+-    """Return True when a PRE-PREPARE mutation is reflected in a commit."""
++def _preprepare_mutation_committed(mutation: dict, commits: list[dict],
++                                  byzantine_replica: int | None = None) -> bool:
++    """Match a changed proposal to a later, same-client non-Byzantine commit.
++
++    This is logged association evidence, not proof of the underlying defect.
++    Unknown fault identity or request identity cannot establish this match.
++    """
+     if mutation.get('type') != 'PRE-PREPARE':
+         return False
+ 
+@@ -535,8 +584,12 @@ def _preprepare_mutation_committed(mutation: dict, commits: list[dict]) -> bool:
+     original_seq = original.get('seq-number')
+     mutated_ts = mutation.get('timestamp')
+     original_ts = original.get('timestamp')
++    client_id = mutation.get('client')
++    mutation_line = mutation.get('_line_no')
+ 
+-    if mutated_op is None or not isinstance(mutated_seq, int):
++    if (mutated_op is None or not isinstance(mutated_seq, int)
++            or not isinstance(mutated_ts, int) or not client_id
++            or mutation_line is None or byzantine_replica is None):
+         return False
+ 
+     changed = (
+@@ -548,24 +601,40 @@ def _preprepare_mutation_committed(mutation: dict, commits: list[dict]) -> bool:
+         return False
+ 
+     for commit in commits:
++        if commit['line_no'] <= mutation_line:
++            continue
++        if commit.get('client_id') != client_id or commit['replica'] == byzantine_replica:
++            continue
+         if commit['seq_no'] != mutated_seq:
+             continue
+         if commit['operation'] != mutated_op:
+             continue
+-        if mutated_ts is None or commit['timestamp'] == mutated_ts:
++        if commit['timestamp'] == mutated_ts:
+             return True
+     return False
+ 
+-def _partition_precedes_mutation(drops: list[dict], mutations: list[dict]) -> bool:
+-    """Whether consensus-message drops already appear before any mutation."""
+-    first_mutation_line = min((m.get('_line_no', 10**12) for m in mutations),
+-                              default=10**12)
+-    consensus_types = {'PRE-PREPARE', 'PREPARE', 'COMMIT'}
+-    return any(
+-        drop.get('line_no', 10**12) < first_mutation_line and
+-        drop.get('type') in consensus_types
+-        for drop in drops
+-    )
++def _parse_byzantine_replica(text: str) -> int | None:
++    """Read the scenario's fault identity from evidence, never the file path."""
++    for line in text.splitlines():
++        if not line.startswith('{') or 'byzantineReplicaId' not in line:
++            continue
++        scenario = json.loads(line)
++        replica = scenario.get('byzantineReplicaId')
++        return replica if type(replica) is int and 0 <= replica < 4 else None
++    return None
++
++
++def _parse_outcome_from_log(text: str) -> dict:
++    """Require completion for success; unfinished runs remain errors."""
++    completed = 'Task completed' in text
++    timeout = 'Timer for Request Timeout' in text
++    has_violation = 'Violation of' in text
++    return dict(completed=completed, request_timeout=timeout,
++                duration_reached='Reached test duration' in text,
++                has_violation=has_violation,
++                violation_types=sorted(set(re.findall(r'Violation of (\w+)', text))),
++                successful=completed and not timeout and not has_violation)
++
+ 
+ # ---- Protocol class ----
+ 
+@@ -573,6 +642,7 @@ class PBFTProtocol(ConsensusProtocol):
+     """PBFT consensus protocol adapter (ByzzFuzz test format)."""
+ 
+     NUM_REPLICAS = 4
++    CACHE_VERSION = 'body-observer-v2-outcomes-v2'
+ 
+     def __init__(self, scope: str | None = None, data_dir: str | None = None,
+                  filter_vc: bool = False):
+@@ -666,94 +736,69 @@ class PBFTProtocol(ConsensusProtocol):
+             return messages
+         return self._cached_inboxes.get(node_id, [])
+ 
+-    def is_successful(self, run_path: str) -> bool:
+-        with open(run_path, 'r') as f:
+-            text = f.read()
+-        if 'Violation of' in text:
+-            return False
+-        # A run that reached the test duration but then completed successfully
+-        # (after delivering pending messages) is NOT a failure.
+-        if 'Timer for Request Timeout' in text:
+-            return False
+-        if 'Reached test duration' in text and 'Task completed' not in text:
+-            return False
+-        return True
++    def parse_delivery_faults(self, path: str) -> list[dict]:
++        """Return explicit drops/omissions with original fault type and location."""
++        with open(path, 'r') as f:
++            return _parse_delivery_losses_from_log(f.read())
+ 
+-    _CONFIG_RE = re.compile(r'tests-D(\d+)-C(\d+)')
++    def is_successful(self, run_path: str) -> bool:
++        return self.outcome(run_path)['successful']
+ 
+-    def _config_has_partition(self, run_path: str) -> bool:
+-        m = self._CONFIG_RE.search(run_path.replace('\\', '/'))
+-        return bool(m and int(m.group(1)) > 0)
++    def outcome(self, run_path: str) -> dict:
++        """Return independent completion, timeout and violation observations."""
++        with open(run_path, 'r') as f:
++            return _parse_outcome_from_log(f.read())
+ 
+     def classify_run(self, run_path: str) -> set[str]:
+         with open(run_path, 'r') as f:
+             text = f.read()
+ 
+-        has_violation = 'Violation of' in text
+-        has_timer_timeout = 'Timer for Request Timeout' in text
+-        has_reached_no_complete = ('Reached test duration' in text
+-                                  and 'Task completed' not in text)
+-        is_failing = has_violation or has_timer_timeout or has_reached_no_complete
++        outcome = _parse_outcome_from_log(text)
++        has_timer_timeout = outcome['request_timeout']
++        has_reached_no_complete = outcome['duration_reached'] and not outcome['completed']
+ 
+-        if not is_failing:
++        if outcome['successful']:
+             return set()
+ 
+         violations = _parse_violations_from_log(text)
+         mutations  = _parse_mutations_from_log(text)
+-        drops      = _parse_drops_from_log(text)
+         commits    = _parse_replica_commits_from_log(text)
+         groups     = set()
+ 
+         preprepare_ms = [m for m in mutations if m.get('type') == 'PRE-PREPARE']
+         vc_nv_mutated = any(m.get('type') in ('VIEW-CHANGE', 'NEW-VIEW') for m in mutations)
+-        non_pp_mutated = any(m.get('type') in ('PREPARE', 'COMMIT', 'REPLY') for m in mutations)
+-        partition_dominated = (
+-            self._config_has_partition(run_path) and
+-            _partition_precedes_mutation(drops, mutations)
+-        )
+-
+         has_termination = has_timer_timeout or has_reached_no_complete
+-        agreement_at_high_view = any(v['type'] == 'AGREEMENT' and v['view_no'] >= 2 for v in violations)
+ 
+-        # Operation Corruption: a landed PRE-PREPARE mutation affected the
+-        # application-level commit stream.  This intentionally ignores
+-        # PRE-PREPARE mutations that are visible but never committed, allowing
+-        # partition-only stalls to remain Partition Timeout.
+-        if any(_preprepare_mutation_committed(m, commits) for m in preprepare_ms):
++        # Require a later, same-client commit outside the designated faulty node.
++        byzantine_replica = _parse_byzantine_replica(text) if preprepare_ms else None
++        if any(_preprepare_mutation_committed(m, commits, byzantine_replica) for m in preprepare_ms):
+             groups.add('Operation Corruption')
+ 
+-        # View-Change Fault: VC/NV mutation with causal evidence
+-        # (timeout or AGREEMENT at view>=1).
++        # Existing VC/NV association rule, pending separate taxonomy review.
+         if vc_nv_mutated and (has_termination or any(v['type'] == 'AGREEMENT' and v['view_no'] >= 1 for v in violations)):
+             groups.add('View-Change Fault')
+ 
+-        # Split Brain: direct commit-log disagreement, with the historical
+-        # high-view AGREEMENT violation retained as supporting evidence.
+-        if _commit_split_brain(commits) or agreement_at_high_view:
+-            groups.add('Split Brain')
+-
+-        # Liveness-stall fallback, split by observable mutation footprint:
+-        #   - Non-PP Mutation: a PREPARE/COMMIT/REPLY mutation is visible in
+-        #     the log (Group F in the root-cause taxonomy). The mutation event
+-        #     itself is wire-observable even though digest equality predicates
+-        #     cannot fire on empty digests.
+-        #   - Partition Timeout: pure network-partition stall with no Byzantine
+-        #     mutation visible (Group D). The classifier reaches here only when
+-        #     OC, VCF, SB did not fire.
++        # Trust the logged agreement oracle at every view. Raw commit conflicts
++        # remain available for inspection; the legacy helper is not an oracle.
++        if 'AGREEMENT' in outcome['violation_types']:
++            groups.add('Agreement Violation')
++
++        # A residual error is only a timeout when explicitly logged as one.
++        # Fault types and their order do not assign a cause to this category.
+         if not groups:
+-            if non_pp_mutated and not partition_dominated:
+-                groups.add('Non-PP Mutation')
+-            else:
+-                groups.add('Partition Timeout')
++            groups.add('Execution Timeout' if has_timer_timeout else 'Unclassified Error')
+ 
+         return groups
+ 
+     def get_bug_types(self) -> list[str]:
+         return ['Operation Corruption', 'View-Change Fault',
+-                'Partition Timeout', 'Non-PP Mutation', 'Split Brain']
++                'Execution Timeout',
++                'Agreement Violation', 'Unclassified Error']
+ 
+     def wrap_observations(self, pred: str, observed_nodes: set) -> dict[str, bool]:
+         # Tolerance dimension: predicate true for the run if observed by > i replicas
++        if not observed_nodes <= set(range(self.NUM_REPLICAS)):
++            raise ValueError('Only replica observers may contribute to PBFT tolerance')
+         n = len(observed_nodes)
+         return {f'"{pred}" > {i}': n > i for i in range(self.NUM_REPLICAS)}
+ 
+@@ -787,7 +832,7 @@ class PBFTProtocol(ConsensusProtocol):
+ 
+     def get_cache_path(self, run_path: str, node_id: int) -> str:
+         stem = run_path[:-4]  # Strip .txt
+-        return f'{stem}-predicates-cache-{node_id}.txt.gz'
++        return f'{stem}-predicates-cache-{self.CACHE_VERSION}-{node_id}.txt.gz'
+ 
+     def iter_run_configs(self):
+         for config in sorted(os.listdir(self.get_data_dir())):
+@@ -815,11 +860,7 @@ class PBFTProtocol(ConsensusProtocol):
+         with open(run_path, 'r') as f:
+             text = f.read()
+ 
+-        has_violation = 'Violation of' in text
+-        has_timer_timeout = 'Timer for Request Timeout' in text
+-        has_reached_no_complete = ('Reached test duration' in text
+-                                  and 'Task completed' not in text)
+-        correct = not has_violation and not has_timer_timeout and not has_reached_no_complete
++        correct = _parse_outcome_from_log(text)['successful']
+ 
+         observations: dict[str, bool] = {}
+ 
+diff --git a/src/protocols/redisraft.py b/src/protocols/redisraft.py
+index ea8a4371..7342db9d 100644
+--- a/src/protocols/redisraft.py
++++ b/src/protocols/redisraft.py
+@@ -3,35 +3,35 @@
+ See `redisraft/protocol.md` for vocabulary, storage layout, and bug taxonomy.
+ """
+ 
++import hashlib
+ import json
+ import os
+ import re
++from pathlib import Path
++from .redisraft_evidence import VERSION, FAMILIES, parse_reports, feedback_errors, derive_outcome, digest
++from .redisraft_bugs import VERSION as BUG_VERSION, BUG_IDS, reference, classify_scenario, reference_for_bug
++from .redisraft_scenario import parse_scenario, VERSION as SCENARIO_VERSION
+ 
+ from .base import ConsensusProtocol
+ 
+ 
+ # ---- Message types ----
+ #
+-# All message classes follow the project convention used by PBFT/XRPL:
+-#   - identifying fields drive __eq__ / __hash__ (so the same logical
+-#     SendMessage + DeliverMessage compare equal and dedup in cache.py)
+-#   - `peers` is initialized to the directly involved node set and is
+-#     merged across duplicates by the cache loop
+-#
+-# ModelFuzz / RedisRaft traces use Raft node IDs 1..3. The shared pipeline
+-# iterates node IDs as range(get_num_nodes()), so normalize node IDs to 0..2
+-# at the adapter boundary.
++# Each object is a distinct scheduler event occurrence. `peers` is a singleton
++# event source for compatibility with the shared threshold grammar. It is not
++# an endpoint union, receiver observation, quorum, or independent reproduction.
+ 
+ 
+ def _node_id(value) -> int:
+-    if isinstance(value, int) and value > 0:
+-        return value - 1
+-    return 0
++    if isinstance(value, bool) or str(value) not in ('1', '2', '3'):
++        raise ValueError(f'invalid RedisRaft node ID: {value!r}')
++    return int(value) - 1
++
+ 
+ 
+ class AppendEntries:
+     __slots__ = ['from_', 'to', 'term', 'index', 'log_term',
+-                 'commit', 'entries_count', 'peers']
++                 'commit', 'entries_count', 'peers', 'event_index', 'event_name', 'raw_event']
+ 
+     def __init__(self, params: dict) -> None:
+         self.from_         = _node_id(params.get('from', 0))
+@@ -41,19 +41,10 @@ class AppendEntries:
+         self.log_term      = params.get('log_term', 0)
+         self.commit        = params.get('commit', 0)
+         self.entries_count = len(params.get('entries') or [])
+-        self.peers         = {self.from_, self.to}
+-
+-    def __eq__(self, o):
+-        return isinstance(o, AppendEntries) and (
+-            self.from_ == o.from_ and self.to == o.to and
+-            self.term == o.term and self.index == o.index and
+-            self.log_term == o.log_term and self.commit == o.commit and
+-            self.entries_count == o.entries_count
+-        )
++        self.peers         = {self.from_}
+ 
+-    def __hash__(self):
+-        return hash((self.from_, self.to, self.term, self.index,
+-                     self.log_term, self.commit, self.entries_count))
++    __eq__ = object.__eq__
++    __hash__ = object.__hash__
+ 
+     def __str__(self):
+         return (f'AE({self.from_}->{self.to}, t={self.term}, i={self.index}, '
+@@ -61,7 +52,7 @@ class AppendEntries:
+ 
+ 
+ class AppendEntriesResp:
+-    __slots__ = ['from_', 'to', 'term', 'index', 'reject', 'peers']
++    __slots__ = ['from_', 'to', 'term', 'index', 'reject', 'peers', 'event_index', 'event_name', 'raw_event']
+ 
+     def __init__(self, params: dict) -> None:
+         self.from_  = _node_id(params.get('from', 0))
+@@ -69,17 +60,10 @@ class AppendEntriesResp:
+         self.term   = params.get('term', 0)
+         self.index  = params.get('index', 0)
+         self.reject = bool(params.get('reject', False))
+-        self.peers  = {self.from_, self.to}
++        self.peers  = {self.from_}
+ 
+-    def __eq__(self, o):
+-        return isinstance(o, AppendEntriesResp) and (
+-            self.from_ == o.from_ and self.to == o.to and
+-            self.term == o.term and self.index == o.index and
+-            self.reject == o.reject
+-        )
+-
+-    def __hash__(self):
+-        return hash((self.from_, self.to, self.term, self.index, self.reject))
++    __eq__ = object.__eq__
++    __hash__ = object.__hash__
+ 
+     def __str__(self):
+         return (f'AEResp({self.from_}->{self.to}, t={self.term}, '
+@@ -87,7 +71,7 @@ class AppendEntriesResp:
+ 
+ 
+ class RequestVote:
+-    __slots__ = ['from_', 'to', 'term', 'index', 'log_term', 'peers']
++    __slots__ = ['from_', 'to', 'term', 'index', 'log_term', 'peers', 'event_index', 'event_name', 'raw_event']
+ 
+     def __init__(self, params: dict) -> None:
+         self.from_    = _node_id(params.get('from', 0))
+@@ -95,17 +79,10 @@ class RequestVote:
+         self.term     = params.get('term', 0)
+         self.index    = params.get('index', 0)
+         self.log_term = params.get('log_term', 0)
+-        self.peers    = {self.from_, self.to}
+-
+-    def __eq__(self, o):
+-        return isinstance(o, RequestVote) and (
+-            self.from_ == o.from_ and self.to == o.to and
+-            self.term == o.term and self.index == o.index and
+-            self.log_term == o.log_term
+-        )
++        self.peers    = {self.from_}
+ 
+-    def __hash__(self):
+-        return hash((self.from_, self.to, self.term, self.index, self.log_term))
++    __eq__ = object.__eq__
++    __hash__ = object.__hash__
+ 
+     def __str__(self):
+         return (f'RV({self.from_}->{self.to}, t={self.term}, '
+@@ -113,23 +90,17 @@ class RequestVote:
+ 
+ 
+ class RequestVoteResp:
+-    __slots__ = ['from_', 'to', 'term', 'reject', 'peers']
++    __slots__ = ['from_', 'to', 'term', 'reject', 'peers', 'event_index', 'event_name', 'raw_event']
+ 
+     def __init__(self, params: dict) -> None:
+         self.from_  = _node_id(params.get('from', 0))
+         self.to     = _node_id(params.get('to', 0))
+         self.term   = params.get('term', 0)
+         self.reject = bool(params.get('reject', False))
+-        self.peers  = {self.from_, self.to}
++        self.peers  = {self.from_}
+ 
+-    def __eq__(self, o):
+-        return isinstance(o, RequestVoteResp) and (
+-            self.from_ == o.from_ and self.to == o.to and
+-            self.term == o.term and self.reject == o.reject
+-        )
+-
+-    def __hash__(self):
+-        return hash((self.from_, self.to, self.term, self.reject))
++    __eq__ = object.__eq__
++    __hash__ = object.__hash__
+ 
+     def __str__(self):
+         return (f'RVResp({self.from_}->{self.to}, t={self.term}, '
+@@ -137,77 +108,59 @@ class RequestVoteResp:
+ 
+ 
+ class BecomeLeader:
+-    __slots__ = ['node', 'term', 'peers']
++    __slots__ = ['node', 'term', 'peers', 'event_index', 'event_name', 'raw_event']
+ 
+     def __init__(self, params: dict) -> None:
+         self.node  = _node_id(params.get('node', 0))
+         self.term  = params.get('term', 0)
+         self.peers = {self.node}
+ 
+-    def __eq__(self, o):
+-        return isinstance(o, BecomeLeader) and (
+-            self.node == o.node and self.term == o.term
+-        )
+-
+-    def __hash__(self):
+-        return hash((self.node, self.term))
++    __eq__ = object.__eq__
++    __hash__ = object.__hash__
+ 
+     def __str__(self):
+         return f'BecomeLeader(n={self.node}, t={self.term})'
+ 
+ 
+ class Timeout:
+-    __slots__ = ['node', 'peers']
++    __slots__ = ['node', 'peers', 'event_index', 'event_name', 'raw_event']
+ 
+     def __init__(self, params: dict) -> None:
+         self.node  = _node_id(params.get('node', 0))
+         self.peers = {self.node}
+ 
+-    def __eq__(self, o):
+-        return isinstance(o, Timeout) and self.node == o.node
+-
+-    def __hash__(self):
+-        return hash(('Timeout', self.node))
++    __eq__ = object.__eq__
++    __hash__ = object.__hash__
+ 
+     def __str__(self):
+         return f'Timeout(n={self.node})'
+ 
+ 
+ class ClientRequest:
+-    __slots__ = ['leader', 'request', 'peers']
++    __slots__ = ['leader', 'request', 'peers', 'event_index', 'event_name', 'raw_event']
+ 
+     def __init__(self, params: dict) -> None:
+         self.leader  = _node_id(params.get('leader', 0))
+         self.request = params.get('request', 0)
+         self.peers   = {self.leader}
+ 
+-    def __eq__(self, o):
+-        return isinstance(o, ClientRequest) and (
+-            self.leader == o.leader and self.request == o.request
+-        )
+-
+-    def __hash__(self):
+-        return hash((self.leader, self.request))
++    __eq__ = object.__eq__
++    __hash__ = object.__hash__
+ 
+     def __str__(self):
+         return f'ClientRequest(leader={self.leader}, req={self.request})'
+ 
+ 
+ class MembershipChange:
+-    __slots__ = ['action', 'node', 'peers']
++    __slots__ = ['action', 'node', 'peers', 'event_index', 'event_name', 'raw_event']
+ 
+     def __init__(self, params: dict) -> None:
+         self.action = params.get('action', '')
+         self.node   = _node_id(params.get('node', 0))
+         self.peers  = {self.node}
+ 
+-    def __eq__(self, o):
+-        return isinstance(o, MembershipChange) and (
+-            self.action == o.action and self.node == o.node
+-        )
+-
+-    def __hash__(self):
+-        return hash((self.action, self.node))
++    __eq__ = object.__eq__
++    __hash__ = object.__hash__
+ 
+     def __str__(self):
+         return f'MembershipChange({self.action}, n={self.node})'
+@@ -224,32 +177,24 @@ _MSG_CLASSES = {
+ 
+ 
+ def _parse_events(events: list) -> list:
+-    """Translate event_trace.Events entries into message objects.
++    """Scheduler forwarding-attempt order, grouped by destination; NOT inbox order.
+ 
+-    SendMessage and DeliverMessage carry the underlying Raft message in
+-    Params; both produce a message object that compares equal to its
+-    counterpart, so cache.py's dedup merges their peers.
++    Sends are retained only in the raw trace. Each selected occurrence is unique.
++    A singleton peers set denotes one event source, not two endpoint supporters.
+     """
+     messages = []
+-    for ev in events or []:
++    for index, ev in enumerate(events or []):
+         name = ev.get('Name', '')
+         params = ev.get('Params') or {}
+-
+-        if name in ('SendMessage', 'DeliverMessage'):
+-            cls = _MSG_CLASSES.get(params.get('type'))
+-            if cls is not None:
+-                messages.append(cls(params))
+-        elif name == 'BecomeLeader':
+-            messages.append(BecomeLeader(params))
+-        elif name == 'Timeout':
+-            messages.append(Timeout(params))
+-        elif name == 'ClientRequest':
+-            messages.append(ClientRequest(params))
+-        elif name == 'MembershipChange':
+-            messages.append(MembershipChange(params))
+-        # 'Add' / 'Remove' (sub-records of MembershipChange) and the trailing
+-        # {Reset: true} boundary event are intentionally ignored.
+-
++        cls = _MSG_CLASSES.get(params.get('type')) if name == 'DeliverMessage' else {
++            'BecomeLeader': BecomeLeader, 'Timeout': Timeout,
++            'ClientRequest': ClientRequest, 'MembershipChange': MembershipChange}.get(name)
++        if cls is None:
++            continue
++        message = cls(params)
++        message.peers = {message.from_} if name == 'DeliverMessage' else set(message.peers)
++        message.event_index, message.event_name, message.raw_event = index, name, ev
++        messages.append(message)
+     return messages
+ 
+ 
+@@ -282,98 +227,14 @@ def _parse_current_term(repr_str: str) -> list[int] | None:
+ 
+ # ---- Term-update oracle (silent bugs 11 / 12 / 13) ----
+ 
+-_TERM_BUG_BY_MSG_TYPE = {
+-    'MsgApp':      'Bug 11',
+-    'MsgVote':     'Bug 12',
+-    'MsgVoteResp': 'Bug 13',
+-}
+-
+-
+ def _term_oracle(events: list, state_trace: list, choices: list) -> set[str]:
+-    """Detect silent term-update misses (paper bugs 11, 12, 13).
+-
+-    v1 rule (see redisraft/protocol.md §7.2):
+-      - Skip iterations that contain any Crash choice (a crash-restart can
+-        legitimately reset currentTerm and confuse a naive check).
+-      - For each delivered MsgApp / MsgVote / MsgVoteResp, if its term is
+-        greater than the final-state currentTerm of the recipient, flag the
+-        corresponding bug.
+-    """
+-    # Crash-restart guard
+-    if any(c.get('Type') == 'Crash' for c in (choices or [])):
+-        return set()
+-
+-    if not state_trace:
+-        return set()
+-
+-    final_terms = _parse_current_term(state_trace[-1].get('Repr', ''))
+-    if not final_terms:
+-        return set()
+-
+-    labels: set[str] = set()
+-    for ev in events or []:
+-        if ev.get('Name') != 'DeliverMessage':
+-            continue
+-        params = ev.get('Params') or {}
+-        bug = _TERM_BUG_BY_MSG_TYPE.get(params.get('type'))
+-        if bug is None:
+-            continue
+-        to = params.get('to', 0)
+-        # Nodes are 1-indexed in event params; currentTerm is 0-indexed.
+-        idx = to - 1
+-        if idx < 0 or idx >= len(final_terms):
+-            continue
+-        if params.get('term', 0) > final_terms[idx]:
+-            labels.add(bug)
+-
+-    return labels
+-
+-
+-# ---- Crash classifier ----
+-#
+-# Reads the per-iter `log` file as bytes (Redis crash dumps contain raw
+-# memory regions that break UTF-8 decoding). Maps assertion text + the top
+-# `redisraft.so(SYM+0x…)` stack frame to a paper bug ID.
+-
+-_ASSERT_RE     = re.compile(rb"Assertion `([^']+)' failed")
+-_RAFT_FRAME_RE = re.compile(rb"redisraft\.so\(([A-Za-z0-9_]+)\+0x")
+-
+-_ASSERT_TO_BUG = {
+-    b'0 < raft_get_current_idx(me)': 'Bug 3',
+-}
+-
+-_FRAME_TO_BUG = {
+-    b'callRaftPeriodic':                'Bug 3',
+-    b'raft_restore_log':                'Bug 3',
+-    b'raft_node_set_addition_committed': 'Bug 5',
+-    b'raft_handle_apply_cfg_change':     'Bug 5',
+-    b'raft_get_entry_from_idx':          'Bug 8',
+-    b'ConnIsConnected':                  'Bug 4',
+-    b'handleBeforeSleep':                'Bug 6',
+-    b'redis_test_map_exists_index':      'Bug 6',
+-    # Bug 9 (state→follower on leader msg) and Bug 10 (state→follower on
+-    # higher-term msg) are not reliably distinguishable from the stack
+-    # frames alone; both surface around state-transition code paths and
+-    # Bug 9 is much more frequent per Table 7 (5/21 vs 1/21).
+-    b'raft_become_precandidate':         'Bug 9',
+-}
+-
+-
+-def _classify_crash(log_bytes: bytes) -> str:
+-    """Return the paper bug ID for a `redis_bug: true` iteration's log."""
+-    m = _ASSERT_RE.search(log_bytes)
+-    if m:
+-        bug = _ASSERT_TO_BUG.get(m.group(1))
+-        if bug is not None:
+-            return bug
++    """Unavailable: TLC state is not RedisRaft implementation state."""
++    raise NotImplementedError('Implementation term observations and processing acknowledgements are unavailable')
+ 
+-    m = _RAFT_FRAME_RE.search(log_bytes)
+-    if m:
+-        bug = _FRAME_TO_BUG.get(m.group(1))
+-        if bug is not None:
+-            return bug
+ 
+-    return 'Unknown'
++def _classify_crash(log_bytes: bytes) -> set[str]:
++    evidence = parse_scenario(log_bytes)
++    return set(reference(evidence['reports'], 'incomplete_unknown', scenario_evidence=evidence)['bug_ids'])
+ 
+ 
+ # ---- Protocol class ----
+@@ -382,27 +243,21 @@ def _classify_crash(log_bytes: bytes) -> str:
+ class RedisRaftProtocol(ConsensusProtocol):
+     """RedisRaft consensus protocol adapter (ModelFuzz dataset).
+ 
+-    Each `run_path` is an iter_<NNN> directory containing `status.json`,
+-    `trace.json`, and `log` (see scripts/extract_redisraft.py).
++    Each `run_path` is an iter_<NNN> directory. Predicates read `messages.json`;
++    outcome checks use status/trace/log (see scripts/extract_redisraft.py).
+     """
+ 
+     NUM_NODES = 3
+-    CACHE_VERSION = 'nodeids1-fieldsplit'
++    CACHE_VERSION = VERSION + '-' + SCENARIO_VERSION + '-' + BUG_VERSION + '-raw-dispatch-occurrences-v1'
++    predicate_thresholds = (1,)
+ 
+-    BUG_TYPES = [
+-        'Bug 1', 'Bug 2', 'Bug 3', 'Bug 4', 'Bug 5', 'Bug 6',
+-        'Bug 8', 'Bug 9', 'Bug 10',
+-        'Bug 11', 'Bug 12', 'Bug 13',
+-        'Unknown',
+-    ]
++    BUG_TYPES = BUG_IDS
+ 
+     def __init__(self, data_dir: str | None = None):
+         self.scope = self.CACHE_VERSION
+         self._data_dir = data_dir
+         self._cached_path: str | None = None
+         self._cached_messages: list | None = None
+-        self._cached_status: dict | None = None
+-        self._cached_trace: dict | None = None
+ 
+     # ---- Contract methods ----
+ 
+@@ -410,6 +265,11 @@ class RedisRaftProtocol(ConsensusProtocol):
+         return self.NUM_NODES
+ 
+     def get_fields(self) -> list[tuple[type, str, str]]:
++        from .redisraft_messages import message_fields
++        return message_fields()
++
++    def get_scheduler_fields(self) -> list[tuple[type, str, str]]:
++        """Frozen historical vocabulary for explicit baseline reproduction only."""
+         return [
+             (AppendEntries,     'from_',          'rid'),
+             (AppendEntries,     'to',             'rid'),
+@@ -418,84 +278,124 @@ class RedisRaftProtocol(ConsensusProtocol):
+             (AppendEntries,     'log_term',       'log_term'),
+             (AppendEntries,     'commit',         'log_index'),
+             (AppendEntries,     'entries_count',  'count'),
+-            (AppendEntries,     'peers',          set[int]),
+ 
+             (AppendEntriesResp, 'from_',          'rid'),
+             (AppendEntriesResp, 'to',             'rid'),
+             (AppendEntriesResp, 'term',           'term'),
+             (AppendEntriesResp, 'index',          'log_index'),
+             (AppendEntriesResp, 'reject',         'reject'),
+-            (AppendEntriesResp, 'peers',          set[int]),
+ 
+             (RequestVote,       'from_',          'rid'),
+             (RequestVote,       'to',             'rid'),
+             (RequestVote,       'term',           'term'),
+             (RequestVote,       'index',          'log_index'),
+             (RequestVote,       'log_term',       'log_term'),
+-            (RequestVote,       'peers',          set[int]),
+ 
+             (RequestVoteResp,   'from_',          'rid'),
+             (RequestVoteResp,   'to',             'rid'),
+             (RequestVoteResp,   'term',           'term'),
+             (RequestVoteResp,   'reject',         'reject'),
+-            (RequestVoteResp,   'peers',          set[int]),
+ 
+             (BecomeLeader,      'node',           'rid'),
+             (BecomeLeader,      'term',           'term'),
+-            (BecomeLeader,      'peers',          set[int]),
+ 
+             (Timeout,           'node',           'rid'),
+-            (Timeout,           'peers',          set[int]),
+ 
+             (ClientRequest,     'leader',         'rid'),
+             (ClientRequest,     'request',        'op'),
+-            (ClientRequest,     'peers',          set[int]),
+ 
+             (MembershipChange,  'action',         'action'),
+             (MembershipChange,  'node',           'rid'),
+-            (MembershipChange,  'peers',          set[int]),
+         ]
+ 
+     def parse_log(self, path: str) -> list:
+         """Parse an iter_<NNN> directory into a flat message list.
+ 
+-        Caches the parsed status / trace alongside the message list so
+-        is_successful / classify_run on the same path avoid re-reading.
++        Reads fresh inputs so a modified extracted file cannot retain stale events.
+         """
+         run_path = self._iter_dir(path)
+-        if self._cached_path != run_path:
+-            self._load(run_path)
++        self._load(run_path)
+         return list(self._cached_messages or [])
+ 
+     def filter_messages(self, messages: list, node_id: int) -> list:
+-        return [m for m in messages if node_id in m.peers]
++        return [m for m in messages if (m.to if hasattr(m, 'to') else next(iter(m.peers))) == node_id]
++
++    def outcome(self, run_path):
++        path = Path(self._iter_dir(run_path))
++        def read_json(name):
++            try:
++                return json.loads((path / name).read_bytes())
++            except (OSError, ValueError):
++                return None
++        status, trace = read_json('status.json'), read_json('trace.json')
++        log = (path / 'log').read_bytes() if (path / 'log').is_file() else b''
++        expected = int(path.name[5:]) if path.name.startswith('iter_') and path.name[5:].isdigit() else None
++        errors = feedback_errors(status, trace, expected)
++        if not (path / 'messages.json').is_file():
++            errors.append('missing_messages.json')
++        evidence = parse_scenario(log, read_json('messages.json'), status, trace)
++        evidence['errors'].extend(errors)
++        result = derive_outcome(status if isinstance(status, dict) else {}, [r for r in evidence['reports'] if r['primary']], bool(log), errors)
++        def optional_evidence(name):
++            if not (path / name).exists():
++                return None
++            value = read_json(name)
++            # A present malformed file must not masquerade as unavailable evidence.
++            return value if value is not None else {}
++        result.update(classify_scenario(evidence, result['outcome'],
++            optional_evidence('client_history.json'), optional_evidence('implementation_observations.json')))
++        result['scenario_evidence'] = evidence
++        if result['bug_reference']['bug_ids'] and result['outcome'] != 'observed_target_crash':
++            result['outcome'] = 'observed_target_failure'
++        if result['bug_reference']['errors']:
++            result['exclusions'].append('invalid_bug_evidence')
++            if result['outcome'] == 'no_observed_target_failure':
++                result['outcome'] = 'incomplete_unknown'
++        if path.parent.name == 'run_1' and int(path.name.removeprefix('iter_')) >= 22117:
++            result['exclusions'].append('unverified_feedback_tail')
++        if result['instrumentation']:
++            result['exclusions'].append('instrumentation_episode')
++        if result['outcome'] not in ('observed_target_crash', 'observed_target_failure', 'no_observed_target_failure'):
++            result['exclusions'].append(result['outcome'])
++        return result
+ 
+     def is_successful(self, run_path: str) -> bool:
+-        return not self.classify_run(run_path)
++        return self.outcome(run_path)['outcome'] == 'no_observed_target_failure'
+ 
+     def classify_run(self, run_path: str) -> set[str]:
+-        run_path = self._iter_dir(run_path)
+-        if self._cached_path != run_path:
+-            self._load(run_path)
+-        status = self._cached_status or {}
+-        labels: set[str] = set()
+-
+-        if status.get('redis_bug'):
+-            log_path = os.path.join(run_path, 'log')
+-            try:
+-                with open(log_path, 'rb') as f:
+-                    log_bytes = f.read()
+-            except FileNotFoundError:
+-                log_bytes = b''
+-            labels.add(_classify_crash(log_bytes))
+-        else:
+-            trace = self._cached_trace or {}
+-            events = (trace.get('event_trace') or {}).get('Events') or []
+-            state_trace = trace.get('state_trace') or []
+-            choices = status.get('choices') or []
+-            labels |= _term_oracle(events, state_trace, choices)
+-
+-        return labels
++        """Only Bug 1--13 identities. Empty is not a success/negative oracle."""
++        return set(self.outcome(run_path)['bug_reference']['bug_ids'])
++
++    def reference_labels(self, run_path: str):
++        """None prevents unresolved/partially labelled failures becoming negatives."""
++        result = self.outcome(run_path)
++        ref = result['bug_reference']
++        return set(ref['bug_ids']) if ref['assessable'] and not result['exclusions'] else None
++
++    def reference_for_bug(self, run_path, label):
++        return self.reference_decisions(run_path)[label]
++
++    def reference_decisions(self, run_path):
++        """Parse once for all thirteen confusion-matrix populations."""
++        result = self.outcome(run_path)
++        values = {label: reference_for_bug(result['bug_reference'], label) for label in BUG_IDS}
++        return {label: None if value is False and result['exclusions'] else value
++                for label, value in values.items()}
++
++    def select_cohort(self, paths):
++        self.selected_paths = [p for p in paths if not self.outcome(p)['exclusions']]
++        return self.selected_paths
++
++    def get_baseline_run_paths(self):
++        if not hasattr(self, 'selected_paths'):
++            raise ValueError('RedisRaft baseline requires an explicit bounded cohort')
++        return list(self.selected_paths)
++
++    def cache_identity(self, paths):
++        return digest({'version': self.CACHE_VERSION, 'adapter_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'scenario_sha256': hashlib.sha256(Path(__file__).with_name('redisraft_scenario.py').read_bytes()).hexdigest(), 'bugs_sha256': hashlib.sha256(Path(__file__).with_name('redisraft_bugs.py').read_bytes()).hexdigest(), 'messages_sha256': hashlib.sha256(Path(__file__).with_name('redisraft_messages.py').read_bytes()).hexdigest(), 'evidence_sha256': hashlib.sha256(Path(__file__).with_name('redisraft_evidence.py').read_bytes()).hexdigest(), 'files': [
++            (str(Path(p).resolve()), [(n, hashlib.sha256((Path(p)/n).read_bytes()).hexdigest())
++             for n in ('status.json', 'trace.json', 'messages.json', 'log', 'provenance.json', 'implementation_observations.json', 'client_history.json') if (Path(p)/n).is_file()])
++            for p in paths]})[:20]
+ 
+     def get_bug_types(self) -> list[str]:
+         return list(self.BUG_TYPES)
+@@ -507,8 +407,22 @@ class RedisRaftProtocol(ConsensusProtocol):
+     def parse_baseline_observations(
+         self, run_path: str
+     ) -> tuple[bool, dict[str, bool], str] | None:
+-        # ModelFuzz traces carry no PRED annotations.
+-        return None
++        from .redisraft_evidence import pred_features
++        path = Path(self._iter_dir(run_path))
++        manifest_path = path.parent / 'predicates.json'
++        if not manifest_path.exists():
++            raise ValueError('PRED manifest unavailable; extract it from the same archive')
++        obj = json.loads(manifest_path.read_text())
++        manifest = obj if isinstance(obj, list) else obj['predicates']
++        features, unknown = pred_features((path / 'log').read_bytes(), manifest)
++        if unknown:
++            raise ValueError(f'PRED keys missing from manifest: {sorted(unknown)}')
++        if not features or self.outcome(str(path))['exclusions']:
++            return None
++        observations = {f"PRED {p['kind']} {p['file']}:{p['line']}:{p['column']} {value}": False
++                        for p in manifest for value in (0, 1)}
++        observations.update({key: True for key in features})
++        return self.is_successful(str(path)), observations, str(path).replace(chr(92), '/')
+ 
+     # ---- Run discovery / path helpers ----
+ 
+@@ -542,17 +456,19 @@ class RedisRaftProtocol(ConsensusProtocol):
+                 os.path.join(run_dir, d) for d in os.listdir(run_dir)
+                 if d.startswith('iter_') and os.path.isdir(os.path.join(run_dir, d))
+             )
++            if hasattr(self, 'selected_paths'):
++                iters = [p for p in iters if p in self.selected_paths]
+             yield run_name, iters
+ 
+     def get_log_path(self, run_path: str, node_id: int) -> str:
+         # The log is combined across nodes; the same path is returned for
+         # every node_id. parse_log handles the per-node split via the
+-        # event_trace and filter_messages does the inbox filter.
++        # messages.json; filter_messages selects destination dispatch histories.
+         return self._iter_dir(run_path)
+ 
+     def get_cache_path(self, run_path: str, node_id: int) -> str:
+         return os.path.join(self._iter_dir(run_path),
+-                            f'predicates-cache-{self.CACHE_VERSION}-{node_id}.txt.gz')
++                            f'predicates-cache-{self.CACHE_VERSION}-{self.cache_identity([run_path])}-{node_id}.txt.gz')
+ 
+     # ---- Internal helpers ----
+ 
+@@ -561,15 +477,13 @@ class RedisRaftProtocol(ConsensusProtocol):
+         # one of the files inside it (parse_log historically takes a file).
+         if os.path.isdir(run_path):
+             return run_path
+-        return os.path.dirname(run_path)
++        if os.path.basename(run_path) in ('status.json', 'trace.json', 'messages.json', 'log'):
++            return os.path.dirname(run_path)
++        return run_path
+ 
+     def _load(self, run_path: str) -> None:
+-        status_path = os.path.join(run_path, 'status.json')
+-        trace_path  = os.path.join(run_path, 'trace.json')
+-        with open(status_path, 'r') as f:
+-            self._cached_status = json.load(f)
+-        with open(trace_path, 'r') as f:
+-            self._cached_trace = json.load(f)
+-        events = (self._cached_trace.get('event_trace') or {}).get('Events') or []
+-        self._cached_messages = _parse_events(events)
++        # Trace/status are outcome/context inputs, not required to parse messages.
++        from .redisraft_messages import parse_dispatches
++        with open(os.path.join(run_path, 'messages.json'), 'r') as f:
++            self._cached_messages = parse_dispatches(json.load(f))
+         self._cached_path = run_path
+diff --git a/src/protocols/redisraft_evidence.py b/src/protocols/redisraft_evidence.py
+new file mode 100644
+index 00000000..de93e79a
+--- /dev/null
++++ b/src/protocols/redisraft_evidence.py
+@@ -0,0 +1,184 @@
++"""Versioned, conservative RedisRaft evidence; labels are symptoms, not defects."""
++import hashlib
++import json
++import re
++from datetime import datetime
++
++VERSION = 'rr-evidence-v2'
++FAMILIES = ['first_log_index_assertion', 'log_entry_read', 'node_addition_flag',
++            'peer_connection', 'configuration_change_assertion', 'before_sleep_assertion',
++            'log_file_write', 'entry_cache', 'appendentries_response_assertion',
++            'test_network_instrumentation', 'unclassified']
++
++
++def digest(obj):
++    return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()
++
++
++def symptom(frames, header, node_assertions):
++    """Same priority as the prior audit; node assertions are contextual only."""
++    top = ' '.join(frames[:3])
++    first = next(iter(frames), '')
++    for needle, label in [
++        ('raft_node_set_addition_committed', 'node_addition_flag'),
++        ('ConnIsConnected', 'peer_connection'), ('HandleNodeStates', 'peer_connection')]:
++        if needle in top:
++            return label
++    if any(s in first for s in ('redis_test_', 'get_message_id', 'base64Encode')):
++        return 'test_network_instrumentation'
++    for needle, label in [
++        ('raft_handle_append_cfg_change', 'configuration_change_assertion'),
++        ('raft_recv_appendentries_response', 'appendentries_response_assertion'),
++        ('FileWrite', 'log_file_write')]:
++        if needle in top:
++            return label
++    if any(s in top for s in ('FileRead', 'FileGets', 'raft_get_entry_from_idx')) or 'ety != NULL' in header:
++        return 'log_entry_read'
++    if 'handleBeforeSleep' in top:
++        return 'before_sleep_assertion'
++    if 'EntryCache' in top:
++        return 'entry_cache'
++    if 'raft_get_first_entry_idx' in node_assertions and 'callRaftPeriodic' in top:
++        return 'first_log_index_assertion'
++    return 'unclassified'
++
++
++def parse_reports(data):
++    """Keep every report, node section and byte location, including truncated reports.
++
++    Combined logs group output by node, not time. Section/report ordinals do NOT
++    identify restarts or establish global first failure. Assertions outside a
++    report are retained as node context, never assigned to a particular restart.
++    """
++    reports = []
++    headers = list(re.finditer(rb'^logs for node: (\d+)\s*$', data, re.M))
++    sections = [(None, 0, 0, len(data))] if not headers else [
++        (int(h[1]), n, h.end(), headers[n+1].start() if n+1 < len(headers) else len(data))
++        for n, h in enumerate(headers)]
++    for node, section, start, end in sections:
++        body = data[start:end]
++        assertions = re.findall(rb'^.*(?:Assertion .* failed\.|ASSERTION FAILED).*$', body, re.M)
++        context = b'\n'.join(assertions).decode('utf-8', 'replace')
++        starts = list(re.finditer(rb'=== REDIS BUG REPORT START[^\n]*\n', body))
++        blocks = [(m.end(), starts[k+1].start() if k+1 < len(starts) else len(body), m.start())
++                  for k, m in enumerate(starts)]
++        if not blocks and (assertions or b'redis bug report' in body.lower()):
++            blocks = [(0, len(body), 0)]
++        for ordinal, (lo, hi, marker) in enumerate(blocks):
++            block = body[lo:hi]
++            complete = b'=== REDIS BUG REPORT END' in block
++            block = block.split(b'=== REDIS BUG REPORT END')[0]
++            text = block.decode('utf-8', 'replace')
++            header = text.split('------ STACK TRACE ------')[0]
++            stack = text.split('------ STACK TRACE ------', 1)[-1].split('------ INFO OUTPUT ------')[0]
++            frames = re.findall(r'^(/Fuzzing/[^\n]+)', stack, re.M)
++            family = symptom(frames, header, context)
++            interleaved = text.count('------ STACK TRACE ------') > 1
++            # Explicit local context for Bug-ID rules; never promote the full
++            # node-wide assertion bag to a particular crash/restart.
++            prefix = body[:marker].decode('utf-8', 'replace')
++            snapshot = list(re.finditer(r'^(\d+):[^\n]*Loading: Redis loading complete, snapshot (NOT LOADED|LOADED)', prefix, re.M))
++            local = body[max(0, marker-2000):hi].decode('utf-8', 'replace') if blocks else text
++            conflict = re.search(r'AE prev conflicts with committed entry[^\n]*\n[^\n]*Assertion [`\x27]ret == 0[\x27`].*failed\.', local)
++            reports.append(dict(node=node, section=section, report=ordinal,
++                restart_id=None, byte_offset=start+marker, complete=complete,
++                family=family, confidence='unresolved' if family == 'unclassified' else 'symptom_match',
++                interleaving_suspected=interleaved,
++                assertion_scope='node_section', node_assertions=context,
++                header=header[:3000], frames=frames, paper_mapping=None,
++                snapshot_loaded=(snapshot[-1][2] == 'LOADED') if snapshot else None,
++                snapshot_pid=int(snapshot[-1][1]) if snapshot else None,
++                committed_conflict_assertion=conflict[0] if conflict else None,
++                first_failure_order=None))
++    return annotate_report_times(reports)
++
++
++def annotate_report_times(reports):
++    """Order unambiguous report headers by logged wall time, never byte order.
++
++    Equal timestamps remain tied. This cannot align the scheduler clock or prove
++    that an earlier *unreported* failure did not occur.
++    """
++    times = []
++    for r in reports:
++        matches = re.findall(r'(\d+):[A-Z] (\d{2} \w{3} \d{4} \d{2}:\d{2}:\d{2}\.\d+) #', r['header'])
++        r['pid'] = int(matches[0][0]) if matches and len({p for p,t in matches}) == 1 else None
++        r['log_timestamp'] = matches[0][1] if r['pid'] is not None else None
++        r['interleaving_suspected'] = r.get('interleaving_suspected', False) or r['header'].count('ASSERTION FAILED') > 1 or len({p for p,t in matches}) > 1
++        if r['interleaving_suspected'] and r['confidence'] != 'unresolved':
++            r['confidence'] = 'ambiguous_report_symptom'
++        try:
++            times.append(datetime.strptime(r['log_timestamp'], '%d %b %Y %H:%M:%S.%f'))
++        except (TypeError, ValueError):
++            times.append(None)
++    ordered = sorted(set(times)) if times and all(t is not None for t in times) else []
++    for r,t in zip(reports,times):
++        r['first_failure_order'] = ordered.index(t) if ordered else None
++        r['ordering_basis'] = 'report_header_wall_time_ties_preserved' if ordered else 'unavailable'
++    return reports
++
++
++def feedback_errors(status, trace, iteration=None):
++    errors = []
++    if not isinstance(status, dict) or status.get('benchmark') != 'tlc':
++        errors.append('invalid_status_or_benchmark')
++        status = status if isinstance(status, dict) else {}
++    if iteration is not None and status.get('iter') != iteration:
++        errors.append('iteration_identity_mismatch')
++    if not isinstance(trace, dict):
++        return errors + ['missing_or_invalid_model_trace']
++    states = trace.get('state_trace')
++    if not isinstance(states, list) or not states or any(
++        not isinstance(s, dict) or 'Key' not in s or not isinstance(s.get('Repr'), str)
++        or not s['Repr'].strip() for s in states):
++        errors.append('invalid_model_states')
++    if not isinstance(trace.get('event_trace'), dict) or not isinstance(trace['event_trace'].get('Events'), list):
++        errors.append('invalid_event_trace')
++    event_trace = trace.get('event_trace')
++    if isinstance(event_trace, dict) and isinstance(event_trace.get('Events'), list):
++        if any(not isinstance(e, dict) or not isinstance(e.get('Params') or {}, dict)
++               for e in event_trace['Events']):
++            errors.append('invalid_event_record')
++    choices_record = trace.get('trace')
++    choices = choices_record.get('Choices') if isinstance(choices_record, dict) else None
++    if not isinstance(status.get('choices'), list) or choices != status.get('choices'):
++        errors.append('model_choices_mismatch')
++    return errors
++
++
++def derive_outcome(status, reports, log_present, errors):
++    labels = sorted({r['family'] for r in reports})
++    instrumentation = 'test_network_instrumentation' in labels
++    # The structured parser explicitly identifies primary Redis reports. A real
++    # crash remains a binary failure even when its mechanism has no known label.
++    target = (any(r.get('primary') is True and r['family'] != 'test_network_instrumentation'
++                  for r in reports) or bool(set(labels) - {'test_network_instrumentation', 'unclassified'}))
++    if target:
++        outcome = 'observed_target_crash'
++    elif instrumentation and 'unclassified' not in labels:
++        outcome = 'instrumentation_failure'
++    elif reports or not log_present or errors or status.get('redis_bug'):
++        outcome = 'incomplete_unknown'
++    elif not status.get('success'):
++        outcome = 'startup_infrastructure_failure' if any(x in str(status.get('error')) for x in ('failed to initialize', 'failed to join cluster')) else 'incomplete_unknown'
++    else:
++        outcome = 'no_observed_target_failure'
++    # Startup failure has priority over missing guidance, but never over crashes.
++    if not reports and any(x in str(status.get('error')) for x in ('failed to initialize', 'failed to join cluster')):
++        outcome = 'startup_infrastructure_failure'
++    return dict(version=VERSION, outcome=outcome, families=labels,
++                instrumentation=instrumentation, reports=reports,
++                exclusions=list(errors), logical_oracle='unavailable')
++
++
++def pred_features(log, manifest):
++    import re
++    known={f"{p['kind']} {p['file']}:{p['line']}:{p['column']}" for p in manifest}
++    features=set(); unknown=set()
++    for kind,location,value in re.findall(rb'^PRED (\S+) (\S+) ([01])\s*$',log,re.M):
++        key=kind.decode()+' '+location.decode()
++        if key not in known:
++            unknown.add(key)
++        else:
++            features.add('PRED '+key+' '+value.decode())
++    return features,unknown
+diff --git a/tests/test_group_quality.py b/tests/test_group_quality.py
+new file mode 100644
+index 00000000..5af55b0d
+--- /dev/null
++++ b/tests/test_group_quality.py
+@@ -0,0 +1,97 @@
++from src.analysis.fault_localization import Report
++from src.analysis.group_quality import isolate_groups, quality
++from scripts.rq2_evaluate import deduplicate
++
++
++def test_blind_grouping_preserves_overlap_and_unassigned():
++    reports = [Report(False, {'a': True, 'b': True}, 'f1'),
++               Report(False, {'a': True, 'b': False}, 'f2'),
++               Report(False, {'a': False, 'b': True}, 'f3'),
++               Report(False, {}, 'unknown'),
++               Report(True, {'a': False, 'b': False}, 'pass')]
++    result = isolate_groups(reports)
++    assert result['groups'][0]['predicate'] == 'a'
++    assert result['groups'][0]['assigned'] == ['f1', 'f2']
++    assert result['groups'][1]['assigned'] == ['f3']
++    assert result['groups'][1]['previously_assigned_hits'] == ['f1']
++    assert result['unassigned'] == ['unknown']
++    # Post-hoc references can change scores, never the grouping.
++    quality(result, {'f1': {'A'}, 'f2': {'B'}, 'f3': {'A'}, 'unknown': set()}, ['A', 'B'])
++    assert isolate_groups(reports) == result
++
++
++def test_multilabel_denominators_and_fragmentation():
++    result = dict(groups=[dict(assigned=['a', 'ab', 'unknown']), dict(assigned=['b'])])
++    score = quality(result, {'a': {'A'}, 'ab': {'A', 'B'}, 'unknown': set(), 'b': {'B'}, 'lost': {'A'}}, ['A','B'])
++    assert score['per_label']['A']['precision'] == 2/3
++    assert score['per_label']['A']['recall'] == 2/3
++    assert score['per_label']['A']['unidentified'] == ['lost']
++    assert score['per_label']['B']['fragmentation'] == 2
++    assert score['groups'][0]['membership_purity'] == 2/3
++    assert score['groups'][0]['unknown'] == 1
++
++
++def test_merging_requires_different_exclusive_labels():
++    result = dict(groups=[dict(assigned=['a','b','ab'])])
++    score = quality(result, {'a': {'A'}, 'b': {'B'}, 'ab': {'A','B'}}, ['A','B'])
++    assert score['merging_groups'] == 1
++    assert score['groups'][0]['multilabel'] == 1
++
++
++def test_no_groups_and_no_supported_labels():
++    assert quality({'groups': []}, {'a': {'A'}}, ['A'])['per_label']['A']['recall'] == 0
++    assert quality({'groups': []}, {}, ['A'])['macro']['recall'] is None
++    assert isolate_groups([Report(True, {'a': True}, 'p')])['groups'] == []
++
++
++def test_grouping_accepts_one_pass_iterator():
++    reports = [Report(False, {'a': True}, 'f'), Report(True, {'a': False}, 'p')]
++    assert isolate_groups(iter(reports)) == isolate_groups(reports)
++
++
++def test_streamed_features_match_in_memory_and_validate_joins(tmp_path):
++    import json
++    import pytest
++    from scripts.rq2_evaluate import evaluate
++    rows = [dict(id='f', families=['A'], outcome='observed_target_crash', reports=[], campaign='run_0'),
++            dict(id='p', families=[], outcome='no_observed_target_failure', reports=[], campaign='run_0')]
++    features = [dict(id='f', successful=False, true=[0], observed=[0], event_count=3, message_count=2),
++                dict(id='p', successful=True, true=[], observed=[0], event_count=3, message_count=1)]
++    path = tmp_path/'features.jsonl'
++    path.write_text(''.join(json.dumps(f)+'\n' for f in features))
++    assert evaluate(rows, features, ['a'], tmp_path/'memory', ['A']) == evaluate(
++        rows, path, ['a'], tmp_path/'stream', ['A'])
++    path.write_text(json.dumps(features[0])+'\n')
++    with pytest.raises(ValueError, match='Incomplete'):
++        evaluate(rows, path, ['a'], tmp_path/'missing', ['A'])
++    path.write_text((json.dumps(features[0])+'\n')*2)
++    with pytest.raises(ValueError, match='Duplicate'):
++        evaluate(rows, path, ['a'], tmp_path/'duplicate', ['A'])
++
++
++def test_duplicates_transitive_across_fingerprints():
++    rows = [dict(id='a', choices_hash='1', event_hash='a', message_hash='x'),
++            dict(id='b', choices_hash='1', event_hash='b', message_hash='y'),
++            dict(id='c', choices_hash='3', event_hash='b', message_hash='z')]
++    assert deduplicate(rows) == {'a':'a','b':'a','c':'a'}
++
++
++def test_iterative_grouping_matches_repository_removal(capsys):
++    import random
++    from src.analysis.fault_localization import isolate
++    rng = random.Random(904)
++    for _ in range(10):
++        reports = [Report(i >= 12, {name: rng.choice([True, False]) for name in ('a','b','c','d')
++                                  if rng.random() > 0.1}, str(i)) for i in range(25)]
++        expected = []
++        isolate(reports, stats_fn=lambda ids: expected.append(sorted(ids)))
++        actual = isolate_groups(reports)
++        assert [g['assigned'] for g in actual['groups']] == expected
++    capsys.readouterr()
++
++
++def test_compatibility_rejects_defaults_for_missing_or_wrong_fields():
++    from scripts.rq2_compatibility import errors
++    assert errors([{'Name':'BecomeLeader','Params':{'node':1,'term':2}}]) == []
++    assert errors([{'Name':'BecomeLeader','Params':{'node':1}}]) == [(0,'BecomeLeader','term','missing')]
++    assert errors([{'Name':'BecomeLeader','Params':{'node':1,'term':'2'}}]) == [(0,'BecomeLeader','term','wrong_type')]
+diff --git a/tests/test_pbft_protocol.py b/tests/test_pbft_protocol.py
+index 56ee7430..03aad9e3 100644
+--- a/tests/test_pbft_protocol.py
++++ b/tests/test_pbft_protocol.py
+@@ -31,7 +31,7 @@ def test_get_num_nodes():
+ def test_get_bug_types():
+     assert set(protocol.get_bug_types()) == {
+         'Operation Corruption', 'View-Change Fault',
+-        'Partition Timeout', 'Non-PP Mutation', 'Split Brain',
++        'Execution Timeout', 'Agreement Violation', 'Unclassified Error',
+     }
+ 
+ def test_get_fields_covers_root_causes():
+@@ -61,17 +61,17 @@ def test_classify_run_view_change_fault():
+ def test_classify_run_partition_timeout():
+     _skip_if_absent(PARTITION_TIMEOUT_FILE)
+     result = protocol.classify_run(PARTITION_TIMEOUT_FILE)
+-    assert 'Partition Timeout' in result
++    assert 'Execution Timeout' in result
+ 
+ def test_classify_run_non_pp_mutation():
+     _skip_if_absent(NON_PP_MUTATION_FILE)
+     result = protocol.classify_run(NON_PP_MUTATION_FILE)
+-    assert 'Non-PP Mutation' in result
++    assert 'Execution Timeout' in result
+ 
+ def test_classify_run_split_brain():
+     _skip_if_absent(SPLIT_BRAIN_FILE)
+     result = protocol.classify_run(SPLIT_BRAIN_FILE)
+-    assert 'Split Brain' in result
++    assert 'Agreement Violation' in result
+ 
+ def test_is_successful_on_non_violation():
+     _skip_if_absent(CORRECT_FILE)
+@@ -93,7 +93,7 @@ def test_wrap_observations_single_entry():
+     assert '"some_pred" > 0' in obs
+     assert obs['"some_pred" > 0'] is True
+ 
+-def test_reply_mutation_to_client_is_non_pp(tmp_path):
++def test_reply_mutation_timeout_is_execution_timeout(tmp_path):
+     run = tmp_path / 'tests-D0-C1-ss' / 'out1.txt'
+     run.parent.mkdir()
+     run.write_text(
+@@ -101,11 +101,12 @@ def test_reply_mutation_to_client_is_non_pp(tmp_path):
+         '     - Mutated: 0 -> client {"type":"REPLY","view-number":0,'
+         '"timestamp":1,"client-id":"client-0","replica-id":0,"result":5}\n'
+         'Reached test duration: 10000 ms\n'
++        'Timer for Request Timeout\n'
+     )
+ 
+-    assert protocol.classify_run(str(run)) == {'Non-PP Mutation'}
++    assert protocol.classify_run(str(run)) == {'Execution Timeout'}
+ 
+-def test_partition_dominated_non_pp_is_partition_timeout(tmp_path):
++def test_partition_and_non_pp_mutation_share_execution_timeout(tmp_path):
+     run = tmp_path / 'tests-D1-C1-ss' / 'out1.txt'
+     run.parent.mkdir()
+     run.write_text(
+@@ -119,15 +120,16 @@ def test_partition_dominated_non_pp_is_partition_timeout(tmp_path):
+         '     - Mutated: 1 -> 2{"type":"COMMIT","view-number":0,'
+         '"seq-number":0,"digest":"","replica-id":1} #3\n'
+         'Reached test duration: 10000 ms\n'
++        'Timer for Request Timeout\n'
+     )
+ 
+-    assert protocol.classify_run(str(run)) == {'Partition Timeout'}
++    assert protocol.classify_run(str(run)) == {'Execution Timeout'}
+ 
+ def test_preprepare_mutation_committed_is_operation_corruption(tmp_path):
+     run = tmp_path / 'tests-D0-C1-ss' / 'out1.txt'
+     run.parent.mkdir()
+     run.write_text(
+-        '{"byzantineReplicaId":1,"networkFaults":[],"msgCorruptions":[{}]}\n'
++        '{"byzantineReplicaId":0,"networkFaults":[],"msgCorruptions":[{}]}\n'
+         'Sent: 0 -> 1 {"type":"PRE-PREPARE","view-number":0,'
+         '"seq-number":1,"digest":"","operation":{"first":2,"second":2},'
+         '"timestamp":1,"client":"client-0"} ##5\n'
+@@ -143,7 +145,7 @@ def test_preprepare_mutation_committed_is_operation_corruption(tmp_path):
+ 
+     assert protocol.classify_run(str(run)) == {'Operation Corruption'}
+ 
+-def test_commit_log_conflict_at_high_view_is_split_brain(tmp_path):
++def test_commit_conflict_without_oracle_marker_does_not_assign_agreement(tmp_path):
+     run = tmp_path / 'tests-D0-C0' / 'out1.txt'
+     run.parent.mkdir()
+     run.write_text(
+@@ -157,4 +159,4 @@ def test_commit_log_conflict_at_high_view_is_split_brain(tmp_path):
+         'Timer for Request Timeout - Test duration + sync execution timeout.\n'
+     )
+ 
+-    assert protocol.classify_run(str(run)) == {'Split Brain'}
++    assert protocol.classify_run(str(run)) == {'Execution Timeout'}
+diff --git a/tests/test_predicate_semantics.py b/tests/test_predicate_semantics.py
+new file mode 100644
+index 00000000..30e1142d
+--- /dev/null
++++ b/tests/test_predicate_semantics.py
+@@ -0,0 +1,144 @@
++import itertools
++import operator
++
++import pytest
++
++from src.analysis.cache import evaluate_messages, CachedPredicate
++from src.models.predicates import Assertion, Predicate
++from src.protocols.pbft import (
++    PBFTProtocol, ViewChange, NewView, PrePrepare, Prepare, Commit, Reply,
++    _parse_inboxes_from_log,
++)
++
++
++@pytest.mark.parametrize('cls', [ViewChange, NewView, PrePrepare, Prepare, Commit, Reply])
++def test_exact_body_identity_and_sender_separation(cls):
++    body = {'view-number': 1, 'replica-id': 0, 'prepared-proofs': [
++        {'messages': [{'replica-id': 2}], 'seq-number': 1}]}
++    a = cls(0, body)
++    b = cls(1, dict(body, **{'replica-id': 1}))
++    assert a == b and hash(a) == hash(b)
++    different = dict(body, **{'prepared-proofs': [
++        {'messages': [{'replica-id': 3}], 'seq-number': 1}]})
++    assert a != cls(1, different)
++    body['prepared-proofs'].clear()
++    assert a == b  # Key is an immutable snapshot.
++
++
++def test_proof_order_and_missing_fields_are_not_silently_normalized():
++    assert ViewChange(0, {'prepared-proofs': [1, 2]}) != ViewChange(1, {'prepared-proofs': [2, 1]})
++    assert Prepare(0, {}) != Prepare(1, {'digest': ''})
++
++
++def reference(messages, predicate):
++    # Literal occurrence-based reference: no hash table, copies or PredicateState.
++    seen = []
++    observed = true = False
++    for right in messages:
++        rs = set(right.peers)
++        for prior in seen:
++            if prior == right:
++                rs |= prior.peers
++        for left in seen:
++            ls = set().union(*(x.peers for x in seen if x == left))
++            if not (isinstance(left, predicate.typeL) and isinstance(right, predicate.typeR)
++                    and len(ls) >= predicate.threshold):
++                continue
++            observed = True
++            def field(msg, peers, name):
++                return peers if name == 'peers' else getattr(msg, name)
++            true |= all(a.op(field(left, ls, a.fieldL), field(right, rs, a.fieldR))
++                        for a in predicate.assertions)
++        seen.append(right)
++    return observed, true
++
++
++def test_evaluator_matches_literal_reference_and_preserves_input():
++    alphabet = [Prepare(sender, {'view-number': view})
++                for sender, view in itertools.product(range(2), range(2))]
++    predicates = [Predicate(Prepare, Prepare, threshold, [assertion])
++                  for threshold in (1, 2, 3)
++                  for assertion in (Assertion('view_no', 'view_no', operator.eq),
++                                    Assertion('view_no', 'view_no', operator.ne),
++                                    Assertion('peers', 'peers', set.issubset),
++                                    Assertion('peers', 'peers', set.isdisjoint))]
++    for length in range(5):
++        for messages in itertools.product(alphabet, repeat=length):
++            before = [set(m.peers) for m in messages]
++            for _ in range(2):  # Repeat on the same parsed objects.
++                states = evaluate_messages(messages, {(Prepare, Prepare): predicates})
++                assert [(s.observed, s.observed_true) for s in states] == [
++                    reference(messages, p) for p in predicates]
++            assert [m.peers for m in messages] == before
++
++
++def test_different_proofs_cannot_form_equal_body_threshold():
++    messages = [ViewChange(0, {'new-view-number': 1, 'prepared-proofs': []}),
++                ViewChange(1, {'new-view-number': 1, 'prepared-proofs': [{'seq-number': 2}]}),
++                NewView(2, {'new-view-number': 2})]
++    p = Predicate(ViewChange, NewView, 2, [])
++    state = evaluate_messages(messages, {(ViewChange, NewView): [p]})[0]
++    assert not state.observed and not state.observed_true
++
++
++def test_clients_are_separate_and_do_not_count_as_replicas():
++    text = 'Sent: 1 -> 0 {"type":"PREPARE"} ##1\n'
++    text += 'Sent reply: 2 -> Client {"type":"REPLY","client-id":"a"} ##2\n'
++    text += 'Sent reply: 3 -> Client {"type":"REPLY","client-id":"b"} ##3\n'
++    inboxes = _parse_inboxes_from_log(text)
++    assert set(inboxes) == {0, 'client:a', 'client:b'}
++    assert len(inboxes[0]) == 1
++    protocol = PBFTProtocol()
++    assert list(protocol.wrap_observations('p', {0, 1}).values()) == [True, True, False, False]
++    with pytest.raises(ValueError):
++        protocol.wrap_observations('p', {'client:a'})
++
++
++def test_report_excludes_unobserved_and_preserves_observed_false(monkeypatch):
++    from scripts import main
++    protocol = PBFTProtocol()
++    monkeypatch.setattr(protocol, 'is_successful', lambda _: True)
++    monkeypatch.setattr(main, 'load_predicate_cache', lambda _: [
++        CachedPredicate(False, False, 'absent'), CachedPredicate(True, False, 'false'),
++        CachedPredicate(True, True, 'true')])
++    report = main.process_run_to_report(('example', protocol))
++    assert not any('absent' in name for name in report.observations)
++    assert report.observations['"false" > 0'] is False
++    assert report.observations['"true" > 3'] is True
++
++
++def test_comparison_uses_repository_grouping_rules():
++    from src.analysis.fault_localization import Report, aggregate
++    from src.analysis.group_quality import isolate_groups
++    from scripts.compare_predicate_semantics import group
++    reports = [Report(False, {0: True, 4: False}, 'a'),
++               Report(False, {0: True, 4: True}, 'b'),
++               Report(False, {0: False, 4: True}, 'c'),
++               Report(True, {0: False, 4: False}, 'd')]
++    expected = isolate_groups(reports)
++    actual = group(aggregate(reports), {'a', 'b', 'c'}, ['p', 'q'])
++    assert [g['assigned'] for g in actual['groups']] == [g['assigned'] for g in expected['groups']]
++    assert [g['importance'] for g in actual['groups']] == [g['importance'] for g in expected['groups']]
++    assert actual['unassigned'] == expected['unassigned']
++
++
++def test_cache_to_report_end_to_end(tmp_path):
++    from src.analysis.cache import generate_predicate_cache, set_protocol
++    from scripts.main import process_run_to_report
++    class SmallPBFT(PBFTProtocol):
++        def get_fields(self):
++            return [(Prepare, 'view_no', 'view_current')]
++    path = tmp_path / 'out1.txt'
++    path.write_text('Sent: 1 -> 0 {"type":"PREPARE","view-number":1} ##1\n'
++                    'Sent: 2 -> 0 {"type":"PREPARE","view-number":2} ##2\n'
++                    'Task completed\n')
++    protocol = SmallPBFT()
++    set_protocol(protocol)
++    for node in range(4):
++        generate_predicate_cache((str(path), node))
++    report = process_run_to_report((str(path), protocol))
++    assert report.successful
++    assert report.observations
++    assert not any('at least 2 ' in name for name in report.observations)
++    ne = [v for k, v in report.observations.items() if 'view_no ne view_no' in k and k.endswith('> 0')]
++    assert ne == [True]
+diff --git a/tests/test_redisraft_grammar.py b/tests/test_redisraft_grammar.py
+new file mode 100644
+index 00000000..fabd1c50
+--- /dev/null
++++ b/tests/test_redisraft_grammar.py
+@@ -0,0 +1,79 @@
++import random
++
++import pytest
++
++from scripts.redisraft_pilot import catalog, evaluate
++from src.analysis.cache import build_predicates
++from src.analysis.redisraft_grammar import SchedulerGrammar
++from src.protocols.redisraft import RedisRaftProtocol, _parse_events
++
++
++def message(term, index, to=2, source=1):
++    return {'Name': 'DeliverMessage', 'Params': dict(type='MsgApp',
++        term=term, index=index, to=to, **{'from': source}, log_term=1,
++        commit=0, entries=[])}
++
++
++def test_same_pair_conjunction_not_episode_level_intersection():
++    grammar = SchedulerGrammar(2)
++    name = 'AppendEntries->AppendEntries:term lt term AND index lt index'
++    events = [message(1, 3), message(2, 2), message(0, 4)]
++    truth, observed = grammar.evaluate(events)
++    assert 'AppendEntries->AppendEntries:term lt term' in truth
++    assert 'AppendEntries->AppendEntries:index lt index' in truth
++    assert name in observed and name not in truth
++    assert name in grammar.evaluate(events + [message(3, 5)])[0]
++
++
++def test_stream_order_observation_and_empty_input():
++    grammar = SchedulerGrammar(2)
++    assert grammar.evaluate([]) == (set(), set())
++    assert grammar.evaluate([message(1, 1), message(2, 2, to=3)]) == (set(), set())
++    name = 'AppendEntries->AppendEntries:term lt term AND index lt index'
++    assert name not in grammar.evaluate([message(2, 2), message(1, 1)])[0]
++
++
++def test_catalog_and_evaluation_match_legacy_singles():
++    grammar = SchedulerGrammar(1)
++    assert grammar.names == sorted(x[-1] for x in catalog())
++    assert len(grammar.names) == 548
++    rng = random.Random(20260906)
++    for _ in range(12):
++        events = [message(rng.randrange(4), rng.randrange(5),
++                          to=rng.randint(1, 3), source=rng.randint(1, 3)) for _ in range(8)]
++        assert grammar.evaluate(events) == evaluate(events, catalog())
++        rich = SchedulerGrammar(2).evaluate(events)
++        assert tuple(s & set(grammar.names) for s in rich) == grammar.evaluate(events)
++
++
++def test_two_comparisons_match_shared_predicate_semantics():
++    protocol = RedisRaftProtocol()
++    protocol.get_fields = protocol.get_scheduler_fields
++    full, _ = build_predicates(protocol)
++    predicates = [p for p in full if len(p.assertions) <= 2]
++    def name(p):
++        return f'{p.typeL.__name__}->{p.typeR.__name__}:' + (
++            ' AND '.join(str(a) for a in p.assertions)
++            if p.assertions else 'exists')
++    # Full builder uses the same distinct field-pair conjunction policy.
++    grammar = SchedulerGrammar(2)
++    names = [name(p) for p in predicates]
++    assert set(names) == set(grammar.names)
++    events = [message(1, 3), message(2, 2), message(0, 4), message(3, 5, to=3)]
++    messages = _parse_events(events)
++    truth, observed = set(), set()
++    for node in range(3):
++        stream = protocol.filter_messages(messages, node)
++        for pos, right in enumerate(stream):
++            for left in stream[:pos]:
++                for p, label in zip(predicates, names):
++                    if isinstance(left, p.typeL) and isinstance(right, p.typeR):
++                        observed.add(label)
++                        if p.eval(left, right):
++                            truth.add(label)
++    assert grammar.evaluate(events) == (truth, observed)
++
++
++def test_invalid_bound():
++    with pytest.raises(ValueError):
++        SchedulerGrammar(3)
+diff --git a/tests/test_redisraft_protocol.py b/tests/test_redisraft_protocol.py
+new file mode 100644
+index 00000000..0d290f99
+--- /dev/null
++++ b/tests/test_redisraft_protocol.py
+@@ -0,0 +1,210 @@
++import json
++import operator
++from pathlib import Path
++
++import pytest
++
++from src.protocols.redisraft import RedisRaftProtocol, _parse_events, _node_id, _term_oracle, AppendEntries
++from src.protocols.redisraft_evidence import parse_reports, feedback_errors
++from src.analysis import cache
++from src.models.predicates import Assertion, Predicate
++
++
++def report(frame, node=1, complete=True):
++    if frame == 'raft_node_set_addition_committed':
++        frame += '+0x1)\n/Fuzzing/redisraft.so(raft_handle_apply_cfg_change'
++    return (f'logs for node: {node}\n=== REDIS BUG REPORT START ===\n'
++            'Redis crashed by signal: 11, si_code: 1\n'
++            '------ STACK TRACE ------\n'
++            f'/Fuzzing/redisraft.so({frame}+0x1)\n' +
++            ('=== REDIS BUG REPORT END\n' if complete else '')).encode()
++
++
++def episode(tmp_path, log=b'normal log', trace=True):
++    (tmp_path/'messages.json').write_text('[]')
++    (tmp_path/'status.json').write_text(json.dumps({'benchmark':'tlc','iter':int(tmp_path.name[5:]) if tmp_path.name.startswith('iter_') else 0,'success':True,'redis_bug':False,'choices':[{'Type':'Crash'}]}))
++    if trace:
++        (tmp_path/'trace.json').write_text(json.dumps({'trace':{'Choices':[{'Type':'Crash'}]},'event_trace':{'Events':[]},'state_trace':[{'Key':1,'Repr':'x'}]}))
++    if log is not None:
++        (tmp_path/'log').write_bytes(log)
++    return str(tmp_path)
++
++
++def test_unflagged_crash_and_multiple_families(tmp_path):
++    path=episode(tmp_path,report('raft_get_entry_from_idx')+report('raft_node_set_addition_committed',2))
++    p=RedisRaftProtocol()
++    assert p.classify_run(path)=={'Bug 5'}
++    assert p.outcome(path)['bug_reference']['status']=='partial'
++    assert p.reference_labels(path) is None
++    assert not p.is_successful(path)
++    assert len(p.outcome(path)['reports'])==2
++
++
++@pytest.mark.parametrize('log,trace',[(None,True),(b'',True),(b'normal',False)])
++def test_missing_never_passes(tmp_path,log,trace):
++    p=RedisRaftProtocol()
++    assert not p.is_successful(episode(tmp_path,log,trace))
++    assert p.outcome(str(tmp_path))['exclusions']
++
++
++def test_truncated_report_preserves_evidence():
++    rows=parse_reports(report('raft_get_entry_from_idx',complete=False))
++    assert rows[0]['family']=='log_entry_read'
++    assert not rows[0]['complete']
++    assert rows[0]['restart_id'] is None
++    assert rows[0]['first_failure_order'] is None
++
++
++def test_instrumentation_excluded(tmp_path):
++    p=RedisRaftProtocol()
++    path=episode(tmp_path,report('redis_test_map_exists_index'))
++    assert p.outcome(path)['outcome']=='instrumentation_failure'
++    assert p.select_cohort([path])==[]
++
++
++def test_unknown_primary_report_is_failure_without_a_fabricated_id(tmp_path):
++    p=RedisRaftProtocol()
++    path=episode(tmp_path,report('anonymous'))
++    assert p.outcome(path)['outcome']=='observed_target_crash'
++    assert p.classify_run(path)==set()
++    assert p.reference_for_bug(path, 'Bug 3') is None
++
++
++def test_feedback_validation():
++    assert feedback_errors({'benchmark':'tlc','choices':[]},{'state_trace':[]})
++    assert feedback_errors({'benchmark':'random'},None)
++    assert feedback_errors({'benchmark':'tlc','choices':[]},{'trace':[1],'event_trace':{'Events':[1]},'state_trace':[]})
++
++
++def test_interleaved_report_is_uncertain():
++    data=report('raft_get_entry_from_idx').replace(b'------ STACK TRACE ------',b'------ STACK TRACE ------\n------ STACK TRACE ------')
++    row=parse_reports(data)[0]
++    assert row['interleaving_suspected']
++    assert row['confidence']=='ambiguous_report_symptom'
++
++
++def test_report_time_order_not_combined_node_order():
++    a=report('raft_get_entry_from_idx',1).replace(b'------ STACK',b'11:M 05 Sep 2026 12:00:02.000 # crash\n------ STACK')
++    b=report('raft_node_set_addition_committed',2).replace(b'------ STACK',b'22:M 05 Sep 2026 12:00:01.000 # crash\n------ STACK')
++    rows=parse_reports(a+b)
++    assert [r['first_failure_order'] for r in rows]==[1,0]
++
++
++@pytest.mark.parametrize('value',[0,4,-1,None,True,'x'])
++def test_invalid_node(value):
++    with pytest.raises(ValueError):
++        _node_id(value)
++
++
++def test_string_node_and_forwarding_order():
++    ev={'Name':'DeliverMessage','Params':{'from':'1','to':'2','type':'MsgApp'}}
++    events=[dict(ev,Name='SendMessage'),ev,ev]
++    messages=_parse_events(events)
++    assert len(messages)==2 and messages[0]!=messages[1]
++    assert messages[0].event_index==1
++    assert messages[0].peers=={0}
++    p=RedisRaftProtocol()
++    assert p.filter_messages(messages,0)==[]
++    assert p.filter_messages(messages,1)==messages
++    assert _parse_events([{'Name':'Timeout','Params':{'node':1}}]*2)[0] != _parse_events([{'Name':'Timeout','Params':{'node':1}}]*2)[1]
++
++
++def test_unsupported_oracle():
++    with pytest.raises(NotImplementedError):
++        _term_oracle([],[],[])
++
++
++def test_cache_repeated_pair_and_threshold(tmp_path,monkeypatch):
++    p=RedisRaftProtocol()
++    episode(tmp_path)
++    from src.protocols.redisraft_messages import DispatchAppendEntries
++    events=[dict(direction='deliver',time_ms=1,id='reused',type='append_entries_request',
++        to=2,**{'from':1},data=dict(type='append_entries_request',term=2,leader_id=1,
++        msg_id=1,prev_log_idx=0,prev_log_term=0,leader_commit=0,entries=[]))]*2
++    (tmp_path/'messages.json').write_text(json.dumps(events))
++    pred=Predicate(DispatchAppendEntries,DispatchAppendEntries,1,[Assertion('term','term',operator.eq)])
++    cache.set_protocol(p)
++    monkeypatch.setattr(cache,'get_predicates_by_type',lambda p:{(DispatchAppendEntries,DispatchAppendEntries):[pred]})
++    cache.generate_predicate_cache((str(tmp_path),1))
++    assert cache.load_predicate_cache((str(tmp_path),1))[0].observed_true
++    assert p.predicate_thresholds==(1,)
++    old=p.get_cache_path(str(tmp_path),1)
++    (tmp_path/'log').write_bytes(report('raft_get_entry_from_idx'))
++    assert p.get_cache_path(str(tmp_path),1)!=old
++
++
++def test_cohort_and_aggregate_cache_identity(tmp_path):
++    from scripts.main import _cache_paths_for
++    p=RedisRaftProtocol(data_dir=str(tmp_path))
++    a=tmp_path/'run_2'/'iter_00000';a.mkdir(parents=True)
++    b=tmp_path/'run_2'/'iter_00001';b.mkdir()
++    episode(a);episode(b)
++    p.select_cohort([str(a)])
++    first=_cache_paths_for(p)
++    p.select_cohort([str(a),str(b)])
++    assert first!=_cache_paths_for(p)
++    assert list(p.iter_run_configs())[0][1]==[str(a),str(b)]
++    p.select_cohort([str(a)])
++    assert p.get_baseline_run_paths()==[str(a)]
++
++
++def test_run1_tail_quarantine(tmp_path):
++    p=RedisRaftProtocol()
++    path=tmp_path/'run_1'/'iter_22117';path.mkdir(parents=True)
++    episode(path)
++    assert 'unverified_feedback_tail' in p.outcome(str(path))['exclusions']
++
++
++def test_cli_registry():
++    from scripts.run_analysis import get_protocol
++    assert isinstance(get_protocol('redisraft'),RedisRaftProtocol)
++
++
++def test_pilot_family_purity_is_not_binary_precision():
++    from scripts.redisraft_pilot import metrics
++    rows=[{'id':'a','families':['first'],'outcome':'observed_target_crash'},
++          {'id':'b','families':['read'],'outcome':'observed_target_crash'},
++          {'id':'c','families':[],'outcome':'no_observed_target_failure'}]
++    m=metrics(rows,'first',{'a','b','c'})
++    assert m['family_precision']==1/3
++    assert m['binary_failure_precision']==2/3
++    assert m['failure_cluster_purity']==1/2
++
++
++def test_pred_manifest_validation():
++    from scripts.redisraft_pilot import pred_features
++    manifest=[dict(kind='BRANCH',file='a.c',line=1,column=2)]
++    features,unknown=pred_features(b'PRED BRANCH a.c:1:2 0\nPRED BRANCH a.c:1:2 1\nPRED WHILE b.c:1:1 1\n',manifest)
++    assert len(features)==2
++    assert unknown=={'WHILE b.c:1:1'}
++
++
++def test_extraction_preserves_incomplete_and_mismatched_files(tmp_path):
++    import tarfile
++    import io
++    from scripts.extract_redisraft import extract
++    archive=tmp_path/'run_7.tar.gz'
++    with tarfile.open(archive,'w:gz') as t:
++        for name,data in [('run_7/0/tlc_0.status.json',b'{}'),('run_7/0/tlc_0.messages.json',b'[]')]:
++            member=tarfile.TarInfo(name);member.size=len(data)
++            t.addfile(member,io.BytesIO(data))
++    out=tmp_path/'data'
++    assert extract(str(archive),str(out))==(1,2)
++    manifest=json.loads((out/'run_7'/'extraction-manifest.json').read_text())
++    assert manifest[0]['missing']==['log','trace.json']
++    (out/'run_7'/'iter_00000'/'status.json').write_text('changed')
++    with pytest.raises(ValueError,match='differs'):
++        extract(str(archive),str(out))
++
++
++def test_limited_stats_uses_only_cohort(tmp_path):
++    from scripts.analyze import stats
++    root=tmp_path/'run_2';root.mkdir()
++    for i in (0,1):
++        p=root/f'iter_{i:05d}';p.mkdir()
++        episode(p,report('raft_node_set_addition_committed'))
++    protocol=RedisRaftProtocol(data_dir=str(tmp_path))
++    path=str(root/'iter_00000')
++    result=stats([path.replace('\\','/')],protocol,True,cohort_paths=[path])
++    assert len(result['Bug 5']['TP'])==1
++    assert len(result['Bug 5']['FN'])==0
+diff --git a/tests/test_run_analysis_cli.py b/tests/test_run_analysis_cli.py
+index 6ddd5fce..df3c5739 100644
+--- a/tests/test_run_analysis_cli.py
++++ b/tests/test_run_analysis_cli.py
+@@ -1,9 +1,10 @@
+ import subprocess, sys
++from pathlib import Path
+ 
+ def test_help_flag():
+     result = subprocess.run(
+         [sys.executable, 'scripts/run_analysis.py', '--help'],
+-        cwd='/Users/addacarutasu/thesis/consensus-bug-isolation',
++        cwd=Path(__file__).resolve().parents[1],
+         capture_output=True, text=True
+     )
+     assert result.returncode == 0
+@@ -12,7 +13,7 @@ def test_help_flag():
+ def test_unknown_protocol_exits():
+     result = subprocess.run(
+         [sys.executable, 'scripts/run_analysis.py', '--protocol', 'unknown'],
+-        cwd='/Users/addacarutasu/thesis/consensus-bug-isolation',
++        cwd=Path(__file__).resolve().parents[1],
+         capture_output=True, text=True
+     )
+     assert result.returncode != 0
+\ No newline at end of file

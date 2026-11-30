@@ -1,0 +1,14 @@
+{
+  "protocol": "pbft",
+  "data_dir": "out copy",
+  "max_comparisons": 3,
+  "expected_runs": 2800,
+  "expected_failures": 420,
+  "labels": ["Operation Corruption", "Split Brain", "Timeout after View Change", "Agreement Violation in Later View", "Unclassified Failure"],
+  "expected_label_support": {"Operation Corruption": 45, "Split Brain": 46, "Timeout after View Change": 366, "Agreement Violation in Later View": 8, "Unclassified Failure": 0},
+  "local_events": ["ReplicaCommit"],
+  "views": [
+    {"name": "P-N", "events": ["PrePrepare", "Prepare", "Commit", "ViewChange", "NewView"]},
+    {"name": "P-NC", "events": ["PrePrepare", "Prepare", "Commit", "ViewChange", "NewView", "ReplicaCommit"]}
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "python": "3.12.10",
+  "commit": "a3e58aa7442692082b329f506ed74fc0e7ce2796",
+  "campaigns": {
+    "run_2": {
+      "missing_message_episode_ids": [
+        167,
+        180,
+        322,
+        362,
+        3628,
+        15511,
+        17475,
+        21042
+      ],
+      "counts": {
+        "inventory_message_files": 24992,
+        "message_files": 250,
+        "records": 22475,
+        "send": 13726,
+        "send:append_entries_request": 7991,
+        "deliver": 8749,
+        "deliver:append_entries_request": 5196,
+        "send:append_entries_response": 3978,
+        "repeated_identical_deliveries_ignoring_time": 2311,
+        "repeated_delivery_records": 3029,
+        "deliver:append_entries_response": 2848,
+        "repeated_send_ids": 3139,
+        "send_id_reused_different_payload": 3081,
+        "send_ids_without_deliver": 4867,
+        "files_with_repeated_deliveries": 249,
+        "status_files": 250,
+        "trace_files": 250,
+        "trace_deliver_events": 8749,
+        "send:request_vote_request": 1260,
+        "deliver:request_vote_request": 569,
+        "send:request_vote_response": 497,
+        "send_deliver_payload_mismatch": 614,
+        "deliver:request_vote_response": 136,
+        "files_with_empty_delivery_inbox": 30
+      },
+      "examples": {
+        "repeated_delivery_records": {
+          "file": "redisraft\\runs_2_5\\run_2\\0\\tlc_0.messages.json",
+          "detail": {
+            "index": 16,
+            "id": "1_2_3"
+          }
+        },
+        "repeated_send_ids": {
+          "file": "redisraft\\runs_2_5\\run_2\\0\\tlc_0.messages.json",
+          "detail": {
+            "index": 27,
+            "id": "1_2_0"
+          }
+        },
+        "send_id_reused_different_payload": {
+          "file": "redisraft\\runs_2_5\\run_2\\0\\tlc_0.messages.json",
+          "detail": {
+            "index": 27,
+            "id": "1_2_0"
+          }
+        },
+        "send_deliver_payload_mismatch": {
+          "file": "redisraft\\runs_2_5\\run_2\\0\\tlc_200.messages.json",
+          "detail": {
+            "index": 68,
+            "id": "2_1_0"
+          }
+        },
+        "files_with_empty_delivery_inbox": {
+          "file": "redisraft\\runs_2_5\\run_2\\0\\tlc_600.messages.json",
+          "detail": [
+            1,
+            3
+          ]
+        }
+      },
+      "payload_schema": {
+        "append_entries_request": [
+          "entries",
+          "leader_commit",
+          "leader_id",
+          "msg_id",
+          "prev_log_idx",
+          "prev_log_term",
+          "term",
+          "type"
+        ],
+        "append_entries_response": [
+          "current_idx",
+          "msg_id",
+          "success",
+          "term",
+          "type"
+        ],
+        "request_vote_request": [
+          "candidate_id",
+          "last_log_idx",
+          "last_log_term",
+          "prevote",
+          "term",
+          "type"
+        ],
+        "request_vote_response": [
+          "prevote",
+          "request_term",
+          "term",
+          "type",
+          "vote_granted"
+        ]
+      },
+      "status_flags": {
+        "(True, False, None)": 244,
+        "(False, True, 'failed to terminate: redis bug encountered')": 6
+      }
+    },
+    "run_5": {
+      "missing_message_episode_ids": [
+        10310,
+        10340,
+        10494,
+        10506,
+        10632,
+        10749,
+        12534,
+        12672,
+        22386
+      ],
+      "counts": {
+        "inventory_message_files": 24991,
+        "message_files": 250,
+        "records": 23458,
+        "send": 14383,
+        "send:append_entries_request": 8473,
+        "deliver": 9075,
+        "deliver:append_entries_request": 5480,
+        "send:append_entries_response": 4278,
+        "deliver:append_entries_response": 2939,
+        "repeated_identical_deliveries_ignoring_time": 2409,
+        "repeated_delivery_records": 3155,
+        "repeated_send_ids": 3418,
+        "send_id_reused_different_payload": 3357,
+        "send:request_vote_request": 1162,
+        "send_ids_without_deliver": 5045,
+        "files_with_repeated_deliveries": 246,
+        "status_files": 250,
+        "trace_files": 250,
+        "trace_deliver_events": 9075,
+        "deliver:request_vote_request": 539,
+        "send_deliver_payload_mismatch": 753,
+        "files_with_empty_delivery_inbox": 21,
+        "send:request_vote_response": 470,
+        "deliver:request_vote_response": 117
+      },
+      "examples": {
+        "repeated_delivery_records": {
+          "file": "redisraft\\runs_2_5\\run_5\\0\\tlc_0.messages.json",
+          "detail": {
+            "index": 38,
+            "id": "1_2_3"
+          }
+        },
+        "repeated_send_ids": {
+          "file": "redisraft\\runs_2_5\\run_5\\0\\tlc_0.messages.json",
+          "detail": {
+            "index": 54,
+            "id": "3_1_0"
+          }
+        },
+        "send_id_reused_different_payload": {
+          "file": "redisraft\\runs_2_5\\run_5\\0\\tlc_0.messages.json",
+          "detail": {
+            "index": 54,
+            "id": "3_1_0"
+          }
+        },
+        "send_deliver_payload_mismatch": {
+          "file": "redisraft\\runs_2_5\\run_5\\0\\tlc_100.messages.json",
+          "detail": {
+            "index": 94,
+            "id": "1_2_3"
+          }
+        },
+        "files_with_empty_delivery_inbox": {
+          "file": "redisraft\\runs_2_5\\run_5\\0\\tlc_200.messages.json",
+          "detail": [
+            1
+          ]
+        }
+      },
+      "payload_schema": {
+        "append_entries_request": [
+          "entries",
+          "leader_commit",
+          "leader_id",
+          "msg_id",
+          "prev_log_idx",
+          "prev_log_term",
+          "term",
+          "type"
+        ],
+        "append_entries_response": [
+          "current_idx",
+          "msg_id",
+          "success",
+          "term",
+          "type"
+        ],
+        "request_vote_request": [
+          "candidate_id",
+          "last_log_idx",
+          "last_log_term",
+          "prevote",
+          "term",
+          "type"
+        ],
+        "request_vote_response": [
+          "prevote",
+          "request_term",
+          "term",
+          "type",
+          "vote_granted"
+        ]
+      },
+      "status_flags": {
+        "(True, False, None)": 243,
+        "(False, True, 'failed to terminate: redis bug encountered')": 7
+      }
+    }
+  },
+  "scope": "250 episodes per campaign: 0,100,...,24900; full message filename inventory",
+  "sources": {
+    "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-message-audit-2026-09-06\\audit.py": "04395d86083a83f52798911bf85b1fc45fb1303d8c1fd408eb2c59b1ce465253",
+    "src\\protocols\\redisraft.py": "d3fde4d072d172feae91059bd224cea31fea15a4b3598b299c15fc0b390411af",
+    "src\\analysis\\redisraft_grammar.py": "c2e3154e57e4c77821128ea293f42a1fd870b86507ebd16756c6f1d35ccf6d84",
+    "C:\\modelfuzz_artifact\\redisraft-fuzzing\\network.go": "90399a837ac5b73993aa220fe3193bb685d94df58b4cae8784084941a42c1b9b"
+  },
+  "elapsed_seconds": 1.9337079524993896
+}

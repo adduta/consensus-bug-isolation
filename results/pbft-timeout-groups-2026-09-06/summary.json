@@ -1,0 +1,103 @@
+{
+  "n": 2800,
+  "successful": 2380,
+  "failures": 420,
+  "methods": {
+    "isolation": {
+      "groups": 20,
+      "unassigned": 0,
+      "per_label": {
+        "Execution Timeout: Uncommitted Request": {
+          "support": 73,
+          "matched_group": 0,
+          "precision": 0.21120689655172414,
+          "recall": 0.6712328767123288,
+          "f1": 0.32131147540983607,
+          "tp": 49,
+          "fragmentation": 10,
+          "largest_fragment_recall": 0.6712328767123288,
+          "execution_coverage": 1.0,
+          "unidentified": []
+        },
+        "Execution Timeout: Partial Replica Commitment": {
+          "support": 214,
+          "matched_group": 0,
+          "precision": 0.6120689655172413,
+          "recall": 0.6635514018691588,
+          "f1": 0.6367713004484304,
+          "tp": 142,
+          "fragmentation": 15,
+          "largest_fragment_recall": 0.6635514018691588,
+          "execution_coverage": 1.0,
+          "unidentified": []
+        },
+        "Execution Timeout: Three-Replica Commitment": {
+          "support": 55,
+          "matched_group": 0,
+          "precision": 0.11637931034482758,
+          "recall": 0.4909090909090909,
+          "f1": 0.1881533101045296,
+          "tp": 27,
+          "fragmentation": 12,
+          "largest_fragment_recall": 0.4909090909090909,
+          "execution_coverage": 1.0,
+          "unidentified": []
+        }
+      },
+      "macro": {
+        "precision": 0.3132183908045977,
+        "recall": 0.6085644564968595,
+        "f1": 0.382078695320932,
+        "execution_coverage": 1.0
+      }
+    },
+    "pred_baseline": {
+      "groups": 7,
+      "unassigned": 0,
+      "per_label": {
+        "Execution Timeout: Uncommitted Request": {
+          "support": 73,
+          "matched_group": 0,
+          "precision": 0.21232876712328766,
+          "recall": 0.8493150684931506,
+          "f1": 0.3397260273972602,
+          "tp": 62,
+          "fragmentation": 4,
+          "largest_fragment_recall": 0.8493150684931506,
+          "execution_coverage": 1.0,
+          "unidentified": []
+        },
+        "Execution Timeout: Partial Replica Commitment": {
+          "support": 214,
+          "matched_group": 0,
+          "precision": 0.5684931506849316,
+          "recall": 0.7757009345794392,
+          "f1": 0.6561264822134388,
+          "tp": 166,
+          "fragmentation": 5,
+          "largest_fragment_recall": 0.7757009345794392,
+          "execution_coverage": 1.0,
+          "unidentified": []
+        },
+        "Execution Timeout: Three-Replica Commitment": {
+          "support": 55,
+          "matched_group": 0,
+          "precision": 0.13013698630136986,
+          "recall": 0.6909090909090909,
+          "f1": 0.2190201729106628,
+          "tp": 38,
+          "fragmentation": 4,
+          "largest_fragment_recall": 0.6909090909090909,
+          "execution_coverage": 1.0,
+          "unidentified": []
+        }
+      },
+      "macro": {
+        "precision": 0.3036529680365297,
+        "recall": 0.7719750313272269,
+        "f1": 0.4049575608404539,
+        "execution_coverage": 1.0
+      }
+    }
+  }
+}

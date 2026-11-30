@@ -1,0 +1,73 @@
+{
+  "command": [
+    "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+    "-m",
+    "scripts.test_redisraft_multimatch",
+    "--out",
+    "results/redisraft-multimatch-2026-09-06"
+  ],
+  "started_at": "2026-09-06T13:49:50.945842+00:00",
+  "status": "complete",
+  "python": "3.12.10",
+  "numpy": "2.2.6",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "foobar",
+  "commit": "a3e58aa7442692082b329f506ed74fc0e7ce2796",
+  "config": {
+    "campaigns": [
+      "run_2",
+      "run_5"
+    ],
+    "seeds": [
+      20260905,
+      20260906,
+      20260907
+    ],
+    "max_iterations": 50,
+    "features": "predicates selected by saved greedy ISOLATION in training cohort",
+    "categories": {
+      "0": "unobserved",
+      "1": "observed_false",
+      "2": "true"
+    },
+    "distance": "unweighted categorical Hamming",
+    "initialization": "random first row, farthest-first remaining centers; seeded distance ties",
+    "requested_groups": "number of saved greedy training groups",
+    "primary_metrics": [
+      "exclusive B-cubed precision, recall, F1",
+      "exclusive adjusted Rand index"
+    ],
+    "secondary_metrics": [
+      "exclusive pair precision, recall, F1",
+      "legacy frequent-family best-group F1",
+      "assigned coverage"
+    ],
+    "transfer": [
+      "run_2 to run_5",
+      "run_5 to run_2"
+    ],
+    "policy": "Report every seed; no family labels in fitting; no choosing settings after seeing scores. Exploratory because both campaigns were previously inspected."
+  },
+  "smoke": false,
+  "git_dirty": true,
+  "hashes": {
+    "results\\redisraft-runs-2-5-pred-2026-09-06\\metadata.json": "91ba4047c498b425d95d9a369a8e83a0894b73ff7f81dfd0a84e59f229b0f4df",
+    "results\\redisraft-runs-2-5-pred-2026-09-06\\manifest.jsonl": "7968bf859cc09e6c6656829ec8de870023950b0c05ee3cc5357a81a739da0ecd",
+    "results\\redisraft-runs-2-5-pred-2026-09-06\\scheduler-grammar.json": "ef8c6c9d6676d7445127b447e56906afadcbfaad406e696dad6bf82f613feccb",
+    "results\\redisraft-runs-2-5-pred-2026-09-06\\scheduler-features.jsonl": "d60f53ffefcb6b97a9c7a0ab7a1084e8e7e3a1c224903381088534cdddc0c068",
+    "results\\redisraft-runs-2-5-pred-2026-09-06\\summary.json": "b38a272ac80aaa03357e0bf0198c09ddd74fb3fb0b6889a8f749ec412c1957fc",
+    "results\\redisraft-runs-2-5-pred-2026-09-06\\pooled\\scheduler\\isolation-groups.json": "4b48b87222ae2735db2293f1a9dfa0de3edf2588e1af89e98a9ca178b63f41fe",
+    "results\\redisraft-runs-2-5-pred-2026-09-06\\pooled\\pred\\isolation-groups.json": "3d1241b0578d26705aa3d72b7e73df183614de2119a067a0ae6e00647c24bb66",
+    "results\\redisraft-runs-2-5-pred-2026-09-06\\run_2\\scheduler\\isolation-groups.json": "d2200633c3bf7ca7a2452ebda1a567dae81a84c8f966aecd853e66769d25eb4c",
+    "results\\redisraft-runs-2-5-pred-2026-09-06\\run_2\\pred\\isolation-groups.json": "5ffebed4c47f21110dce7ec0ddb561b5c48187c422430d779419be8167560342",
+    "results\\redisraft-runs-2-5-pred-2026-09-06\\run_5\\scheduler\\isolation-groups.json": "5a844c6b3952ddc523e90dde23ecf1ce13d153a1b5b2a36dd70e7f320c35b603",
+    "results\\redisraft-runs-2-5-pred-2026-09-06\\run_5\\pred\\isolation-groups.json": "8b0ad923384fe6b5e13d88b9788e53fefeb8cb59372ea92b0c89bf0e79a2fd86",
+    "configs\\redisraft-multimatch.json": "4cbe039a0b315a990cc6c49e24f2180cde93fbd6bcb540afb72d26fdedb04828",
+    "C:\\thesis\\consensus-bug-isolation\\scripts\\test_redisraft_multimatch.py": "8ceaff0f6347fb3aef79231efb2f0583176ba73f02396a107d3e4afd0429a6b3",
+    "src\\analysis\\multimatch.py": "121850f02082a171ec9b9655844be09f712adb14adbe3e00d7ba0a6891073347",
+    "src\\analysis\\group_quality.py": "77fa8c4ac6696a63bb04b5a701a0e139cf7af5f8705877caafda21ec06a3e78a",
+    "scripts\\compare_redisraft_pred.py": "85e2a4dfb370ed6edecc411ced5bc7bdda75f5a45c355f433f0b365b548da65d"
+  },
+  "finished_at": "2026-09-06T13:50:05.581923+00:00",
+  "seconds": 14.625
+}

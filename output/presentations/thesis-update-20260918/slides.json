@@ -1,0 +1,383 @@
+[
+  {
+    "title": "Statistical Bug Isolation<br>of Consensus Protocols",
+    "body": "<p class=\"subtitle\">Thesis progress update</p><p class=\"author\">Alexandra Carutasu<br>18 September 2026</p><p class=\"coverline\">RedisRaft observations, failure grouping and the PRED comparison</p>",
+    "notes": "Suggested main route: slides 1–24, approximately 25–30 minutes. The remaining slides are supporting material. The April presentation is the starting point. This update focuses on RQ1 and RQ2.",
+    "sources": [
+      "old",
+      "paired"
+    ],
+    "section": "Overview",
+    "purpose": "Introduce the update",
+    "backup": false
+  },
+  {
+    "title": "What has changed since the April review",
+    "body": "<table class=\"\"><thead><tr><th>April review</th><th>Updates now</th></tr></thead><tbody><tr><td>PBFT adapter and 2,800-run benchmark</td><td>PBFT observation semantics corrected and audited</td></tr><tr><td>ReplicaCommit showed the value of local events</td><td>RedisRaft restoration and read/decode observations added</td></tr><tr><td>A second protocol was planned</td><td>Two completed RedisRaft datasets of 25,000 scenarios</td></tr><tr><td>PBFT comparison with source predicates</td><td>RedisRaft ISOLATION/PRED comparison on the same cohort</td></tr><tr><td>Trace quality was a limitation</td><td>Recording validation and a false-pass status bug investigated</td></tr></tbody></table>",
+    "notes": "April slides 7–11 already presented the shared framework, PBFT support and its dataset. Slides 14–20 already presented the PBFT predicate examples and ReplicaCommit limitation. Do not present these as new contributions. The new quantitative result is the RedisRaft comparison, not an updated full PBFT benchmark.",
+    "sources": [
+      "old",
+      "research",
+      "collection"
+    ],
+    "section": "Overview",
+    "purpose": "Separate existing contributions from new work",
+    "backup": false
+  },
+  {
+    "title": "PBFT correctness fixes",
+    "body": "<ul><li><b>Message identity and sender counts</b> now preserve complete message bodies and distinct senders.</li><li><b>Client and replica observations</b> are separated. Unobserved predicates remain unobserved.</li><li>A controlled audit used <b>56 runs</b>, with 28 failures.</li></ul><table class=\"\"><thead><tr><th>Exploratory audit</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Groups</td><td>3</td><td>6</td></tr><tr><td>Best-group macro F1</td><td>70.0%</td><td>64.4%</td></tr></tbody></table><p class=\"takeaway\">These are correctness fixes. A full PBFT performance improvement has not been demonstrated.</p>",
+    "notes": "The repair is commit 8deae2d7. The balanced 56-run sample was selected deterministically across 14 campaigns. Macro F1 chooses the best assigned group for each supported label and is not the RedisRaft B-cubed metric. The research ledger explicitly marks earlier PBFT tables as historical. The current thesis still repeats April numbers, so those tables need full-corpus revalidation. ReplicaCommit was already present in April. Exact receiver chronology and independently validated PBFT root causes remain gaps.",
+    "sources": [
+      "pbft",
+      "research",
+      "old"
+    ],
+    "section": "Overview",
+    "purpose": "Report PBFT changes without inventing a performance gain",
+    "backup": false
+  },
+  {
+    "title": "Research questions for this update",
+    "body": "<div class=\"rq\"><b>RQ1</b><p>How can ISOLATION support multiple consensus protocols?</p></div><div class=\"rq\"><b>RQ2</b><p>How effectively does ISOLATION discriminate between distinct bugs?</p></div><p class=\"takeaway\">We measure grouping of diagnosed failures and inspect what the predicates explain.</p>",
+    "notes": "Selection uses binary execution outcomes. Diagnosis labels are used only afterwards for evaluation. The present RedisRaft labels describe observed mechanisms and caller paths, not independently repaired defects. Predicate ablations also inform RQ3. No completed LLM comparison for RQ4 is available.",
+    "sources": [
+      "old",
+      "research"
+    ],
+    "section": "Overview",
+    "purpose": "Define what the evidence can answer",
+    "backup": false
+  },
+  {
+    "title": "How RedisRaft works",
+    "body": "<table class=\"\"><thead><tr><th>Stage</th><th>Protocol action</th><th>Relevant observations</th></tr></thead><tbody><tr><td>Election</td><td>A candidate requests votes. A majority elects a leader.</td><td>RequestVote and its response</td></tr><tr><td>Replication</td><td>The leader sends log entries to followers.</td><td>AppendEntries and its response</td></tr><tr><td>Commit and apply</td><td>A current-term entry replicated on a majority can be committed, then applied in order.</td><td>Commit index and applied index</td></tr><tr><td>Restart</td><td>A node reconstructs its state using persisted information.</td><td>Restoration, disk reads and entry decoding</td></tr></tbody></table><p class=\"takeaway\">Raft assumes crash faults. PBFT tolerates Byzantine behavior. Both use a leader or primary.</p>",
+    "notes": "RedisRaft is a Redis module that uses Raft to replicate commands. The short commit statement includes the current-term condition. A scheduled node crash is a fuzzing input. An unexpected assertion or process failure is an observed failure. A crash during recovery is therefore a relevant implementation bug even though Raft is designed to tolerate crash faults.",
+    "sources": [
+      "raft",
+      "paper"
+    ],
+    "section": "RedisRaft",
+    "purpose": "Explain the protocol and why recovery matters",
+    "backup": false
+  },
+  {
+    "title": "How ModelFuzz generates the scenarios",
+    "body": "<ol class=\"steps\"><li><b>Choose an execution</b><p>Client requests, message deliveries and node crashes or restarts.</p></li><li><b>Run the real implementation</b><p>Three RedisRaft processes execute the schedule.</p></li><li><b>Map the trace to the TLA+ model</b><p>TLC exposes which abstract states the execution reaches.</p></li><li><b>Use coverage to guide further mutations</b><p>New model states guide exploration of later executions.</p></li></ol><p class=\"small\">Local campaign configuration: 3 nodes, 5 requests and a 100-step horizon.</p>",
+    "notes": "ModelFuzz uses a model to guide scheduling. TLA+ does not inject a specific implementation bug and was not changed to manufacture the failures here. The paper and our runs have separate budgets. The local configuration records seed=null, so do not claim exact random-seed reproducibility. The retained schedules and raw traces support offline reanalysis.",
+    "sources": [
+      "paper",
+      "research"
+    ],
+    "section": "RedisRaft",
+    "purpose": "Explain data generation rather than only naming the tool",
+    "backup": false
+  },
+  {
+    "title": "Which bugs does ModelFuzz find?",
+    "body": "<table class=\"compact\"><thead><tr><th>Reported category</th><th>ModelFuzz trials containing it</th></tr></thead><tbody><tr><td>Known bugs 1–2</td><td>21 / 21 each</td></tr><tr><td>Log restoration crash, bug 3</td><td>21 / 21</td></tr><tr><td>Node-addition crash, bug 5</td><td>21 / 21</td></tr><tr><td>Corrupt-log read while sending AppendEntries, bug 8</td><td>21 / 21</td></tr><tr><td>Peer-connection crash, bug 4</td><td>12 / 21</td></tr><tr><td>Follower transition, bug 9</td><td>5 / 21</td></tr><tr><td>Bugs 6 and 10–13</td><td>1 / 21 each</td></tr></tbody></table><p class=\"takeaway\">The paper reports 13 RedisRaft bugs overall. ModelFuzz found 12 of them. Bug 7 was found by other guidance methods.</p>",
+    "notes": "Source: ModelFuzz §5.4 and Fig. 7(a). These are campaign occurrence counts in the paper, not counts of our scenarios and not proof of independent defects in our labels. Frequent reproduction in the paper motivates studying recovery and log access. Full descriptions of IDs 1–13 are in the backup slides.",
+    "sources": [
+      "paper"
+    ],
+    "section": "RedisRaft",
+    "purpose": "Distinguish paper coverage from our failure distribution",
+    "backup": false
+  },
+  {
+    "title": "A cleanup bug hid recorded failures",
+    "body": "<div class=\"columns\"><div><h3>Existing cleanup</h3><pre>var err error = nil\nfor _, node := range c.Nodes {\n    err = node.Terminate()\n}\nreturn err</pre></div><div><h3>Example of the failure</h3><ol><li>A crashed node returns an error.</li><li>A healthy node is checked later and returns nil.</li><li>The final status can say success=true and redis_bug=false.</li></ol></div></div><p class=\"takeaway\">We classify raw crash and assertion evidence as well as status files. The inspected cleanup source still has this bug.</p>",
+    "notes": "Cluster.Destroy returns only the last node termination result. Node map iteration order is unspecified. recordOutcome sets success from err==nil. RedisNode.Terminate searches its own buffered log for REDIS BUG REPORT. Historical audit: 9,418 crash-report scenarios across four old archives, 5,991 missed by redis_bug. Those figures are historical, not the two new datasets. The analysis workaround preserves raw statuses. A harness patch would need error accumulation and regression testing, and is not claimed as implemented.",
+    "sources": [
+      "source",
+      "bugaudit",
+      "inventory"
+    ],
+    "section": "Recording",
+    "purpose": "Explain the false-pass mechanism and the actual workaround",
+    "backup": false
+  },
+  {
+    "title": "Two datasets are complete",
+    "body": "<table class=\"\"><thead><tr><th>Cohort</th><th>Retained scenarios</th><th>Recorded failures</th><th>Purpose</th></tr></thead><tbody><tr><td>Completed run 1</td><td>25,000</td><td>2,621</td><td>Inventory includes 32 replacements</td></tr><tr><td>Completed run 2</td><td>25,000</td><td>2,807</td><td>Second collection, inventoried here</td></tr><tr><td>Evaluated run 1 subset</td><td>24,968</td><td>2,618</td><td>Saved ISOLATION/PRED comparison</td></tr></tbody></table><p class=\"takeaway\">The reported method scores use the 24,968-scenario subset. They do not cover all 50,000 scenarios.</p>",
+    "notes": "The two completed collections contain 50,000 unique scenario keys. Run 1 required 25,061 attempts with 61 exclusions. Run 2 required 25,187 attempts with 187 exclusions. Original retained sizes were 24,968 and 24,829. Top-up batches supplied 32 and 171 retained replacements. The same unchanged diagnosis classifier was used for this presentation's inventory. Run 1 has 1,893 scenarios with a failure marker despite success=true, and run 2 has 2,008. These are observed status/log disagreements. No new isolation or baseline run was started.",
+    "sources": [
+      "collection",
+      "inventory",
+      "paired"
+    ],
+    "section": "Dataset",
+    "purpose": "State exactly which data were collected and evaluated",
+    "backup": false
+  },
+  {
+    "title": "Most observed failures involve log access",
+    "body": "<table class=\"\"><thead><tr><th>Diagnosis in completed datasets</th><th>Run 1</th><th>Run 2</th></tr></thead><tbody><tr><td>RequestVote last-entry decode</td><td>2,058</td><td>2,149</td></tr><tr><td>Restore log-entry decode</td><td>1,030</td><td>1,100</td></tr><tr><td>Empty-log index after restoration</td><td>293</td><td>343</td></tr><tr><td>Restore membership reconstruction</td><td>150</td><td>152</td></tr><tr><td>Apply log-entry decode</td><td>49</td><td>35</td></tr></tbody></table><p class=\"takeaway\">These counts overlap. One scenario can contain multiple caller paths or secondary failures.</p>",
+    "notes": "Both columns cover their completed 25,000-scenario cohorts. The inventory uses the existing labeller with no rule changes. INFO callbacks and unknown-caller decoding are retained in the full inventory but not promoted to separate upstream defects. Paper bug 3 is a broader signature than a single diagnosis. A RequestVote decoding failure must not be relabelled as bug 8, which describes sending AppendEntries.",
+    "sources": [
+      "inventory",
+      "paper"
+    ],
+    "section": "Dataset",
+    "purpose": "Show the observed distribution without double-counting it as disjoint bugs",
+    "backup": false
+  },
+  {
+    "title": "What one scenario contains",
+    "body": "<div class=\"columns wideleft\"><div><pre>run/0/\n  tlc_18.status.json\n  tlc_18.log\n  tlc_18.messages.json\n  tlc_18.receipts/\n    manifest.json\n    node_1_boot_1.jsonl\n    node_1_boot_2.jsonl\n    ...\nrun/tlc_traces/\n  tlc_18.json</pre></div><div><ul><li><b>Status and choices</b> record the schedule and reported outcome.</li><li><b>Combined node log</b> contains crash reports and PRED observations.</li><li><b>Receipt streams</b> order messages and local events per node lifetime.</li><li><b>Model trace</b> records abstract events and states.</li></ul></div></div>",
+    "notes": "This is the actual file layout for scenario 18 of the original run 1. The displayed tree omits other node and boot files. messages.json describes scheduler-side traffic and does not itself establish receiving-node order. The collector manifest and hashes validate the per-node recordings. Top-up datasets use a manifest that maps each dataset ordinal back to its source batch and iteration.",
+    "sources": [
+      "raw18",
+      "logging",
+      "collection"
+    ],
+    "section": "Recording",
+    "purpose": "Make the final ModelFuzz output concrete",
+    "backup": false
+  },
+  {
+    "title": "The local events added to the recording",
+    "body": "<table class=\"\"><thead><tr><th>Event</th><th>Recorded operation</th><th>Why it helps</th></tr></thead><tbody><tr><td>LogRestore</td><td>Entry and return of raft_restore_log</td><td>Expose recovery boundaries and local indices</td></tr><tr><td>RestoreResult</td><td>Return code, first index and entry count</td><td>Distinguish a normal return from a nonempty log</td></tr><tr><td>LogRead</td><td>Disk-backed LogGet attempt and result</td><td>Show the requested index and pointer/NULL result</td></tr><tr><td>LogDecode</td><td>pageReadEntry attempt and result</td><td>Show persisted-entry decoding inside the read path</td></tr></tbody></table><p class=\"small\">C wrappers emit the events. A Go collector saves them outside Redis so completed handoffs survive a node crash.</p><p class=\"takeaway\">No explicit snapshot-loading, LogApply or LogPersist events are emitted in the final build.</p>",
+    "notes": "Original restoration means only LogRestore entry and return, with index, term, commit, applied and phase. The extension adds RestoreResult, LogRead and LogDecode. Application context is recorded in read/decode observations, but separate application boundaries are absent in the final build. Cache hits and command-payload decoding are outside the instrumentation. NULL is not automatically an error, and restoration return code zero is not proof of a valid nonempty log.",
+    "sources": [
+      "logging",
+      "research"
+    ],
+    "section": "Recording",
+    "purpose": "Define original restoration and the extension precisely",
+    "backup": false
+  },
+  {
+    "title": "Local events preserve ISOLATION’s scope",
+    "body": "<ul><li>Network and local events share an ordered recording stream within <b>one node and one boot</b>.</li><li>An ordered predicate can compare two events from that stream. It cannot pair local state from different nodes or restarts.</li><li>The outer tolerance counts how many distinct nodes match the predicate.</li><li>Typed fields extend the protocol specification. <b>Ranking and greedy selection remain unchanged.</b></li></ul><p class=\"takeaway\">Call IDs validate the recording. They are not predicate fields and do not force both events to belong to one call.</p>",
+    "notes": "The external Go collector receives sequenced packets from the C instrumentation, drains accepted packets after Redis exits and fsyncs at collector close. This protects completed handoffs against Redis termination, not a host or collector failure. Shared sequence numbers establish local handoff order, not global causality or completed handler order. No cross-node field comparison was added. The same sender thresholds and physical-node tolerance rules remain in use.",
+    "sources": [
+      "logging",
+      "research"
+    ],
+    "section": "Recording",
+    "purpose": "Explain how the extension retains the core local-observer principle",
+    "backup": false
+  },
+  {
+    "title": "Which executions contribute to the scores?",
+    "body": "<div class=\"numbers\"><div><strong>24,968</strong><span>executions used for selection</span></div><div><strong>2,618</strong><span>recorded failures to group</span></div><div><strong>1,609</strong><span>failures used for grouping metrics</span></div></div><ul><li>All methods use the same evaluation subset with one sufficiently supported primary diagnosis.</li><li>347 failures have incomplete evidence. Another 662 have zero or multiple primary diagnoses.</li><li>Those 1,009 failures remain in selection and assigned groups, but are excluded from precision, recall, F1, F0.5 and fragmentation.</li></ul><p class=\"takeaway\">Precision measures group purity. Recall measures how much of a diagnosis stays together.</p>",
+    "notes": "Scores are B-cubed averages over individual executions. F1 and F0.5 are computed from these aggregate precision and recall values. Fragmentation is the fraction of same-diagnosis pairs split across groups. Labels include seven eligible harness failures. They are evaluation labels only. A pass means no recorded failure in a bounded scenario, not proof of consensus correctness. This slide always refers to the evaluated subset, not the completed 25,000-scenario inventory.",
+    "sources": [
+      "paired",
+      "restore"
+    ],
+    "section": "Evaluation",
+    "purpose": "Make score denominators and exclusions understandable",
+    "backup": false
+  },
+  {
+    "title": "Network-only ISOLATION fragmented failures",
+    "body": "<table class=\"\"><thead><tr><th>Earlier cohort</th><th>P</th><th>R</th><th>F1</th><th>F0.5</th><th>Fragmentation</th></tr></thead><tbody><tr><td>September 8</td><td>52.32</td><td>20.82</td><td>29.78</td><td>40.16</td><td>79.13</td></tr><tr><td>September 10</td><td>51.03</td><td>38.65</td><td>43.99</td><td>47.96</td><td>62.75</td></tr></tbody></table><div class=\"predicate\">at least 1 RequestVote → AppendEntries<br>where earlier log_term &gt; later log_term<br><span>tolerance &gt; 0</span></div><p class=\"small\">First selected on both cohorts. It retrieves the file-write family, but the term comparison can also occur in valid executions.</p>",
+    "notes": "All scores are percentages. September 8 has 24,808 retained scenarios, 2,010 failures and 1,516 scored failures. September 10 has 24,534 retained scenarios, 2,348 failures and 1,720 scored failures. These are older campaigns, not the new local-event cohorts. The top predicate compares a candidate last-log term with an AppendEntries previous-log term, which may concern different positions. Its native importance is 0.221227 and 0.264476. Its group has 40 and 43 assigned failures. In the separate individual-label audit it retrieves all 17 and 22 file-write cases, with 43.59% and 52.38% precision after excluding one unknown in each group.",
+    "sources": [
+      "network"
+    ],
+    "section": "Results",
+    "purpose": "Establish the network-only starting point",
+    "backup": false
+  },
+  {
+    "title": "More network comparisons did not solve it",
+    "body": "<table class=\"\"><thead><tr><th>Controlled change</th><th>September 8 F1</th><th>September 10 F1</th></tr></thead><tbody><tr><td>At most one comparison</td><td>29.78%</td><td>43.99%</td></tr><tr><td>At most two comparisons</td><td>22.98%</td><td>20.28%</td></tr></tbody></table><ul><li>Cohorts, labels, observation semantics and ranking were held fixed.</li><li>An audit scored every candidate against each diagnosis. None reached both 80% precision and 80% recall.</li><li>Selection can lose coverage, but the available network predicates already lacked strong diagnostic separation.</li></ul><p class=\"takeaway\">The next experiment changed what ISOLATION could observe.</p>",
+    "notes": "The candidate audit is exploratory and uses diagnoses only for assessment, not selection. Two-comparison network catalogs contain 9,336 features versus 1,260 with one comparison. Fragmentation rises to 86.81% and 89.83%. Only 10 and 16 scored failures were in mixed-diagnosis identical-vector sets, so exact observation collisions explain little of the overall partition weakness. There is no basis for blaming only ranking or only crash faults.",
+    "sources": [
+      "express",
+      "research"
+    ],
+    "section": "Results",
+    "purpose": "Explain the rationale for local instrumentation",
+    "backup": false
+  },
+  {
+    "title": "Controlled pilots supported local observations",
+    "body": "<h3>Restoration pilot · same 815 recordings, 27 scored failures</h3><table class=\"\"><thead><tr><th>View</th><th>Messages</th><th>+ restoration</th><th>+ application</th><th>+ both</th></tr></thead><tbody><tr><td>F1</td><td>42.00%</td><td>53.80%</td><td>39.09%</td><td>48.28%</td></tr></tbody></table><h3>Read/decode pilot · same 1,252 recordings, 83 scored failures</h3><table class=\"\"><thead><tr><th>View</th><th>Precision</th><th>Recall</th><th>F1</th><th>Fragmentation</th></tr></thead><tbody><tr><td>Original restoration</td><td>80.55</td><td>38.96</td><td>52.52</td><td>74.98</td></tr><tr><td>Restoration + read/decode</td><td>72.07</td><td>97.83</td><td>83.00</td><td>0.58</td></tr></tbody></table><p class=\"takeaway\">Both views in each pilot use at most two comparisons. Improved grouping comes with some loss of purity.</p>",
+    "notes": "The first pilot had 39 recorded failures, with 311 of 1,126 attempts excluded. The second had 127 failures, with 353 of 1,605 attempts excluded. Each excluded set contains seven scenarios with failure markers. These exclusion rates and the small number of eligible failures limit generalization. The application result did not justify including separate application events in the final build. Diagnostic callbacks can contribute read/decode observations after an earlier failure.",
+    "sources": [
+      "pilot",
+      "research"
+    ],
+    "section": "Results",
+    "purpose": "Show the controlled evidence before the larger campaign",
+    "backup": false
+  },
+  {
+    "title": "Full run: ISOLATION and PRED make different trade-offs",
+    "body": "<table class=\"results\"><thead><tr><th>Method</th><th>Groups</th><th>P</th><th>R</th><th>F1</th><th>F0.5</th><th>Frag.</th></tr></thead><tbody><tr><td>ISOLATION + read/decode¹</td><td>5</td><td>68.03</td><td>95.86</td><td>79.58</td><td>72.22</td><td>0.92</td></tr><tr><td>PRED, site observed</td><td>21</td><td>77.37</td><td>71.29</td><td>74.21</td><td>76.07</td><td>30.64</td></tr><tr><td>ISOLATION + original restoration²</td><td>45</td><td>75.27</td><td>38.95</td><td>51.34</td><td>63.44</td><td>66.60</td></tr></tbody></table><p class=\"takeaway\">Read/decode ISOLATION has higher F1 and recall. PRED has higher precision and F0.5.</p><p class=\"small\">Percentages on the same 1,609 failures. ¹ One comparison. ² Two comparisons. The two full ISOLATION views are not an event-only ablation.</p>",
+    "notes": "All three rows use the same 24,968 input scenarios and 2,618 failing executions. The independently recomputed metrics agree with the saved results. Read/decode F1 exceeds site-observed PRED by 5.37 percentage points, with 24.57 points higher recall and 9.34 points lower precision. Fragmentation falls from 30.64% to 0.92%. The controlled pilot, rather than this mixed-bound full comparison, isolates the added vocabulary. No same-cohort network-only result is claimed for the full local-event dataset.",
+    "sources": [
+      "paired",
+      "restore"
+    ],
+    "section": "Results",
+    "purpose": "Present the primary comparison and its control limitation",
+    "backup": false
+  },
+  {
+    "title": "Original restoration isolates the empty-log condition",
+    "body": "<div class=\"predicate\">at least 1 LogRestore → LogRestore<br>where earlier applied = later index<br><span>tolerance &gt; 0</span></div><table class=\"\"><thead><tr><th>Native importance</th><th>Assigned failures</th><th>Scored group</th><th>Empty-log coverage</th></tr></thead><tbody><tr><td>0.799238</td><td>294</td><td>201 empty-log + 1 other</td><td>201 / 201</td></tr></tbody></table><ul><li>The inspected witness has applied = 0 and restored index = 0.</li><li>Restoration returns normally. A later first-entry accessor requires a nonempty log and asserts.</li><li>This identifies the immediate empty-log condition. The recordings do not establish how the log became empty.</li></ul><p class=\"takeaway\">On the common scored subset: precision 99.50%, recall 100%, F1 99.75%.</p>",
+    "notes": "This is the first predicate of the original-restoration view. It matches no successful runs. The score denominator here is the common single-primary subset: 202 assigned, of which 201 empty-log. A different multi-label audit gives 293 true positives among 294 assigned failures, P=99.66%, R=100%, F1=99.83%. Do not mix those denominators. The typical entry/return witness is not enforced by the grammar, which can pair different restoration operations inside a boot. The extended view has a different empty-state predicate in its second group.",
+    "sources": [
+      "restore",
+      "raw371",
+      "research"
+    ],
+    "section": "Predicates",
+    "purpose": "Explain the clearest specific diagnosis",
+    "backup": false
+  },
+  {
+    "title": "Read/decode’s dominant predicate",
+    "body": "<div class=\"predicate\">at least 1 LogRestore → LogRead<br>where earlier applied = later target<br><span>tolerance &gt; 0</span></div><table class=\"\"><thead><tr><th>Native importance</th><th>Assigned failures</th><th>Scored group</th><th>RequestVote decode</th></tr></thead><tbody><tr><td>0.932974</td><td>2,383</td><td>1,401</td><td>1,109 cases, all of that diagnosis</td></tr></tbody></table><table class=\"compact\"><thead><tr><th>Scenario 18, node 1 / boot 2</th><th>Recorded evidence</th></tr></thead><tbody><tr><td>Sequence 15</td><td>LogRestore, applied = 0</td></tr><tr><td>Sequence 34</td><td>LogDecode returns NULL for target 4</td></tr><tr><td>Sequence 39</td><td>LogRead requests target 0</td></tr></tbody></table><p class=\"takeaway\">The match is 0 = 0. It groups ten diagnoses, with 79.16% RequestVote purity and 100% coverage.</p>",
+    "notes": "The exact rows were checked in the raw receipt stream. The diagnosed stack is the RequestVote last-log-term path. The predicate does not require phase, context, failure outcome, adjacency or one linked call. Diagnostic INFO callbacks can enumerate entries after another failure and produce this pattern. A NULL return alone does not prove that a crash already occurred. This is useful retrospective consolidation, but it does not explain unreadable bytes. The full-run post-crash fraction has not been established.",
+    "sources": [
+      "paired",
+      "raw18",
+      "research"
+    ],
+    "section": "Predicates",
+    "purpose": "Explain the dominant group and why purity falls",
+    "backup": false
+  },
+  {
+    "title": "PRED exposes a more specific read failure",
+    "body": "<pre class=\"codebig\">FileRead(&amp;p-&gt;file, e-&gt;data, length) != length ||\nFileRead(&amp;p-&gt;file, crlf, 2) != 2 ||\ncrlf[0] != '\\r' || crlf[1] != '\\n'</pre><p class=\"small\">True branch in pageReadEntry, log.c:235. Native importance 0.915732.</p><table class=\"\"><thead><tr><th>Top assigned group</th><th>Precision</th><th>Recall</th><th>F1</th><th>F0.5</th></tr></thead><tbody><tr><td>ISOLATION: RequestVote decode</td><td>79.16</td><td>100.00</td><td>88.37</td><td>82.60</td></tr><tr><td>PRED: RequestVote decode</td><td>98.92</td><td>82.42</td><td>89.92</td><td>95.11</td></tr></tbody></table><p class=\"takeaway\">PRED points to a short read or invalid delimiter. It does not establish why the bytes or offset became invalid.</p>",
+    "notes": "The condition is copied from the matched instrumentation manifest and source. It is a compound condition, so the trace does not reveal which disjunct failed. Its 1,605 assigned failures include 924 scored cases, of which 914 are RequestVote decode. PRED splits this diagnosis across later parsing checks, increasing fragmentation. ISOLATION’s top group includes all 1,109 RequestVote cases among 1,401 eligible members. These are per-group diagnosis metrics, unlike the whole-partition scores on slide 18. The native importance is a greedy-step ranking score, not diagnostic accuracy.",
+    "sources": [
+      "paired",
+      "research"
+    ],
+    "section": "Predicates",
+    "purpose": "Compare concrete diagnostic meaning on the same target",
+    "backup": false
+  },
+  {
+    "title": "Limitations that affect the conclusions",
+    "body": "<ul><li><b>Diagnosis quality:</b> 1,009 of 2,618 failures are excluded from grouping metrics. Caller diagnoses do not prove independent defects.</li><li><b>Imbalance:</b> RequestVote decoding accounts for 1,109 of the 1,609 scored failures. Rare groups provide little evidence.</li><li><b>Observation limits:</b> callbacks may record failure aftermath. No explicit snapshots, cache hits or command-payload decoding.</li><li><b>Experimental scope:</b> the full event views use different comparison bounds. Run 2 has no completed method comparison.</li><li><b>Cross-protocol comparison:</b> PBFT needs revalidation and uses different metrics and label granularity.</li></ul>",
+    "notes": "Additional limits: local sequence order is handoff order, not global causal order. Missing startup lifetimes remain explicit. Interrupted calls can lack returns without invalidating the retained recording. Recording overhead exists and timing neutrality was not established. Campaigns use adaptive mutation and scenario counts are not independent experimental replications. No confidence interval or universal superiority claim follows from one final analyzed campaign. A pass is only no recorded failure. Full two-comparison extended analysis stopped incomplete and the exit cause was not established.",
+    "sources": [
+      "paired",
+      "logging",
+      "research",
+      "collection"
+    ],
+    "section": "Conclusions",
+    "purpose": "Keep the main threats to validity visible",
+    "backup": false
+  },
+  {
+    "title": "What can we conclude for RQ1 and RQ2?",
+    "body": "<h3>RQ1 · Shared analysis, protocol-specific observations</h3><p>The framework accepts RedisRaft network and local events through a protocol specification. Predicate evaluation remains local and the ranking algorithm is unchanged.</p><h3>RQ2 · Better consolidation, incomplete separation</h3><p>Read/decode ISOLATION retains diagnosis families more completely than PRED on the evaluated campaign. PRED produces purer groups and a more concrete top read-error condition.</p><p class=\"takeaway\">Local events are worth keeping. The evidence supports diagnosis grouping, not universal superiority or complete root-cause reconstruction.</p>",
+    "notes": "The local-event improvement is relevant even when the signature is recorded after the initial fault, because the research question concerns retrospective grouping. Merging different diagnoses still reduces precision. Do not dismiss crash faults as unsuitable for ISOLATION. The main empirical issue is whether useful distinguishing information is observable. The PBFT ReplicaCommit example already supports this same argument, but its old numerical tables cannot be compared directly to RedisRaft B-cubed scores.",
+    "sources": [
+      "paired",
+      "restore",
+      "pilot",
+      "research"
+    ],
+    "section": "Conclusions",
+    "purpose": "State the defensible thesis contribution",
+    "backup": false
+  },
+  {
+    "title": "Next steps for a stronger thesis evaluation",
+    "body": "<ol class=\"steps\"><li><b>Freeze the current grammar and baseline policy</b><p>Evaluate both methods on completed run 2 without further tuning.</p></li><li><b>Complete a comparison with the same bound</b><p>Evaluate original restoration with one comparison on the same cohort.</p></li><li><b>Revalidate PBFT after the semantics repairs</b><p>Align the evaluation definitions before making numerical cross-protocol claims.</p></li><li><b>Separate diagnosis from causal explanation</b><p>Keep the empty-log case study and state which upstream evidence is still missing.</p></li></ol>",
+    "notes": "These are proposed next steps, not work claimed complete in this presentation. Add a focused ModelFuzz error-aggregation fix for future collection with a test where an earlier node fails and a later node succeeds. Existing data should continue to be labelled from preserved logs, not rewritten statuses. Run 2 has now been inspected for its diagnosis distribution, so it should not be described as fully blinded. A frozen method replication remains useful.",
+    "sources": [
+      "research",
+      "inventory"
+    ],
+    "section": "Conclusions",
+    "purpose": "End with concrete decisions for the professor",
+    "backup": false
+  },
+  {
+    "title": "Reported RedisRaft bugs · IDs 1–7",
+    "body": "<table class=\"compact\"><thead><tr><th>ID</th><th>Reported mechanism</th><th>Paper: trials</th></tr></thead><tbody><tr><td>1</td><td>Inconsistent client histories or lost operations¹</td><td>21 / 21</td></tr><tr><td>2</td><td>Conflict at an already committed log position¹</td><td>21 / 21</td></tr><tr><td>3</td><td>Crash restoring log state from disk</td><td>21 / 21</td></tr><tr><td>4</td><td>Crash polling peer connection information</td><td>12 / 21</td></tr><tr><td>5</td><td>Crash marking a newly added node as added</td><td>21 / 21</td></tr><tr><td>6</td><td>Redis crash checking client connections</td><td>1 / 21</td></tr><tr><td>7</td><td>Crash deleting entries during AppendEntries</td><td>0 / 21</td></tr></tbody></table><p class=\"small\">¹ Local mapping to known issues 52 and 53. Table 3 of the paper describes IDs 3–13.</p>",
+    "notes": "The taxonomy is a mapping of observed signatures to prior descriptions, not a set of deliberately injected mutants. For bug 3 the paper uses snapshot restoration wording, but our LogRestore observation does not directly record snapshot loading. A zero count means no matching witness in that evaluation, not that the defect cannot occur.",
+    "sources": [
+      "paper",
+      "research"
+    ],
+    "section": "Backup",
+    "purpose": "Retain the complete paper taxonomy",
+    "backup": true
+  },
+  {
+    "title": "Reported RedisRaft bugs · IDs 8–13",
+    "body": "<table class=\"compact\"><thead><tr><th>ID</th><th>Reported mechanism</th><th>Paper: trials</th></tr></thead><tbody><tr><td>8</td><td>Crash reading corrupt log while sending AppendEntries</td><td>21 / 21</td></tr><tr><td>9</td><td>Crash becoming follower on a leader message</td><td>5 / 21</td></tr><tr><td>10</td><td>Crash becoming follower after a higher-term message</td><td>1 / 21</td></tr><tr><td>11</td><td>Term update fails on higher-term AppendEntries</td><td>1 / 21</td></tr><tr><td>12</td><td>Term update fails on higher-term RequestVote</td><td>1 / 21</td></tr><tr><td>13</td><td>Term update fails on higher-term RequestVoteResponse</td><td>1 / 21</td></tr></tbody></table><h3>Matching signatures in the completed local-event datasets</h3><table class=\"\"><thead><tr><th>Paper ID</th><th>3</th><th>4</th><th>5</th><th>8</th></tr></thead><tbody><tr><td>Run 1</td><td>1225</td><td>2</td><td>24</td><td>12</td></tr><tr><td>Run 2</td><td>1324</td><td>4</td><td>15</td><td>21</td></tr></tbody></table>",
+    "notes": "Counts in the lower table overlap and cover 25,000 retained scenarios per column. The remaining IDs have no matching labels in these inventories. Classifiers for IDs 11–13 use crash-stack signatures and do not establish detection of surviving stale-term behavior. Broader decode diagnoses often have no specific paper ID. The paper’s frequent classes and our frequent caller diagnoses should not be treated as the same taxonomy.",
+    "sources": [
+      "paper",
+      "inventory"
+    ],
+    "section": "Backup",
+    "purpose": "Finish taxonomy and show numbered-signature counts",
+    "backup": true
+  },
+  {
+    "title": "The 1,609 failures used in the reported scores",
+    "body": "<table class=\"dense\"><thead><tr><th>Primary diagnosis</th><th>Cases</th></tr></thead><tbody><tr><td>RequestVote last-entry decode</td><td>1109</td></tr><tr><td>Empty log after restoration</td><td>201</td></tr><tr><td>Restoration decode</td><td>173</td></tr><tr><td>Application decode</td><td>39</td></tr><tr><td>Restoration membership</td><td>27</td></tr><tr><td>Missing member on apply</td><td>21</td></tr><tr><td>AppendEntries log write</td><td>13</td></tr><tr><td>AppendEntries receive decode</td><td>9</td></tr><tr><td>Flush-error assertion</td><td>6</td></tr><tr><td>Harness message-ID registry</td><td>6</td></tr><tr><td>AppendEntries send decode</td><td>3</td></tr><tr><td>Harness HTTP lifecycle</td><td>1</td></tr><tr><td>Peer connection</td><td>1</td></tr></tbody></table><p class=\"small\">Disjoint counts for the evaluated 24,968-scenario run 1 subset. Harness failures are included.</p>",
+    "notes": "RequestVote decode accounts for about 68.9% of scored failures, so execution-weighted scores are sensitive to this dominant family. The completed 25,000-scenario first cohort has one additional eligible RequestVote case. The full completed-cohort distributions are in the presentation evidence JSON. Do not substitute completed-cohort counts into the old performance denominators.",
+    "sources": [
+      "paired"
+    ],
+    "section": "Backup",
+    "purpose": "Provide the complete evaluation diagnosis distribution",
+    "backup": true
+  },
+  {
+    "title": "All five read/decode predicates",
+    "body": "<table class=\"compact\"><thead><tr><th>Rank and ordered pair</th><th>Comparison</th><th>Importance</th><th>Assigned</th></tr></thead><tbody><tr><td>1 · LogRestore → LogRead</td><td>applied = target</td><td>0.932974</td><td>2,383</td></tr><tr><td>2 · LogDecode → LogRestore</td><td>applied = index</td><td>0.984435</td><td>210</td></tr><tr><td>3 · LogRead → LogDecode</td><td>index &lt; target</td><td>0.240779</td><td>21</td></tr><tr><td>4 · 2 AppendEntriesResp → LogDecode</td><td>index &lt; applied</td><td>0.021135</td><td>2</td></tr><tr><td>5 · RestoreResult → AppendEntries</td><td>count = entries_count</td><td>0.001329</td><td>2</td></tr></tbody></table><ul><li>Rank 2: 183 of 184 scored members have the empty-log diagnosis. Precision 99.46%, recall 91.04%.</li><li>Rank 3 can match ordinary log growth across different times.</li><li>Ranks 4–5 have tiny support and weak importance. They do not establish new bug mechanisms.</li></ul>",
+    "notes": "All predicates have outer tolerance >0. Threshold is one except rank 4, whose threshold two counts earlier message senders at the same receiving node. Ranking importance is recalculated after removing earlier covered failures, so later values need not decrease monotonically. For rank 3, scenario 1553 compares old index 3 with later target 4 while the current index has already reached 5. For rank 5, equal local and received batch counts do not establish equal contents. Matching successful-run counts by rank are 26, 0, 130, 169 and 2,547.",
+    "sources": [
+      "paired",
+      "research"
+    ],
+    "section": "Backup",
+    "purpose": "Retain the complete selected predicate list and interpretation",
+    "backup": true
+  },
+  {
+    "title": "Why PRED needs an unobserved state",
+    "body": "<table class=\"\"><thead><tr><th>Execution of a branch site</th><th>Outcome: condition true</th><th>Outcome: condition false</th></tr></thead><tbody><tr><td>Site never executes</td><td>Unobserved</td><td>Unobserved</td></tr><tr><td>Site executes and condition is true</td><td>True</td><td>False</td></tr><tr><td>Site executes and condition is false</td><td>False</td><td>True</td></tr><tr><td>Both outcomes occur during the run</td><td>True</td><td>True</td></tr></tbody></table><table class=\"\"><thead><tr><th>Policy</th><th>P</th><th>R</th><th>F1</th><th>F0.5</th></tr></thead><tbody><tr><td>Site observed, primary</td><td>77.37</td><td>71.29</td><td>74.21</td><td>76.07</td></tr><tr><td>Absent as false, legacy</td><td>50.42</td><td>99.88</td><td>67.01</td><td>55.96</td></tr></tbody></table><p class=\"takeaway\">The primary policy matches PBFT. The legacy policy gives site visitation statistical weight and nearly merges all failures.</p>",
+    "notes": "PRED has 1,521 source sites and 3,042 Boolean outcome features. The legacy RedisRaft adapter marks absent outcomes false even when the site is never reached. PBFT creates observations only when the site executes. With the legacy policy the INFO predicate rr->raft assigns 2,617 of 2,618 failures to one group. Both policies were established before the final campaign comparison. Same observation policy does not mean identical instrumentation scope across PBFT and RedisRaft.",
+    "sources": [
+      "paired",
+      "research"
+    ],
+    "section": "Backup",
+    "purpose": "Explain the fair baseline and retain sensitivity results",
+    "backup": true
+  },
+  {
+    "title": "Runtime and recording limitations",
+    "body": "<table class=\"\"><thead><tr><th>Analysis configuration</th><th>Candidates</th><th>Observed status</th></tr></thead><tbody><tr><td>Network only, one comparison</td><td>1,260</td><td>Completed on both earlier campaigns</td></tr><tr><td>Original restoration, two comparisons</td><td>15,975</td><td>Completed on evaluated run 1</td></tr><tr><td>Read/decode, two comparisons</td><td>128,400</td><td>Incomplete, no final effectiveness result</td></tr><tr><td>Read/decode, one comparison</td><td>6,708</td><td>Completed in 25m 26s</td></tr></tbody></table><ul><li>More local occurrences increase ordered-pair work as well as the number of candidate predicates.</li><li>Completed datasets exclude invalid recordings. Run 1: 61 of 25,061 attempts. Run 2: 187 of 25,187 attempts.</li><li>Missing startup lifetimes and interrupted calls remain explicit. Recording overhead was not measured as timing-neutral.</li></ul>",
+    "notes": "The one-comparison run took 26m01s including scoring and verification. The stopped two-comparison extended run must not be described as accelerated to completion. Its process exit cause was not established. Three versus six workers gave about 1.48x speedup on one fixed sample, with concurrent-work caveats. Exact final recording exclusions are not the same as excluding ambiguous diagnoses from evaluation. Missing lifetimes can arise before instrumentation starts, and a begin without a return can reflect an interrupted operation.",
+    "sources": [
+      "research",
+      "collection",
+      "logging"
+    ],
+    "section": "Backup",
+    "purpose": "Document the runtime constraint and evidence loss",
+    "backup": true
+  },
+  {
+    "title": "A local record in the final output",
+    "body": "<div class=\"columns\"><div><pre>{\n  &quot;schema_version&quot;: 5,\n  &quot;event&quot;: &quot;local_state&quot;,\n  &quot;node&quot;: &quot;1&quot;, &quot;boot&quot;: 2,\n  &quot;receive_seq&quot;: 39,\n  &quot;local&quot;: {\n    &quot;operation&quot;: 5, &quot;phase&quot;: 0,\n    &quot;index&quot;: 4, &quot;applied&quot;: 0,\n    &quot;target&quot;: 0, &quot;context&quot;: 0,\n    &quot;outcome&quot;: -1\n  }\n}</pre></div><div><ul><li><b>node + boot</b> identify one process lifetime.</li><li><b>receive_seq</b> orders local and received-message records.</li><li><b>operation 5, phase 0</b> means the start of a disk-backed LogRead.</li><li><b>target 0</b> is the requested entry. <b>index 4</b> is the current log end.</li><li><b>outcome −1</b> means the result is not available yet.</li></ul></div></div>",
+    "notes": "This is a field-selected excerpt from a real row, not a synthetic example. PID, term, commit, first, count, call_id and read_id are omitted for readability. The later record at sequence 40 returns NULL. That fact alone does not distinguish a legal missing entry from the initiating cause of an assertion. Full raw data are immutable and remain at the source path.",
+    "sources": [
+      "raw18",
+      "logging"
+    ],
+    "section": "Backup",
+    "purpose": "Show an actual JSON record and explain its fields",
+    "backup": true
+  }
+]

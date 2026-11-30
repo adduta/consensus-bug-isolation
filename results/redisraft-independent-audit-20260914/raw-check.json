@@ -1,0 +1,3922 @@
+{
+  "seed": 20260914,
+  "checks": [
+    {
+      "day": "08",
+      "name": "run_0/iter_00952",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_952.log",
+      "log_sha256": "aa3471b66a210dcf4e3be752a4af14654c0bf0443186b2d13dde6fa9be122115",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "Corrupt log read while preparing AppendEntries",
+          "confidence": "confirmed",
+          "label": "redisraft_appendentries_send_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 2309
+        }
+      ],
+      "pred_values_verified": 880,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 24,
+      "evidence": [
+        {
+          "line": 2304,
+          "text": "85372:M 07 Sep 2026 22:50:21.519 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 2305,
+          "text": "85372:M 07 Sep 2026 22:50:21.519 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 4009,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_01041",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_1041.log",
+      "log_sha256": "7b97ee3298eb6c7da09d82d9f9b88f4f598af1da1ef03a3989160171239ef067",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+          "confidence": "confirmed",
+          "label": "redisraft_requestvote_last_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 63
+        },
+        {
+          "basis": "Configuration reconstruction inside raft_restore_log",
+          "confidence": "confirmed",
+          "label": "redisraft_restore_membership_reconstruction_failure",
+          "role": "primary",
+          "stack_line": 370
+        }
+      ],
+      "pred_values_verified": 837,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 57,
+      "evidence": [
+        {
+          "line": 58,
+          "text": "98412:M 07 Sep 2026 22:51:37.291 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 59,
+          "text": "98412:M 07 Sep 2026 22:51:37.291 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 68,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7f3214da28e1]"
+        },
+        {
+          "line": 69,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7f3214d9a0d3]"
+        },
+        {
+          "line": 304,
+          "text": "98412:M 07 Sep 2026 22:51:37.292 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 397,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_append_cfg_change+0x4a9)[0x7f3214d9aca9]"
+        },
+        {
+          "line": 398,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0x190)[0x7f3214da1890]"
+        },
+        {
+          "line": 805,
+          "text": "98597:M 07 Sep 2026 22:51:38.162 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 806,
+          "text": "98597:M 07 Sep 2026 22:51:38.162 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 815,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7f424ed0a8e1]"
+        },
+        {
+          "line": 816,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7f424ed020d3]"
+        },
+        {
+          "line": 2171,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:286: raft_handle_append_cfg_change: Assertion `!node || !raft_node_is_voting(node)' failed."
+        },
+        {
+          "line": 2172,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        },
+        {
+          "line": 2597,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_03490",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_3490.log",
+      "log_sha256": "880ec2adc0ed1d96bca990241a721989fbde0d639758ec2b0200fd85826506bb",
+      "failure": false,
+      "diagnosis": [],
+      "pred_values_verified": 851,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 36,
+      "evidence": []
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_03576",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_3576.log",
+      "log_sha256": "9a4188c24374148c14a87666e603436ba3ba8fae83db6cb2219e7f214b99fdc7",
+      "failure": false,
+      "diagnosis": [],
+      "pred_values_verified": 865,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 38,
+      "evidence": []
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_04118",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_4118.log",
+      "log_sha256": "2bada0236ecab160870eddcbb43c0e182e11d48e66baf596e43326b064b9f432",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "get_message_id accesses the source-marked non-thread-safe message_counter map",
+          "confidence": "supported",
+          "label": "model_fuzz_message_id_registry_concurrency_failure",
+          "role": "primary",
+          "stack_line": 2373
+        }
+      ],
+      "pred_values_verified": 860,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 30,
+      "evidence": [
+        {
+          "line": 2365,
+          "text": "95337:M 07 Sep 2026 23:36:29.686 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 4616,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_04463",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_4463.log",
+      "log_sha256": "1a2a2ca7f938f2a4c3bb8126702df1c7cf6994af7528c244ca1fe185cbebfa3b",
+      "failure": false,
+      "diagnosis": [],
+      "pred_values_verified": 817,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 43,
+      "evidence": []
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_05935",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_5935.log",
+      "log_sha256": "2249f2020b41bb77de6133a611d8f6bcefc5e5fcbcb95c964745016a2b58ab9c",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "test-network handler queue fails in pthread mutex handling",
+          "confidence": "supported",
+          "label": "model_fuzz_message_queue_mutex_corruption",
+          "role": "primary",
+          "stack_line": 3761
+        },
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 3378
+        }
+      ],
+      "pred_values_verified": 866,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 31,
+      "evidence": [
+        {
+          "line": 3371,
+          "text": "87712:M 08 Sep 2026 00:02:53.691 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 3753,
+          "text": ".O.O.O.O.O.O.O.O.O.87712:M 08 Sep 2026 00:02:53.916 # Redis 255.255.255 crashed by signal: 11, si_code: 128"
+        },
+        {
+          "line": 4116,
+          "text": "87905:M 08 Sep 2026 00:02:54.540 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 5350,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 5351,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        },
+        {
+          "line": 5706,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 5709,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_06453",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_6453.log",
+      "log_sha256": "458e9dd4e7d9286d8b76a788a2e0205f51871f32e329acb0cf22c2ea3add5356",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "Persisted log read inside raft_restore_log",
+          "confidence": "confirmed",
+          "label": "redisraft_restore_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 73
+        }
+      ],
+      "pred_values_verified": 906,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 46,
+      "evidence": [
+        {
+          "line": 68,
+          "text": "67988:M 08 Sep 2026 00:10:26.176 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 69,
+          "text": "67988:M 08 Sep 2026 00:10:26.176 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 76,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)[0x7ff9779a17a2]"
+        },
+        {
+          "line": 1457,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_07205",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_7205.log",
+      "log_sha256": "b0cf09858090286bf0efee2a0d18a024ceae84dd287be564d24421acfa5c0acc",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "allocator detected invalid heap state without an owning allocation witness",
+          "confidence": "unresolved",
+          "label": "process_heap_corruption_detected_by_allocator",
+          "role": "primary",
+          "stack_line": 4544
+        },
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 3746
+        }
+      ],
+      "pred_values_verified": 864,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 43,
+      "evidence": [
+        {
+          "line": 3739,
+          "text": "91542:M 08 Sep 2026 00:21:21.796 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 4148,
+          "text": "91624:M 08 Sep 2026 00:21:22.400 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 4536,
+          "text": ".91624:M 08 Sep 2026 00:21:22.411 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 5382,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 5391,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        },
+        {
+          "line": 5784,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 5800,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_07459",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_7459.log",
+      "log_sha256": "e2cd6ae71a8dd4347780d4d9f5c8708ef3012760622f1b4388916cf3f021d3dc",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+          "confidence": "confirmed",
+          "label": "redisraft_requestvote_last_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 89
+        },
+        {
+          "basis": "Persisted log read inside raft_restore_log",
+          "confidence": "confirmed",
+          "label": "redisraft_restore_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 89
+        }
+      ],
+      "pred_values_verified": 896,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 42,
+      "evidence": [
+        {
+          "line": 82,
+          "text": "37001:M 08 Sep 2026 00:25:06.585 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 83,
+          "text": "37001:M 08 Sep 2026 00:25:06.585 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 84,
+          "text": "37001:M 08 Sep 2026 00:25:06.585 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 85,
+          "text": "37001:M 08 Sep 2026 00:25:06.585 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 96,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)[0x7fc45586b7a2]"
+        },
+        {
+          "line": 103,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7fc45586c8e1]"
+        },
+        {
+          "line": 104,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7fc4558640d3]"
+        },
+        {
+          "line": 2277,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_09286",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_9286.log",
+      "log_sha256": "9aa0e791b5fa8a3945dc18328c12e6afca136d5bfd47f8f620c6d01c938b4199",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "RedisRaft INFO iterates LogGet and reaches the persisted-entry read failure",
+          "confidence": "supported",
+          "label": "redisraft_info_log_entry_decode_failure",
+          "role": "secondary",
+          "stack_line": 2349
+        },
+        {
+          "basis": "src/log.c:509 identifies the failed decoder, but the caller frames are absent",
+          "confidence": "unresolved",
+          "label": "redisraft_persisted_log_entry_decode_failure_unknown_caller",
+          "role": "primary",
+          "stack_line": 2344
+        },
+        {
+          "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+          "confidence": "confirmed",
+          "label": "redisraft_requestvote_last_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 1862
+        },
+        {
+          "basis": "Persisted log read inside raft_restore_log",
+          "confidence": "confirmed",
+          "label": "redisraft_restore_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 1862
+        }
+      ],
+      "pred_values_verified": 897,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 66,
+      "evidence": [
+        {
+          "line": 1853,
+          "text": "33128:M 08 Sep 2026 00:51:43.697 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 1854,
+          "text": "33128:M 08 Sep 2026 00:51:43.697 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 1855,
+          "text": "33128:M 08 Sep 2026 00:51:43.698 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 1856,
+          "text": "33128:M 08 Sep 2026 00:51:43.698 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 1869,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7f8d1e3208e1]"
+        },
+        {
+          "line": 1871,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7f8d1e3180d3]"
+        },
+        {
+          "line": 1873,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)[0x7f8d1e31f7a2]"
+        },
+        {
+          "line": 2337,
+          "text": "33128:M 08 Sep 2026 00:51:43.699 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 2338,
+          "text": "33128:M 08 Sep 2026 00:51:43.699 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 2339,
+          "text": "33128:M 08 Sep 2026 00:51:43.699 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 2340,
+          "text": "33128:M 08 Sep 2026 00:51:43.699 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 2364,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7f8d1e3208e1]"
+        },
+        {
+          "line": 2365,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)[0x7f8d1e31f7a2]"
+        },
+        {
+          "line": 2366,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7f8d1e3180d3]"
+        },
+        {
+          "line": 3944,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_09536",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_9536.log",
+      "log_sha256": "873c77629acb331dbf3bdc48aa7a7b79e1b10a5003264419bb7fbdffee7ff36c",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "FileWrite -> LogAppend -> raft_append_entry -> raft_recv_appendentries",
+          "confidence": "supported",
+          "label": "redisraft_appendentries_log_file_write_failure",
+          "role": "primary",
+          "stack_line": 3346
+        },
+        {
+          "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+          "confidence": "confirmed",
+          "label": "redisraft_requestvote_last_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 66
+        },
+        {
+          "basis": "Persisted log read inside raft_restore_log",
+          "confidence": "confirmed",
+          "label": "redisraft_restore_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 66
+        }
+      ],
+      "pred_values_verified": 838,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 24,
+      "evidence": [
+        {
+          "line": 59,
+          "text": "74318:M 08 Sep 2026 00:55:21.590 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 60,
+          "text": "74318:M 08 Sep 2026 00:55:21.590 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 61,
+          "text": "74318:M 08 Sep 2026 00:55:21.590 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 62,
+          "text": "74318:M 08 Sep 2026 00:55:21.590 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 73,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)[0x7f52c66e07a2]"
+        },
+        {
+          "line": 84,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7f52c66e18e1]"
+        },
+        {
+          "line": 86,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7f52c66d90d3]"
+        },
+        {
+          "line": 1794,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        },
+        {
+          "line": 3338,
+          "text": "74526:M 08 Sep 2026 00:55:23.329 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 3349,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileWrite+0x2c4)[0x7fa6b67720c4]"
+        },
+        {
+          "line": 5256,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_09794",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_9794.log",
+      "log_sha256": "e499dcdfa0851d82a03ed7c246aae9dc092a4de6737f91a74904fa9751668f8b",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "persisted entry read failure while applying the next committed entry",
+          "confidence": "confirmed",
+          "label": "redisraft_apply_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 61
+        }
+      ],
+      "pred_values_verified": 900,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 62,
+      "evidence": [
+        {
+          "line": 56,
+          "text": "16423:M 08 Sep 2026 00:59:07.623 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 57,
+          "text": "16423:M 08 Sep 2026 00:59:07.623 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 69,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xad)[0x7f730d49daad]"
+        },
+        {
+          "line": 1553,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_09850",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_9850.log",
+      "log_sha256": "281bee19edb9ae8cffa4feaf7cba88e18e8e8dd25aa36655e6de223202efaa37",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "failure marker is retained, but no causal backtrace was captured",
+          "confidence": "unresolved",
+          "label": "redis_process_crash_without_recoverable_backtrace",
+          "role": "primary",
+          "stack_line": null
+        }
+      ],
+      "pred_values_verified": 890,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 55,
+      "evidence": [
+        {
+          "line": 1587,
+          "text": "26967:M 08 Sep 2026 00:59:58.392 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_10246",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_10246.log",
+      "log_sha256": "a28912338b212a476be4f43b60ed3178ae55a2a958d2919e221ca129715ce9ef",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "failure marker is retained, but no causal backtrace was captured",
+          "confidence": "unresolved",
+          "label": "redis_process_crash_without_recoverable_backtrace",
+          "role": "primary",
+          "stack_line": null
+        }
+      ],
+      "pred_values_verified": 872,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 29,
+      "evidence": [
+        {
+          "line": 1498,
+          "text": "98355:M 08 Sep 2026 01:05:46.591 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_10376",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_10376.log",
+      "log_sha256": "ef0cc04c2a1102c1caedd6bd2349b345e7820c1a58e561e9955f55068911dee8",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "persisted entry read failure in AppendEntries conflict handling",
+          "confidence": "confirmed",
+          "label": "redisraft_appendentries_receive_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 2372
+        }
+      ],
+      "pred_values_verified": 889,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 52,
+      "evidence": [
+        {
+          "line": 2367,
+          "text": "22351:M 08 Sep 2026 01:07:39.729 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 2368,
+          "text": "22351:M 08 Sep 2026 01:07:39.729 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 3964,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_11029",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_11029.log",
+      "log_sha256": "d97eb2cff11e71212639702eefe1c8238f3103d2a7a74ec376a96ebc3d01b053",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "AppendEntries test-network deserialization fails in its allocation/decoder chain",
+          "confidence": "supported",
+          "label": "model_fuzz_appendentries_deserialization_failure",
+          "role": "primary",
+          "stack_line": 5091
+        },
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 4706
+        }
+      ],
+      "pred_values_verified": 866,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 12,
+      "evidence": [
+        {
+          "line": 4699,
+          "text": "33614:M 08 Sep 2026 01:17:12.489 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 5083,
+          "text": ".33614:M 08 Sep 2026 01:17:12.498 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 5956,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 5959,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_11498",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_11498.log",
+      "log_sha256": "588fa605fd7c3e594774dad9200c943e6fa48ef4b8cb8f554ed786196bc88c0f",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "failure is contained in the test-network Mongoose polling thread",
+          "confidence": "supported",
+          "label": "model_fuzz_http_poll_memory_failure",
+          "role": "primary",
+          "stack_line": 4184
+        },
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 3794
+        }
+      ],
+      "pred_values_verified": 836,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 37,
+      "evidence": [
+        {
+          "line": 3787,
+          "text": "7428:M 08 Sep 2026 01:24:00.859 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 4176,
+          "text": ".O.7428:M 08 Sep 2026 01:24:00.872 # Redis 255.255.255 crashed by signal: 11, si_code: 128"
+        },
+        {
+          "line": 4570,
+          "text": "7874:M 08 Sep 2026 01:24:03.098 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 5778,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 5804,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        },
+        {
+          "line": 6183,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 6184,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_11905",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_11905.log",
+      "log_sha256": "ba26d8d31568575a2b6aa82e0c06bd8cb92c3b9f1daee5f3cfc659f5cd3b33b1",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+          "confidence": "confirmed",
+          "label": "redisraft_requestvote_last_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 62
+        },
+        {
+          "basis": "Persisted log read inside raft_restore_log",
+          "confidence": "confirmed",
+          "label": "redisraft_restore_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 62
+        }
+      ],
+      "pred_values_verified": 813,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 18,
+      "evidence": [
+        {
+          "line": 55,
+          "text": "72156:M 08 Sep 2026 01:29:57.750 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 56,
+          "text": "72156:M 08 Sep 2026 01:29:57.750 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 57,
+          "text": "72156:M 08 Sep 2026 01:29:57.750 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 58,
+          "text": "72156:M 08 Sep 2026 01:29:57.750 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 70,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7f39324a18e1]"
+        },
+        {
+          "line": 71,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7f39324990d3]"
+        },
+        {
+          "line": 80,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)[0x7f39324a07a2]"
+        },
+        {
+          "line": 1433,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_12070",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_12070.log",
+      "log_sha256": "5583373099fb6cef890b317f46a4c9d3214b2b66930ccd8c6a05be308a1ee4ea",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "src/log.c:509 identifies the failed decoder, but the caller frames are absent",
+          "confidence": "unresolved",
+          "label": "redisraft_persisted_log_entry_decode_failure_unknown_caller",
+          "role": "primary",
+          "stack_line": 303
+        },
+        {
+          "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+          "confidence": "confirmed",
+          "label": "redisraft_requestvote_last_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 60
+        },
+        {
+          "basis": "persisted entry read failure in the restoration call chain",
+          "confidence": "supported",
+          "label": "redisraft_restore_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 315
+        },
+        {
+          "basis": "Configuration reconstruction inside raft_restore_log",
+          "confidence": "confirmed",
+          "label": "redisraft_restore_membership_reconstruction_failure",
+          "role": "primary",
+          "stack_line": 315
+        }
+      ],
+      "pred_values_verified": 862,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 16,
+      "evidence": [
+        {
+          "line": 55,
+          "text": "98405:M 08 Sep 2026 01:32:22.294 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 56,
+          "text": "98405:M 08 Sep 2026 01:32:22.294 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 64,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7fca45abf8e1]"
+        },
+        {
+          "line": 65,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7fca45ab70d3]"
+        },
+        {
+          "line": 298,
+          "text": "98405:M 08 Sep 2026 01:32:22.295 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 299,
+          "text": "98405:M 08 Sep 2026 01:32:22.295 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 304,
+          "text": "98405:M 08 Sep 2026 01:32:22.295 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 325,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7fca45abf8e1]"
+        },
+        {
+          "line": 326,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7fca45ab70d3]"
+        },
+        {
+          "line": 328,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_append_cfg_change+0x482)[0x7fca45ab7c82]"
+        },
+        {
+          "line": 330,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0x190)[0x7fca45abe890]"
+        },
+        {
+          "line": 2094,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        },
+        {
+          "line": 2108,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:279: raft_handle_append_cfg_change: Assertion `node' failed."
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_12225",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_12225.log",
+      "log_sha256": "6224b1001cd8090bf00bc64730f4757354df816a34861f07935a3060e660799c",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "persisted entry read failure in AppendEntries conflict handling",
+          "confidence": "confirmed",
+          "label": "redisraft_appendentries_receive_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 2473
+        }
+      ],
+      "pred_values_verified": 823,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 20,
+      "evidence": [
+        {
+          "line": 2468,
+          "text": "22083:M 08 Sep 2026 01:34:37.441 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 2469,
+          "text": "22083:M 08 Sep 2026 01:34:37.441 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 3903,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_12550",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_12550.log",
+      "log_sha256": "19cf3a3ef7b7c6b2eeae62f0c80113a4fbbcd12100fd3faad7821bcba8584db7",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "RedisRaft INFO iterates LogGet and reaches the persisted-entry read failure",
+          "confidence": "supported",
+          "label": "redisraft_info_log_entry_decode_failure",
+          "role": "secondary",
+          "stack_line": 326
+        },
+        {
+          "basis": "src/log.c:509 identifies the failed decoder, but the caller frames are absent",
+          "confidence": "unresolved",
+          "label": "redisraft_persisted_log_entry_decode_failure_unknown_caller",
+          "role": "primary",
+          "stack_line": 321
+        },
+        {
+          "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+          "confidence": "confirmed",
+          "label": "redisraft_requestvote_last_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 65
+        },
+        {
+          "basis": "persisted entry read failure in the restoration call chain",
+          "confidence": "supported",
+          "label": "redisraft_restore_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 326
+        }
+      ],
+      "pred_values_verified": 856,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 23,
+      "evidence": [
+        {
+          "line": 60,
+          "text": "74080:M 08 Sep 2026 01:39:21.136 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 61,
+          "text": "74080:M 08 Sep 2026 01:39:21.136 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 69,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7f4b7c1a28e1]"
+        },
+        {
+          "line": 70,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7f4b7c19a0d3]"
+        },
+        {
+          "line": 314,
+          "text": "74080:M 08 Sep 2026 01:39:21.137 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 315,
+          "text": "74080:M 08 Sep 2026 01:39:21.137 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 316,
+          "text": "74080:M 08 Sep 2026 01:39:21.137 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 317,
+          "text": "74080:M 08 Sep 2026 01:39:21.137 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 329,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)[0x7f4b7c1a17a2]"
+        },
+        {
+          "line": 347,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7f4b7c1a28e1]"
+        },
+        {
+          "line": 348,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7f4b7c19a0d3]"
+        },
+        {
+          "line": 2113,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_13622",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_13622.log",
+      "log_sha256": "cc03fcdd9d122aaa04a15be1bccf91b3286102ca27e238c5b72f1a039f34edbc",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "matching unstripped binary/debug symbols are required for RedisRaft offsets=handleBeforeSleep+0x1c4,raft_handle_append_cfg_change+0x482,raft_append_entry+0x161,raft_recv_appendentries+0x6f8,handleTestNetworkMessage+0x34e,poll_redis_test_messages+0x162",
+          "confidence": "unresolved",
+          "label": "redisraft_native_crash_unresolved_symbol",
+          "role": "primary",
+          "stack_line": null
+        }
+      ],
+      "pred_values_verified": 829,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 24,
+      "evidence": [
+        {
+          "line": 2918,
+          "text": "48326:M 08 Sep 2026 01:55:01.626 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 2919,
+          "text": "48326:M 08 Sep 2026 01:55:01.626 # ==> /Fuzzing/redis-instrumented/redisraft/src/raft.c:2184 'e == 0' is not true"
+        },
+        {
+          "line": 2920,
+          "text": "48326:M 08 Sep 2026 01:55:01.626 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 2933,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)[0x7f479f777bc4]"
+        },
+        {
+          "line": 2945,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_append_cfg_change+0x482)[0x7f479f78ec82]"
+        },
+        {
+          "line": 5014,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:279: raft_handle_append_cfg_change: Assertion `node' failed."
+        },
+        {
+          "line": 5015,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_14151",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_14151.log",
+      "log_sha256": "65b4cf14a6757b8a66ef47606cc02c73d697597471b8295ef544663966573eb7",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "FileWrite -> LogAppend -> raft_append_entry -> raft_recv_appendentries",
+          "confidence": "supported",
+          "label": "redisraft_appendentries_log_file_write_failure",
+          "role": "primary",
+          "stack_line": 3969
+        }
+      ],
+      "pred_values_verified": 866,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 58,
+      "evidence": [
+        {
+          "line": 3961,
+          "text": "32290:M 08 Sep 2026 02:02:46.045 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 3972,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileWrite+0x2c4)[0x7ff61be400c4]"
+        },
+        {
+          "line": 5414,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_14516",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_14516.log",
+      "log_sha256": "99ab225d52fafec6635ee95c5df2aca831954bd6a8bf80bf2c4257c23cd9fafb",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "entrycache.c assertion records a non-contiguous append index",
+          "confidence": "confirmed",
+          "label": "redisraft_entry_cache_contiguity_invariant",
+          "role": "primary",
+          "stack_line": 2502
+        }
+      ],
+      "pred_values_verified": 843,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 14,
+      "evidence": [
+        {
+          "line": 2497,
+          "text": "89982:M 08 Sep 2026 02:08:01.244 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 2498,
+          "text": "89982:M 08 Sep 2026 02:08:01.244 # ==> /Fuzzing/redis-instrumented/redisraft/src/entrycache.c:39 'cache->start_idx + cache->len == idx' is not true"
+        },
+        {
+          "line": 3342,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_15580",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_15580.log",
+      "log_sha256": "0a531e1f4f0fa5d0e875df7e1463fa7c7ce48a29b5a821b8ec0bfb9cc04f71c7",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "persisted entry read failure while applying the next committed entry",
+          "confidence": "confirmed",
+          "label": "redisraft_apply_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 73
+        }
+      ],
+      "pred_values_verified": 840,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 44,
+      "evidence": [
+        {
+          "line": 64,
+          "text": "71495:M 08 Sep 2026 02:23:37.809 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 65,
+          "text": "71495:M 08 Sep 2026 02:23:37.809 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 66,
+          "text": "71495:M 08 Sep 2026 02:23:37.809 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 67,
+          "text": "71495:M 08 Sep 2026 02:23:37.809 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 89,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xad)[0x7f920d783aad]"
+        },
+        {
+          "line": 1849,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_16685",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_16685.log",
+      "log_sha256": "a1235b9b31de05f0a69c0d0f66ca3179d46e61d1e09ea14812b167b69ff683b5",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "get_message_id accesses the source-marked non-thread-safe message_counter map",
+          "confidence": "supported",
+          "label": "model_fuzz_message_id_registry_concurrency_failure",
+          "role": "primary",
+          "stack_line": 45
+        }
+      ],
+      "pred_values_verified": 873,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 33,
+      "evidence": [
+        {
+          "line": 37,
+          "text": "50910:M 08 Sep 2026 02:39:46.433 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 1114,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_16813",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_16813.log",
+      "log_sha256": "f21364970e5121efa14144c35efb293f01f2caff743ce75692d38db1a175e950",
+      "failure": false,
+      "diagnosis": [],
+      "pred_values_verified": 819,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 25,
+      "evidence": []
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_16874",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_16874.log",
+      "log_sha256": "330bf871da5442c8a07eba80134f7c2c3fde7107474055b61a9866c4405dfedb",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "the detached test-network handler failed during pthread_create",
+          "confidence": "supported",
+          "label": "model_fuzz_http_handler_lifecycle_failure",
+          "role": "primary",
+          "stack_line": 1881
+        },
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 1494
+        }
+      ],
+      "pred_values_verified": 887,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 43,
+      "evidence": [
+        {
+          "line": 1487,
+          "text": "82958:M 08 Sep 2026 02:42:34.022 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 1873,
+          "text": ".O.O.O.O.82958:M 08 Sep 2026 02:42:34.116 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 2248,
+          "text": "83034:M 08 Sep 2026 02:42:34.436 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 3082,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 3083,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        },
+        {
+          "line": 3439,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_16965",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_16965.log",
+      "log_sha256": "da601f413ab68323a3a6e980e2a4154a6542747b4c1cd374654dc113d9b99371",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 2844
+        }
+      ],
+      "pred_values_verified": 885,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 48,
+      "evidence": [
+        {
+          "line": 2836,
+          "text": "98282:M 08 Sep 2026 02:43:54.250 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 4304,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 4307,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_17254",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_17254.log",
+      "log_sha256": "06d6ec2d98fcf2ee680ef85bde3a7b41ccb471c01dac46ca67bb089d71a66041",
+      "failure": false,
+      "diagnosis": [],
+      "pred_values_verified": 877,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 50,
+      "evidence": []
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_17427",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_17427.log",
+      "log_sha256": "3cd6a4f4a1d4651c0e041ef56f9e0ee56f37f7d63ddbb251a8eb4d55354b0832",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 1324
+        }
+      ],
+      "pred_values_verified": 871,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 57,
+      "evidence": [
+        {
+          "line": 1317,
+          "text": "75343:M 08 Sep 2026 02:50:40.862 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 2546,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 2547,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_17492",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_17492.log",
+      "log_sha256": "f4e5768e69043c9935848bb6cde68193ab82a0e4b0508eb886a4aa5f489db4bc",
+      "failure": false,
+      "diagnosis": [],
+      "pred_values_verified": 869,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 45,
+      "evidence": []
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_19563",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_19563.log",
+      "log_sha256": "1ba057b8ad286722dddbd5a0ee2b8b0e3769bd488d35e05015e04e195a7b39f5",
+      "failure": false,
+      "diagnosis": [],
+      "pred_values_verified": 847,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 28,
+      "evidence": []
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_20432",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_20432.log",
+      "log_sha256": "33bef69885def445ed9c2b02a42818ffbc744d185f92b3cd34a95e63841e5a42",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "raft_handle_apply_cfg_change + raft_node_set_addition_committed",
+          "confidence": "confirmed",
+          "label": "redisraft_missing_membership_node_on_apply",
+          "role": "primary",
+          "stack_line": 2833
+        }
+      ],
+      "pred_values_verified": 912,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 55,
+      "evidence": [
+        {
+          "line": 2825,
+          "text": "54149:M 08 Sep 2026 03:34:26.735 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 2841,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xad)[0x7f999de47aad]"
+        },
+        {
+          "line": 4349,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_20557",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_20557.log",
+      "log_sha256": "af54097acbe94ca469d897c4b154ba8607cfd0012715d0b9e98b2e6b4c925673",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "handleBeforeSleep asserts on the failed raft_flush result (issue #648 signature)",
+          "confidence": "confirmed",
+          "label": "redisraft_flush_error_assertion",
+          "role": "primary",
+          "stack_line": 82
+        }
+      ],
+      "pred_values_verified": 850,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 28,
+      "evidence": [
+        {
+          "line": 77,
+          "text": "74011:M 08 Sep 2026 03:36:14.080 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 78,
+          "text": "74011:M 08 Sep 2026 03:36:14.080 # ==> /Fuzzing/redis-instrumented/redisraft/src/raft.c:2184 'e == 0' is not true"
+        },
+        {
+          "line": 83,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)[0x7f10c7cb4bc4]"
+        },
+        {
+          "line": 1827,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_21084",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_21084.log",
+      "log_sha256": "2c80eea7da2c964457bd52c6d675216ae5b6142f32589bee362f65ebb5f48958",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "ConnIsConnected + HandleNodeStates",
+          "confidence": "confirmed",
+          "label": "redisraft_peer_connection_state_failure",
+          "role": "primary",
+          "stack_line": 1583
+        }
+      ],
+      "pred_values_verified": 885,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 39,
+      "evidence": [
+        {
+          "line": 1575,
+          "text": "56651:M 08 Sep 2026 03:43:54.230 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 2537,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_21522",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_21522.log",
+      "log_sha256": "799cc4398e3c5feb4059a0dbafd56be001729131714fbbf82ef7458ef7d339ce",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "raft_handle_apply_cfg_change + raft_node_set_addition_committed",
+          "confidence": "confirmed",
+          "label": "redisraft_missing_membership_node_on_apply",
+          "role": "primary",
+          "stack_line": 1309
+        }
+      ],
+      "pred_values_verified": 868,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 43,
+      "evidence": [
+        {
+          "line": 1301,
+          "text": "25923:M 08 Sep 2026 03:50:19.256 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 1317,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xad)[0x7f9f59b7caad]"
+        },
+        {
+          "line": 2755,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_21689",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_21689.log",
+      "log_sha256": "645c4a9b0176360666e85d0d1b0b028e956ab919b27c32d4a38ec60d57d0b045",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "raft_delete_entry_from_idx + raft_recv_appendentries",
+          "confidence": "confirmed",
+          "label": "redisraft_appendentries_log_deletion_assertion",
+          "role": "primary",
+          "stack_line": 1322
+        },
+        {
+          "basis": "handleBeforeSleep asserts on the failed raft_flush result (issue #648 signature)",
+          "confidence": "confirmed",
+          "label": "redisraft_flush_error_assertion",
+          "role": "primary",
+          "stack_line": 3332
+        }
+      ],
+      "pred_values_verified": 821,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 16,
+      "evidence": [
+        {
+          "line": 1315,
+          "text": "50939:M 08 Sep 2026 03:52:45.285 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 3251,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        },
+        {
+          "line": 3327,
+          "text": "50967:M 08 Sep 2026 03:52:45.220 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 3328,
+          "text": "50967:M 08 Sep 2026 03:52:45.220 # ==> /Fuzzing/redis-instrumented/redisraft/src/raft.c:2184 'e == 0' is not true"
+        },
+        {
+          "line": 3333,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)[0x7f6c51b4fbc4]"
+        },
+        {
+          "line": 4809,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_21791",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_21791.log",
+      "log_sha256": "ebb59337f33054010728d82705e84292aaba788bc6951fdc383f40ae012cd33e",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "ConnIsConnected + HandleNodeStates",
+          "confidence": "confirmed",
+          "label": "redisraft_peer_connection_state_failure",
+          "role": "primary",
+          "stack_line": 1883
+        }
+      ],
+      "pred_values_verified": 789,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 20,
+      "evidence": [
+        {
+          "line": 1875,
+          "text": "67011:M 08 Sep 2026 03:54:11.946 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 2845,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_21808",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_21808.log",
+      "log_sha256": "08c74e667ea638edad3811dddd1b23f6a04a134098fa8da98353909d31a679be",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "the detached test-network handler failed during pthread_create",
+          "confidence": "supported",
+          "label": "model_fuzz_http_handler_lifecycle_failure",
+          "role": "primary",
+          "stack_line": 3253
+        },
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 2867
+        }
+      ],
+      "pred_values_verified": 847,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 27,
+      "evidence": [
+        {
+          "line": 2860,
+          "text": "70039:M 08 Sep 2026 03:54:28.529 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 3245,
+          "text": ".O.O.O.O.70039:M 08 Sep 2026 03:54:28.646 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 3636,
+          "text": "70230:M 08 Sep 2026 03:54:29.804 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 4847,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 4848,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        },
+        {
+          "line": 5471,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 5472,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_22077",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_22077.log",
+      "log_sha256": "39680c515fbdec6d1e90b11a84a3d21404018ced048a4d3034a29fd5279d78bf",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "failure is contained in the test-network Mongoose polling thread",
+          "confidence": "supported",
+          "label": "model_fuzz_http_poll_memory_failure",
+          "role": "primary",
+          "stack_line": 4848
+        },
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 4466
+        }
+      ],
+      "pred_values_verified": 884,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 36,
+      "evidence": [
+        {
+          "line": 4459,
+          "text": "12305:M 08 Sep 2026 03:58:24.182 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 4840,
+          "text": ".O.O.O.O.O.O.O.O.O.O.O.O.12305:M 08 Sep 2026 03:58:24.736 # Redis 255.255.255 crashed by signal: 11, si_code: 128"
+        },
+        {
+          "line": 6040,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 6041,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_23085",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_23085.log",
+      "log_sha256": "9732af9c523cdae5d14fd423f2ca777be0973f49b88c5497963ae3cb62bbc5b0",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+          "confidence": "confirmed",
+          "label": "redisraft_requestvote_last_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 1319
+        }
+      ],
+      "pred_values_verified": 823,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 29,
+      "evidence": [
+        {
+          "line": 1314,
+          "text": "72584:M 08 Sep 2026 04:13:10.057 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 1315,
+          "text": "72584:M 08 Sep 2026 04:13:10.057 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 1323,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7fadbcfa28e1]"
+        },
+        {
+          "line": 1324,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7fadbcf9a0d3]"
+        },
+        {
+          "line": 3662,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_23117",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_23117.log",
+      "log_sha256": "5c5398c68d7183ce0ee48d61f549a9c6c62cecfdfb0fd187450de2d75a2df1fd",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "allocator detected invalid heap state without an owning allocation witness",
+          "confidence": "unresolved",
+          "label": "process_heap_corruption_detected_by_allocator",
+          "role": "primary",
+          "stack_line": 3506
+        },
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 3117
+        }
+      ],
+      "pred_values_verified": 821,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 10,
+      "evidence": [
+        {
+          "line": 3110,
+          "text": "77278:M 08 Sep 2026 04:13:36.089 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 3498,
+          "text": ".77278:M 08 Sep 2026 04:13:36.099 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 4319,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 4335,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_24451",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_24451.log",
+      "log_sha256": "43fd67b9debe5206b339713f11d7557906688d71c56bd1b33164b66a3a12c26a",
+      "failure": false,
+      "diagnosis": [],
+      "pred_values_verified": 812,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 21,
+      "evidence": []
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_24653",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_24653.log",
+      "log_sha256": "cc97f0dd6d1e6e8421e097c9b54fa8dee8fddbcca5af42c7c5e44706b3127198",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "Corrupt log read while preparing AppendEntries",
+          "confidence": "confirmed",
+          "label": "redisraft_appendentries_send_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 68
+        }
+      ],
+      "pred_values_verified": 876,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 45,
+      "evidence": [
+        {
+          "line": 63,
+          "text": "29236:M 08 Sep 2026 04:36:00.979 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 64,
+          "text": "29236:M 08 Sep 2026 04:36:00.979 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 1633,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "08",
+      "name": "run_0/iter_24855",
+      "raw_log": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_24855.log",
+      "log_sha256": "6b52ca1ff7726fa93fbcd7b5c234b5ce6f42d227c75b6dff4a9bde487d807f84",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "configuration append fails inside raft_node_new/raft_add_node_internal",
+          "confidence": "supported",
+          "label": "redisraft_membership_node_allocation_failure",
+          "role": "primary",
+          "stack_line": 1810
+        },
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 996
+        }
+      ],
+      "pred_values_verified": 768,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 15,
+      "evidence": [
+        {
+          "line": 989,
+          "text": "60867:M 08 Sep 2026 04:38:58.015 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 1415,
+          "text": "61077:M 08 Sep 2026 04:38:59.528 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 1802,
+          "text": ".61077:M 08 Sep 2026 04:38:59.534 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 1819,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_append_cfg_change+0x2d1)[0x7f46ee285ad1]"
+        },
+        {
+          "line": 2970,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 2971,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        },
+        {
+          "line": 3328,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 3361,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_02211",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_2211.log",
+      "log_sha256": "8e5488473b47302975319bd46071686bed992495ebba50f2892c70d3bf599e41",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "failure marker is retained, but no causal backtrace was captured",
+          "confidence": "unresolved",
+          "label": "redis_process_crash_without_recoverable_backtrace",
+          "role": "primary",
+          "stack_line": null
+        }
+      ],
+      "pred_values_verified": 811,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 29,
+      "evidence": [
+        {
+          "line": 50,
+          "text": "55441:M 09 Sep 2026 22:33:03.609 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_03265",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_3265.log",
+      "log_sha256": "ec4093f31e2fd7d6d14f1e40ae400879c6b84f968d27d30601870dc05cd96d71",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "failure marker is retained, but no causal backtrace was captured",
+          "confidence": "unresolved",
+          "label": "redis_process_crash_without_recoverable_backtrace",
+          "role": "primary",
+          "stack_line": null
+        }
+      ],
+      "pred_values_verified": 881,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 57,
+      "evidence": [
+        {
+          "line": 2128,
+          "text": "30615:M 09 Sep 2026 22:48:11.460 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_03569",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_3569.log",
+      "log_sha256": "a6fae6089c12c8d5f85d56fb1948db2c2380f530b69db42cd9e516c3bb19cf55",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "raft_handle_apply_cfg_change + raft_node_set_addition_committed",
+          "confidence": "confirmed",
+          "label": "redisraft_missing_membership_node_on_apply",
+          "role": "primary",
+          "stack_line": 3153
+        }
+      ],
+      "pred_values_verified": 921,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 60,
+      "evidence": [
+        {
+          "line": 3145,
+          "text": "81098:M 09 Sep 2026 22:52:30.869 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 3161,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xad)[0x7f3736c98aad]"
+        },
+        {
+          "line": 5330,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_04405",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_4405.log",
+      "log_sha256": "dc8fe6b26ca34390339576fb3ff871bb6b6140ed8fc8b4f8f37cb2db4f2c1322",
+      "failure": false,
+      "diagnosis": [],
+      "pred_values_verified": 765,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 7,
+      "evidence": []
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_04599",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_4599.log",
+      "log_sha256": "84728efd0212705f3d7543c3ab0a074c9ea1074a124040e51835952119b0ba32",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "src/raft.c:1303 assertion records a non-integer RedisModule call reply",
+          "confidence": "confirmed",
+          "label": "redisraft_membership_reply_type_invariant",
+          "role": "primary",
+          "stack_line": 39
+        }
+      ],
+      "pred_values_verified": 855,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 57,
+      "evidence": [
+        {
+          "line": 34,
+          "text": "50269:M 09 Sep 2026 23:07:17.257 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 35,
+          "text": "50269:M 09 Sep 2026 23:07:17.257 # ==> /Fuzzing/redis-instrumented/redisraft/src/raft.c:1303 'RedisModule_CallReplyType(r) == REDISMODULE_REPLY_INTEGER' is not true"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_04629",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_4629.log",
+      "log_sha256": "6050ad3d6456a6b7998a05306d445739dd17482353f0fa5e108d07799c736ac3",
+      "failure": false,
+      "diagnosis": [],
+      "pred_values_verified": 841,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 77,
+      "evidence": []
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_04814",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_4814.log",
+      "log_sha256": "b5cec356efce8ed1b573c3028ac920ab9f5ad267744444329c403b3449835e49",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "failure is contained in the test-network Mongoose polling thread",
+          "confidence": "supported",
+          "label": "model_fuzz_http_poll_memory_failure",
+          "role": "primary",
+          "stack_line": 447
+        },
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 65
+        }
+      ],
+      "pred_values_verified": 810,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 31,
+      "evidence": [
+        {
+          "line": 58,
+          "text": "88352:M 09 Sep 2026 23:10:27.059 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 439,
+          "text": ".O.88352:M 09 Sep 2026 23:10:27.068 # Redis 255.255.255 crashed by signal: 11, si_code: 128"
+        },
+        {
+          "line": 806,
+          "text": "88526:M 09 Sep 2026 23:10:27.885 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 2010,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 2011,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        },
+        {
+          "line": 2367,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 2370,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_04876",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_4876.log",
+      "log_sha256": "54f49cce242f1bc8353cce8232ecf17c32f146c1725b04d15dfc09b5ca0b4f45",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "persisted entry read failure while applying the next committed entry",
+          "confidence": "supported",
+          "label": "redisraft_apply_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 65
+        },
+        {
+          "basis": "src/log.c:509 identifies the failed decoder, but the caller frames are absent",
+          "confidence": "unresolved",
+          "label": "redisraft_persisted_log_entry_decode_failure_unknown_caller",
+          "role": "primary",
+          "stack_line": 62
+        }
+      ],
+      "pred_values_verified": 873,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 5,
+      "evidence": [
+        {
+          "line": 53,
+          "text": "97786:M 09 Sep 2026 23:11:21.056 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 54,
+          "text": "97786:M 09 Sep 2026 23:11:21.056 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 55,
+          "text": "97786:M 09 Sep 2026 23:11:21.056 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 56,
+          "text": "97786:M 09 Sep 2026 23:11:21.056 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 82,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xad)[0x7fb200383aad]"
+        },
+        {
+          "line": 1470,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_04897",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_4897.log",
+      "log_sha256": "9c9b48c0109a5eaaae003eecd28f8efec1d8949227db7b754d186c7ecc1745ad",
+      "failure": false,
+      "diagnosis": [],
+      "pred_values_verified": 847,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 18,
+      "evidence": []
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_05354",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_5354.log",
+      "log_sha256": "dc863280f2f47cb8a05768453ad18fa696421ef680365b1b299c94c873ddd9aa",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "failure is contained in the test-network Mongoose polling thread",
+          "confidence": "supported",
+          "label": "model_fuzz_http_poll_memory_failure",
+          "role": "primary",
+          "stack_line": 4072
+        },
+        {
+          "basis": "Persisted log read inside raft_restore_log",
+          "confidence": "confirmed",
+          "label": "redisraft_restore_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 3710
+        }
+      ],
+      "pred_values_verified": 896,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 56,
+      "evidence": [
+        {
+          "line": 3705,
+          "text": "78075:M 09 Sep 2026 23:18:15.114 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 3706,
+          "text": "78075:M 09 Sep 2026 23:18:15.114 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 3713,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)[0x7f17725a17a2]"
+        },
+        {
+          "line": 4064,
+          "text": ".O.78075:M 09 Sep 2026 23:18:15.124 # Redis 255.255.255 crashed by signal: 11, si_code: 128"
+        },
+        {
+          "line": 5449,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_05356",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_5356.log",
+      "log_sha256": "c53f6aa684f00f4a38e87f7ddd3fd410064ed8a4c6b3b5942aa4d46ba15bdcdf",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "Redis crash reporter fails during its fast memory test",
+          "confidence": "supported",
+          "label": "redis_crash_report_memory_test_failure",
+          "role": "secondary",
+          "stack_line": 1731
+        },
+        {
+          "basis": "handleBeforeSleep asserts on the failed raft_flush result (issue #648 signature)",
+          "confidence": "confirmed",
+          "label": "redisraft_flush_error_assertion",
+          "role": "primary",
+          "stack_line": 1358
+        }
+      ],
+      "pred_values_verified": 929,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 69,
+      "evidence": [
+        {
+          "line": 1353,
+          "text": "78362:M 09 Sep 2026 23:18:16.999 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 1354,
+          "text": "78362:M 09 Sep 2026 23:18:16.999 # ==> /Fuzzing/redis-instrumented/redisraft/src/raft.c:2184 'e == 0' is not true"
+        },
+        {
+          "line": 1359,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)[0x7fc088eb5bc4]"
+        },
+        {
+          "line": 1723,
+          "text": ".O.O.O.O.O.O.O.O.O.78362:M 09 Sep 2026 23:18:17.038 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 1738,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)[0x7fc088eb5bc4]"
+        },
+        {
+          "line": 3564,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_06335",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_6335.log",
+      "log_sha256": "7159d388ca1c0f019dff5ba799ff2517b3f88ae0fe2c543cb6edc99ee83f9666",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "raft_handle_apply_cfg_change + raft_node_set_addition_committed",
+          "confidence": "confirmed",
+          "label": "redisraft_missing_membership_node_on_apply",
+          "role": "primary",
+          "stack_line": 106
+        }
+      ],
+      "pred_values_verified": 904,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 63,
+      "evidence": [
+        {
+          "line": 98,
+          "text": "40244:M 09 Sep 2026 23:32:21.173 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 114,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xad)[0x7fd32b303aad]"
+        },
+        {
+          "line": 2227,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_06402",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_6402.log",
+      "log_sha256": "d3a0855a8bd37c0e98261468a8cbee1839a9a50124ea12b31aa34fad228106f5",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "Configuration reconstruction inside raft_restore_log",
+          "confidence": "confirmed",
+          "label": "redisraft_restore_membership_reconstruction_failure",
+          "role": "primary",
+          "stack_line": 2753
+        }
+      ],
+      "pred_values_verified": 859,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 43,
+      "evidence": [
+        {
+          "line": 2746,
+          "text": "51977:M 09 Sep 2026 23:33:16.971 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 2760,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_append_cfg_change+0x482)[0x7f0a1e673c82]"
+        },
+        {
+          "line": 2761,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0x190)[0x7f0a1e67a890]"
+        },
+        {
+          "line": 4422,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:279: raft_handle_append_cfg_change: Assertion `node' failed."
+        },
+        {
+          "line": 4425,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_06781",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_6781.log",
+      "log_sha256": "3d16a42246870d1fc3aee9e336f782c35d817368f3d14b5b80f1dca049649ac3",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "AppendEntries test-network deserialization fails in its allocation/decoder chain",
+          "confidence": "supported",
+          "label": "model_fuzz_appendentries_deserialization_failure",
+          "role": "primary",
+          "stack_line": 2973
+        },
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 2590
+        }
+      ],
+      "pred_values_verified": 818,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 16,
+      "evidence": [
+        {
+          "line": 2583,
+          "text": "18132:M 09 Sep 2026 23:38:41.327 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 2965,
+          "text": ".18132:M 09 Sep 2026 23:38:41.335 # Redis 255.255.255 crashed by signal: 11, si_code: 128"
+        },
+        {
+          "line": 3046,
+          "text": "18360:M 09 Sep 2026 23:38:42.569 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 3430,
+          "text": ".O.18360:M 09 Sep 2026 23:38:42.578 # Redis 255.255.255 crashed by signal: 11, si_code: 2"
+        },
+        {
+          "line": 4237,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 4238,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        },
+        {
+          "line": 4601,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 4602,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_07206",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_7206.log",
+      "log_sha256": "7c17b7fa834a3f0ec3de39dc1aa9cd594355851f6f81961c69df949971461595",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "persisted entry read failure in AppendEntries conflict handling",
+          "confidence": "supported",
+          "label": "redisraft_appendentries_receive_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 2680
+        },
+        {
+          "basis": "persisted entry read failure while applying the next committed entry",
+          "confidence": "confirmed",
+          "label": "redisraft_apply_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 2669
+        }
+      ],
+      "pred_values_verified": 856,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 24,
+      "evidence": [
+        {
+          "line": 2662,
+          "text": "98016:M 09 Sep 2026 23:44:52.075 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 2663,
+          "text": "98016:M 09 Sep 2026 23:44:52.075 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 2664,
+          "text": "98016:M 09 Sep 2026 23:44:52.075 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 2665,
+          "text": "98016:M 09 Sep 2026 23:44:52.075 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 2681,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xad)[0x7f5c88cadaad]"
+        },
+        {
+          "line": 4906,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_07487",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_7487.log",
+      "log_sha256": "26667c4df09048608ef71e2881dabeed306280d961e06e1589c3520255f929b4",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "allocator detected invalid heap state without an owning allocation witness",
+          "confidence": "unresolved",
+          "label": "process_heap_corruption_detected_by_allocator",
+          "role": "primary",
+          "stack_line": 4033
+        },
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 3233
+        }
+      ],
+      "pred_values_verified": 895,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 44,
+      "evidence": [
+        {
+          "line": 3226,
+          "text": "47849:M 09 Sep 2026 23:48:53.470 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 3632,
+          "text": "47938:M 09 Sep 2026 23:48:54.250 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 4025,
+          "text": ".47938:M 09 Sep 2026 23:48:54.259 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 4858,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 4859,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        },
+        {
+          "line": 5216,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 5237,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_08646",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_8646.log",
+      "log_sha256": "21056123edef9ae950bcf8bff3830312b922bcfea34ba6e9f4f01cc1d93a6839",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+          "confidence": "confirmed",
+          "label": "redisraft_requestvote_last_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 95
+        },
+        {
+          "basis": "Persisted log read inside raft_restore_log",
+          "confidence": "confirmed",
+          "label": "redisraft_restore_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 95
+        }
+      ],
+      "pred_values_verified": 898,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 57,
+      "evidence": [
+        {
+          "line": 88,
+          "text": "47357:M 10 Sep 2026 00:05:38.789 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 89,
+          "text": "47357:M 10 Sep 2026 00:05:38.789 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 90,
+          "text": "47357:M 10 Sep 2026 00:05:38.789 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 91,
+          "text": "47357:M 10 Sep 2026 00:05:38.789 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 102,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)[0x7f2a657a17a2]"
+        },
+        {
+          "line": 112,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7f2a657a28e1]"
+        },
+        {
+          "line": 113,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7f2a6579a0d3]"
+        },
+        {
+          "line": 2517,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_08960",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_8960.log",
+      "log_sha256": "f8841263928913439d30ec02e42ea5492fbc9b47aef8e07713866a4a5e82e343",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "RedisRaft INFO iterates LogGet and reaches the persisted-entry read failure",
+          "confidence": "supported",
+          "label": "redisraft_info_log_entry_decode_failure",
+          "role": "secondary",
+          "stack_line": 1817
+        },
+        {
+          "basis": "src/log.c:509 identifies the failed decoder, but the caller frames are absent",
+          "confidence": "unresolved",
+          "label": "redisraft_persisted_log_entry_decode_failure_unknown_caller",
+          "role": "primary",
+          "stack_line": 1812
+        },
+        {
+          "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+          "confidence": "confirmed",
+          "label": "redisraft_requestvote_last_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 1322
+        },
+        {
+          "basis": "persisted entry read failure in the restoration call chain",
+          "confidence": "supported",
+          "label": "redisraft_restore_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 1817
+        }
+      ],
+      "pred_values_verified": 896,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 43,
+      "evidence": [
+        {
+          "line": 1315,
+          "text": "3343:M 10 Sep 2026 00:10:08.348 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 1316,
+          "text": "3343:M 10 Sep 2026 00:10:08.348 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 1317,
+          "text": "3343:M 10 Sep 2026 00:10:08.348 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 1318,
+          "text": "3343:M 10 Sep 2026 00:10:08.348 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 1326,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7f630b1a28e1]"
+        },
+        {
+          "line": 1327,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7f630b19a0d3]"
+        },
+        {
+          "line": 1340,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)[0x7f630b1a17a2]"
+        },
+        {
+          "line": 1805,
+          "text": "3343:M 10 Sep 2026 00:10:08.349 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 1806,
+          "text": "3343:M 10 Sep 2026 00:10:08.349 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 1807,
+          "text": "3343:M 10 Sep 2026 00:10:08.349 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 1808,
+          "text": "3343:M 10 Sep 2026 00:10:08.349 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 1824,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)[0x7f630b1a17a2]"
+        },
+        {
+          "line": 2070,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7f630b1a28e1]"
+        },
+        {
+          "line": 2131,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7f630b19a0d3]"
+        },
+        {
+          "line": 4109,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_09384",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_9384.log",
+      "log_sha256": "38ce23982fb7ddd1065f633bf38663e5ac19d429d06e0bf056b1150aaa4c8837",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "handleBeforeSleep asserts on the failed raft_flush result (issue #648 signature)",
+          "confidence": "confirmed",
+          "label": "redisraft_flush_error_assertion",
+          "role": "primary",
+          "stack_line": 2241
+        }
+      ],
+      "pred_values_verified": 891,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 42,
+      "evidence": [
+        {
+          "line": 2236,
+          "text": "72719:M 10 Sep 2026 00:16:14.579 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 2237,
+          "text": "72719:M 10 Sep 2026 00:16:14.579 # ==> /Fuzzing/redis-instrumented/redisraft/src/raft.c:2184 'e == 0' is not true"
+        },
+        {
+          "line": 2242,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)[0x7f911c65abc4]"
+        },
+        {
+          "line": 4341,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_09533",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_9533.log",
+      "log_sha256": "a9f14ec5dc386e47e0b1bd35c23593c5f28c6e69a7d13f7166f43dd6f1310032",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "persisted entry read failure in AppendEntries conflict handling",
+          "confidence": "confirmed",
+          "label": "redisraft_appendentries_receive_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 1188
+        }
+      ],
+      "pred_values_verified": 772,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 11,
+      "evidence": [
+        {
+          "line": 1183,
+          "text": "95937:M 10 Sep 2026 00:18:22.320 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 1184,
+          "text": "95937:M 10 Sep 2026 00:18:22.320 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 2648,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_10299",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_10299.log",
+      "log_sha256": "3e7fc714a60f3761d74fbe013ec922262fc337ac0e4ae24ffd6330186125f66d",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "FileWrite -> LogAppend -> raft_append_entry -> raft_recv_appendentries",
+          "confidence": "supported",
+          "label": "redisraft_appendentries_log_file_write_failure",
+          "role": "primary",
+          "stack_line": 68
+        }
+      ],
+      "pred_values_verified": 851,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 53,
+      "evidence": [
+        {
+          "line": 60,
+          "text": "14639:M 10 Sep 2026 00:29:19.569 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 71,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileWrite+0x2c4)[0x7f114ec730c4]"
+        },
+        {
+          "line": 1495,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_10320",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_10320.log",
+      "log_sha256": "58cb45f3ff022993590ea46c6cb04fee154ff366689643c3e4858c4550ec454a",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "ConnIsConnected + HandleNodeStates",
+          "confidence": "confirmed",
+          "label": "redisraft_peer_connection_state_failure",
+          "role": "primary",
+          "stack_line": 1001
+        }
+      ],
+      "pred_values_verified": 817,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 26,
+      "evidence": [
+        {
+          "line": 993,
+          "text": "17479:M 10 Sep 2026 00:29:35.516 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 1933,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_11037",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_11037.log",
+      "log_sha256": "2f37b17dd059551f74c06f9d953e7eecc8c586e500f52775f935bfae9981e74e",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "Corrupt log read while preparing AppendEntries",
+          "confidence": "confirmed",
+          "label": "redisraft_appendentries_send_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 2444
+        },
+        {
+          "basis": "src/log.c:509 identifies the failed decoder, but the caller frames are absent",
+          "confidence": "unresolved",
+          "label": "redisraft_persisted_log_entry_decode_failure_unknown_caller",
+          "role": "primary",
+          "stack_line": 2952
+        }
+      ],
+      "pred_values_verified": 864,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 34,
+      "evidence": [
+        {
+          "line": 2435,
+          "text": "29747:M 10 Sep 2026 00:39:57.176 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 2436,
+          "text": "29747:M 10 Sep 2026 00:39:57.176 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 2437,
+          "text": "29747:M 10 Sep 2026 00:39:57.176 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 2438,
+          "text": "29747:M 10 Sep 2026 00:39:57.176 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 2459,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xad)[0x7f8b47121aad]"
+        },
+        {
+          "line": 2947,
+          "text": "29747:M 10 Sep 2026 00:39:57.178 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 2948,
+          "text": "29747:M 10 Sep 2026 00:39:57.178 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 4817,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_12156",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_12156.log",
+      "log_sha256": "fbe17cb405c120f01038f3cbca7e1828f93e081da1e716360455052d3b9e70de",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "test-network handler queue fails in pthread mutex handling",
+          "confidence": "supported",
+          "label": "model_fuzz_message_queue_mutex_corruption",
+          "role": "primary",
+          "stack_line": 2017
+        },
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 1635
+        }
+      ],
+      "pred_values_verified": 884,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 25,
+      "evidence": [
+        {
+          "line": 1628,
+          "text": "18136:M 10 Sep 2026 00:55:57.947 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 2009,
+          "text": ".O.O.O.O.O.O.O.O.O.O.18136:M 10 Sep 2026 00:55:58.259 # Redis 255.255.255 crashed by signal: 11, si_code: 128"
+        },
+        {
+          "line": 3176,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 3177,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_12513",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_12513.log",
+      "log_sha256": "e1d6561c21e53f168a63403ede7e898cda59f460f7cfbdf92d789f14023f9e0b",
+      "failure": false,
+      "diagnosis": [],
+      "pred_values_verified": 793,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 14,
+      "evidence": []
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_12606",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_12606.log",
+      "log_sha256": "fb25d38b9922ebe28a7eb76b4bae1a6b3c072dbaa830f13b5a389a4ce6840521",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "the detached test-network handler failed during pthread_create",
+          "confidence": "supported",
+          "label": "model_fuzz_http_handler_lifecycle_failure",
+          "role": "primary",
+          "stack_line": 443
+        },
+        {
+          "basis": "Persisted log read inside raft_restore_log",
+          "confidence": "confirmed",
+          "label": "redisraft_restore_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 82
+        }
+      ],
+      "pred_values_verified": 861,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 48,
+      "evidence": [
+        {
+          "line": 77,
+          "text": "87689:M 10 Sep 2026 01:02:26.640 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 78,
+          "text": "87689:M 10 Sep 2026 01:02:26.640 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 85,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)[0x7f189b3a17a2]"
+        },
+        {
+          "line": 435,
+          "text": ".O.O.O.O.O.O.O.O.87689:M 10 Sep 2026 01:02:26.769 # Redis 255.255.255 crashed by signal: 11, si_code: 128"
+        },
+        {
+          "line": 2106,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_13104",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_13104.log",
+      "log_sha256": "503fedf3650444e70cc8dbc2386929da5b84cc60127e4d9e050cbc6e3514b916",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "Corrupt log read while preparing AppendEntries",
+          "confidence": "confirmed",
+          "label": "redisraft_appendentries_send_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 72
+        }
+      ],
+      "pred_values_verified": 794,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 29,
+      "evidence": [
+        {
+          "line": 67,
+          "text": "70962:M 10 Sep 2026 01:09:38.794 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 68,
+          "text": "70962:M 10 Sep 2026 01:09:38.794 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 1593,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_14208",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_14208.log",
+      "log_sha256": "42424755f956139edcd56e1bb50a7ff023d4c89cc885c9649e543f6463f338d5",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "the detached test-network handler failed during pthread_create",
+          "confidence": "supported",
+          "label": "model_fuzz_http_handler_lifecycle_failure",
+          "role": "primary",
+          "stack_line": 429
+        },
+        {
+          "basis": "Persisted log read inside raft_restore_log",
+          "confidence": "confirmed",
+          "label": "redisraft_restore_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 68
+        }
+      ],
+      "pred_values_verified": 837,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 34,
+      "evidence": [
+        {
+          "line": 63,
+          "text": "49429:M 10 Sep 2026 01:25:28.069 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 64,
+          "text": "49429:M 10 Sep 2026 01:25:28.069 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 71,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)[0x7f14dfda17a2]"
+        },
+        {
+          "line": 421,
+          "text": ".O.O.O.O.O.O.O.O.49429:M 10 Sep 2026 01:25:28.195 # Redis 255.255.255 crashed by signal: 11, si_code: 128"
+        },
+        {
+          "line": 1828,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_14558",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_14558.log",
+      "log_sha256": "be3093785acbd7cad8f0cafaf87a70c806b61b1aeeb52d17e1b4a165baa0c809",
+      "failure": false,
+      "diagnosis": [],
+      "pred_values_verified": 822,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 26,
+      "evidence": []
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_15669",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_15669.log",
+      "log_sha256": "d63fc0b4d33908bb0a2526d9a049ddc8b9020cd025f66e53b4d5e51382c80325",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "FileWrite -> LogAppend -> raft_append_entry -> raft_recv_appendentries",
+          "confidence": "supported",
+          "label": "redisraft_appendentries_log_file_write_failure",
+          "role": "primary",
+          "stack_line": 1099
+        }
+      ],
+      "pred_values_verified": 845,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 49,
+      "evidence": [
+        {
+          "line": 1091,
+          "text": "81527:M 10 Sep 2026 01:46:23.581 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 1102,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileWrite+0x2c4)[0x7f751c91e0c4]"
+        },
+        {
+          "line": 2987,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_16109",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_16109.log",
+      "log_sha256": "8f7d7e28e754f9b073a799d3c7be921372aaf39a9682910d14ea0a2598e113f2",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "RedisRaft INFO iterates LogGet and reaches the persisted-entry read failure",
+          "confidence": "confirmed",
+          "label": "redisraft_info_log_entry_decode_failure",
+          "role": "secondary",
+          "stack_line": 585
+        },
+        {
+          "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+          "confidence": "confirmed",
+          "label": "redisraft_requestvote_last_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 99
+        },
+        {
+          "basis": "Persisted log read inside raft_restore_log",
+          "confidence": "confirmed",
+          "label": "redisraft_restore_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 99
+        }
+      ],
+      "pred_values_verified": 866,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 47,
+      "evidence": [
+        {
+          "line": 90,
+          "text": "53030:M 10 Sep 2026 01:52:42.547 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 91,
+          "text": "53030:M 10 Sep 2026 01:52:42.547 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 92,
+          "text": "53030:M 10 Sep 2026 01:52:42.547 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 93,
+          "text": "53030:M 10 Sep 2026 01:52:42.547 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 104,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)[0x7f0d4f3a17a2]"
+        },
+        {
+          "line": 110,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7f0d4f3a28e1]"
+        },
+        {
+          "line": 111,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7f0d4f39a0d3]"
+        },
+        {
+          "line": 580,
+          "text": "53030:M 10 Sep 2026 01:52:42.549 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 581,
+          "text": "53030:M 10 Sep 2026 01:52:42.549 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 675,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7f0d4f3a28e1]"
+        },
+        {
+          "line": 676,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7f0d4f39a0d3]"
+        },
+        {
+          "line": 2625,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_16227",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_16227.log",
+      "log_sha256": "cc2e1ccdd1b62f8557053ffa56ff193faa255d1ff637e4c66423403ddcdd3455",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "RedisRaft INFO iterates LogGet and reaches the persisted-entry read failure",
+          "confidence": "confirmed",
+          "label": "redisraft_info_log_entry_decode_failure",
+          "role": "secondary",
+          "stack_line": 1262
+        },
+        {
+          "basis": "src/log.c:509 identifies the failed decoder, but the caller frames are absent",
+          "confidence": "unresolved",
+          "label": "redisraft_persisted_log_entry_decode_failure_unknown_caller",
+          "role": "primary",
+          "stack_line": 1255
+        },
+        {
+          "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+          "confidence": "confirmed",
+          "label": "redisraft_requestvote_last_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 1009
+        },
+        {
+          "basis": "persisted entry read failure in the restoration call chain",
+          "confidence": "confirmed",
+          "label": "redisraft_restore_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 1262
+        }
+      ],
+      "pred_values_verified": 866,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 45,
+      "evidence": [
+        {
+          "line": 1004,
+          "text": "72287:M 10 Sep 2026 01:54:24.455 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 1005,
+          "text": "72287:M 10 Sep 2026 01:54:24.455 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 1013,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7fd106ba28e1]"
+        },
+        {
+          "line": 1014,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7fd106b9a0d3]"
+        },
+        {
+          "line": 1249,
+          "text": "72287:M 10 Sep 2026 01:54:24.456 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 1250,
+          "text": "72287:M 10 Sep 2026 01:54:24.456 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 1253,
+          "text": "72287:M 10 Sep 2026 01:54:24.456 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 1256,
+          "text": "72287:M 10 Sep 2026 01:54:24.456 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 1266,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)[0x7fd106ba17a2]"
+        },
+        {
+          "line": 1275,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7fd106ba28e1]"
+        },
+        {
+          "line": 1277,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7fd106b9a0d3]"
+        },
+        {
+          "line": 3482,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_16385",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_16385.log",
+      "log_sha256": "c11533a7f96a4d45e1a6c1538e8f46acb4bb07961b32b04d9a3d692fe31666e1",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "ConnIsConnected + HandleNodeStates",
+          "confidence": "confirmed",
+          "label": "redisraft_peer_connection_state_failure",
+          "role": "primary",
+          "stack_line": 1601
+        }
+      ],
+      "pred_values_verified": 861,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 45,
+      "evidence": [
+        {
+          "line": 1592,
+          "text": "312:M 10 Sep 2026 01:56:40.998 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 3033,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_16742",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_16742.log",
+      "log_sha256": "865ca244952ea770b3ae98217b9fdb9bbc3a62805143fbb3ee6a3ed378e9baa8",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 3282
+        }
+      ],
+      "pred_values_verified": 880,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 44,
+      "evidence": [
+        {
+          "line": 3275,
+          "text": "57475:M 10 Sep 2026 02:01:51.819 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 4738,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 4741,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_16921",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_16921.log",
+      "log_sha256": "070521a66559d22273bf5c78237833095d2d85562c19ca123ffb72c79f84e2a1",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "allocator detected invalid heap state without an owning allocation witness",
+          "confidence": "unresolved",
+          "label": "process_heap_corruption_detected_by_allocator",
+          "role": "primary",
+          "stack_line": 3296
+        },
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 2904
+        }
+      ],
+      "pred_values_verified": 817,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 14,
+      "evidence": [
+        {
+          "line": 2897,
+          "text": "85100:M 10 Sep 2026 02:04:26.591 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 3288,
+          "text": "85100:M 10 Sep 2026 02:04:26.600 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 4103,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 4125,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_17221",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_17221.log",
+      "log_sha256": "a56298e5bea69dcb3d159042484e44cc8052c6215a8066daf6f7230a435eca83",
+      "failure": false,
+      "diagnosis": [],
+      "pred_values_verified": 912,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 59,
+      "evidence": []
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_17813",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_17813.log",
+      "log_sha256": "8fb19556850b89dac4e32f4bec483b94283b8196aceacdbb0331bbb46d294baa",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+          "confidence": "confirmed",
+          "label": "redisraft_requestvote_last_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 88
+        }
+      ],
+      "pred_values_verified": 786,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 27,
+      "evidence": [
+        {
+          "line": 83,
+          "text": "32734:M 10 Sep 2026 02:17:09.316 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 84,
+          "text": "32734:M 10 Sep 2026 02:17:09.316 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 92,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7f9bdafa28e1]"
+        },
+        {
+          "line": 93,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7f9bdaf9a0d3]"
+        },
+        {
+          "line": 2005,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_19107",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_19107.log",
+      "log_sha256": "20e9967f7c8277c4db13c6cab607439dc9f5ba5aa6fe860d6f3b1ceac1204f47",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "AppendEntries test-network deserialization fails in its allocation/decoder chain",
+          "confidence": "supported",
+          "label": "model_fuzz_appendentries_deserialization_failure",
+          "role": "primary",
+          "stack_line": 444
+        },
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 61
+        }
+      ],
+      "pred_values_verified": 890,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 42,
+      "evidence": [
+        {
+          "line": 54,
+          "text": "32927:M 10 Sep 2026 02:35:42.068 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 436,
+          "text": ".32927:M 10 Sep 2026 02:35:42.075 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 518,
+          "text": "33194:M 10 Sep 2026 02:35:43.211 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 1769,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 1770,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        },
+        {
+          "line": 2138,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 2153,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_19377",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_19377.log",
+      "log_sha256": "06d530b427cdae93992ccc7415c6552ed0e6e97bfc2ca29f4b6c62bbad6369fe",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "get_message_id accesses the source-marked non-thread-safe message_counter map",
+          "confidence": "supported",
+          "label": "model_fuzz_message_id_registry_concurrency_failure",
+          "role": "primary",
+          "stack_line": 3470
+        }
+      ],
+      "pred_values_verified": 874,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 34,
+      "evidence": [
+        {
+          "line": 3462,
+          "text": "75388:M 10 Sep 2026 02:39:35.386 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 4537,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_20560",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_20560.log",
+      "log_sha256": "f3f76f84862da13a719a0a5ff89d77a84f23acb076c150a4bf4cd8473e7a2f28",
+      "failure": false,
+      "diagnosis": [],
+      "pred_values_verified": 827,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 59,
+      "evidence": []
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_20634",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_20634.log",
+      "log_sha256": "ae677a3c84fda40cfae27589187717a9868d16d5cb2926b967c8e1393a7102ef",
+      "failure": false,
+      "diagnosis": [],
+      "pred_values_verified": 807,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 25,
+      "evidence": []
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_21044",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_21044.log",
+      "log_sha256": "cd4cbfa1908c9cf2f5540cf8ecf4e29c8d7219a1e6f426834f167b98f4787c16",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 3402
+        }
+      ],
+      "pred_values_verified": 857,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 22,
+      "evidence": [
+        {
+          "line": 3395,
+          "text": "35848:M 10 Sep 2026 03:03:24.655 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 4614,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 4636,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_21715",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_21715.log",
+      "log_sha256": "e2f3153fb9abd3e6139a2f384a0e64534598506595a1d94ea7695f1fc2902c07",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "test-network handler queue fails in pthread mutex handling",
+          "confidence": "supported",
+          "label": "model_fuzz_message_queue_mutex_corruption",
+          "role": "primary",
+          "stack_line": 4147
+        },
+        {
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "confidence": "confirmed",
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "role": "primary",
+          "stack_line": 2940
+        }
+      ],
+      "pred_values_verified": 851,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 42,
+      "evidence": [
+        {
+          "line": 2933,
+          "text": "45255:M 10 Sep 2026 03:13:04.317 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 3317,
+          "text": ".O.45255:M 10 Sep 2026 03:13:04.334 # Redis 255.255.255 crashed by signal: 11, si_code: 128"
+        },
+        {
+          "line": 3343,
+          "text": "45513:M 10 Sep 2026 03:13:05.400 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 3753,
+          "text": "45590:M 10 Sep 2026 03:13:05.891 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 4139,
+          "text": ".O.O.O.O.O.O.O.O.O.O.O.O.O.45590:M 10 Sep 2026 03:13:06.172 # Redis 255.255.255 crashed by signal: 11, si_code: 128"
+        },
+        {
+          "line": 5305,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 5308,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        },
+        {
+          "line": 5666,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 5667,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        },
+        {
+          "line": 6025,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:1702: raft_get_first_entry_idx: Assertion `0 < raft_get_current_idx(me)' failed."
+        },
+        {
+          "line": 6026,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_21865",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_21865.log",
+      "log_sha256": "a17d1d1b090fb8c0947aeb6bd2554e391e94243f7e0ba500133aebd48faaab86",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "get_message_id accesses the source-marked non-thread-safe message_counter map",
+          "confidence": "supported",
+          "label": "model_fuzz_message_id_registry_concurrency_failure",
+          "role": "primary",
+          "stack_line": 45
+        }
+      ],
+      "pred_values_verified": 896,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 65,
+      "evidence": [
+        {
+          "line": 37,
+          "text": "71905:M 10 Sep 2026 03:15:10.653 # Redis 255.255.255 crashed by signal: 11, si_code: 1"
+        },
+        {
+          "line": 1113,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_23282",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_23282.log",
+      "log_sha256": "f130903449f9dbce77d3f808fd8d1f178d210db3fe4fe7d8ade611edd574a540",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "src/log.c:509 identifies the failed decoder, but the caller frames are absent",
+          "confidence": "unresolved",
+          "label": "redisraft_persisted_log_entry_decode_failure_unknown_caller",
+          "role": "primary",
+          "stack_line": 305
+        },
+        {
+          "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+          "confidence": "confirmed",
+          "label": "redisraft_requestvote_last_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 62
+        },
+        {
+          "basis": "persisted entry read failure in the restoration call chain",
+          "confidence": "supported",
+          "label": "redisraft_restore_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 316
+        },
+        {
+          "basis": "Configuration reconstruction inside raft_restore_log",
+          "confidence": "confirmed",
+          "label": "redisraft_restore_membership_reconstruction_failure",
+          "role": "primary",
+          "stack_line": 316
+        }
+      ],
+      "pred_values_verified": 887,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 22,
+      "evidence": [
+        {
+          "line": 57,
+          "text": "9609:M 10 Sep 2026 03:35:39.304 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 58,
+          "text": "9609:M 10 Sep 2026 03:35:39.304 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 66,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7ff264f7b8e1]"
+        },
+        {
+          "line": 67,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7ff264f730d3]"
+        },
+        {
+          "line": 300,
+          "text": "9609:M 10 Sep 2026 03:35:39.305 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 301,
+          "text": "9609:M 10 Sep 2026 03:35:39.305 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 306,
+          "text": "9609:M 10 Sep 2026 03:35:39.305 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 326,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7ff264f7b8e1]"
+        },
+        {
+          "line": 327,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7ff264f730d3]"
+        },
+        {
+          "line": 332,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_append_cfg_change+0x482)[0x7ff264f73c82]"
+        },
+        {
+          "line": 333,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0x190)[0x7ff264f7a890]"
+        },
+        {
+          "line": 2117,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        },
+        {
+          "line": 2132,
+          "text": "redis-server: /Fuzzing/redis-instrumented/redisraft/deps/raft/src/raft_server.c:279: raft_handle_append_cfg_change: Assertion `node' failed."
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_23683",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_23683.log",
+      "log_sha256": "ca387e67bd29015fb2366a6b06decc5e73500f7dd0d1a96081bb72a1bb610ef2",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "persisted entry read failure while applying the next committed entry",
+          "confidence": "confirmed",
+          "label": "redisraft_apply_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 2113
+        }
+      ],
+      "pred_values_verified": 833,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 21,
+      "evidence": [
+        {
+          "line": 2108,
+          "text": "71428:M 10 Sep 2026 03:41:20.099 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 2109,
+          "text": "71428:M 10 Sep 2026 03:41:20.099 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 2121,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xad)[0x7f06064a0aad]"
+        },
+        {
+          "line": 3636,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    },
+    {
+      "day": "10",
+      "name": "run_0/iter_24311",
+      "raw_log": "redisraft\\full-25000-20260910\\run\\0\\tlc_24311.log",
+      "log_sha256": "00f555e62442d3a8b3189bf69b98a01ba576790185ccfecd36fa8f1599dba365",
+      "failure": true,
+      "diagnosis": [
+        {
+          "basis": "persisted entry read failure while applying the next committed entry",
+          "confidence": "confirmed",
+          "label": "redisraft_apply_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 3385
+        },
+        {
+          "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+          "confidence": "confirmed",
+          "label": "redisraft_requestvote_last_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 67
+        },
+        {
+          "basis": "Persisted log read inside raft_restore_log",
+          "confidence": "confirmed",
+          "label": "redisraft_restore_log_entry_decode_failure",
+          "role": "primary",
+          "stack_line": 67
+        }
+      ],
+      "pred_values_verified": 896,
+      "iso_truth_and_observed_verified": true,
+      "receipts": 39,
+      "evidence": [
+        {
+          "line": 58,
+          "text": "70515:M 10 Sep 2026 03:50:22.077 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 59,
+          "text": "70515:M 10 Sep 2026 03:50:22.077 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 60,
+          "text": "70515:M 10 Sep 2026 03:50:22.077 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 61,
+          "text": "70515:M 10 Sep 2026 03:50:22.077 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 75,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)[0x7f71dc59c7a2]"
+        },
+        {
+          "line": 76,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7f71dc59d8e1]"
+        },
+        {
+          "line": 78,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x413)[0x7f71dc5950d3]"
+        },
+        {
+          "line": 1769,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        },
+        {
+          "line": 3376,
+          "text": "70289:M 10 Sep 2026 03:50:20.856 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 3377,
+          "text": "70289:M 10 Sep 2026 03:50:20.856 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 3378,
+          "text": "70289:M 10 Sep 2026 03:50:20.856 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 3379,
+          "text": "70289:M 10 Sep 2026 03:50:20.856 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true"
+        },
+        {
+          "line": 3397,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xad)[0x7fa09b583aad]"
+        },
+        {
+          "line": 5222,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+        }
+      ]
+    }
+  ],
+  "source_checks": {
+    "redis-instrumented/redisraft/src/redisraft.c": {
+      "sha256": "f473c8d10f1df49e021099ab644ff53c86cad10a16118e24ee31d5f0103a9e64",
+      "matches_campaign": true
+    },
+    "redis-instrumented/redisraft/src/log.c": {
+      "sha256": "696651b44197aa4698697d7923e90e9b61f6eb277793f363922e38ef5c4b7efe",
+      "matches_campaign": true
+    }
+  },
+  "status": "complete"
+}

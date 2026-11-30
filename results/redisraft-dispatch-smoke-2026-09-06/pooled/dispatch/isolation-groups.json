@@ -1,0 +1,51 @@
+{
+  "groups": [
+    {
+      "predicate": "DispatchAppendEntries->DispatchAppendEntries:msg_id gt msg_id AND entries eq entries",
+      "importance": 0.6153846153846154,
+      "increase": 0.8,
+      "failure": 1.0,
+      "context": 0.2,
+      "failure_true": 2,
+      "failure_false": 2,
+      "successful_true": 0,
+      "successful_false": 16,
+      "assigned": [
+        "run_5/00001",
+        "run_5/00003"
+      ],
+      "all_failure_hits": [
+        "run_5/00001",
+        "run_5/00003"
+      ],
+      "previously_assigned_hits": []
+    },
+    {
+      "predicate": "DispatchAppendEntriesResp->DispatchAppendEntriesResp:msg_id gt msg_id AND current_idx eq current_idx",
+      "importance": 0.12500000000000003,
+      "increase": 0.06666666666666668,
+      "failure": 0.2,
+      "context": 0.13333333333333333,
+      "failure_true": 2,
+      "failure_false": 0,
+      "successful_true": 8,
+      "successful_false": 5,
+      "assigned": [
+        "run_2/00000",
+        "run_5/00009"
+      ],
+      "all_failure_hits": [
+        "run_2/00000",
+        "run_5/00001",
+        "run_5/00003",
+        "run_5/00009"
+      ],
+      "previously_assigned_hits": [
+        "run_5/00001",
+        "run_5/00003"
+      ]
+    }
+  ],
+  "unassigned": [],
+  "failures": 4
+}

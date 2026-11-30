@@ -1,0 +1,107 @@
+{
+  "LogRead": {
+    "iteration": 0,
+    "file": "data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_0.receipts\\node_1_boot_1.jsonl",
+    "line": 2,
+    "raw_event": {
+      "schema_version": 5,
+      "event": "local_state",
+      "node": "1",
+      "boot": 1,
+      "pid": 78,
+      "receive_seq": 1,
+      "local": {
+        "operation": 5,
+        "phase": 0,
+        "index": 3,
+        "term": 1,
+        "commit": 2,
+        "applied": 2,
+        "target": 0,
+        "context": 0,
+        "outcome": -1,
+        "first": 1,
+        "count": 3,
+        "call_id": 1,
+        "read_id": 1
+      }
+    }
+  },
+  "LogDecode": {
+    "iteration": 0,
+    "file": "data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_0.receipts\\node_1_boot_2.jsonl",
+    "line": 2,
+    "raw_event": {
+      "schema_version": 5,
+      "event": "local_state",
+      "node": "1",
+      "boot": 2,
+      "pid": 491,
+      "receive_seq": 1,
+      "local": {
+        "operation": 6,
+        "phase": 0,
+        "index": 0,
+        "term": 0,
+        "commit": 0,
+        "applied": 0,
+        "target": -1,
+        "context": 0,
+        "outcome": -1,
+        "first": 1,
+        "count": 0,
+        "call_id": 1,
+        "read_id": 0
+      }
+    }
+  },
+  "LogRestore": {
+    "iteration": 0,
+    "file": "data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_0.receipts\\node_1_boot_2.jsonl",
+    "line": 14,
+    "raw_event": {
+      "schema_version": 5,
+      "event": "local_state",
+      "node": "1",
+      "boot": 2,
+      "pid": 491,
+      "receive_seq": 13,
+      "local": {
+        "operation": 2,
+        "phase": 0,
+        "index": 5,
+        "term": 0,
+        "commit": 0,
+        "applied": 0
+      }
+    }
+  },
+  "RestoreResult": {
+    "iteration": 0,
+    "file": "data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_0.receipts\\node_1_boot_2.jsonl",
+    "line": 37,
+    "raw_event": {
+      "schema_version": 5,
+      "event": "local_state",
+      "node": "1",
+      "boot": 2,
+      "pid": 491,
+      "receive_seq": 36,
+      "local": {
+        "operation": 4,
+        "phase": 1,
+        "index": 5,
+        "term": 0,
+        "commit": 0,
+        "applied": 0,
+        "target": -1,
+        "context": 1,
+        "outcome": 0,
+        "first": 1,
+        "count": 5,
+        "call_id": 0,
+        "read_id": 0
+      }
+    }
+  }
+}

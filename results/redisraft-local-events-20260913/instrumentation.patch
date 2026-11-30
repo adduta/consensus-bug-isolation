@@ -1,0 +1,226 @@
+--- a/redis-instrumented/redisraft/deps/test_network/network.h
++++ b/redis-instrumented/redisraft/deps/test_network/network.h
+@@ -190,11 +190,13 @@
+     const char* receipt_socket_path;
+     uint64_t receipt_seq;
+     int receipt_error;
++    pthread_mutex_t receipt_mutex;
+ } redis_test_client;
+ 
+ int redis_test_receipts_init(redis_test_client*);
+ int redis_test_record_receipt(redis_test_client*, const char*, size_t);
+ void redis_test_receipts_close(redis_test_client*);
++int redis_test_record_local(redis_test_client*, const char*, size_t);
+ 
+ redis_test_client* redis_test_create_client(redis_test_client_config);
+ int redis_test_run_client(redis_test_client*);
+--- a/redis-instrumented/redisraft/deps/test_network/receipts.c
++++ b/redis-instrumented/redisraft/deps/test_network/receipts.c
+@@ -17,7 +17,7 @@
+ #include <unistd.h>
+ 
+ #define RECEIPT_HEADER_SIZE 24
+-#define RECEIPT_SCHEMA_VERSION 3
++#define RECEIPT_SCHEMA_VERSION 4
+ #define RECEIPT_EVENT_PROCESS_START 0
+ #define RECEIPT_EVENT_MESSAGE_RECEIVED 1
+ 
+@@ -87,15 +87,22 @@
+ /* Called with message_queue->mutex held, before receiver queue insertion. */
+ int redis_test_record_receipt(redis_test_client* c, const char* body, size_t body_len) {
+     if (c->receipt_fd < 0) return 0;
++    pthread_mutex_lock(&c->receipt_mutex);
+     uint64_t receive_seq = c->receipt_seq + 1;
+     if (receipt_handoff(c, RECEIPT_EVENT_MESSAGE_RECEIVED,
+-                        receive_seq, body, body_len) != 0) return -1;
++                        receive_seq, body, body_len) != 0) {
++        pthread_mutex_unlock(&c->receipt_mutex);
++        return -1;
++    }
+     c->receipt_seq = receive_seq;
++    pthread_mutex_unlock(&c->receipt_mutex);
+     return 0;
+ }
+ 
+ int redis_test_receipts_init(redis_test_client* c) {
+     c->receipt_fd = -1;
++    int lock_error = pthread_mutex_init(&c->receipt_mutex, NULL);
++    if (lock_error) { errno = lock_error; return -1; }
+     c->receipt_seq = 0;
+     c->receipt_error = 0;
+     c->receipt_path = getenv("RR_RECEIPT_FILE");
+@@ -152,3 +159,15 @@
+     if (c->receipt_fd >= 0) close(c->receipt_fd);
+     c->receipt_fd = -1;
+ }
++
++/* Shared sequence and lock with network receipts. No receiver-queue lock is
++ * acquired here: lock order is queue -> receipt, never receipt -> queue. */
++int redis_test_record_local(redis_test_client* c, const char* body, size_t length) {
++    if (c->receipt_fd < 0) return 0;
++    pthread_mutex_lock(&c->receipt_mutex);
++    uint64_t seq = c->receipt_seq + 1;
++    int result = receipt_handoff(c, 2, seq, body, length);
++    if (result == 0) c->receipt_seq = seq;
++    pthread_mutex_unlock(&c->receipt_mutex);
++    return result;
++}
+--- a/redisraft-fuzzing/receipts.go
++++ b/redisraft-fuzzing/receipts.go
+@@ -16,7 +16,7 @@
+ )
+ 
+ const (
+-	receiptSchemaVersion = 3
++	receiptSchemaVersion = 4
+ 	receiptHeaderSize    = 24
+ 	receiptMaxPacket     = 4 * 1024 * 1024
+ )
+@@ -44,6 +44,7 @@
+ 	PID           uint32          `json:"pid"`
+ 	ReceiveSeq    uint64          `json:"receive_seq"`
+ 	Message       json.RawMessage `json:"message,omitempty"`
++	Local         json.RawMessage `json:"local,omitempty"`
+ }
+ 
+ func startReceiptCollector(dir string, node, boot int) (*ReceiptCollector, error) {
+@@ -125,13 +126,16 @@
+ 			}
+ 			defer file.Close()
+ 			encoder = json.NewEncoder(file)
+-		} else if event != 1 || bodyLen == 0 || pid != lifetimePID || !json.Valid(packet[receiptHeaderSize:n]) {
++		} else if (event != 1 && event != 2) || bodyLen == 0 || pid != lifetimePID || !json.Valid(packet[receiptHeaderSize:n]) {
+ 			return c.fail(fmt.Errorf("invalid message receipt at sequence %d", seq))
+ 		}
+ 		row := receiptRow{SchemaVersion: receiptSchemaVersion, Node: strconv.Itoa(c.node),
+ 			Boot: c.boot, PID: pid, ReceiveSeq: seq}
+ 		if event == 0 {
+ 			row.Event = "process_start"
++		} else if event == 2 {
++			row.Event = "local_state"
++			row.Local = append(json.RawMessage(nil), packet[receiptHeaderSize:n]...)
+ 		} else {
+ 			row.Event = "message_received"
+ 			row.Message = append(json.RawMessage(nil), packet[receiptHeaderSize:n]...)
+@@ -188,10 +192,12 @@
+ 	manifest := map[string]interface{}{
+ 		"schema_version": receiptSchemaVersion, "iteration": iter, "worker": w.ID,
+ 		"benchmark": w.sync.recordPathPrefix, "node_boots": boots,
+-		"boundary": "pre_enqueue_receipt_handoff", "finalized": true,
++		"boundary": "serialized_network_local_handoff", "finalized": true,
+ 		"partial_dequeue_unchanged": true, "writer": "external-harness-collector",
+ 		"transport": "unix-seqpacket", "flush_policy": "collector-close-fsync",
+ 		"invariant": "inbox_visibility_implies_completed_receipt_handoff",
++		"local_events": "append_restore_apply_boundaries",
++		"sequence_lock": "shared_receipt_mutex",
+ 	}
+ 	f, err := os.OpenFile(filepath.Join(dir, "manifest.json"), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0644)
+ 	if err == nil {
+--- a/redis-instrumented/redisraft/src/test_network_wrapper.c
++++ b/redis-instrumented/redisraft/src/test_network_wrapper.c
+@@ -474,3 +474,28 @@
+     }
+     return 0;
+ }
++
++/* Generic operation-boundary observation. Read scalar state only: never read
++ * a log entry, call a diagnostic function, or encode a failure/bug label. */
++int rr_observe_local_enabled(void *context) {
++    RedisRaftCtx *rr = context;
++    return rr && rr->test_network_wrapper && rr->test_network_wrapper->client &&
++           rr->test_network_wrapper->client->receipt_fd >= 0 && rr->raft;
++}
++void rr_observe_local(void *context, int operation, int phase,
++                      long index, long term, long commit, long applied) {
++    RedisRaftCtx *rr = context;
++    if (!rr_observe_local_enabled(context)) return;
++    redis_test_client *client = rr->test_network_wrapper->client;
++    if (!client || client->receipt_fd < 0) return;
++    char body[320];
++    int length = snprintf(body, sizeof(body),
++        "{\"operation\":%d,\"phase\":%d,\"index\":%ld,\"term\":%ld,\"commit\":%ld,\"applied\":%ld}",
++        operation, phase, index, term, commit, applied);
++    if (length < 0 || (size_t) length >= sizeof(body) ||
++            redis_test_record_local(client, body, (size_t) length) != 0) {
++        /* Fail closed; the collector/runner reject this measurement. */
++        fprintf(stderr, "RR_RECEIPT_ERROR: local event handoff failed\n");
++        _exit(125);
++    }
++}
+--- a/redis-instrumented/redisraft/deps/raft/src/raft_server.c
++++ b/redis-instrumented/redisraft/deps/raft/src/raft_server.c
+@@ -18,6 +18,17 @@
+ 
+ #include "raft.h"
+ #include "raft_private.h"
++
++/* Optional observer supplied by RedisRaft; standalone raft builds need none. */
++extern void rr_observe_local(void*, int, int, long, long, long, long) __attribute__((weak));
++extern int rr_observe_local_enabled(void*) __attribute__((weak));
++static void observe_local_boundary(raft_server_t *me, int operation, int phase) {
++    if (rr_observe_local && rr_observe_local_enabled && rr_observe_local_enabled(me->udata))
++        rr_observe_local(me->udata, operation, phase,
++        (long) raft_get_current_idx(me), (long) me->current_term,
++        (long) me->commit_idx, (long) me->last_applied_idx);
++}
++
+ 
+ #ifndef min
+     #define min(a, b) ((a) < (b) ? (a) : (b))
+@@ -1228,7 +1239,14 @@
+     return 0;
+ }
+ 
+-int raft_apply_entry(raft_server_t* me)
++static int raft_apply_entry_observed_body(raft_server_t *me);
++int raft_apply_entry(raft_server_t *me) {
++    observe_local_boundary(me, 3, 0);
++    int result = raft_apply_entry_observed_body(me);
++    observe_local_boundary(me, 3, 1);
++    return result;
++}
++static int raft_apply_entry_observed_body(raft_server_t *me)
+ {
+     if (RR_PREDICATE(162, "BRANCH", "redisraft/deps/raft/src/raft_server.c", 1233, 5, (!raft_is_apply_allowed(me))))
+         return -1;
+@@ -2286,7 +2304,14 @@
+     return e;
+ }
+ 
+-int raft_restore_log(raft_server_t *me)
++static int raft_restore_log_observed_body(raft_server_t *me);
++int raft_restore_log(raft_server_t *me) {
++    observe_local_boundary(me, 2, 0);
++    int result = raft_restore_log_observed_body(me);
++    observe_local_boundary(me, 2, 1);
++    return result;
++}
++static int raft_restore_log_observed_body(raft_server_t *me)
+ {
+     if (RR_PREDICATE(273, "BRANCH", "redisraft/deps/raft/src/raft_server.c", 2291, 5, (me->snapshot_last_idx != me->last_applied_idx))) {
+         return RAFT_ERR_MISUSE;
+--- a/redis-instrumented/redisraft/src/log.c
++++ b/redis-instrumented/redisraft/src/log.c
+@@ -937,7 +937,21 @@
+     rr->logcache = EntryCacheNew(ENTRY_CACHE_INIT_SIZE);
+ }
+ 
+-static int logImplAppend(void *arg, raft_entry_t *ety)
++extern void rr_observe_local(void*, int, int, long, long, long, long);
++extern int rr_observe_local_enabled(void*);
++static int logImplAppendObservedBody(void *arg, raft_entry_t *ety);
++static int logImplAppend(void *arg, raft_entry_t *ety) {
++    RedisRaftCtx *rr = arg;
++    if (rr_observe_local_enabled(rr)) rr_observe_local(rr, 1, 0, (long) LogCurrentIdx(&rr->log),
++        (long) raft_get_current_term(rr->raft), (long) raft_get_commit_idx(rr->raft),
++        (long) raft_get_last_applied_idx(rr->raft));
++    int result = logImplAppendObservedBody(arg, ety);
++    if (rr_observe_local_enabled(rr)) rr_observe_local(rr, 1, 1, (long) LogCurrentIdx(&rr->log),
++        (long) raft_get_current_term(rr->raft), (long) raft_get_commit_idx(rr->raft),
++        (long) raft_get_last_applied_idx(rr->raft));
++    return result;
++}
++static int logImplAppendObservedBody(void *arg, raft_entry_t *ety)
+ {
+     RedisRaftCtx *rr = arg;
+ 

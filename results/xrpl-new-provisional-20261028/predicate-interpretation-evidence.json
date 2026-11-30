@@ -1,0 +1,908 @@
+{
+  "example_selection": "First retained witness for each specified rank/outcome/category; illustrative only",
+  "examples": [
+    {
+      "case": "byzzfuzz_4424/2026_08_28_18h42m_32s/xrpld_2.6.0-byzz-bug-injected-local/delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/num_getledger_hashes/G15T11",
+      "destination": "0",
+      "label": "byzzfuzz_4424",
+      "label_source": "ga_recorded_violation_pool_merge",
+      "ledger_hash_equal": null,
+      "left": {
+        "bytes_changed_on_this_row": false,
+        "changed_decoded_fields": [],
+        "original_fields": {
+          "close_time": 841293508,
+          "previous_ledger": "8933ba041f7ad47f31698fcb40fc7603ff4b07b1e27882c794fd156107444971",
+          "propose_seq": 0,
+          "transaction_hash": "60aa10d3c99863545bf2adcf880cd87721b70b688845dac7e97072326bd4a6af"
+        },
+        "post_fields": {
+          "close_time": 841293508,
+          "previous_ledger": "8933ba041f7ad47f31698fcb40fc7603ff4b07b1e27882c794fd156107444971",
+          "propose_seq": 0,
+          "transaction_hash": "60aa10d3c99863545bf2adcf880cd87721b70b688845dac7e97072326bd4a6af"
+        },
+        "reference": {
+          "action": 0,
+          "author": 1,
+          "case_id": "byzzfuzz_4424/2026_08_28_18h42m_32s/xrpld_2.6.0-byzz-bug-injected-local/delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/num_getledger_hashes/G15T11",
+          "case_path": "byzzfuzz_4424/2026_08_28_18h42m_32s/xrpld_2.6.0-byzz-bug-injected-local/delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/num_getledger_hashes/G15T11",
+          "changed": false,
+          "copy_count": 1,
+          "csv_line_end": 2245,
+          "csv_path": "iteration-1/action-1.csv",
+          "csv_row": 2245,
+          "delay_ms": 0,
+          "destination": 0,
+          "iteration": "iteration-1",
+          "message_type": "TMProposeSet",
+          "missing_fields": [],
+          "packet_hex_sha256": "fe4762726de0aed33d01b0434da892aabf29e153b2da32830018dc83a7f9a900",
+          "payload_source": "post_mutation",
+          "source_part": "part-00",
+          "timestamp": 1787978308071,
+          "transport_forwarder": 1
+        }
+      },
+      "left_authors": [
+        1,
+        2,
+        4,
+        3
+      ],
+      "outcome": "violation",
+      "predicate": "\"Predicate(at least 4 Proposal -> Proposal where peers issubset peers, previous_ledger ne previous_ledger, propose_seq lt propose_seq)\" > 5",
+      "rank": 7,
+      "right": {
+        "bytes_changed_on_this_row": false,
+        "changed_decoded_fields": [],
+        "original_fields": {
+          "close_time": 841293530,
+          "previous_ledger": "cdb842a325a817e18b96b796cdfa275c8b23ac0e89bf1997fd7ea57b026ae9a5",
+          "propose_seq": 1,
+          "transaction_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "post_fields": {
+          "close_time": 841293530,
+          "previous_ledger": "cdb842a325a817e18b96b796cdfa275c8b23ac0e89bf1997fd7ea57b026ae9a5",
+          "propose_seq": 1,
+          "transaction_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "reference": {
+          "action": 0,
+          "author": 3,
+          "case_id": "byzzfuzz_4424/2026_08_28_18h42m_32s/xrpld_2.6.0-byzz-bug-injected-local/delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/num_getledger_hashes/G15T11",
+          "case_path": "byzzfuzz_4424/2026_08_28_18h42m_32s/xrpld_2.6.0-byzz-bug-injected-local/delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/num_getledger_hashes/G15T11",
+          "changed": false,
+          "copy_count": 1,
+          "csv_line_end": 8418,
+          "csv_path": "iteration-1/action-1.csv",
+          "csv_row": 8418,
+          "delay_ms": 0,
+          "destination": 0,
+          "iteration": "iteration-1",
+          "message_type": "TMProposeSet",
+          "missing_fields": [],
+          "packet_hex_sha256": "a31e1d53331edc39577d8adeaf6684102d9e6c564cfe0549a3bc0c18900e7446",
+          "payload_source": "post_mutation",
+          "source_part": "part-00",
+          "timestamp": 1787978344555,
+          "transport_forwarder": 3
+        }
+      },
+      "right_authors": [
+        5,
+        6,
+        1,
+        2,
+        4,
+        3
+      ],
+      "source_part": "part-00"
+    },
+    {
+      "case": "flip_flags/2026_09_14_15h00m_20s/xrpld_3.3.0-local/delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/message_entropy_integral_max_seq/G2T5",
+      "destination": "0",
+      "label": "flip_flags",
+      "label_source": "mutation_presence_no_rand_hash",
+      "ledger_hash_equal": false,
+      "left": {
+        "bytes_changed_on_this_row": false,
+        "changed_decoded_fields": [],
+        "original_fields": {
+          "consensus_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "flags": 2147483649,
+          "ledger_hash": "8d0b8ad4cf9e9159f422019bd63c3a8e4ac12713e684fac48a6dcb77510b6824",
+          "ledger_sequence": 7,
+          "signing_time": 842718114
+        },
+        "post_fields": {
+          "consensus_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "flags": 2147483649,
+          "ledger_hash": "8d0b8ad4cf9e9159f422019bd63c3a8e4ac12713e684fac48a6dcb77510b6824",
+          "ledger_sequence": 7,
+          "signing_time": 842718114
+        },
+        "reference": {
+          "action": 0,
+          "author": 5,
+          "case_id": "flip_flags/2026_09_14_15h00m_20s/xrpld_3.3.0-local/delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/message_entropy_integral_max_seq/G2T5",
+          "case_path": "flip_flags/2026_09_14_15h00m_20s/xrpld_3.3.0-local/delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/message_entropy_integral_max_seq/G2T5",
+          "changed": false,
+          "copy_count": 1,
+          "csv_line_end": 4796,
+          "csv_path": "iteration-1/action-1.csv",
+          "csv_row": 4796,
+          "delay_ms": 0,
+          "destination": 0,
+          "iteration": "iteration-1",
+          "message_type": "TMValidation",
+          "missing_fields": [],
+          "packet_hex_sha256": "0b4a8735bbc2852cad04e9d2afbd9190bb6595f635ae00596cff328dfda5cb21",
+          "payload_source": "post_mutation",
+          "source_part": "part-00",
+          "timestamp": 1789402914061,
+          "transport_forwarder": 5
+        }
+      },
+      "left_authors": [
+        5,
+        6,
+        2,
+        1
+      ],
+      "outcome": "violation",
+      "predicate": "\"Predicate(at least 4 Validation -> Validation where flags ne flags, ledger_hash ne ledger_hash, ledger_sequence gt ledger_sequence)\" > 4",
+      "rank": 1,
+      "right": {
+        "bytes_changed_on_this_row": false,
+        "changed_decoded_fields": [],
+        "original_fields": {
+          "consensus_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "flags": 2151727177,
+          "ledger_hash": "abf57205501554265fe410316fa1d3495b5fb0b1935f705a1109e61d34f7e8d6",
+          "ledger_sequence": 6,
+          "signing_time": 842718111
+        },
+        "post_fields": {
+          "consensus_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "flags": 2151727177,
+          "ledger_hash": "abf57205501554265fe410316fa1d3495b5fb0b1935f705a1109e61d34f7e8d6",
+          "ledger_sequence": 6,
+          "signing_time": 842718111
+        },
+        "reference": {
+          "action": 0,
+          "author": 3,
+          "case_id": "flip_flags/2026_09_14_15h00m_20s/xrpld_3.3.0-local/delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/message_entropy_integral_max_seq/G2T5",
+          "case_path": "flip_flags/2026_09_14_15h00m_20s/xrpld_3.3.0-local/delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/message_entropy_integral_max_seq/G2T5",
+          "changed": false,
+          "copy_count": 1,
+          "csv_line_end": 5561,
+          "csv_path": "iteration-1/action-1.csv",
+          "csv_row": 5561,
+          "delay_ms": 0,
+          "destination": 0,
+          "iteration": "iteration-1",
+          "message_type": "TMValidation",
+          "missing_fields": [],
+          "packet_hex_sha256": "877954f36bc3fced02aec9d6ea668dba242934b37a9a674cf19c0c76923cb92c",
+          "payload_source": "post_mutation",
+          "source_part": "part-00",
+          "timestamp": 1789402914801,
+          "transport_forwarder": 5
+        }
+      },
+      "right_authors": [
+        3
+      ],
+      "source_part": "part-00"
+    },
+    {
+      "case": "insufficient_unl_overlap/2026_08_31_17h04m_55s/xrpld_3.1.0-local/delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/mean_validation_time/G9T2",
+      "destination": "0",
+      "label": "insufficient_unl_overlap",
+      "label_source": "ga_recorded_violation_unclassified",
+      "ledger_hash_equal": false,
+      "left": {
+        "bytes_changed_on_this_row": false,
+        "changed_decoded_fields": [],
+        "original_fields": {
+          "consensus_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "flags": 2147483649,
+          "ledger_hash": "6f87d669b219a2aac85d3863c972ffbabfb319a3fb54950e4077a73c1339eae8",
+          "ledger_sequence": 13,
+          "signing_time": 841547506
+        },
+        "post_fields": {
+          "consensus_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "flags": 2147483649,
+          "ledger_hash": "6f87d669b219a2aac85d3863c972ffbabfb319a3fb54950e4077a73c1339eae8",
+          "ledger_sequence": 13,
+          "signing_time": 841547506
+        },
+        "reference": {
+          "action": 0,
+          "author": 1,
+          "case_id": "insufficient_unl_overlap/2026_08_31_17h04m_55s/xrpld_3.1.0-local/delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/mean_validation_time/G9T2",
+          "case_path": "insufficient_unl_overlap/2026_08_31_17h04m_55s/xrpld_3.1.0-local/delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/mean_validation_time/G9T2",
+          "changed": false,
+          "copy_count": 1,
+          "csv_line_end": 8404,
+          "csv_path": "iteration-1/action-1.csv",
+          "csv_row": 8404,
+          "delay_ms": 0,
+          "destination": 0,
+          "iteration": "iteration-1",
+          "message_type": "TMValidation",
+          "missing_fields": [],
+          "packet_hex_sha256": "33f8c992c9cf5dae81f2ed38a86d1ca60bab4eedb58dc4ddc930b2534550a417",
+          "payload_source": "post_mutation",
+          "source_part": "part-00",
+          "timestamp": 1788232306675,
+          "transport_forwarder": 6
+        }
+      },
+      "left_authors": [
+        1,
+        2,
+        3
+      ],
+      "outcome": "violation",
+      "predicate": "\"Predicate(at least 3 Validation -> Validation where peers isdisjoint peers, ledger_hash ne ledger_hash, ledger_sequence eq ledger_sequence)\" > 0",
+      "rank": 15,
+      "right": {
+        "bytes_changed_on_this_row": false,
+        "changed_decoded_fields": [],
+        "original_fields": {
+          "consensus_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "flags": 2147483649,
+          "ledger_hash": "d6f8a23b062954b98712b476cbd0d30914e8ecf4c13007ee853cd03294d80c52",
+          "ledger_sequence": 13,
+          "signing_time": 841547524
+        },
+        "post_fields": {
+          "consensus_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "flags": 2147483649,
+          "ledger_hash": "d6f8a23b062954b98712b476cbd0d30914e8ecf4c13007ee853cd03294d80c52",
+          "ledger_sequence": 13,
+          "signing_time": 841547524
+        },
+        "reference": {
+          "action": 0,
+          "author": 4,
+          "case_id": "insufficient_unl_overlap/2026_08_31_17h04m_55s/xrpld_3.1.0-local/delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/mean_validation_time/G9T2",
+          "case_path": "insufficient_unl_overlap/2026_08_31_17h04m_55s/xrpld_3.1.0-local/delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/mean_validation_time/G9T2",
+          "changed": false,
+          "copy_count": 1,
+          "csv_line_end": 11268,
+          "csv_path": "iteration-1/action-1.csv",
+          "csv_row": 11268,
+          "delay_ms": 0,
+          "destination": 0,
+          "iteration": "iteration-1",
+          "message_type": "TMValidation",
+          "missing_fields": [],
+          "packet_hex_sha256": "18d7658c0818efc869e64342b4cc1ba579a1cd0342c99c6a2ea41edfbd8c1aee",
+          "payload_source": "post_mutation",
+          "source_part": "part-00",
+          "timestamp": 1788232324303,
+          "transport_forwarder": 3
+        }
+      },
+      "right_authors": [
+        4
+      ],
+      "source_part": "part-00"
+    },
+    {
+      "case": "byzzfuzz_4424/2026_10_14_22h47m_01s/xrpld_2.6.0-byzz-bug-injected-local/random-delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/no_fitness/G1T2",
+      "destination": "0",
+      "label": "",
+      "label_source": "isolated_configuration",
+      "ledger_hash_equal": true,
+      "left": {
+        "bytes_changed_on_this_row": false,
+        "changed_decoded_fields": [],
+        "original_fields": {
+          "consensus_hash": "7084ab658986bc16fda3982b32aa3565704e25dd25d7decd9aff34ffba4e32f0",
+          "flags": 2147483649,
+          "ledger_hash": "f6dc9c3735b5fd425ead7e46c6981871b708c293a20f68d9d4ef455af5d70f10",
+          "ledger_sequence": 5,
+          "signing_time": 845333798
+        },
+        "post_fields": {
+          "consensus_hash": "7084ab658986bc16fda3982b32aa3565704e25dd25d7decd9aff34ffba4e32f0",
+          "flags": 2147483649,
+          "ledger_hash": "f6dc9c3735b5fd425ead7e46c6981871b708c293a20f68d9d4ef455af5d70f10",
+          "ledger_sequence": 5,
+          "signing_time": 845333798
+        },
+        "reference": {
+          "action": 199,
+          "author": 5,
+          "case_id": "byzzfuzz_4424/2026_10_14_22h47m_01s/xrpld_2.6.0-byzz-bug-injected-local/random-delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/no_fitness/G1T2",
+          "case_path": "ok/byzzfuzz_4424/2026_10_14_22h47m_01s/xrpld_2.6.0-byzz-bug-injected-local/random-delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/no_fitness/G1T2",
+          "changed": false,
+          "copy_count": 1,
+          "csv_line_end": 2475,
+          "csv_path": "iteration-1/action-1.csv",
+          "csv_row": 2475,
+          "delay_ms": 199,
+          "destination": 0,
+          "iteration": "iteration-1",
+          "message_type": "TMValidation",
+          "missing_fields": [],
+          "packet_hex_sha256": "6a9eaf48d47affa26757036a56812e6a3ea8f21935249c25bc62a2c0160ec1dc",
+          "payload_source": "post_mutation",
+          "source_part": "part-00",
+          "timestamp": 1792018598526,
+          "transport_forwarder": 5
+        }
+      },
+      "left_authors": [
+        5,
+        6
+      ],
+      "outcome": "ok",
+      "predicate": "\"Predicate(at least 1 Validation -> Validation where ledger_hash eq ledger_hash, ledger_sequence lt ledger_sequence, signing_time ne signing_time)\" > 6",
+      "rank": 12,
+      "right": {
+        "bytes_changed_on_this_row": false,
+        "changed_decoded_fields": [],
+        "original_fields": {
+          "consensus_hash": "7084ab658986bc16fda3982b32aa3565704e25dd25d7decd9aff34ffba4e32f0",
+          "flags": 2147483649,
+          "ledger_hash": "f6dc9c3735b5fd425ead7e46c6981871b708c293a20f68d9d4ef455af5d70f10",
+          "ledger_sequence": 6,
+          "signing_time": 845333799
+        },
+        "post_fields": {
+          "consensus_hash": "7084ab658986bc16fda3982b32aa3565704e25dd25d7decd9aff34ffba4e32f0",
+          "flags": 2147483649,
+          "ledger_hash": "f6dc9c3735b5fd425ead7e46c6981871b708c293a20f68d9d4ef455af5d70f10",
+          "ledger_sequence": 6,
+          "signing_time": 845333799
+        },
+        "reference": {
+          "action": 0,
+          "author": 3,
+          "case_id": "byzzfuzz_4424/2026_10_14_22h47m_01s/xrpld_2.6.0-byzz-bug-injected-local/random-delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/no_fitness/G1T2",
+          "case_path": "ok/byzzfuzz_4424/2026_10_14_22h47m_01s/xrpld_2.6.0-byzz-bug-injected-local/random-delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/no_fitness/G1T2",
+          "changed": false,
+          "copy_count": 1,
+          "csv_line_end": 2817,
+          "csv_path": "iteration-1/action-1.csv",
+          "csv_row": 2817,
+          "delay_ms": 0,
+          "destination": 0,
+          "iteration": "iteration-1",
+          "message_type": "TMValidation",
+          "missing_fields": [],
+          "packet_hex_sha256": "27d607b9ac876817fa743e2b53bfcbbea4c00f3105393242865f475f2e31c80b",
+          "payload_source": "post_mutation",
+          "source_part": "part-00",
+          "timestamp": 1792018599210,
+          "transport_forwarder": 1
+        }
+      },
+      "right_authors": [
+        3
+      ],
+      "source_part": "part-00"
+    },
+    {
+      "case": "byzzfuzz_4424/2026_10_15_07h42m_26s/xrpld_2.6.0-byzz-bug-injected-local/random-delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/no_fitness/G2T4",
+      "destination": "0",
+      "label": "",
+      "label_source": "isolated_configuration",
+      "ledger_hash_equal": null,
+      "left": {
+        "bytes_changed_on_this_row": false,
+        "changed_decoded_fields": [],
+        "original_fields": {
+          "close_time": 845366484,
+          "previous_ledger": "02745adaa8db1440c3fa23e027aa3687d93e1593eff13d605eaeacd68390fa62",
+          "propose_seq": 0,
+          "transaction_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "post_fields": {
+          "close_time": 845366484,
+          "previous_ledger": "02745adaa8db1440c3fa23e027aa3687d93e1593eff13d605eaeacd68390fa62",
+          "propose_seq": 0,
+          "transaction_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "reference": {
+          "action": 0,
+          "author": 2,
+          "case_id": "byzzfuzz_4424/2026_10_15_07h42m_26s/xrpld_2.6.0-byzz-bug-injected-local/random-delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/no_fitness/G2T4",
+          "case_path": "ok/byzzfuzz_4424/2026_10_15_07h42m_26s/xrpld_2.6.0-byzz-bug-injected-local/random-delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/no_fitness/G2T4",
+          "changed": false,
+          "copy_count": 1,
+          "csv_line_end": 6667,
+          "csv_path": "iteration-1/action-1.csv",
+          "csv_row": 6667,
+          "delay_ms": 0,
+          "destination": 0,
+          "iteration": "iteration-1",
+          "message_type": "TMProposeSet",
+          "missing_fields": [],
+          "packet_hex_sha256": "f911c2fb563b24e5aa2e31312e86a7d29a09849d1b706d9e59959b9e7c916e53",
+          "payload_source": "post_mutation",
+          "source_part": "part-00",
+          "timestamp": 1792051284625,
+          "transport_forwarder": 4
+        }
+      },
+      "left_authors": [
+        2,
+        1,
+        3,
+        6,
+        4,
+        5
+      ],
+      "outcome": "ok",
+      "predicate": "\"Predicate(at least 4 Proposal -> Proposal where peers issuperset peers, close_time ne close_time, previous_ledger eq previous_ledger)\" > 2",
+      "rank": 16,
+      "right": {
+        "bytes_changed_on_this_row": false,
+        "changed_decoded_fields": [],
+        "original_fields": {
+          "close_time": 845366480,
+          "previous_ledger": "02745adaa8db1440c3fa23e027aa3687d93e1593eff13d605eaeacd68390fa62",
+          "propose_seq": 1,
+          "transaction_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "post_fields": {
+          "close_time": 845366480,
+          "previous_ledger": "02745adaa8db1440c3fa23e027aa3687d93e1593eff13d605eaeacd68390fa62",
+          "propose_seq": 1,
+          "transaction_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "reference": {
+          "action": 0,
+          "author": 3,
+          "case_id": "byzzfuzz_4424/2026_10_15_07h42m_26s/xrpld_2.6.0-byzz-bug-injected-local/random-delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/no_fitness/G2T4",
+          "case_path": "ok/byzzfuzz_4424/2026_10_15_07h42m_26s/xrpld_2.6.0-byzz-bug-injected-local/random-delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/no_fitness/G2T4",
+          "changed": false,
+          "copy_count": 1,
+          "csv_line_end": 7543,
+          "csv_path": "iteration-1/action-1.csv",
+          "csv_row": 7543,
+          "delay_ms": 0,
+          "destination": 0,
+          "iteration": "iteration-1",
+          "message_type": "TMProposeSet",
+          "missing_fields": [],
+          "packet_hex_sha256": "95e174fa1aeb44c802470726bad3b3e2367e437a5b2076fa916f264e95edc5cb",
+          "payload_source": "post_mutation",
+          "source_part": "part-00",
+          "timestamp": 1792051296721,
+          "transport_forwarder": 3
+        }
+      },
+      "right_authors": [
+        3
+      ],
+      "source_part": "part-00"
+    },
+    {
+      "case": "byzzfuzz_4424/2026_10_14_08h44m_37s/xrpld_2.6.0-byzz-bug-injected-local/random-delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/no_fitness/G2T5",
+      "destination": "0",
+      "label": "",
+      "label_source": "isolated_configuration",
+      "ledger_hash_equal": true,
+      "left": {
+        "bytes_changed_on_this_row": false,
+        "changed_decoded_fields": [],
+        "original_fields": {
+          "consensus_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "flags": 2147483649,
+          "ledger_hash": "9c6ddba6e00c5df9d0ad5d0c1e497e04c77398c4138d6eb49dd8ad5d3c96b14a",
+          "ledger_sequence": 8,
+          "signing_time": 845283809
+        },
+        "post_fields": {
+          "consensus_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "flags": 2147483649,
+          "ledger_hash": "9c6ddba6e00c5df9d0ad5d0c1e497e04c77398c4138d6eb49dd8ad5d3c96b14a",
+          "ledger_sequence": 8,
+          "signing_time": 845283809
+        },
+        "reference": {
+          "action": 0,
+          "author": 1,
+          "case_id": "byzzfuzz_4424/2026_10_14_08h44m_37s/xrpld_2.6.0-byzz-bug-injected-local/random-delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/no_fitness/G2T5",
+          "case_path": "ok/byzzfuzz_4424/2026_10_14_08h44m_37s/xrpld_2.6.0-byzz-bug-injected-local/random-delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/no_fitness/G2T5",
+          "changed": false,
+          "copy_count": 1,
+          "csv_line_end": 5292,
+          "csv_path": "iteration-1/action-1.csv",
+          "csv_row": 5292,
+          "delay_ms": 0,
+          "destination": 0,
+          "iteration": "iteration-1",
+          "message_type": "TMValidation",
+          "missing_fields": [],
+          "packet_hex_sha256": "87afd57c85a548853503eda9617a2cd73461f985d3e75e77b7e4c36cb4351b43",
+          "payload_source": "post_mutation",
+          "source_part": "part-01",
+          "timestamp": 1791968609544,
+          "transport_forwarder": 1
+        }
+      },
+      "left_authors": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "outcome": "ok",
+      "predicate": "\"Predicate(at least 3 Validation -> Validation where ledger_hash eq ledger_hash, ledger_sequence lt ledger_sequence, signing_time ne signing_time)\" > 6",
+      "rank": 11,
+      "right": {
+        "bytes_changed_on_this_row": true,
+        "changed_decoded_fields": [
+          "ledger_sequence"
+        ],
+        "original_fields": {
+          "consensus_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "flags": 2147483649,
+          "ledger_hash": "9c6ddba6e00c5df9d0ad5d0c1e497e04c77398c4138d6eb49dd8ad5d3c96b14a",
+          "ledger_sequence": 8,
+          "signing_time": 845283810
+        },
+        "post_fields": {
+          "consensus_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "flags": 2147483649,
+          "ledger_hash": "9c6ddba6e00c5df9d0ad5d0c1e497e04c77398c4138d6eb49dd8ad5d3c96b14a",
+          "ledger_sequence": 9,
+          "signing_time": 845283810
+        },
+        "reference": {
+          "action": 0,
+          "author": 3,
+          "case_id": "byzzfuzz_4424/2026_10_14_08h44m_37s/xrpld_2.6.0-byzz-bug-injected-local/random-delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/no_fitness/G2T5",
+          "case_path": "ok/byzzfuzz_4424/2026_10_14_08h44m_37s/xrpld_2.6.0-byzz-bug-injected-local/random-delay-sparse_set_rules__partition-open_late_part_groups__byzz-sparse_set_rules/no_fitness/G2T5",
+          "changed": true,
+          "copy_count": 1,
+          "csv_line_end": 5737,
+          "csv_path": "iteration-1/action-1.csv",
+          "csv_row": 5737,
+          "delay_ms": 0,
+          "destination": 0,
+          "iteration": "iteration-1",
+          "message_type": "TMValidation",
+          "missing_fields": [],
+          "packet_hex_sha256": "79082344e5f0fa7d9a0b851da419eadca7308102dd3af87e5be875dfd0982f50",
+          "payload_source": "post_mutation",
+          "source_part": "part-01",
+          "timestamp": 1791968610527,
+          "transport_forwarder": 3
+        }
+      },
+      "right_authors": [
+        3
+      ],
+      "source_part": "part-01"
+    }
+  ],
+  "input_sha256": {
+    "analysis-cohort.json": "ee585f085e97b18d7a83db93f38e117a41daa71601d201885849a4c02b2bc815",
+    "selected-witnesses.jsonl.gz": "d3a1f5e80d2564d47daf10bcf9e591b2a2dc89faa7287187653c81e5f7ab4d8c",
+    "selection.json": "0c8e1f938b995fcbe20b3d3f7b68f7dc915e59b999033d4279710654507ada2b"
+  },
+  "predicate_matches": [
+    {
+      "all_failure_hit_labels": {
+        "close_time_zero": 3,
+        "flip_flags": 184
+      },
+      "assigned_labels": {
+        "close_time_zero": 3,
+        "flip_flags": 184
+      },
+      "predicate": "\"Predicate(at least 4 Validation -> Validation where flags ne flags, ledger_hash ne ledger_hash, ledger_sequence gt ledger_sequence)\" > 4",
+      "rank": 1,
+      "successful_false": 75,
+      "successful_true": 0,
+      "successful_unobserved": 0
+    },
+    {
+      "all_failure_hit_labels": {
+        "byzzfuzz_4424": 33,
+        "close_time_zero": 70,
+        "flip_flags": 36,
+        "rare_or_unknown": 1
+      },
+      "assigned_labels": {
+        "byzzfuzz_4424": 33,
+        "close_time_zero": 68,
+        "flip_flags": 1,
+        "rare_or_unknown": 1
+      },
+      "predicate": "\"Predicate(at least 4 Validation -> Validation where ledger_hash ne ledger_hash, ledger_sequence ne ledger_sequence, signing_time eq signing_time)\" > 4",
+      "rank": 2,
+      "successful_false": 75,
+      "successful_true": 0,
+      "successful_unobserved": 0
+    },
+    {
+      "all_failure_hit_labels": {
+        "byzzfuzz_4424": 21,
+        "close_time_zero": 33,
+        "flip_flags": 116,
+        "random_ledger_hash": 2
+      },
+      "assigned_labels": {
+        "byzzfuzz_4424": 17,
+        "close_time_zero": 24,
+        "flip_flags": 2,
+        "random_ledger_hash": 2
+      },
+      "predicate": "\"Predicate(at least 2 Proposal -> Validation where peers issubset peers, close_time eq signing_time)\" > 5",
+      "rank": 3,
+      "successful_false": 43,
+      "successful_true": 0,
+      "successful_unobserved": 32
+    },
+    {
+      "all_failure_hit_labels": {
+        "byzzfuzz_4424": 24,
+        "close_time_zero": 8,
+        "flip_flags": 70
+      },
+      "assigned_labels": {
+        "byzzfuzz_4424": 19,
+        "close_time_zero": 5
+      },
+      "predicate": "\"Predicate(at least 4 Proposal -> Validation where peers isdisjoint peers, close_time eq signing_time, previous_ledger eq ledger_hash)\" > 6",
+      "rank": 4,
+      "successful_false": 43,
+      "successful_true": 0,
+      "successful_unobserved": 32
+    },
+    {
+      "all_failure_hit_labels": {
+        "byzzfuzz_4424": 45,
+        "close_time_zero": 1,
+        "flip_flags": 3
+      },
+      "assigned_labels": {
+        "byzzfuzz_4424": 17
+      },
+      "predicate": "\"Predicate(at least 1 Validation -> Validation where peers eq peers, ledger_hash eq ledger_hash, signing_time ne signing_time)\" > 5",
+      "rank": 5,
+      "successful_false": 43,
+      "successful_true": 0,
+      "successful_unobserved": 32
+    },
+    {
+      "all_failure_hit_labels": {
+        "close_time_zero": 53,
+        "flip_flags": 62,
+        "random_ledger_hash": 1,
+        "rare_or_unknown": 1
+      },
+      "assigned_labels": {
+        "close_time_zero": 14,
+        "rare_or_unknown": 1
+      },
+      "predicate": "\"Predicate(at least 2 Validation -> Validation where flags ne flags, ledger_hash ne ledger_hash, signing_time eq signing_time)\" > 5",
+      "rank": 6,
+      "successful_false": 43,
+      "successful_true": 0,
+      "successful_unobserved": 32
+    },
+    {
+      "all_failure_hit_labels": {
+        "byzzfuzz_4424": 78,
+        "close_time_zero": 39,
+        "flip_flags": 104,
+        "random_ledger_hash": 2
+      },
+      "assigned_labels": {
+        "byzzfuzz_4424": 49,
+        "close_time_zero": 17
+      },
+      "predicate": "\"Predicate(at least 4 Proposal -> Proposal where peers issubset peers, previous_ledger ne previous_ledger, propose_seq lt propose_seq)\" > 5",
+      "rank": 7,
+      "successful_false": 41,
+      "successful_true": 2,
+      "successful_unobserved": 32
+    },
+    {
+      "all_failure_hit_labels": {
+        "byzzfuzz_4424": 74,
+        "close_time_zero": 96,
+        "flip_flags": 46,
+        "random_ledger_hash": 2,
+        "rare_or_unknown": 2
+      },
+      "assigned_labels": {
+        "byzzfuzz_4424": 21,
+        "close_time_zero": 22,
+        "rare_or_unknown": 1
+      },
+      "predicate": "\"Predicate(at least 3 Validation -> Validation where flags eq flags, ledger_hash ne ledger_hash, signing_time eq signing_time)\" > 6",
+      "rank": 8,
+      "successful_false": 41,
+      "successful_true": 2,
+      "successful_unobserved": 32
+    },
+    {
+      "all_failure_hit_labels": {
+        "byzzfuzz_4424": 12,
+        "close_time_zero": 50,
+        "flip_flags": 88,
+        "random_ledger_hash": 1,
+        "rare_or_unknown": 1
+      },
+      "assigned_labels": {
+        "byzzfuzz_4424": 4,
+        "close_time_zero": 22
+      },
+      "predicate": "\"Predicate(at least 4 Proposal -> Proposal where peers isdisjoint peers, close_time eq close_time, propose_seq lt propose_seq)\" > 6",
+      "rank": 9,
+      "successful_false": 41,
+      "successful_true": 2,
+      "successful_unobserved": 32
+    },
+    {
+      "all_failure_hit_labels": {
+        "byzzfuzz_4424": 49,
+        "close_time_zero": 198,
+        "flip_flags": 157,
+        "random_ledger_hash": 2,
+        "rare_or_unknown": 4
+      },
+      "assigned_labels": {
+        "byzzfuzz_4424": 2,
+        "close_time_zero": 24,
+        "flip_flags": 1,
+        "rare_or_unknown": 1
+      },
+      "predicate": "\"Predicate(at least 1 Validation -> Validation where ledger_hash ne ledger_hash, ledger_sequence lt ledger_sequence, signing_time eq signing_time)\" > 5",
+      "rank": 10,
+      "successful_false": 38,
+      "successful_true": 5,
+      "successful_unobserved": 32
+    },
+    {
+      "all_failure_hit_labels": {
+        "byzzfuzz_4424": 45,
+        "close_time_zero": 4,
+        "flip_flags": 2
+      },
+      "assigned_labels": {
+        "byzzfuzz_4424": 9
+      },
+      "predicate": "\"Predicate(at least 3 Validation -> Validation where ledger_hash eq ledger_hash, ledger_sequence lt ledger_sequence, signing_time ne signing_time)\" > 6",
+      "rank": 11,
+      "successful_false": 42,
+      "successful_true": 1,
+      "successful_unobserved": 32
+    },
+    {
+      "all_failure_hit_labels": {
+        "byzzfuzz_4424": 118,
+        "close_time_zero": 12,
+        "flip_flags": 13,
+        "rare_or_unknown": 1
+      },
+      "assigned_labels": {
+        "byzzfuzz_4424": 11
+      },
+      "predicate": "\"Predicate(at least 1 Validation -> Validation where ledger_hash eq ledger_hash, ledger_sequence lt ledger_sequence, signing_time ne signing_time)\" > 6",
+      "rank": 12,
+      "successful_false": 37,
+      "successful_true": 6,
+      "successful_unobserved": 32
+    },
+    {
+      "all_failure_hit_labels": {
+        "byzzfuzz_4424": 7,
+        "close_time_zero": 22,
+        "flip_flags": 52,
+        "insufficient_unl_overlap": 202
+      },
+      "assigned_labels": {
+        "insufficient_unl_overlap": 202
+      },
+      "predicate": "\"Predicate(at least 2 Validation -> Validation where flags eq flags, ledger_sequence gt ledger_sequence, signing_time eq signing_time)\" > 0",
+      "rank": 13,
+      "successful_false": 75,
+      "successful_true": 0,
+      "successful_unobserved": 0
+    },
+    {
+      "all_failure_hit_labels": {
+        "byzzfuzz_4424": 38,
+        "close_time_zero": 42,
+        "flip_flags": 144,
+        "insufficient_unl_overlap": 119,
+        "random_ledger_hash": 2
+      },
+      "assigned_labels": {
+        "byzzfuzz_4424": 2,
+        "insufficient_unl_overlap": 36
+      },
+      "predicate": "\"Predicate(at least 2 Proposal -> Validation where peers issubset peers, close_time eq signing_time, previous_ledger eq ledger_hash)\" > 1",
+      "rank": 14,
+      "successful_false": 75,
+      "successful_true": 0,
+      "successful_unobserved": 0
+    },
+    {
+      "all_failure_hit_labels": {
+        "byzzfuzz_4424": 92,
+        "close_time_zero": 50,
+        "flip_flags": 166,
+        "insufficient_unl_overlap": 311,
+        "random_ledger_hash": 2
+      },
+      "assigned_labels": {
+        "insufficient_unl_overlap": 73
+      },
+      "predicate": "\"Predicate(at least 3 Validation -> Validation where peers isdisjoint peers, ledger_hash ne ledger_hash, ledger_sequence eq ledger_sequence)\" > 0",
+      "rank": 15,
+      "successful_false": 69,
+      "successful_true": 6,
+      "successful_unobserved": 0
+    },
+    {
+      "all_failure_hit_labels": {
+        "byzzfuzz_4424": 85,
+        "close_time_zero": 84,
+        "flip_flags": 176,
+        "insufficient_unl_overlap": 31,
+        "random_ledger_hash": 2,
+        "rare_or_unknown": 4
+      },
+      "assigned_labels": {
+        "byzzfuzz_4424": 9
+      },
+      "predicate": "\"Predicate(at least 4 Proposal -> Proposal where peers issuperset peers, close_time ne close_time, previous_ledger eq previous_ledger)\" > 2",
+      "rank": 16,
+      "successful_false": 69,
+      "successful_true": 6,
+      "successful_unobserved": 0
+    },
+    {
+      "all_failure_hit_labels": {
+        "byzzfuzz_4424": 86,
+        "close_time_zero": 83,
+        "flip_flags": 186,
+        "insufficient_unl_overlap": 35,
+        "random_ledger_hash": 2,
+        "rare_or_unknown": 1
+      },
+      "assigned_labels": {
+        "byzzfuzz_4424": 2,
+        "rare_or_unknown": 1
+      },
+      "predicate": "\"Predicate(at least 3 Proposal -> Validation where close_time eq signing_time, previous_ledger eq ledger_hash)\" > 4",
+      "rank": 17,
+      "successful_false": 69,
+      "successful_true": 6,
+      "successful_unobserved": 0
+    },
+    {
+      "all_failure_hit_labels": {
+        "byzzfuzz_4424": 27,
+        "close_time_zero": 26,
+        "flip_flags": 49,
+        "random_ledger_hash": 1
+      },
+      "assigned_labels": {
+        "byzzfuzz_4424": 2
+      },
+      "predicate": "\"Predicate(at least 4 Validation -> Validation where peers eq peers, flags ne flags)\" > 6",
+      "rank": 18,
+      "successful_false": 33,
+      "successful_true": 10,
+      "successful_unobserved": 32
+    }
+  ]
+}

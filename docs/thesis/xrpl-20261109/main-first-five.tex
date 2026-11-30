@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{XRPL ISOLATION: best labels for the first five selected predicates (percent)}
+\label{tab:xrpl-main-first-five}
+\begin{tabular}{lp{.36\textwidth}rp{.20\textwidth}rrrr}
+\toprule
+ID & Predicate & Assigned & Best label & Prec. & Recall & F1 & F0.5 \\
+\midrule
+X-I1 & \textbf{at least 2 Proposal$\rightarrow$Validation}\par $\mathrm{peers}_L \subseteq \mathrm{peers}_R$\par $\mathrm{close\_\allowbreak{}time}_L = \mathrm{signing\_\allowbreak{}time}_R$\par $\mathrm{previous\_\allowbreak{}ledger}_L = \mathrm{ledger\_\allowbreak{}hash}_R$\par observers $>1$ & 345 & flip\_\allowbreak{}flags & 41.74 & 76.60 & 54.03 & 45.92 \\
+X-I2 & \textbf{at least 4 Validation$\rightarrow$Validation}\par $\mathrm{ledger\_\allowbreak{}hash}_L \ne \mathrm{ledger\_\allowbreak{}hash}_R$\par $\mathrm{ledger\_\allowbreak{}sequence}_L \ne \mathrm{ledger\_\allowbreak{}sequence}_R$\par $\mathrm{signing\_\allowbreak{}time}_L = \mathrm{signing\_\allowbreak{}time}_R$\par observers $>0$ & 182 & close\_\allowbreak{}time\_\allowbreak{}zero & 46.70 & 42.71 & 44.62 & 45.85 \\
+X-I3 & \textbf{at least 2 Validation$\rightarrow$Validation}\par $\mathrm{flags}_L = \mathrm{flags}_R$\par $\mathrm{ledger\_\allowbreak{}sequence}_L > \mathrm{ledger\_\allowbreak{}sequence}_R$\par $\mathrm{signing\_\allowbreak{}time}_L = \mathrm{signing\_\allowbreak{}time}_R$\par observers $>0$ & 87 & insufficient\_\allowbreak{}unl\_\allowbreak{}overlap & 86.21 & 24.12 & 37.69 & 56.90 \\
+X-I4 & \textbf{at least 2 Validation$\rightarrow$Validation}\par $\mathrm{flags}_L \ne \mathrm{flags}_R$\par $\mathrm{ledger\_\allowbreak{}sequence}_L > \mathrm{ledger\_\allowbreak{}sequence}_R$\par $\mathrm{signing\_\allowbreak{}time}_L \ne \mathrm{signing\_\allowbreak{}time}_R$\par observers $>0$ & 42 & flip\_\allowbreak{}flags & 57.14 & 12.77 & 20.87 & 33.71 \\
+X-I5 & \textbf{at least 1 Validation$\rightarrow$Validation}\par $\mathrm{peers}_L = \mathrm{peers}_R$\par $\mathrm{ledger\_\allowbreak{}hash}_L = \mathrm{ledger\_\allowbreak{}hash}_R$\par $\mathrm{signing\_\allowbreak{}time}_L \ne \mathrm{signing\_\allowbreak{}time}_R$\par observers $>0$ & 27 & byzzfuzz\_\allowbreak{}4424 & 66.67 & 9.14 & 16.07 & 29.51 \\
+\bottomrule
+\end{tabular}
+\end{table*}

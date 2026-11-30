@@ -1,0 +1,43 @@
+{
+  "protocol": "xrpl_new",
+  "status": "implemented_and_pilot_validated",
+  "full_cohort_analysis_executed": false,
+  "inventory": {
+    "total": 985,
+    "failed": 903,
+    "successful": 75,
+    "indexed_invalid": 7,
+    "candidates_pending_full_decode": 978
+  },
+  "tests": {
+    "adapter_passed": 27,
+    "combined_passed": 160,
+    "combined_skipped": 8,
+    "combined_failed": 3,
+    "failure_reason": "Historical legacy XRPL sample directory absent"
+  },
+  "files": {
+    "scripts/run_analysis.py": "d2fc47f57dac80bf88ca203f6d9dcbcbc832f27d186f7fc2c5a9f24ee3bb4cc1",
+    "scripts/xrpl_new_isolation.py": "8733b730acb82aa1aaa313d272222afda497cbce5f6824b7b56b05ffab69956e",
+    "src/protocols/xrpl_new.py": "6d23d81a0ad594cd7c9b6025845b74d2527f15b3b53a60cf5db87dff54570ed7",
+    "src/protocols/xrpl_new_codec.py": "eca9d340542d2fa096e199faad5c7151cd17e2e15fb635d4ad484ee57fd6544a",
+    "src/protocols/xrpl_new_inventory.py": "9658c71b84105034f29050f73b63a5063978a526147094b012fa377683d05ed0",
+    "configs/xrpl-new.json": "4b72ad34265c1eddf16f50fbd49b9f93071932378336667f4162b59ef01e2024",
+    "configs/xrpl-new-smoke.json": "e435e267fea7a27ef8dbb953e909c18b2845ab28658da0d7efca86743aa85a11",
+    "configs/xrpl-new-pilot.json": "4e99aef9233622462ba32e499ae09931025303eb69addbf1ee30884f00591110",
+    "requirements-xrpl-new.txt": "fd027cecced5b7a55bbcc90d361a2622c1286d741ad219a7f82db8d8627a4474",
+    "requirements-xrpl-new-lock.txt": "3198c65d374366c9797a2129b0c3aa7bfc4e15df36adfefb44794682287ea946",
+    "tests/test_xrpl_new.py": "b013b5baa49d1f430b5a3f4806d6ffb5a05ddce5f0b78f08f10366d32296963c",
+    "tests/test_xrpl_new_codec.py": "11106a527bb7446e806aff63e530789ebd7a3b2ca42078654a674948fefd110c",
+    "tests/test_xrpl_new_isolation.py": "94ff112c03b6c3ce5bd4bd3b60ea9650453869b95e115cc0641de407ef57dbeb",
+    "docs/xrpl-new-implementation.md": "125b5324d12af816f44b52b6d03b1e436cdebddb8171225c9a06cd8afeb5a6ad",
+    "HANDOFF.md": "2459df25d6f948c64727c975b06e11b5d7728369860a667c33cadcba662686ec"
+  },
+  "evidence": {
+    "inventory": "results/xrpl-new-inventory-20261026-final",
+    "smoke_a": "results/xrpl-new-smoke-20261026-final-a",
+    "smoke_b": "results/xrpl-new-smoke-20261026-final-b",
+    "baseline_pilot": "results/xrpl-new-pilot-20261026-final",
+    "mutations": "results/xrpl-new-mutation-checks-20261026"
+  }
+}

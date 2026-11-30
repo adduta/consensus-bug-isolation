@@ -1,0 +1,2732 @@
+{
+  "cases_completed": 12,
+  "counts": {
+    "forwarding_attempts": 345,
+    "enqueued": 339,
+    "handler_entered": 195,
+    "handler_exited": 195,
+    "no_observed_enqueue": 6,
+    "enqueued_without_handler": 144,
+    "handler_without_exit": 0,
+    "enqueue_failed": 6,
+    "handler_nonzero_return": 0
+  },
+  "comparisons": {
+    "enqueue": {
+      "comparable_pairs": 1546,
+      "inversions": 155,
+      "inversions_with_distinct_time_ms": 7,
+      "cases_with_inversions": 12
+    },
+    "handler_enter": {
+      "comparable_pairs": 775,
+      "inversions": 81,
+      "inversions_with_distinct_time_ms": 0,
+      "cases_with_inversions": 12
+    }
+  },
+  "cases": [
+    {
+      "case": "run2_iter0_rep0",
+      "counts": {
+        "forwarding_attempts": 19,
+        "enqueued": 19,
+        "handler_entered": 15,
+        "handler_exited": 15,
+        "no_observed_enqueue": 0,
+        "enqueued_without_handler": 4,
+        "handler_without_exit": 0,
+        "enqueue_failed": 0,
+        "handler_nonzero_return": 0
+      },
+      "comparisons": {
+        "enqueue": {
+          "comparable_pairs": 57,
+          "inversions": 13,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": null
+        },
+        "handler_enter": {
+          "comparable_pairs": 51,
+          "inversions": 13,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": 0
+        }
+      },
+      "examples": [
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 5708,
+          "harness_first": "1_2_2|audit|3",
+          "harness_second": "1_2_3|audit|4",
+          "harness_time_ms": [
+            818,
+            818
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 5708,
+            "seq": 1,
+            "ns": 1981998036275,
+            "id": "1_2_3|audit|4",
+            "result": 0,
+            "node": 2,
+            "line": 488
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 5708,
+            "seq": 2,
+            "ns": 1981998128081,
+            "id": "1_2_2|audit|3",
+            "result": 1,
+            "node": 2,
+            "line": 489
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 5708,
+          "harness_first": "1_2_0|audit|1",
+          "harness_second": "1_2_3|audit|4",
+          "harness_time_ms": [
+            818,
+            818
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 5708,
+            "seq": 1,
+            "ns": 1981998036275,
+            "id": "1_2_3|audit|4",
+            "result": 0,
+            "node": 2,
+            "line": 488
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 5708,
+            "seq": 4,
+            "ns": 1981998314893,
+            "id": "1_2_0|audit|1",
+            "result": 1,
+            "node": 2,
+            "line": 497
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 5708,
+          "harness_first": "1_2_1|audit|2",
+          "harness_second": "1_2_3|audit|4",
+          "harness_time_ms": [
+            818,
+            818
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 5708,
+            "seq": 1,
+            "ns": 1981998036275,
+            "id": "1_2_3|audit|4",
+            "result": 0,
+            "node": 2,
+            "line": 488
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 5708,
+            "seq": 5,
+            "ns": 1981998353196,
+            "id": "1_2_1|audit|2",
+            "result": 2,
+            "node": 2,
+            "line": 498
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 5708,
+          "harness_first": "1_2_0|audit|1",
+          "harness_second": "1_2_2|audit|3",
+          "harness_time_ms": [
+            818,
+            818
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 5708,
+            "seq": 2,
+            "ns": 1981998128081,
+            "id": "1_2_2|audit|3",
+            "result": 1,
+            "node": 2,
+            "line": 489
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 5708,
+            "seq": 4,
+            "ns": 1981998314893,
+            "id": "1_2_0|audit|1",
+            "result": 1,
+            "node": 2,
+            "line": 497
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 5708,
+          "harness_first": "1_2_1|audit|2",
+          "harness_second": "1_2_2|audit|3",
+          "harness_time_ms": [
+            818,
+            818
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 5708,
+            "seq": 2,
+            "ns": 1981998128081,
+            "id": "1_2_2|audit|3",
+            "result": 1,
+            "node": 2,
+            "line": 489
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 5708,
+            "seq": 5,
+            "ns": 1981998353196,
+            "id": "1_2_1|audit|2",
+            "result": 2,
+            "node": 2,
+            "line": 498
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 5708,
+          "harness_first": "1_2_3|audit|5",
+          "harness_second": "1_2_4|audit|6",
+          "harness_time_ms": [
+            1699,
+            1699
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 5708,
+            "seq": 13,
+            "ns": 1982878772412,
+            "id": "1_2_4|audit|6",
+            "result": 0,
+            "node": 2,
+            "line": 644
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 5708,
+            "seq": 15,
+            "ns": 1982878874919,
+            "id": "1_2_3|audit|5",
+            "result": 0,
+            "node": 2,
+            "line": 646
+          },
+          "distinct_time_ms": false
+        }
+      ],
+      "reported_success": true,
+      "reported_redis_bug": false,
+      "process_instances": 3
+    },
+    {
+      "case": "run2_iter0_rep1",
+      "counts": {
+        "forwarding_attempts": 19,
+        "enqueued": 18,
+        "handler_entered": 14,
+        "handler_exited": 14,
+        "no_observed_enqueue": 1,
+        "enqueued_without_handler": 4,
+        "handler_without_exit": 0,
+        "enqueue_failed": 1,
+        "handler_nonzero_return": 0
+      },
+      "comparisons": {
+        "enqueue": {
+          "comparable_pairs": 52,
+          "inversions": 12,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": null
+        },
+        "handler_enter": {
+          "comparable_pairs": 46,
+          "inversions": 12,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": 0
+        }
+      },
+      "examples": [
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 5887,
+          "harness_first": "2_1_0|audit|31",
+          "harness_second": "2_1_1|audit|32",
+          "harness_time_ms": [
+            3238,
+            3238
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 5887,
+            "seq": 4,
+            "ns": 1987805279055,
+            "id": "2_1_1|audit|32",
+            "result": 0,
+            "node": 1,
+            "line": 1215
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 5887,
+            "seq": 12,
+            "ns": 1987805782588,
+            "id": "2_1_0|audit|31",
+            "result": 0,
+            "node": 1,
+            "line": 1225
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 5887,
+          "harness_first": "2_1_2|audit|33",
+          "harness_second": "2_1_3|audit|34",
+          "harness_time_ms": [
+            3238,
+            3238
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 5887,
+            "seq": 7,
+            "ns": 1987805522271,
+            "id": "2_1_3|audit|34",
+            "result": 0,
+            "node": 1,
+            "line": 1220
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 5887,
+            "seq": 9,
+            "ns": 1987805600276,
+            "id": "2_1_2|audit|33",
+            "result": 0,
+            "node": 1,
+            "line": 1222
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 5887,
+          "harness_first": "2_1_0|audit|31",
+          "harness_second": "2_1_3|audit|34",
+          "harness_time_ms": [
+            3238,
+            3238
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 5887,
+            "seq": 7,
+            "ns": 1987805522271,
+            "id": "2_1_3|audit|34",
+            "result": 0,
+            "node": 1,
+            "line": 1220
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 5887,
+            "seq": 12,
+            "ns": 1987805782588,
+            "id": "2_1_0|audit|31",
+            "result": 0,
+            "node": 1,
+            "line": 1225
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 5887,
+          "harness_first": "2_1_0|audit|31",
+          "harness_second": "2_1_2|audit|33",
+          "harness_time_ms": [
+            3238,
+            3238
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 5887,
+            "seq": 9,
+            "ns": 1987805600276,
+            "id": "2_1_2|audit|33",
+            "result": 0,
+            "node": 1,
+            "line": 1222
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 5887,
+            "seq": 12,
+            "ns": 1987805782588,
+            "id": "2_1_0|audit|31",
+            "result": 0,
+            "node": 1,
+            "line": 1225
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 5887,
+          "harness_first": "2_1_3|audit|35",
+          "harness_second": "2_1_4|audit|36",
+          "harness_time_ms": [
+            3330,
+            3330
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 5887,
+            "seq": 16,
+            "ns": 1987897436276,
+            "id": "2_1_4|audit|36",
+            "result": 0,
+            "node": 1,
+            "line": 1229
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 5887,
+            "seq": 19,
+            "ns": 1987897586885,
+            "id": "2_1_3|audit|35",
+            "result": 1,
+            "node": 1,
+            "line": 1238
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 5887,
+          "harness_first": "2_1_3|audit|35",
+          "harness_second": "2_1_6|audit|38",
+          "harness_time_ms": [
+            3330,
+            3330
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 5887,
+            "seq": 17,
+            "ns": 1987897485079,
+            "id": "2_1_6|audit|38",
+            "result": 1,
+            "node": 1,
+            "line": 1230
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 5887,
+            "seq": 19,
+            "ns": 1987897586885,
+            "id": "2_1_3|audit|35",
+            "result": 1,
+            "node": 1,
+            "line": 1238
+          },
+          "distinct_time_ms": false
+        }
+      ],
+      "reported_success": true,
+      "reported_redis_bug": false,
+      "process_instances": 3
+    },
+    {
+      "case": "run2_iter0_rep2",
+      "counts": {
+        "forwarding_attempts": 19,
+        "enqueued": 19,
+        "handler_entered": 15,
+        "handler_exited": 15,
+        "no_observed_enqueue": 0,
+        "enqueued_without_handler": 4,
+        "handler_without_exit": 0,
+        "enqueue_failed": 0,
+        "handler_nonzero_return": 0
+      },
+      "comparisons": {
+        "enqueue": {
+          "comparable_pairs": 57,
+          "inversions": 10,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": null
+        },
+        "handler_enter": {
+          "comparable_pairs": 51,
+          "inversions": 10,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": 0
+        }
+      },
+      "examples": [
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 5951,
+          "harness_first": "1_2_0|audit|39",
+          "harness_second": "1_2_1|audit|40",
+          "harness_time_ms": [
+            812,
+            812
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 5951,
+            "seq": 1,
+            "ns": 1988774298960,
+            "id": "1_2_1|audit|40",
+            "result": 0,
+            "node": 2,
+            "line": 488
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 5951,
+            "seq": 5,
+            "ns": 1988775655849,
+            "id": "1_2_0|audit|39",
+            "result": 2,
+            "node": 2,
+            "line": 509
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 5951,
+          "harness_first": "1_2_0|audit|39",
+          "harness_second": "1_2_2|audit|41",
+          "harness_time_ms": [
+            812,
+            812
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 5951,
+            "seq": 3,
+            "ns": 1988774514074,
+            "id": "1_2_2|audit|41",
+            "result": 0,
+            "node": 2,
+            "line": 496
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 5951,
+            "seq": 5,
+            "ns": 1988775655849,
+            "id": "1_2_0|audit|39",
+            "result": 2,
+            "node": 2,
+            "line": 509
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 5951,
+          "harness_first": "1_2_0|audit|39",
+          "harness_second": "1_2_3|audit|42",
+          "harness_time_ms": [
+            812,
+            812
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 5951,
+            "seq": 4,
+            "ns": 1988774612280,
+            "id": "1_2_3|audit|42",
+            "result": 1,
+            "node": 2,
+            "line": 497
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 5951,
+            "seq": 5,
+            "ns": 1988775655849,
+            "id": "1_2_0|audit|39",
+            "result": 2,
+            "node": 2,
+            "line": 509
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 6006,
+          "harness_first": "2_1_1|audit|51",
+          "harness_second": "2_1_3|audit|53",
+          "harness_time_ms": [
+            3219,
+            3219
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6006,
+            "seq": 6,
+            "ns": 1991181322261,
+            "id": "2_1_3|audit|53",
+            "result": 0,
+            "node": 1,
+            "line": 3263
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6006,
+            "seq": 8,
+            "ns": 1991181413867,
+            "id": "2_1_1|audit|51",
+            "result": 1,
+            "node": 1,
+            "line": 3267
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 6006,
+          "harness_first": "2_1_2|audit|52",
+          "harness_second": "2_1_3|audit|53",
+          "harness_time_ms": [
+            3219,
+            3219
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6006,
+            "seq": 6,
+            "ns": 1991181322261,
+            "id": "2_1_3|audit|53",
+            "result": 0,
+            "node": 1,
+            "line": 3263
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6006,
+            "seq": 11,
+            "ns": 1991181556077,
+            "id": "2_1_2|audit|52",
+            "result": 1,
+            "node": 1,
+            "line": 3270
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 6006,
+          "harness_first": "2_1_4|audit|55",
+          "harness_second": "2_1_6|audit|57",
+          "harness_time_ms": [
+            3311,
+            3311
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6006,
+            "seq": 16,
+            "ns": 1991273088290,
+            "id": "2_1_6|audit|57",
+            "result": 0,
+            "node": 1,
+            "line": 3275
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6006,
+            "seq": 18,
+            "ns": 1991273180496,
+            "id": "2_1_4|audit|55",
+            "result": 0,
+            "node": 1,
+            "line": 3277
+          },
+          "distinct_time_ms": false
+        }
+      ],
+      "reported_success": true,
+      "reported_redis_bug": false,
+      "process_instances": 3
+    },
+    {
+      "case": "run2_iter250_rep0",
+      "counts": {
+        "forwarding_attempts": 27,
+        "enqueued": 26,
+        "handler_entered": 10,
+        "handler_exited": 10,
+        "no_observed_enqueue": 1,
+        "enqueued_without_handler": 16,
+        "handler_without_exit": 0,
+        "enqueue_failed": 1,
+        "handler_nonzero_return": 0
+      },
+      "comparisons": {
+        "enqueue": {
+          "comparable_pairs": 62,
+          "inversions": 9,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": null
+        },
+        "handler_enter": {
+          "comparable_pairs": 18,
+          "inversions": 4,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": 0
+        }
+      },
+      "examples": [
+        {
+          "stage": "enqueue",
+          "node": 3,
+          "pid": 6136,
+          "harness_first": "1_3_3|audit|73",
+          "harness_second": "1_3_5|audit|75",
+          "harness_time_ms": [
+            1559,
+            1559
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6136,
+            "seq": 4,
+            "ns": 1992896768352,
+            "id": "1_3_5|audit|75",
+            "result": 3,
+            "node": 3,
+            "line": 1200
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6136,
+            "seq": 5,
+            "ns": 1992896879259,
+            "id": "1_3_3|audit|73",
+            "result": 4,
+            "node": 3,
+            "line": 1201
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 3,
+          "pid": 6136,
+          "harness_first": "1_3_4|audit|74",
+          "harness_second": "1_3_5|audit|75",
+          "harness_time_ms": [
+            1559,
+            1559
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6136,
+            "seq": 4,
+            "ns": 1992896768352,
+            "id": "1_3_5|audit|75",
+            "result": 3,
+            "node": 3,
+            "line": 1200
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6136,
+            "seq": 6,
+            "ns": 1992896975665,
+            "id": "1_3_4|audit|74",
+            "result": 5,
+            "node": 3,
+            "line": 1202
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 3,
+          "pid": 6170,
+          "harness_first": "1_3_7|audit|78",
+          "harness_second": "1_3_8|audit|79",
+          "harness_time_ms": [
+            2781,
+            2781
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6170,
+            "seq": 3,
+            "ns": 1994119657285,
+            "id": "1_3_8|audit|79",
+            "result": 2,
+            "node": 3,
+            "line": 1439
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6170,
+            "seq": 4,
+            "ns": 1994119811195,
+            "id": "1_3_7|audit|78",
+            "result": 3,
+            "node": 3,
+            "line": 1440
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 3,
+          "pid": 6170,
+          "harness_first": "1_3_8|audit|80",
+          "harness_second": "1_3_10|audit|82",
+          "harness_time_ms": [
+            2842,
+            2842
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6170,
+            "seq": 5,
+            "ns": 1994180979313,
+            "id": "1_3_10|audit|82",
+            "result": 4,
+            "node": 3,
+            "line": 1441
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6170,
+            "seq": 6,
+            "ns": 1994181294834,
+            "id": "1_3_8|audit|80",
+            "result": 5,
+            "node": 3,
+            "line": 1442
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 3,
+          "pid": 6170,
+          "harness_first": "1_3_9|audit|81",
+          "harness_second": "1_3_10|audit|82",
+          "harness_time_ms": [
+            2842,
+            2842
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6170,
+            "seq": 5,
+            "ns": 1994180979313,
+            "id": "1_3_10|audit|82",
+            "result": 4,
+            "node": 3,
+            "line": 1441
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6170,
+            "seq": 7,
+            "ns": 1994181621755,
+            "id": "1_3_9|audit|81",
+            "result": 6,
+            "node": 3,
+            "line": 1443
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 6058,
+          "harness_first": "2_1_0|audit|64",
+          "harness_second": "2_1_1|audit|65",
+          "harness_time_ms": [
+            946,
+            946
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6058,
+            "seq": 1,
+            "ns": 1992283679577,
+            "id": "2_1_1|audit|65",
+            "result": 0,
+            "node": 1,
+            "line": 2155
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6058,
+            "seq": 2,
+            "ns": 1992283804885,
+            "id": "2_1_0|audit|64",
+            "result": 0,
+            "node": 1,
+            "line": 2158
+          },
+          "distinct_time_ms": false
+        }
+      ],
+      "reported_success": true,
+      "reported_redis_bug": false,
+      "process_instances": 6
+    },
+    {
+      "case": "run2_iter250_rep1",
+      "counts": {
+        "forwarding_attempts": 27,
+        "enqueued": 27,
+        "handler_entered": 11,
+        "handler_exited": 11,
+        "no_observed_enqueue": 0,
+        "enqueued_without_handler": 16,
+        "handler_without_exit": 0,
+        "enqueue_failed": 0,
+        "handler_nonzero_return": 0
+      },
+      "comparisons": {
+        "enqueue": {
+          "comparable_pairs": 65,
+          "inversions": 10,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": null
+        },
+        "handler_enter": {
+          "comparable_pairs": 21,
+          "inversions": 3,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": 0
+        }
+      },
+      "examples": [
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 6223,
+          "harness_first": "2_1_2|audit|94",
+          "harness_second": "2_1_3|audit|95",
+          "harness_time_ms": [
+            1505,
+            1505
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6223,
+            "seq": 9,
+            "ns": 1996299961512,
+            "id": "2_1_3|audit|95",
+            "result": 0,
+            "node": 1,
+            "line": 722
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6223,
+            "seq": 10,
+            "ns": 1996300184827,
+            "id": "2_1_2|audit|94",
+            "result": 1,
+            "node": 1,
+            "line": 723
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 6236,
+          "harness_first": "1_2_0|audit|85",
+          "harness_second": "1_2_1|audit|86",
+          "harness_time_ms": [
+            454,
+            454
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6236,
+            "seq": 1,
+            "ns": 1995248570345,
+            "id": "1_2_1|audit|86",
+            "result": 0,
+            "node": 2,
+            "line": 1940
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6236,
+            "seq": 4,
+            "ns": 1995249140882,
+            "id": "1_2_0|audit|85",
+            "result": 1,
+            "node": 2,
+            "line": 1957
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 6236,
+          "harness_first": "1_2_0|audit|85",
+          "harness_second": "1_2_2|audit|87",
+          "harness_time_ms": [
+            454,
+            454
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6236,
+            "seq": 3,
+            "ns": 1995248790859,
+            "id": "1_2_2|audit|87",
+            "result": 0,
+            "node": 2,
+            "line": 1948
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6236,
+            "seq": 4,
+            "ns": 1995249140882,
+            "id": "1_2_0|audit|85",
+            "result": 1,
+            "node": 2,
+            "line": 1957
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 3,
+          "pid": 6301,
+          "harness_first": "1_3_2|audit|98",
+          "harness_second": "1_3_3|audit|99",
+          "harness_time_ms": [
+            1566,
+            1566
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6301,
+            "seq": 1,
+            "ns": 1996360972720,
+            "id": "1_3_3|audit|99",
+            "result": 0,
+            "node": 3,
+            "line": 4094
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6301,
+            "seq": 2,
+            "ns": 1996361200235,
+            "id": "1_3_2|audit|98",
+            "result": 1,
+            "node": 3,
+            "line": 4095
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 3,
+          "pid": 6301,
+          "harness_first": "1_3_1|audit|97",
+          "harness_second": "1_3_3|audit|99",
+          "harness_time_ms": [
+            1566,
+            1566
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6301,
+            "seq": 1,
+            "ns": 1996360972720,
+            "id": "1_3_3|audit|99",
+            "result": 0,
+            "node": 3,
+            "line": 4094
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6301,
+            "seq": 3,
+            "ns": 1996361403649,
+            "id": "1_3_1|audit|97",
+            "result": 2,
+            "node": 3,
+            "line": 4096
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 3,
+          "pid": 6301,
+          "harness_first": "1_3_1|audit|97",
+          "harness_second": "1_3_2|audit|98",
+          "harness_time_ms": [
+            1566,
+            1566
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6301,
+            "seq": 2,
+            "ns": 1996361200235,
+            "id": "1_3_2|audit|98",
+            "result": 1,
+            "node": 3,
+            "line": 4095
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6301,
+            "seq": 3,
+            "ns": 1996361403649,
+            "id": "1_3_1|audit|97",
+            "result": 2,
+            "node": 3,
+            "line": 4096
+          },
+          "distinct_time_ms": false
+        }
+      ],
+      "reported_success": true,
+      "reported_redis_bug": false,
+      "process_instances": 6
+    },
+    {
+      "case": "run2_iter250_rep2",
+      "counts": {
+        "forwarding_attempts": 29,
+        "enqueued": 29,
+        "handler_entered": 13,
+        "handler_exited": 13,
+        "no_observed_enqueue": 0,
+        "enqueued_without_handler": 16,
+        "handler_without_exit": 0,
+        "enqueue_failed": 0,
+        "handler_nonzero_return": 0
+      },
+      "comparisons": {
+        "enqueue": {
+          "comparable_pairs": 66,
+          "inversions": 13,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": null
+        },
+        "handler_enter": {
+          "comparable_pairs": 22,
+          "inversions": 8,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": 0
+        }
+      },
+      "examples": [
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 6388,
+          "harness_first": "2_1_0|audit|118",
+          "harness_second": "2_1_1|audit|119",
+          "harness_time_ms": [
+            986,
+            986
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6388,
+            "seq": 1,
+            "ns": 1999289797660,
+            "id": "2_1_1|audit|119",
+            "result": 0,
+            "node": 1,
+            "line": 702
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6388,
+            "seq": 3,
+            "ns": 1999290082479,
+            "id": "2_1_0|audit|118",
+            "result": 0,
+            "node": 1,
+            "line": 720
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 6388,
+          "harness_first": "2_1_2|audit|121",
+          "harness_second": "2_1_3|audit|122",
+          "harness_time_ms": [
+            1511,
+            1511
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6388,
+            "seq": 7,
+            "ns": 1999815367325,
+            "id": "2_1_3|audit|122",
+            "result": 0,
+            "node": 1,
+            "line": 725
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6388,
+            "seq": 10,
+            "ns": 1999815718249,
+            "id": "2_1_2|audit|121",
+            "result": 1,
+            "node": 1,
+            "line": 735
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 6388,
+          "harness_first": "2_1_1|audit|120",
+          "harness_second": "2_1_3|audit|122",
+          "harness_time_ms": [
+            1511,
+            1511
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6388,
+            "seq": 7,
+            "ns": 1999815367325,
+            "id": "2_1_3|audit|122",
+            "result": 0,
+            "node": 1,
+            "line": 725
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6388,
+            "seq": 11,
+            "ns": 1999815890560,
+            "id": "2_1_1|audit|120",
+            "result": 2,
+            "node": 1,
+            "line": 736
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 6388,
+          "harness_first": "2_1_2|audit|121",
+          "harness_second": "2_1_4|audit|123",
+          "harness_time_ms": [
+            1511,
+            1511
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6388,
+            "seq": 8,
+            "ns": 1999815456931,
+            "id": "2_1_4|audit|123",
+            "result": 1,
+            "node": 1,
+            "line": 726
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6388,
+            "seq": 10,
+            "ns": 1999815718249,
+            "id": "2_1_2|audit|121",
+            "result": 1,
+            "node": 1,
+            "line": 735
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 6388,
+          "harness_first": "2_1_1|audit|120",
+          "harness_second": "2_1_4|audit|123",
+          "harness_time_ms": [
+            1511,
+            1511
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6388,
+            "seq": 8,
+            "ns": 1999815456931,
+            "id": "2_1_4|audit|123",
+            "result": 1,
+            "node": 1,
+            "line": 726
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6388,
+            "seq": 11,
+            "ns": 1999815890560,
+            "id": "2_1_1|audit|120",
+            "result": 2,
+            "node": 1,
+            "line": 736
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 6388,
+          "harness_first": "2_1_1|audit|120",
+          "harness_second": "2_1_2|audit|121",
+          "harness_time_ms": [
+            1511,
+            1511
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6388,
+            "seq": 10,
+            "ns": 1999815718249,
+            "id": "2_1_2|audit|121",
+            "result": 1,
+            "node": 1,
+            "line": 735
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6388,
+            "seq": 11,
+            "ns": 1999815890560,
+            "id": "2_1_1|audit|120",
+            "result": 2,
+            "node": 1,
+            "line": 736
+          },
+          "distinct_time_ms": false
+        }
+      ],
+      "reported_success": true,
+      "reported_redis_bug": false,
+      "process_instances": 7
+    },
+    {
+      "case": "run5_iter0_rep0",
+      "counts": {
+        "forwarding_attempts": 25,
+        "enqueued": 25,
+        "handler_entered": 6,
+        "handler_exited": 6,
+        "no_observed_enqueue": 0,
+        "enqueued_without_handler": 19,
+        "handler_without_exit": 0,
+        "enqueue_failed": 0,
+        "handler_nonzero_return": 0
+      },
+      "comparisons": {
+        "enqueue": {
+          "comparable_pairs": 175,
+          "inversions": 10,
+          "inversions_with_distinct_time_ms": 3,
+          "queue_to_handler_inversions": null
+        },
+        "handler_enter": {
+          "comparable_pairs": 4,
+          "inversions": 1,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": 0
+        }
+      },
+      "examples": [
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 6552,
+          "harness_first": "3_1_0|audit|144",
+          "harness_second": "3_1_1|audit|145",
+          "harness_time_ms": [
+            828,
+            828
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6552,
+            "seq": 1,
+            "ns": 2002583798051,
+            "id": "3_1_1|audit|145",
+            "result": 0,
+            "node": 1,
+            "line": 638
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6552,
+            "seq": 2,
+            "ns": 2002583884257,
+            "id": "3_1_0|audit|144",
+            "result": 1,
+            "node": 1,
+            "line": 640
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 6615,
+          "harness_first": "1_2_1|audit|147",
+          "harness_second": "1_2_2|audit|148",
+          "harness_time_ms": [
+            2142,
+            2142
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6615,
+            "seq": 2,
+            "ns": 2003897501950,
+            "id": "1_2_2|audit|148",
+            "result": 1,
+            "node": 2,
+            "line": 2092
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6615,
+            "seq": 4,
+            "ns": 2003897702063,
+            "id": "1_2_1|audit|147",
+            "result": 3,
+            "node": 2,
+            "line": 2094
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 6615,
+          "harness_first": "1_2_1|audit|147",
+          "harness_second": "1_2_3|audit|149",
+          "harness_time_ms": [
+            2142,
+            2142
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6615,
+            "seq": 3,
+            "ns": 2003897576154,
+            "id": "1_2_3|audit|149",
+            "result": 2,
+            "node": 2,
+            "line": 2093
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6615,
+            "seq": 4,
+            "ns": 2003897702063,
+            "id": "1_2_1|audit|147",
+            "result": 3,
+            "node": 2,
+            "line": 2094
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 6615,
+          "harness_first": "1_2_4|audit|151",
+          "harness_second": "1_2_5|audit|152",
+          "harness_time_ms": [
+            2172,
+            2173
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6615,
+            "seq": 5,
+            "ns": 2003928737316,
+            "id": "1_2_5|audit|152",
+            "result": 4,
+            "node": 2,
+            "line": 2095
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6615,
+            "seq": 6,
+            "ns": 2003928793219,
+            "id": "1_2_4|audit|151",
+            "result": 5,
+            "node": 2,
+            "line": 2096
+          },
+          "distinct_time_ms": true
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 6615,
+          "harness_first": "1_2_3|audit|150",
+          "harness_second": "1_2_5|audit|152",
+          "harness_time_ms": [
+            2172,
+            2173
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6615,
+            "seq": 5,
+            "ns": 2003928737316,
+            "id": "1_2_5|audit|152",
+            "result": 4,
+            "node": 2,
+            "line": 2095
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6615,
+            "seq": 8,
+            "ns": 2003930330221,
+            "id": "1_2_3|audit|150",
+            "result": 7,
+            "node": 2,
+            "line": 2098
+          },
+          "distinct_time_ms": true
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 6615,
+          "harness_first": "1_2_3|audit|150",
+          "harness_second": "1_2_4|audit|151",
+          "harness_time_ms": [
+            2172,
+            2172
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6615,
+            "seq": 6,
+            "ns": 2003928793219,
+            "id": "1_2_4|audit|151",
+            "result": 5,
+            "node": 2,
+            "line": 2096
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6615,
+            "seq": 8,
+            "ns": 2003930330221,
+            "id": "1_2_3|audit|150",
+            "result": 7,
+            "node": 2,
+            "line": 2098
+          },
+          "distinct_time_ms": false
+        }
+      ],
+      "reported_success": true,
+      "reported_redis_bug": false,
+      "process_instances": 4
+    },
+    {
+      "case": "run5_iter0_rep1",
+      "counts": {
+        "forwarding_attempts": 26,
+        "enqueued": 26,
+        "handler_entered": 7,
+        "handler_exited": 7,
+        "no_observed_enqueue": 0,
+        "enqueued_without_handler": 19,
+        "handler_without_exit": 0,
+        "enqueue_failed": 0,
+        "handler_nonzero_return": 0
+      },
+      "comparisons": {
+        "enqueue": {
+          "comparable_pairs": 178,
+          "inversions": 16,
+          "inversions_with_distinct_time_ms": 1,
+          "queue_to_handler_inversions": null
+        },
+        "handler_enter": {
+          "comparable_pairs": 7,
+          "inversions": 2,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": 0
+        }
+      },
+      "examples": [
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 6758,
+          "harness_first": "1_2_1|audit|173",
+          "harness_second": "1_2_2|audit|174",
+          "harness_time_ms": [
+            2099,
+            2099
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6758,
+            "seq": 2,
+            "ns": 2007293227096,
+            "id": "1_2_2|audit|174",
+            "result": 1,
+            "node": 2,
+            "line": 940
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6758,
+            "seq": 4,
+            "ns": 2007293429409,
+            "id": "1_2_1|audit|173",
+            "result": 3,
+            "node": 2,
+            "line": 942
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 6758,
+          "harness_first": "1_2_1|audit|173",
+          "harness_second": "1_2_3|audit|175",
+          "harness_time_ms": [
+            2099,
+            2100
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6758,
+            "seq": 3,
+            "ns": 2007293362205,
+            "id": "1_2_3|audit|175",
+            "result": 2,
+            "node": 2,
+            "line": 941
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6758,
+            "seq": 4,
+            "ns": 2007293429409,
+            "id": "1_2_1|audit|173",
+            "result": 3,
+            "node": 2,
+            "line": 942
+          },
+          "distinct_time_ms": true
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 6758,
+          "harness_first": "1_2_5|audit|178",
+          "harness_second": "1_2_6|audit|179",
+          "harness_time_ms": [
+            2130,
+            2130
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6758,
+            "seq": 5,
+            "ns": 2007324064423,
+            "id": "1_2_6|audit|179",
+            "result": 4,
+            "node": 2,
+            "line": 943
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6758,
+            "seq": 6,
+            "ns": 2007324118126,
+            "id": "1_2_5|audit|178",
+            "result": 5,
+            "node": 2,
+            "line": 944
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 6758,
+          "harness_first": "1_2_3|audit|176",
+          "harness_second": "1_2_6|audit|179",
+          "harness_time_ms": [
+            2130,
+            2130
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6758,
+            "seq": 5,
+            "ns": 2007324064423,
+            "id": "1_2_6|audit|179",
+            "result": 4,
+            "node": 2,
+            "line": 943
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6758,
+            "seq": 7,
+            "ns": 2007324198231,
+            "id": "1_2_3|audit|176",
+            "result": 6,
+            "node": 2,
+            "line": 945
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 6758,
+          "harness_first": "1_2_4|audit|177",
+          "harness_second": "1_2_6|audit|179",
+          "harness_time_ms": [
+            2130,
+            2130
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6758,
+            "seq": 5,
+            "ns": 2007324064423,
+            "id": "1_2_6|audit|179",
+            "result": 4,
+            "node": 2,
+            "line": 943
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6758,
+            "seq": 8,
+            "ns": 2007324330340,
+            "id": "1_2_4|audit|177",
+            "result": 7,
+            "node": 2,
+            "line": 946
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 6758,
+          "harness_first": "1_2_3|audit|176",
+          "harness_second": "1_2_5|audit|178",
+          "harness_time_ms": [
+            2130,
+            2130
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6758,
+            "seq": 6,
+            "ns": 2007324118126,
+            "id": "1_2_5|audit|178",
+            "result": 5,
+            "node": 2,
+            "line": 944
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6758,
+            "seq": 7,
+            "ns": 2007324198231,
+            "id": "1_2_3|audit|176",
+            "result": 6,
+            "node": 2,
+            "line": 945
+          },
+          "distinct_time_ms": false
+        }
+      ],
+      "reported_success": true,
+      "reported_redis_bug": false,
+      "process_instances": 4
+    },
+    {
+      "case": "run5_iter0_rep2",
+      "counts": {
+        "forwarding_attempts": 26,
+        "enqueued": 26,
+        "handler_entered": 7,
+        "handler_exited": 7,
+        "no_observed_enqueue": 0,
+        "enqueued_without_handler": 19,
+        "handler_without_exit": 0,
+        "enqueue_failed": 0,
+        "handler_nonzero_return": 0
+      },
+      "comparisons": {
+        "enqueue": {
+          "comparable_pairs": 178,
+          "inversions": 15,
+          "inversions_with_distinct_time_ms": 3,
+          "queue_to_handler_inversions": null
+        },
+        "handler_enter": {
+          "comparable_pairs": 7,
+          "inversions": 2,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": 0
+        }
+      },
+      "examples": [
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 6901,
+          "harness_first": "1_2_1|audit|199",
+          "harness_second": "1_2_2|audit|200",
+          "harness_time_ms": [
+            2124,
+            2124
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6901,
+            "seq": 2,
+            "ns": 2010713827537,
+            "id": "1_2_2|audit|200",
+            "result": 1,
+            "node": 2,
+            "line": 2114
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6901,
+            "seq": 4,
+            "ns": 2010714162959,
+            "id": "1_2_1|audit|199",
+            "result": 3,
+            "node": 2,
+            "line": 2116
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 6901,
+          "harness_first": "1_2_1|audit|199",
+          "harness_second": "1_2_3|audit|201",
+          "harness_time_ms": [
+            2124,
+            2124
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6901,
+            "seq": 3,
+            "ns": 2010714026850,
+            "id": "1_2_3|audit|201",
+            "result": 2,
+            "node": 2,
+            "line": 2115
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6901,
+            "seq": 4,
+            "ns": 2010714162959,
+            "id": "1_2_1|audit|199",
+            "result": 3,
+            "node": 2,
+            "line": 2116
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 6901,
+          "harness_first": "1_2_4|audit|203",
+          "harness_second": "1_2_6|audit|205",
+          "harness_time_ms": [
+            2154,
+            2155
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6901,
+            "seq": 5,
+            "ns": 2010743642597,
+            "id": "1_2_6|audit|205",
+            "result": 4,
+            "node": 2,
+            "line": 2117
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6901,
+            "seq": 6,
+            "ns": 2010743727002,
+            "id": "1_2_4|audit|203",
+            "result": 5,
+            "node": 2,
+            "line": 2118
+          },
+          "distinct_time_ms": true
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 6901,
+          "harness_first": "1_2_5|audit|204",
+          "harness_second": "1_2_6|audit|205",
+          "harness_time_ms": [
+            2154,
+            2155
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6901,
+            "seq": 5,
+            "ns": 2010743642597,
+            "id": "1_2_6|audit|205",
+            "result": 4,
+            "node": 2,
+            "line": 2117
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6901,
+            "seq": 7,
+            "ns": 2010743845010,
+            "id": "1_2_5|audit|204",
+            "result": 6,
+            "node": 2,
+            "line": 2119
+          },
+          "distinct_time_ms": true
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 6901,
+          "harness_first": "1_2_3|audit|202",
+          "harness_second": "1_2_6|audit|205",
+          "harness_time_ms": [
+            2154,
+            2155
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6901,
+            "seq": 5,
+            "ns": 2010743642597,
+            "id": "1_2_6|audit|205",
+            "result": 4,
+            "node": 2,
+            "line": 2117
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6901,
+            "seq": 8,
+            "ns": 2010743922315,
+            "id": "1_2_3|audit|202",
+            "result": 7,
+            "node": 2,
+            "line": 2120
+          },
+          "distinct_time_ms": true
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 6901,
+          "harness_first": "1_2_3|audit|202",
+          "harness_second": "1_2_4|audit|203",
+          "harness_time_ms": [
+            2154,
+            2154
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 6901,
+            "seq": 6,
+            "ns": 2010743727002,
+            "id": "1_2_4|audit|203",
+            "result": 5,
+            "node": 2,
+            "line": 2118
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 6901,
+            "seq": 8,
+            "ns": 2010743922315,
+            "id": "1_2_3|audit|202",
+            "result": 7,
+            "node": 2,
+            "line": 2120
+          },
+          "distinct_time_ms": false
+        }
+      ],
+      "reported_success": true,
+      "reported_redis_bug": false,
+      "process_instances": 4
+    },
+    {
+      "case": "run5_iter250_rep0",
+      "counts": {
+        "forwarding_attempts": 43,
+        "enqueued": 42,
+        "handler_entered": 33,
+        "handler_exited": 33,
+        "no_observed_enqueue": 1,
+        "enqueued_without_handler": 9,
+        "handler_without_exit": 0,
+        "enqueue_failed": 1,
+        "handler_nonzero_return": 0
+      },
+      "comparisons": {
+        "enqueue": {
+          "comparable_pairs": 223,
+          "inversions": 16,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": null
+        },
+        "handler_enter": {
+          "comparable_pairs": 187,
+          "inversions": 9,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": 0
+        }
+      },
+      "examples": [
+        {
+          "stage": "enqueue",
+          "node": 3,
+          "pid": 7039,
+          "harness_first": "1_3_0|audit|242",
+          "harness_second": "1_3_1|audit|243",
+          "harness_time_ms": [
+            2391,
+            2391
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 7039,
+            "seq": 1,
+            "ns": 2014397416165,
+            "id": "1_3_1|audit|243",
+            "result": 0,
+            "node": 3,
+            "line": 697
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 7039,
+            "seq": 2,
+            "ns": 2014397551973,
+            "id": "1_3_0|audit|242",
+            "result": 1,
+            "node": 3,
+            "line": 698
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 3,
+          "pid": 7039,
+          "harness_first": "1_3_3|audit|250",
+          "harness_second": "1_3_4|audit|251",
+          "harness_time_ms": [
+            2666,
+            2666
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 7039,
+            "seq": 3,
+            "ns": 2014672559323,
+            "id": "1_3_4|audit|251",
+            "result": 2,
+            "node": 3,
+            "line": 699
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 7039,
+            "seq": 4,
+            "ns": 2014672651029,
+            "id": "1_3_3|audit|250",
+            "result": 3,
+            "node": 3,
+            "line": 700
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 3,
+          "pid": 7039,
+          "harness_first": "1_3_1|audit|248",
+          "harness_second": "1_3_4|audit|251",
+          "harness_time_ms": [
+            2666,
+            2666
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 7039,
+            "seq": 3,
+            "ns": 2014672559323,
+            "id": "1_3_4|audit|251",
+            "result": 2,
+            "node": 3,
+            "line": 699
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 7039,
+            "seq": 5,
+            "ns": 2014672819940,
+            "id": "1_3_1|audit|248",
+            "result": 4,
+            "node": 3,
+            "line": 701
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 3,
+          "pid": 7039,
+          "harness_first": "1_3_2|audit|249",
+          "harness_second": "1_3_4|audit|251",
+          "harness_time_ms": [
+            2666,
+            2666
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 7039,
+            "seq": 3,
+            "ns": 2014672559323,
+            "id": "1_3_4|audit|251",
+            "result": 2,
+            "node": 3,
+            "line": 699
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 7039,
+            "seq": 6,
+            "ns": 2014673886206,
+            "id": "1_3_2|audit|249",
+            "result": 5,
+            "node": 3,
+            "line": 702
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 3,
+          "pid": 7039,
+          "harness_first": "1_3_1|audit|248",
+          "harness_second": "1_3_3|audit|250",
+          "harness_time_ms": [
+            2666,
+            2666
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 7039,
+            "seq": 4,
+            "ns": 2014672651029,
+            "id": "1_3_3|audit|250",
+            "result": 3,
+            "node": 3,
+            "line": 700
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 7039,
+            "seq": 5,
+            "ns": 2014672819940,
+            "id": "1_3_1|audit|248",
+            "result": 4,
+            "node": 3,
+            "line": 701
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 3,
+          "pid": 7039,
+          "harness_first": "1_3_2|audit|249",
+          "harness_second": "1_3_3|audit|250",
+          "harness_time_ms": [
+            2666,
+            2666
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 7039,
+            "seq": 4,
+            "ns": 2014672651029,
+            "id": "1_3_3|audit|250",
+            "result": 3,
+            "node": 3,
+            "line": 700
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 7039,
+            "seq": 6,
+            "ns": 2014673886206,
+            "id": "1_3_2|audit|249",
+            "result": 5,
+            "node": 3,
+            "line": 702
+          },
+          "distinct_time_ms": false
+        }
+      ],
+      "reported_success": true,
+      "reported_redis_bug": false,
+      "process_instances": 5
+    },
+    {
+      "case": "run5_iter250_rep1",
+      "counts": {
+        "forwarding_attempts": 43,
+        "enqueued": 42,
+        "handler_entered": 33,
+        "handler_exited": 33,
+        "no_observed_enqueue": 1,
+        "enqueued_without_handler": 9,
+        "handler_without_exit": 0,
+        "enqueue_failed": 1,
+        "handler_nonzero_return": 0
+      },
+      "comparisons": {
+        "enqueue": {
+          "comparable_pairs": 223,
+          "inversions": 18,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": null
+        },
+        "handler_enter": {
+          "comparable_pairs": 187,
+          "inversions": 11,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": 0
+        }
+      },
+      "examples": [
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 7208,
+          "harness_first": "2_1_6|audit|289",
+          "harness_second": "2_1_7|audit|290",
+          "harness_time_ms": [
+            2361,
+            2361
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 7208,
+            "seq": 2,
+            "ns": 2017840786300,
+            "id": "2_1_7|audit|290",
+            "result": 0,
+            "node": 1,
+            "line": 1236
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 7208,
+            "seq": 4,
+            "ns": 2017840878906,
+            "id": "2_1_6|audit|289",
+            "result": 1,
+            "node": 1,
+            "line": 1250
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 7208,
+          "harness_first": "2_1_5|audit|288",
+          "harness_second": "2_1_7|audit|290",
+          "harness_time_ms": [
+            2361,
+            2361
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 7208,
+            "seq": 2,
+            "ns": 2017840786300,
+            "id": "2_1_7|audit|290",
+            "result": 0,
+            "node": 1,
+            "line": 1236
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 7208,
+            "seq": 5,
+            "ns": 2017841028415,
+            "id": "2_1_5|audit|288",
+            "result": 2,
+            "node": 1,
+            "line": 1251
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 7208,
+          "harness_first": "2_1_5|audit|288",
+          "harness_second": "2_1_6|audit|289",
+          "harness_time_ms": [
+            2361,
+            2361
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 7208,
+            "seq": 4,
+            "ns": 2017840878906,
+            "id": "2_1_6|audit|289",
+            "result": 1,
+            "node": 1,
+            "line": 1250
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 7208,
+            "seq": 5,
+            "ns": 2017841028415,
+            "id": "2_1_5|audit|288",
+            "result": 2,
+            "node": 1,
+            "line": 1251
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 1,
+          "pid": 7208,
+          "harness_first": "2_1_8|audit|301",
+          "harness_second": "2_1_9|audit|302",
+          "harness_time_ms": [
+            2932,
+            2932
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 7208,
+            "seq": 22,
+            "ns": 2018411750407,
+            "id": "2_1_9|audit|302",
+            "result": 0,
+            "node": 1,
+            "line": 1296
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 7208,
+            "seq": 24,
+            "ns": 2018411826812,
+            "id": "2_1_8|audit|301",
+            "result": 0,
+            "node": 1,
+            "line": 1298
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 7139,
+          "harness_first": "1_2_4|audit|272",
+          "harness_second": "1_2_5|audit|273",
+          "harness_time_ms": [
+            1230,
+            1230
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 7139,
+            "seq": 13,
+            "ns": 2016709642360,
+            "id": "1_2_5|audit|273",
+            "result": 0,
+            "node": 2,
+            "line": 1957
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 7139,
+            "seq": 14,
+            "ns": 2016709837372,
+            "id": "1_2_4|audit|272",
+            "result": 1,
+            "node": 2,
+            "line": 1960
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 7139,
+          "harness_first": "1_2_5|audit|274",
+          "harness_second": "1_2_6|audit|275",
+          "harness_time_ms": [
+            1385,
+            1385
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 7139,
+            "seq": 20,
+            "ns": 2016865140757,
+            "id": "1_2_6|audit|275",
+            "result": 0,
+            "node": 2,
+            "line": 1971
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 7139,
+            "seq": 22,
+            "ns": 2016865262064,
+            "id": "1_2_5|audit|274",
+            "result": 0,
+            "node": 2,
+            "line": 1973
+          },
+          "distinct_time_ms": false
+        }
+      ],
+      "reported_success": true,
+      "reported_redis_bug": false,
+      "process_instances": 5
+    },
+    {
+      "case": "run5_iter250_rep2",
+      "counts": {
+        "forwarding_attempts": 42,
+        "enqueued": 40,
+        "handler_entered": 31,
+        "handler_exited": 31,
+        "no_observed_enqueue": 2,
+        "enqueued_without_handler": 9,
+        "handler_without_exit": 0,
+        "enqueue_failed": 2,
+        "handler_nonzero_return": 0
+      },
+      "comparisons": {
+        "enqueue": {
+          "comparable_pairs": 210,
+          "inversions": 13,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": null
+        },
+        "handler_enter": {
+          "comparable_pairs": 174,
+          "inversions": 6,
+          "inversions_with_distinct_time_ms": 0,
+          "queue_to_handler_inversions": 0
+        }
+      },
+      "examples": [
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 7284,
+          "harness_first": "1_2_1|audit|305",
+          "harness_second": "1_2_3|audit|307",
+          "harness_time_ms": [
+            522,
+            522
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 7284,
+            "seq": 4,
+            "ns": 2019426401883,
+            "id": "1_2_3|audit|307",
+            "result": 0,
+            "node": 2,
+            "line": 495
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 7284,
+            "seq": 5,
+            "ns": 2019426449286,
+            "id": "1_2_1|audit|305",
+            "result": 1,
+            "node": 2,
+            "line": 497
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 7284,
+          "harness_first": "1_2_4|audit|314",
+          "harness_second": "1_2_5|audit|315",
+          "harness_time_ms": [
+            1252,
+            1252
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 7284,
+            "seq": 13,
+            "ns": 2020156684325,
+            "id": "1_2_5|audit|315",
+            "result": 0,
+            "node": 2,
+            "line": 644
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 7284,
+            "seq": 14,
+            "ns": 2020156886837,
+            "id": "1_2_4|audit|314",
+            "result": 1,
+            "node": 2,
+            "line": 647
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 7284,
+          "harness_first": "1_2_5|audit|316",
+          "harness_second": "1_2_6|audit|317",
+          "harness_time_ms": [
+            1410,
+            1410
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 7284,
+            "seq": 20,
+            "ns": 2020314059839,
+            "id": "1_2_6|audit|317",
+            "result": 0,
+            "node": 2,
+            "line": 664
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 7284,
+            "seq": 22,
+            "ns": 2020314259551,
+            "id": "1_2_5|audit|316",
+            "result": 0,
+            "node": 2,
+            "line": 666
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 7284,
+          "harness_first": "1_2_9|audit|322",
+          "harness_second": "1_2_10|audit|323",
+          "harness_time_ms": [
+            1624,
+            1624
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 7284,
+            "seq": 33,
+            "ns": 2020528063585,
+            "id": "1_2_10|audit|323",
+            "result": 1,
+            "node": 2,
+            "line": 685
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 7284,
+            "seq": 35,
+            "ns": 2020528281998,
+            "id": "1_2_9|audit|322",
+            "result": 1,
+            "node": 2,
+            "line": 687
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 7284,
+          "harness_first": "1_2_8|audit|321",
+          "harness_second": "1_2_10|audit|323",
+          "harness_time_ms": [
+            1624,
+            1624
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 7284,
+            "seq": 33,
+            "ns": 2020528063585,
+            "id": "1_2_10|audit|323",
+            "result": 1,
+            "node": 2,
+            "line": 685
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 7284,
+            "seq": 36,
+            "ns": 2020528330801,
+            "id": "1_2_8|audit|321",
+            "result": 2,
+            "node": 2,
+            "line": 688
+          },
+          "distinct_time_ms": false
+        },
+        {
+          "stage": "enqueue",
+          "node": 2,
+          "pid": 7284,
+          "harness_first": "1_2_8|audit|321",
+          "harness_second": "1_2_9|audit|322",
+          "harness_time_ms": [
+            1624,
+            1624
+          ],
+          "receiver_first": {
+            "stage": "enqueue",
+            "pid": 7284,
+            "seq": 35,
+            "ns": 2020528281998,
+            "id": "1_2_9|audit|322",
+            "result": 1,
+            "node": 2,
+            "line": 687
+          },
+          "receiver_second": {
+            "stage": "enqueue",
+            "pid": 7284,
+            "seq": 36,
+            "ns": 2020528330801,
+            "id": "1_2_8|audit|321",
+            "result": 2,
+            "node": 2,
+            "line": 688
+          },
+          "distinct_time_ms": false
+        }
+      ],
+      "reported_success": true,
+      "reported_redis_bug": false,
+      "process_instances": 5
+    }
+  ],
+  "queue_to_handler_inversions": 0,
+  "interpretation": "New instrumented replays, not historical receiver reconstruction. Missing observations are censored at teardown/crash, not proof of permanent network loss."
+}

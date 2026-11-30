@@ -1,0 +1,78 @@
+{
+  "version": "redisraft-bug-ids-v1",
+  "definitions": {
+    "1": "Issue 52: lost visible writes, duplicate elements, or conflicting histories",
+    "2": "Issue 53: AE prev conflicts with committed entry assertion crash",
+    "3": "Crash restoring the log from an on-disk snapshot",
+    "4": "Peer connection information read crashes during peer polling",
+    "5": "Crash setting the node addition committed flag",
+    "6": "Crash checking active Redis client connections",
+    "7": "Log deletion crashes while receiving AppendEntries",
+    "8": "Log read crashes while sending AppendEntries",
+    "9": "Follower transition crashes on a leader message",
+    "10": "Follower transition crashes on a higher-term message",
+    "11": "Higher-term AppendEntries does not update current term",
+    "12": "Higher-term RequestVote does not update current term",
+    "13": "Higher-term RequestVoteResponse does not update current term"
+  },
+  "python": "3.12.10",
+  "completed": "2026-09-06T17:23:48.966136+00:00",
+  "summary": {
+    "run_2": {
+      "scenarios": 25000,
+      "labels": {
+        "Bug 1": 0,
+        "Bug 2": 0,
+        "Bug 3": 0,
+        "Bug 4": 6,
+        "Bug 5": 15,
+        "Bug 6": 0,
+        "Bug 7": 0,
+        "Bug 8": 4,
+        "Bug 9": 0,
+        "Bug 10": 0,
+        "Bug 11": 0,
+        "Bug 12": 0,
+        "Bug 13": 0
+      },
+      "statuses": {
+        "unresolved": 2767,
+        "no_observed_failure": 22208,
+        "matched": 23,
+        "partial": 2
+      },
+      "raw_crash_log_hash_checks": 2784
+    },
+    "run_5": {
+      "scenarios": 25000,
+      "labels": {
+        "Bug 1": 0,
+        "Bug 2": 0,
+        "Bug 3": 0,
+        "Bug 4": 4,
+        "Bug 5": 23,
+        "Bug 6": 0,
+        "Bug 7": 0,
+        "Bug 8": 3,
+        "Bug 9": 0,
+        "Bug 10": 0,
+        "Bug 11": 0,
+        "Bug 12": 0,
+        "Bug 13": 0
+      },
+      "statuses": {
+        "no_observed_failure": 22174,
+        "unresolved": 2796,
+        "partial": 2,
+        "matched": 28
+      },
+      "raw_crash_log_hash_checks": 2817
+    }
+  },
+  "source_hashes": {
+    "C:\\thesis\\consensus-bug-isolation\\scripts\\label_redisraft_bugs.py": "f8a8379925dd62948b16f22fb62152da26876ccb69a77d8988e961843768126f",
+    "src\\protocols\\redisraft_bugs.py": "8dcbc512b3da39718b601256a7eb0ff39523b435f411fd303c755e3e777565b4",
+    "src\\protocols\\redisraft_evidence.py": "0e8b16301a6f68d154e54e73251dcd276b9d253991731756b92cac3ee6e3f91e"
+  },
+  "policy": "Bug-ID evidence only; unresolved/partial are not negative labels. No new fuzzing."
+}

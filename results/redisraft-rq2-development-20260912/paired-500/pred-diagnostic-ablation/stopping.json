@@ -1,0 +1,64 @@
+{
+  "config": {
+    "equivalence_jaccard": 0.95,
+    "max_groups": 50,
+    "min_importance": 0.05,
+    "min_increase": 0.02,
+    "min_precision": 0.1,
+    "min_residual": 20,
+    "min_stability": 0.6,
+    "min_support": 20,
+    "resamples": 20,
+    "sample_fraction": 0.8,
+    "seed": 20260912
+  },
+  "initial_failures": 40,
+  "steps": [
+    {
+      "aliases": [
+        "PRED BRANCH redisraft/src/redisraft.c:1862:5 0",
+        "PRED BRANCH redisraft/src/test_network_wrapper.c:205:5 0",
+        "PRED BRANCH redisraft/src/test_network_wrapper.c:380:12 0",
+        "PRED BRANCH redisraft/src/test_network_wrapper.c:385:12 1",
+        "PRED BRANCH redisraft/src/test_network_wrapper.c:387:9 1"
+      ],
+      "group": 1,
+      "importance": 0.9583333333333334,
+      "increase": 0.92,
+      "precision": 1.0,
+      "predicate": "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "rejected": {
+        "importance": 1,
+        "increase": 876,
+        "support": 2146
+      },
+      "remaining": 40,
+      "resample_winners": [
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+        "PRED BRANCH redisraft/src/redisraft.c:1797:9 1"
+      ],
+      "stability": 1.0,
+      "support": 40
+    }
+  ],
+  "stop_reason": "small_residual",
+  "unassigned": []
+}

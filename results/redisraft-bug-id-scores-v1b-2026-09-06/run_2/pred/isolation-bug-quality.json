@@ -1,0 +1,216 @@
+{
+  "per_label": {
+    "Bug 1": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    },
+    "Bug 2": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    },
+    "Bug 3": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    },
+    "Bug 4": {
+      "support": 6,
+      "matched_group": 0,
+      "precision": 0.2608695652173913,
+      "recall": 1.0,
+      "f1": 0.41379310344827586,
+      "tp": 6,
+      "fragmentation": 1,
+      "largest_fragment_recall": 1.0,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "Bug 5": {
+      "support": 14,
+      "matched_group": 0,
+      "precision": 0.6086956521739131,
+      "recall": 1.0,
+      "f1": 0.7567567567567568,
+      "tp": 14,
+      "fragmentation": 1,
+      "largest_fragment_recall": 1.0,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "Bug 6": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    },
+    "Bug 7": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    },
+    "Bug 8": {
+      "support": 3,
+      "matched_group": 0,
+      "precision": 0.13043478260869565,
+      "recall": 1.0,
+      "f1": 0.23076923076923078,
+      "tp": 3,
+      "fragmentation": 1,
+      "largest_fragment_recall": 1.0,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "Bug 9": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    },
+    "Bug 10": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    },
+    "Bug 11": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    },
+    "Bug 12": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    },
+    "Bug 13": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    }
+  },
+  "macro": {
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "f1": 0.46710636365808783,
+    "execution_coverage": 1.0
+  },
+  "groups": [
+    {
+      "n": 23,
+      "label_counts": {
+        "Bug 5": 14,
+        "Bug 4": 6,
+        "Bug 8": 3
+      },
+      "membership_purity": 0.6086956521739131,
+      "exclusive_labels_present": 3,
+      "merges_distinct_exclusive_labels": true,
+      "exclusive_counts": {
+        "Bug 5": 14,
+        "Bug 4": 6,
+        "Bug 8": 3
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 0,
+      "label_counts": {},
+      "membership_purity": null,
+      "exclusive_labels_present": 0,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {},
+      "multilabel": 0,
+      "unknown": 0
+    }
+  ],
+  "matching": "Independent maximum F1 per reference label; ties use earliest group; many-to-one allowed.",
+  "merging_groups": 1,
+  "label_version": "redisraft-bug-ids-v1",
+  "reference_coverage": {
+    "total_failures": 2775,
+    "assessed_failures": 23,
+    "excluded_failures": 2752,
+    "fraction": 0.008288288288288289
+  },
+  "group_reference_coverage": [
+    {
+      "total": 2774,
+      "assessed": 23
+    },
+    {
+      "total": 1,
+      "assessed": 0
+    }
+  ],
+  "interpretation": "Conditional on fully matched Bug-ID evidence. Unresolved and partial labels are not negatives; groups unchanged."
+}

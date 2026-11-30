@@ -1,0 +1,600 @@
+{
+  "status": "complete",
+  "created_at": "2026-09-14T17:39:54.753554+00:00",
+  "raw": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-events-20260913\\pilot-30min-20260914",
+  "collection_config_sha256": "cf07e23aa0de95e53fe91ef37a164f44649767a8f59df9b00e31241fd5eb32a7",
+  "collection_config": {
+    "status": "collecting",
+    "seconds": 1800,
+    "heap": "6g",
+    "schema": 4,
+    "workers": 4,
+    "nodes": 3,
+    "requests": 5,
+    "horizon": 100,
+    "seed": null,
+    "repetitions": 1,
+    "started_at": "2026-09-14T17:35:21.383922+00:00",
+    "platform": "Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "script_sha256": "7200081a08129f41f9e73184366c57b337cefb7b916f06946d62a6228e67ff13",
+    "server_command": [
+      "java",
+      "-Xms512m",
+      "-Xmx6g",
+      "-jar",
+      "dist/tla2tools_server.jar",
+      "../tlc-controlled-with-benchmarks/tla-benchmarks/Raft/model/RAFT_5_3.tla",
+      "-config",
+      "../tlc-controlled-with-benchmarks/tla-benchmarks/Raft/model/RAFT_5_3.cfg",
+      "-mapperparams",
+      "name=raft;abstract"
+    ],
+    "fuzzer_command": [
+      "/Fuzzing/redisraft-fuzzing/redisraft-fuzzing",
+      "compare",
+      "--bench",
+      "tlc",
+      "-e",
+      "1000000",
+      "--runs",
+      "1",
+      "-w",
+      "4",
+      "-n",
+      "3",
+      "-r",
+      "5",
+      "--horizon",
+      "100",
+      "-s",
+      "/output/pilot-30min-20260914/run",
+      "--work-path",
+      "/tmp/local-events-pilot-30min-20260914"
+    ],
+    "stop_policy": "SIGINT at budget; 45s cleanup grace; terminate owned process group if needed",
+    "build": {
+      "status": "complete",
+      "commands": [
+        {
+          "name": "go-test",
+          "args": [
+            "go",
+            "test",
+            "./..."
+          ],
+          "cwd": "/Fuzzing/redisraft-fuzzing"
+        },
+        {
+          "name": "go-build",
+          "args": [
+            "go",
+            "build",
+            "-o",
+            "redisraft-fuzzing",
+            "."
+          ],
+          "cwd": "/Fuzzing/redisraft-fuzzing"
+        },
+        {
+          "name": "transport-build",
+          "args": [
+            "gcc",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-Wno-discarded-qualifiers",
+            "-I/Fuzzing/redis-instrumented/redisraft/deps/test_network",
+            "-I/usr/local/include",
+            "/output/transport_test.c",
+            "/Fuzzing/redis-instrumented/redisraft/deps/test_network/receipts.c",
+            "-pthread",
+            "-o",
+            "/tmp/local-transport-test"
+          ],
+          "cwd": "/Fuzzing/redis-instrumented/redisraft/deps/test_network"
+        },
+        {
+          "name": "transport-test",
+          "args": [
+            "python3",
+            "/output/transport_test.py"
+          ],
+          "cwd": "/output"
+        },
+        {
+          "name": "cmake",
+          "args": [
+            "cmake",
+            "-S",
+            "/Fuzzing/redis-instrumented/redisraft",
+            "-B",
+            "/Fuzzing/redis-instrumented/redisraft/build",
+            "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+          ],
+          "cwd": "/Fuzzing/redis-instrumented/redisraft"
+        },
+        {
+          "name": "module-build",
+          "args": [
+            "cmake",
+            "--build",
+            "/Fuzzing/redis-instrumented/redisraft/build",
+            "--target",
+            "redisraft",
+            "-j4"
+          ],
+          "cwd": "/Fuzzing/redis-instrumented/redisraft"
+        }
+      ],
+      "binary_sha256": {
+        "/Fuzzing/redisraft-fuzzing/redisraft-fuzzing": "2244b77eebc7d0c49ac176d7f35e71179543e8386921638e72061d81b1d55939",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so": "341c50a87deda5b788665af428bb491662838c873e54d0fd3e4f4f7cc1c9471c",
+        "/Fuzzing/redis-instrumented/bin/redis-server": "082682f16f5a2920f3a00ed21abef1d04696e736624ace258f81fd9f1446ea06"
+      }
+    },
+    "fuzzing_started_at": "2026-09-14T17:36:26.696164+00:00",
+    "elapsed_seconds": 180.3522097840032,
+    "finalized_manifests": 337
+  },
+  "script_sha256": "608de90e8db479ab1a63c66d16fc18bf1b77a49f2b222b9530be0ccdf81b4aaf",
+  "label_source_sha256": "def99830dbc9afc42fe9ce199c4cb92089ff287d348f41247a84fc4ceeffef46",
+  "ranking_source_sha256": "63ae1ec4bff48e2218c3ca843d5ede4ee7e1fd975acb0377e7fcdc57aae143c2",
+  "schema": 4,
+  "requested": 20,
+  "retained": 14,
+  "excluded": 6,
+  "limit": 20,
+  "receipt_sha256": {
+    "20": {
+      "node_1_boot_1.jsonl": "231981316dcfba7e6cae5d03016276fb7a1a0ad01be5cdf7dfe0bfa7869878fe",
+      "node_1_boot_2.jsonl": "b705815bc728b807d48faa8267a024031af3f5da193bc77a070e432cb85cdd42",
+      "node_2_boot_1.jsonl": "945fbbd9ad90e4a66d7d20d5568c8e2a0bd826784d245f8717dede188b54d150",
+      "node_2_boot_2.jsonl": "8da14de42f3da1cd294c7ef77aee13411b24cdea964f7688e581347e00c74b38",
+      "node_2_boot_3.jsonl": "d812b0889801ecd5a8b755a29584fdbdbf7062567824e0fbf8cd305a9b42bead",
+      "node_3_boot_1.jsonl": "f0568c3a50a24debca8dae33038452a019907f52a8fa5c751b46b5f744f9307a",
+      "node_3_boot_2.jsonl": "dd40e4244307bca75dfe0f7e9d69077f062ca6510d626a4a820fabf77ced0277",
+      "manifest.json": "d64b7e338de1f29a52fd0546fd4d8705fa481b8e6aa1efbbe76f75d1ae23fb24"
+    },
+    "29": {
+      "node_1_boot_1.jsonl": "6255ea76b25d9527ac5067f8908886e42dbc42d8f0a9ab55ecc322e25128148b",
+      "node_1_boot_2.jsonl": "0887830d91f7b47ffae755fe647feaf1108313ae452041b8bd7c9868e4fbfc8f",
+      "node_1_boot_3.jsonl": "cfb6921441eac1b2f7823e72f641da87f4afc4167f0c80265ded5552212e3e46",
+      "node_2_boot_1.jsonl": "74c96f57a1869d6001962870811e38702567cb1b477e604e7054c8330a7f0b63",
+      "node_2_boot_2.jsonl": "be0ce0f0532ba605a964a1c8724855ce63c93cd64e52ccfe0a2d51b1b0178569",
+      "node_2_boot_4.jsonl": "b713020d39df632dbc67fad14377c46c8be421f8bd4ba82fb5ba41769a5025d3",
+      "node_3_boot_1.jsonl": "d859b0d9e1ddb1d494d5043a59f3b0c49397d5c5261aac5d58677ef40909e481",
+      "node_3_boot_2.jsonl": "9510a3c619af2782758e034fe261716dc5554afa94ce28de5e9fbe28dba98bba",
+      "manifest.json": "22aadf61bca257a5380d843654d05a9ae8b45e12b010bfe3da932aa555b3bdae"
+    },
+    "34": {
+      "node_1_boot_1.jsonl": "1ca332707eec720dd351eabab04f482a85e0bf49615444e219b03f72fbaad518",
+      "node_1_boot_2.jsonl": "79aa7c8163b66d7852aeca824126086d242deee385884d475c3a7350fa0f380a",
+      "node_1_boot_3.jsonl": "cf612c50e9ae9332e1fd768f148520a46c73375462874648289fe11e9fd80fc1",
+      "node_2_boot_1.jsonl": "a65a9f3527d9fb66401e09d4f9bb326a21c4d51fc33b4ebc91e5f70c437e3db6",
+      "node_3_boot_1.jsonl": "5f125dfcce50b4fd3474d6f036601ee5217eb3a00df21252aff13282a76c84ae",
+      "node_3_boot_2.jsonl": "e5598ae3a9c560a9dee1082662d84ddf4269766b598b3e7facdc93f9263a9ecf",
+      "node_3_boot_3.jsonl": "777eb39d737d09ab072c81cf7f86263c6e4b0f9aa8d379e08c14682930ceeadf",
+      "node_3_boot_4.jsonl": "9fd6d9560a54d8518a6d623373090825ace63bd25fdeef389cb77c1e95ba6309",
+      "node_3_boot_5.jsonl": "ac55d06ec2eb98f94a9cddbb0892935cd963e3edc8675934ada1ad9e39ce2be6",
+      "manifest.json": "bac690f2d369ccdece3f55532e698de7ddb2a12e9dfc266d2cd048924fba6c09"
+    },
+    "60": {
+      "node_1_boot_1.jsonl": "14577e3097dcc26a70c9a1cd8311623f20c1f4c82cc938e3a54500fb591f6b72",
+      "node_1_boot_2.jsonl": "9f0b3bd3b132376566b063dc8fb875f723dce2a3d6ab7a1be9094fdfda4f6e79",
+      "node_2_boot_1.jsonl": "375c3281542401f516063f7028266c2c5916c7b92e80a0a2152aa6009db7b6e2",
+      "node_2_boot_2.jsonl": "63f7a24f46aa8c8f830badc69e340e23f4d08472ad5429dfaedb0ea251855f83",
+      "node_2_boot_3.jsonl": "8f2c99eb9a1ec021c66bb240fbb016afd8642e189f6b7e5939081eea75ee7154",
+      "node_3_boot_1.jsonl": "b2534b1e34a03c50ae5aa633ad68b17a36c35cbed4c16ffd1b4f846fb6848d0a",
+      "manifest.json": "4891168409587aeda966114b453ca97c70e4107af0697ca5568c0106e33925e7"
+    },
+    "67": {
+      "node_1_boot_1.jsonl": "70e52922f295eab48abf4b0d080b563393808265fbd51033e60b14a4114ce135",
+      "node_1_boot_2.jsonl": "2af38f06fd6f6e4ef7c0225052596ad78e22ca89831b907aec41228f3cd67a6b",
+      "node_2_boot_1.jsonl": "a801580daff356a96e0e5d17e6d965942989760f37781f1708d954c8ce9d42e6",
+      "node_2_boot_4.jsonl": "3410913fae607686c07c8cb62c78a78fd6a48ec3a76fcd18d8da079b03f7f8df",
+      "node_3_boot_1.jsonl": "da8dc1a41a4e48a47e4bb3306cf07e3ca21031e1997fa25ecee948784d2a1f2d",
+      "node_3_boot_2.jsonl": "c7549d1b81c27e5e0684417b06ce0ce01c3eb9971cc0bfaf1f9dfc15f52c7db2",
+      "manifest.json": "aa326f644a9631da0597135e5560efa9e65f4254528cccb91d30a73440c42cb3"
+    },
+    "70": {
+      "node_1_boot_1.jsonl": "cb81fe93e2f68c3f025c152f11b4ab2db17fd95c8fddb4415826074e1a24199c",
+      "node_1_boot_2.jsonl": "154472e1d0b33fbfd0872b4f1224abd90f641007248985eed4b81d2329aae2e4",
+      "node_1_boot_3.jsonl": "63d72aba76d6f60b453636f6f946d332f1bdfa1ad0788387446c8fe0b0fe1599",
+      "node_2_boot_1.jsonl": "877d8b9158e6db49fee7d2173854b2fbcddb5a9376e1ab36f6e1657f04e696bb",
+      "node_2_boot_4.jsonl": "c98e6c7a5e2c91e9df980dd38cd8070174ff779176b37f030f9e4bc79b3f71bb",
+      "node_3_boot_1.jsonl": "3e04421a8a5e7e473aa7cdad6537959e0757a45aac93ec1ba57b7c44ced64078",
+      "node_3_boot_2.jsonl": "e972f75e32992964ce3a20e0fb6b2d00cf8d68fa0230dbb84f553b8f7ff7c48a",
+      "manifest.json": "37c482eb4943c7e3ff51ed1ee847243aeaac00214d3fede456730d3246f9412b"
+    },
+    "71": {
+      "node_1_boot_1.jsonl": "2db7b1c8421bf3f0817947400aa18fab7b2004f3d622975df603d422686c2ca5",
+      "node_1_boot_2.jsonl": "1db62292f1894c0f0faa0f4b8141415cddfb4889c46f02684137e30a06024332",
+      "node_1_boot_3.jsonl": "caca2387462aa2c6417c152d70901bfcd41eeb97cce46f494d180cbb34d801ea",
+      "node_2_boot_1.jsonl": "6de11e6127c08c73bd8aa8a4513261708a37454719396d121d13be08238d1d2e",
+      "node_2_boot_4.jsonl": "cad553bdc664652735e18d35fce39b67936b19592f4b567e2127e407dc2576ee",
+      "node_3_boot_1.jsonl": "549169a7e9984b1fc5e2e562ae20715755a0457b4f34233cdd3a9af9e889617f",
+      "node_3_boot_2.jsonl": "4724540c40f63cb7829428c9e8705515d59022813fd8e14527e740068cbca460",
+      "manifest.json": "8c5dd1aea50d704552acb5e9af04843cc7a27402e54115f067ebc595d7cb0ecc"
+    },
+    "72": {
+      "node_1_boot_1.jsonl": "7bf5fb376b7aded76287c7da22fd73e1e879b58b5534f0f14f19d4bbb182eb3f",
+      "node_1_boot_2.jsonl": "5b6e343455c4e961defd1991c12c9ef98337a5ca4dc49c0299b321391336e7ee",
+      "node_2_boot_1.jsonl": "7b87e8f9ddee934d0726978ab5e5ec1ca422d89e9a0d12961b6932c291ed6e34",
+      "node_2_boot_2.jsonl": "eb5c47a2102eec2f896d18e7c7fce6cb7c059146fa80979e533cd4f1e4afe89f",
+      "node_2_boot_4.jsonl": "171c2f0e5b06f4641a93d415baac9d2ef57abb6e9628241a291c3562aff5cd65",
+      "node_3_boot_1.jsonl": "012a8a176c7cf7e6095e41e539ddd5176852e84d12370902cf7ea97905b6ede9",
+      "node_3_boot_2.jsonl": "0de963c56159c525db3affe3ab30b05c8651ff34a667830a75cde2e4b470caa0",
+      "manifest.json": "98e5550bdcfe453a4b2e0b7c5036f7dd543a1a2b35c6baa7ddc0d40af305ee5b"
+    },
+    "74": {
+      "node_1_boot_1.jsonl": "6f45c9f0bad98df7f1728d0dc7cad337df466b2c61dbc24ce1a8f0c11bf96212",
+      "node_1_boot_2.jsonl": "a5a8999559447cead759f640f40d2f735752d4309526a26f93639002e2f93290",
+      "node_1_boot_3.jsonl": "ee692d1f44c6b97cd503147cf4e753f3887259cb26482e277409f6a148390106",
+      "node_2_boot_1.jsonl": "5c60bd28df5bb0965e27e877949fceb6771d51aae831bf3facb612b90849c6c6",
+      "node_2_boot_2.jsonl": "1a7880e5a12539014a67f6f798323cc53e7aa9ba33947092deabc20069db84b3",
+      "node_2_boot_3.jsonl": "2819d38663980d91f0c2a6661f0efb83d6a5bd02e318954ba0d5c0fedb5b6f0a",
+      "node_3_boot_1.jsonl": "0e647839541ab79ecf394fcaf88f177881079f976b6108619ff5351558213b7e",
+      "node_3_boot_2.jsonl": "5376723ba88caddfe28f970203d6a3bd3cd8d8d1214109e99c6ff4db4a1bf5d4",
+      "manifest.json": "a116cbf205a2aff803a62762a40978bef986c2a435f66b421ee213cecd54ba5e"
+    },
+    "75": {
+      "node_1_boot_1.jsonl": "f450a8702a7366700229de82edbc6b2d6efaba67a9df26f6a18c21fd4b9d631d",
+      "node_1_boot_2.jsonl": "f2631340b37af36278274dd594f78506aa68164981d8f0acbd2edd763b0b50b7",
+      "node_1_boot_3.jsonl": "127ad20d799700ee1188906919d2790f55fed31a9a07c4f6040fc7ce011df8c6",
+      "node_2_boot_1.jsonl": "415afd797e428f20bf3f88f84eafe8e0894cc4c4d6330ebaa9ee7849d8cf3b24",
+      "node_2_boot_2.jsonl": "22019f24382cd25cbd83e0fa8538411478728d00c1e89e5c8c50019e8d7ff2f3",
+      "node_2_boot_3.jsonl": "777e63b8d9bd39ae4d490dd6f0b8b60cb75713e51045f3096b51d872b6ec6ec1",
+      "node_3_boot_1.jsonl": "b50eb6fd2d708682518037a6aa853b72fdf83f74a8c12005e5caae939ccdfb12",
+      "node_3_boot_2.jsonl": "c4ac421424a0afe84406ef7206c11a6c092d9fa7daa3a86b8e8ce637e889d8fd",
+      "manifest.json": "8e202cf1cee83b8ac6a81efb422b8f381c984340aa9948ec9abfb23741469362"
+    },
+    "76": {
+      "node_1_boot_1.jsonl": "06cfd89c331ae871df309b49d407c1c28a318f0a279b721dfc2261be2b7b024a",
+      "node_1_boot_2.jsonl": "5d5c41c106ae1922f9129bf9c83015a55d95e93da965817c394ef9f959b0dbdf",
+      "node_1_boot_3.jsonl": "932aa9f744b0aac2bda57f151f0239960b0f941a65cb4dfec87bd7f4da8c95ae",
+      "node_1_boot_4.jsonl": "fa169e9e8463fa0a7821799ad6e746191007325200c32aa8366e2ae1435e8776",
+      "node_2_boot_1.jsonl": "4a1ef69745314376681ad938a64118f9c3ccb8a1976100aa58cfc48d470ae841",
+      "node_2_boot_2.jsonl": "749096be0cc6fe3bc46b9244aa4dd99d2800b592e953a9a069701d9d7e5b8848",
+      "node_2_boot_3.jsonl": "599fe7decd96dea7763658f86ce1e99da0a02344b65be5658cadff6566fd1dbc",
+      "node_3_boot_1.jsonl": "153d38482388f758d068a68da47cf305753092a8b1a08b2ea0387a916b4f9360",
+      "node_3_boot_2.jsonl": "4085a71de5c7a612c3ad1cbebd5f00e3a50d95bad5f0be72a732ce61759f7b12",
+      "manifest.json": "d18046aafa55b605bb72b65ce019a1639b44ce50a7104bb3875d654e8cd0521a"
+    },
+    "80": {
+      "node_1_boot_1.jsonl": "55214cb9d1d152f46770c4ff4a0bc5f0a09309869acdf7b5bed83c7b3f1a17b9",
+      "node_1_boot_2.jsonl": "fbaf7b058bb02a2d804cd6ad6fe99e3d7567d90bfc270f4c21e92e9c82731605",
+      "node_1_boot_3.jsonl": "b4a51b322abdd95ca07f53a8fcbaaac1754ba8773e00c91a4d704ae19e8fbc50",
+      "node_2_boot_1.jsonl": "6ab44482f713aef9865c10ae9e84675524116b931382feb23b497a99c6a26e50",
+      "node_3_boot_1.jsonl": "2849f7db54821c36012234eb75ee68521a2405d5d619309b88ee60ce5b3b6a65",
+      "node_3_boot_2.jsonl": "e6a4923774aeedfe142b465c742bd72c20dfd9e7a6b39e4af66a44a13f3fee46",
+      "node_3_boot_3.jsonl": "0eebd688db09f8b35bc350eddf60a98026c55d9fc9158eff480f6345ddae91d0",
+      "node_3_boot_4.jsonl": "8c3bf6704fe6ad37c17f8d1e22b8fac34da259c9090e2c070da948e6129657a0",
+      "node_3_boot_5.jsonl": "d71e82384fc5d1d5e1d42441c75c57328c611acaeb89abc31cd7a09452b5ad72",
+      "manifest.json": "bf3451199348c2c1a4768e8d17e75b4d9021f738b63db31f8a3d5033ea1d4792"
+    },
+    "81": {
+      "node_1_boot_1.jsonl": "dabd46b00d243dcd1e08a9f505b4ceb19f777d18b5ea767c09a381329e84402a",
+      "node_1_boot_2.jsonl": "6b5bcdd6bd2b22577a130c74579fa4d424244f2f64aaee2835829c360d43f714",
+      "node_2_boot_1.jsonl": "63f093fc1930a4f45a71cde635e9fb92d29966671d5c4697369b857826b3cdd3",
+      "node_3_boot_1.jsonl": "547e716e17f0aeee7af323634ea746e5745c0fc8a4aa9f597e71191717ffefa9",
+      "node_3_boot_2.jsonl": "3ba328150495aee4ff22b6706a6ad6feb9e9f490e84272294f6ff41e52350cd2",
+      "node_3_boot_3.jsonl": "69e0a2258c3c2f5e1f12170cfd9e99f3333393ec0bb1412dff92aa8368b3b369",
+      "node_3_boot_4.jsonl": "7f0abd8884eeded53e800f17376899e2f6aefaa0aa120a49cd1a98e287431a1d",
+      "node_3_boot_5.jsonl": "8f17611b0101d54fb9e8f944cba8fa8fdd80d4e5a10829a99d7698073a8eeafe",
+      "manifest.json": "ee30a99fa8e78157780d509905ab4ddbefce13a1ae693d5aff8ebf1d8554dd5b"
+    },
+    "82": {
+      "node_1_boot_1.jsonl": "502aa176200c8ff7ed0a62033f36e94340ad06ef8c585002d60f1c7b8854cc14",
+      "node_1_boot_2.jsonl": "5e9a847507f7c2ccfa926a843d7595b9281cb1db396cdb9d3da7beeb63c816fe",
+      "node_1_boot_3.jsonl": "7fe1795310a5df56bf26623471d45fb1257f2f716b705adfbde6ffd4b3a4dcd7",
+      "node_2_boot_1.jsonl": "76247fb80ecae388aaa7a832430f74bad1cbb2dc370d1281b188b402be90e47a",
+      "node_3_boot_1.jsonl": "8592ee31e07ba518cd97257b106d37fe5ea740bacd83a9d699b1f82d5d60a2a7",
+      "node_3_boot_2.jsonl": "8d93cf6e7da419ac7ba6c52440ac6c7c7a84fe073986f00991d2635f70d0c822",
+      "node_3_boot_4.jsonl": "3bca6220ac438ee08453088512f444cf943dd8607d4e10b17dbb8047f78afbf3",
+      "node_3_boot_5.jsonl": "3be8daec9c5e9ba7da918bec94139f9970bf68f45aac270313f1b71cfcc60e50",
+      "manifest.json": "78db3c4125ccc75009b7be07bb42fba85d6698ff6beaf7ddb0b01cd6ec8e16d6"
+    }
+  },
+  "event_counts": {
+    "LogPersist:0": 203,
+    "LogPersist:1": 203,
+    "LogApply:0": 252,
+    "LogApply:1": 252,
+    "AppendEntriesResp": 168,
+    "LogRestore:0": 36,
+    "LogRestore:1": 36,
+    "AppendEntries": 342,
+    "RequestVote": 77,
+    "RequestVoteResp": 15
+  },
+  "scenarios_with_event": {
+    "LogPersist:0": 14,
+    "LogPersist:1": 14,
+    "LogApply:0": 14,
+    "LogApply:1": 14,
+    "AppendEntriesResp": 14,
+    "LogRestore:0": 14,
+    "LogRestore:1": 14,
+    "AppendEntries": 14,
+    "RequestVote": 11,
+    "RequestVoteResp": 7
+  },
+  "ledger": [
+    {
+      "iteration": 20,
+      "retained": true,
+      "reasons": [],
+      "event_counts": {
+        "LogPersist:0": 17,
+        "LogPersist:1": 17,
+        "LogApply:0": 22,
+        "LogApply:1": 22,
+        "AppendEntriesResp": 5,
+        "LogRestore:0": 3,
+        "LogRestore:1": 3,
+        "AppendEntries": 24
+      }
+    },
+    {
+      "iteration": 29,
+      "retained": true,
+      "reasons": [],
+      "event_counts": {
+        "LogPersist:0": 13,
+        "LogPersist:1": 13,
+        "LogApply:0": 14,
+        "LogApply:1": 14,
+        "AppendEntriesResp": 7,
+        "LogRestore:0": 3,
+        "LogRestore:1": 3,
+        "RequestVote": 5,
+        "AppendEntries": 10,
+        "RequestVoteResp": 2
+      }
+    },
+    {
+      "iteration": 33,
+      "retained": false,
+      "reasons": [
+        "ValueError:Local/receipt logger error marker"
+      ],
+      "event_counts": {}
+    },
+    {
+      "iteration": 34,
+      "retained": true,
+      "reasons": [],
+      "event_counts": {
+        "LogPersist:0": 18,
+        "LogPersist:1": 18,
+        "LogApply:0": 25,
+        "LogApply:1": 25,
+        "AppendEntriesResp": 19,
+        "RequestVote": 14,
+        "LogRestore:0": 3,
+        "LogRestore:1": 3,
+        "AppendEntries": 41
+      }
+    },
+    {
+      "iteration": 45,
+      "retained": false,
+      "reasons": [
+        "ValueError:Local/receipt logger error marker"
+      ],
+      "event_counts": {}
+    },
+    {
+      "iteration": 60,
+      "retained": true,
+      "reasons": [],
+      "event_counts": {
+        "LogPersist:0": 16,
+        "LogPersist:1": 16,
+        "LogApply:0": 19,
+        "LogApply:1": 19,
+        "AppendEntriesResp": 15,
+        "RequestVote": 2,
+        "LogRestore:0": 2,
+        "LogRestore:1": 2,
+        "AppendEntries": 28,
+        "RequestVoteResp": 1
+      }
+    },
+    {
+      "iteration": 67,
+      "retained": true,
+      "reasons": [],
+      "event_counts": {
+        "LogPersist:0": 13,
+        "LogPersist:1": 13,
+        "LogApply:0": 14,
+        "LogApply:1": 14,
+        "AppendEntriesResp": 12,
+        "LogRestore:0": 2,
+        "LogRestore:1": 2,
+        "RequestVote": 9,
+        "AppendEntries": 12
+      }
+    },
+    {
+      "iteration": 70,
+      "retained": true,
+      "reasons": [],
+      "event_counts": {
+        "LogPersist:0": 14,
+        "LogPersist:1": 14,
+        "LogApply:0": 15,
+        "LogApply:1": 15,
+        "AppendEntriesResp": 14,
+        "RequestVote": 4,
+        "LogRestore:0": 3,
+        "LogRestore:1": 3,
+        "AppendEntries": 20,
+        "RequestVoteResp": 2
+      }
+    },
+    {
+      "iteration": 71,
+      "retained": true,
+      "reasons": [],
+      "event_counts": {
+        "LogPersist:0": 13,
+        "LogPersist:1": 13,
+        "LogApply:0": 11,
+        "LogApply:1": 11,
+        "AppendEntriesResp": 9,
+        "LogRestore:0": 3,
+        "LogRestore:1": 3,
+        "RequestVote": 5,
+        "AppendEntries": 10,
+        "RequestVoteResp": 2
+      }
+    },
+    {
+      "iteration": 72,
+      "retained": true,
+      "reasons": [],
+      "event_counts": {
+        "LogPersist:0": 13,
+        "LogPersist:1": 13,
+        "LogApply:0": 14,
+        "LogApply:1": 14,
+        "AppendEntriesResp": 15,
+        "LogRestore:0": 3,
+        "LogRestore:1": 3,
+        "RequestVote": 8,
+        "AppendEntries": 10,
+        "RequestVoteResp": 4
+      }
+    },
+    {
+      "iteration": 73,
+      "retained": false,
+      "reasons": [
+        "ValueError:Local/receipt logger error marker"
+      ],
+      "event_counts": {}
+    },
+    {
+      "iteration": 74,
+      "retained": true,
+      "reasons": [],
+      "event_counts": {
+        "LogPersist:0": 12,
+        "LogPersist:1": 12,
+        "LogApply:0": 20,
+        "LogApply:1": 20,
+        "LogRestore:0": 2,
+        "LogRestore:1": 2,
+        "AppendEntriesResp": 4,
+        "AppendEntries": 17
+      }
+    },
+    {
+      "iteration": 75,
+      "retained": true,
+      "reasons": [],
+      "event_counts": {
+        "LogPersist:0": 10,
+        "LogPersist:1": 10,
+        "LogApply:0": 12,
+        "LogApply:1": 12,
+        "AppendEntriesResp": 2,
+        "LogRestore:0": 2,
+        "LogRestore:1": 2,
+        "AppendEntries": 29,
+        "RequestVote": 1
+      }
+    },
+    {
+      "iteration": 76,
+      "retained": true,
+      "reasons": [],
+      "event_counts": {
+        "LogPersist:0": 10,
+        "LogPersist:1": 10,
+        "LogApply:0": 12,
+        "LogApply:1": 12,
+        "AppendEntriesResp": 1,
+        "AppendEntries": 19,
+        "LogRestore:0": 1,
+        "LogRestore:1": 1
+      }
+    },
+    {
+      "iteration": 77,
+      "retained": false,
+      "reasons": [
+        "ValueError:Local/receipt logger error marker"
+      ],
+      "event_counts": {}
+    },
+    {
+      "iteration": 78,
+      "retained": false,
+      "reasons": [
+        "ValueError:Local/receipt logger error marker"
+      ],
+      "event_counts": {}
+    },
+    {
+      "iteration": 80,
+      "retained": true,
+      "reasons": [],
+      "event_counts": {
+        "LogPersist:0": 18,
+        "LogPersist:1": 18,
+        "LogApply:0": 25,
+        "LogApply:1": 25,
+        "AppendEntriesResp": 18,
+        "RequestVote": 10,
+        "LogRestore:0": 3,
+        "LogRestore:1": 3,
+        "AppendEntries": 43,
+        "RequestVoteResp": 2
+      }
+    },
+    {
+      "iteration": 81,
+      "retained": true,
+      "reasons": [],
+      "event_counts": {
+        "LogPersist:0": 18,
+        "LogPersist:1": 18,
+        "LogApply:0": 24,
+        "LogApply:1": 24,
+        "AppendEntriesResp": 20,
+        "RequestVote": 11,
+        "LogRestore:0": 3,
+        "LogRestore:1": 3,
+        "AppendEntries": 39,
+        "RequestVoteResp": 2
+      }
+    },
+    {
+      "iteration": 82,
+      "retained": true,
+      "reasons": [],
+      "event_counts": {
+        "LogPersist:0": 18,
+        "LogPersist:1": 18,
+        "LogApply:0": 25,
+        "LogApply:1": 25,
+        "AppendEntriesResp": 27,
+        "RequestVote": 8,
+        "LogRestore:0": 3,
+        "LogRestore:1": 3,
+        "AppendEntries": 40
+      }
+    },
+    {
+      "iteration": 84,
+      "retained": false,
+      "reasons": [
+        "ValueError:Local/receipt logger error marker"
+      ],
+      "event_counts": {}
+    }
+  ]
+}

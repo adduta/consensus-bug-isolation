@@ -1,0 +1,961 @@
+{
+  "per_label": {
+    "appendentries_response_assertion": {
+      "support": 3,
+      "matched_group": 2,
+      "precision": 0.0005590756615728662,
+      "recall": 1.0,
+      "f1": 0.001117526541255355,
+      "tp": 3,
+      "fragmentation": 1,
+      "largest_fragment_recall": 1.0,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "before_sleep_assertion": {
+      "support": 97,
+      "matched_group": 2,
+      "precision": 0.013417815877748788,
+      "recall": 0.7422680412371134,
+      "f1": 0.026359143327841842,
+      "tp": 72,
+      "fragmentation": 2,
+      "largest_fragment_recall": 0.7422680412371134,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "configuration_change_assertion": {
+      "support": 107,
+      "matched_group": 2,
+      "precision": 0.011926947446887812,
+      "recall": 0.5981308411214953,
+      "f1": 0.023387538826968753,
+      "tp": 64,
+      "fragmentation": 3,
+      "largest_fragment_recall": 0.5981308411214953,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "entry_cache": {
+      "support": 4,
+      "matched_group": 1,
+      "precision": 0.001083717149823896,
+      "recall": 1.0,
+      "f1": 0.002165087956698241,
+      "tp": 4,
+      "fragmentation": 1,
+      "largest_fragment_recall": 1.0,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "first_log_index_assertion": {
+      "support": 4631,
+      "matched_group": 2,
+      "precision": 0.4696235557212076,
+      "recall": 0.5441589289570287,
+      "f1": 0.5041512453736121,
+      "tp": 2520,
+      "fragmentation": 4,
+      "largest_fragment_recall": 0.5441589289570287,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "log_entry_read": {
+      "support": 4172,
+      "matched_group": 2,
+      "precision": 0.483227730152814,
+      "recall": 0.6215244487056567,
+      "f1": 0.5437198574124554,
+      "tp": 2593,
+      "fragmentation": 3,
+      "largest_fragment_recall": 0.6215244487056567,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "log_file_write": {
+      "support": 30,
+      "matched_group": 2,
+      "precision": 0.004472605292582929,
+      "recall": 0.8,
+      "f1": 0.008895478131949592,
+      "tp": 24,
+      "fragmentation": 2,
+      "largest_fragment_recall": 0.8,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "node_addition_flag": {
+      "support": 213,
+      "matched_group": 2,
+      "precision": 0.025903838986209467,
+      "recall": 0.6525821596244131,
+      "f1": 0.04982971858756049,
+      "tp": 139,
+      "fragmentation": 2,
+      "largest_fragment_recall": 0.6525821596244131,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "peer_connection": {
+      "support": 18,
+      "matched_group": 3,
+      "precision": 0.125,
+      "recall": 0.05555555555555555,
+      "f1": 0.07692307692307691,
+      "tp": 1,
+      "fragmentation": 3,
+      "largest_fragment_recall": 0.6111111111111112,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    }
+  },
+  "macro": {
+    "precision": 0.12613503180987193,
+    "recall": 0.6682466639112514,
+    "f1": 0.13739429700904654,
+    "execution_coverage": 1.0
+  },
+  "groups": [
+    {
+      "n": 85,
+      "label_counts": {
+        "log_entry_read": 48,
+        "first_log_index_assertion": 39,
+        "configuration_change_assertion": 1
+      },
+      "membership_purity": 0.5647058823529412,
+      "exclusive_labels_present": 3,
+      "merges_distinct_exclusive_labels": true,
+      "exclusive_counts": {
+        "log_entry_read": 45,
+        "first_log_index_assertion": 36,
+        "configuration_change_assertion": 1
+      },
+      "multilabel": 3,
+      "unknown": 0
+    },
+    {
+      "n": 3691,
+      "label_counts": {
+        "log_entry_read": 1531,
+        "first_log_index_assertion": 2065,
+        "node_addition_flag": 74,
+        "before_sleep_assertion": 25,
+        "configuration_change_assertion": 42,
+        "peer_connection": 6,
+        "entry_cache": 4,
+        "log_file_write": 6
+      },
+      "membership_purity": 0.5594689785965863,
+      "exclusive_labels_present": 8,
+      "merges_distinct_exclusive_labels": true,
+      "exclusive_counts": {
+        "log_entry_read": 1472,
+        "first_log_index_assertion": 2010,
+        "node_addition_flag": 72,
+        "before_sleep_assertion": 20,
+        "configuration_change_assertion": 40,
+        "peer_connection": 6,
+        "entry_cache": 3,
+        "log_file_write": 6
+      },
+      "multilabel": 62,
+      "unknown": 0
+    },
+    {
+      "n": 5366,
+      "label_counts": {
+        "first_log_index_assertion": 2520,
+        "log_entry_read": 2593,
+        "node_addition_flag": 139,
+        "configuration_change_assertion": 64,
+        "before_sleep_assertion": 72,
+        "log_file_write": 24,
+        "peer_connection": 11,
+        "appendentries_response_assertion": 3
+      },
+      "membership_purity": 0.483227730152814,
+      "exclusive_labels_present": 8,
+      "merges_distinct_exclusive_labels": true,
+      "exclusive_counts": {
+        "first_log_index_assertion": 2472,
+        "log_entry_read": 2539,
+        "node_addition_flag": 133,
+        "configuration_change_assertion": 56,
+        "before_sleep_assertion": 70,
+        "log_file_write": 22,
+        "peer_connection": 11,
+        "appendentries_response_assertion": 3
+      },
+      "multilabel": 60,
+      "unknown": 0
+    },
+    {
+      "n": 8,
+      "label_counts": {
+        "first_log_index_assertion": 7,
+        "peer_connection": 1
+      },
+      "membership_purity": 0.875,
+      "exclusive_labels_present": 2,
+      "merges_distinct_exclusive_labels": true,
+      "exclusive_counts": {
+        "first_log_index_assertion": 7,
+        "peer_connection": 1
+      },
+      "multilabel": 0,
+      "unknown": 0
+    }
+  ],
+  "matching": "Independent maximum F1 per reference label; ties use earliest group; many-to-one allowed.",
+  "merging_groups": 4,
+  "frequent_macro": {
+    "precision": 0.3262517082867437,
+    "recall": 0.6060885124290328,
+    "f1": 0.3659002737912094,
+    "execution_coverage": 1.0
+  },
+  "complete_unambiguous_reports_only": {
+    "per_label": {
+      "appendentries_response_assertion": {
+        "support": 3,
+        "matched_group": 2,
+        "precision": 0.001327433628318584,
+        "recall": 1.0,
+        "f1": 0.0026513477684489612,
+        "tp": 3,
+        "fragmentation": 1,
+        "largest_fragment_recall": 1.0,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "before_sleep_assertion": {
+        "support": 24,
+        "matched_group": 2,
+        "precision": 0.007964601769911504,
+        "recall": 0.75,
+        "f1": 0.01576182136602452,
+        "tp": 18,
+        "fragmentation": 2,
+        "largest_fragment_recall": 0.75,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "configuration_change_assertion": {
+        "support": 22,
+        "matched_group": 0,
+        "precision": 0.024390243902439025,
+        "recall": 0.045454545454545456,
+        "f1": 0.031746031746031744,
+        "tp": 1,
+        "fragmentation": 3,
+        "largest_fragment_recall": 0.5454545454545454,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "entry_cache": {
+        "support": 3,
+        "matched_group": 1,
+        "precision": 0.0018808777429467085,
+        "recall": 1.0,
+        "f1": 0.003754693366708386,
+        "tp": 3,
+        "fragmentation": 1,
+        "largest_fragment_recall": 1.0,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "first_log_index_assertion": {
+        "support": 1135,
+        "matched_group": 1,
+        "precision": 0.3567398119122257,
+        "recall": 0.5013215859030837,
+        "f1": 0.41684981684981687,
+        "tp": 569,
+        "fragmentation": 4,
+        "largest_fragment_recall": 0.5013215859030837,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "log_entry_read": {
+        "support": 2646,
+        "matched_group": 2,
+        "precision": 0.7185840707964601,
+        "recall": 0.6137566137566137,
+        "f1": 0.6620464737056665,
+        "tp": 1624,
+        "fragmentation": 3,
+        "largest_fragment_recall": 0.6137566137566137,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "log_file_write": {
+        "support": 30,
+        "matched_group": 2,
+        "precision": 0.010619469026548672,
+        "recall": 0.8,
+        "f1": 0.02096069868995633,
+        "tp": 24,
+        "fragmentation": 2,
+        "largest_fragment_recall": 0.8,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "node_addition_flag": {
+        "support": 54,
+        "matched_group": 2,
+        "precision": 0.015486725663716814,
+        "recall": 0.6481481481481481,
+        "f1": 0.030250648228176316,
+        "tp": 35,
+        "fragmentation": 2,
+        "largest_fragment_recall": 0.6481481481481481,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "peer_connection": {
+        "support": 1,
+        "matched_group": 2,
+        "precision": 0.0004424778761061947,
+        "recall": 1.0,
+        "f1": 0.0008845643520566121,
+        "tp": 1,
+        "fragmentation": 1,
+        "largest_fragment_recall": 1.0,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      }
+    },
+    "macro": {
+      "precision": 0.12638174581318593,
+      "recall": 0.7065200992513767,
+      "f1": 0.13165623289698736,
+      "execution_coverage": 1.0
+    },
+    "groups": [
+      {
+        "n": 41,
+        "label_counts": {
+          "log_entry_read": 32,
+          "first_log_index_assertion": 9,
+          "configuration_change_assertion": 1
+        },
+        "membership_purity": 0.7804878048780488,
+        "exclusive_labels_present": 3,
+        "merges_distinct_exclusive_labels": true,
+        "exclusive_counts": {
+          "log_entry_read": 31,
+          "first_log_index_assertion": 8,
+          "configuration_change_assertion": 1
+        },
+        "multilabel": 1,
+        "unknown": 0
+      },
+      {
+        "n": 1595,
+        "label_counts": {
+          "log_entry_read": 990,
+          "first_log_index_assertion": 569,
+          "node_addition_flag": 19,
+          "before_sleep_assertion": 6,
+          "entry_cache": 3,
+          "log_file_write": 6,
+          "configuration_change_assertion": 12
+        },
+        "membership_purity": 0.6206896551724138,
+        "exclusive_labels_present": 7,
+        "merges_distinct_exclusive_labels": true,
+        "exclusive_counts": {
+          "log_entry_read": 980,
+          "first_log_index_assertion": 561,
+          "node_addition_flag": 19,
+          "before_sleep_assertion": 4,
+          "entry_cache": 3,
+          "log_file_write": 6,
+          "configuration_change_assertion": 12
+        },
+        "multilabel": 10,
+        "unknown": 0
+      },
+      {
+        "n": 2260,
+        "label_counts": {
+          "log_entry_read": 1624,
+          "first_log_index_assertion": 556,
+          "node_addition_flag": 35,
+          "log_file_write": 24,
+          "configuration_change_assertion": 9,
+          "before_sleep_assertion": 18,
+          "appendentries_response_assertion": 3,
+          "peer_connection": 1
+        },
+        "membership_purity": 0.7185840707964601,
+        "exclusive_labels_present": 8,
+        "merges_distinct_exclusive_labels": true,
+        "exclusive_counts": {
+          "log_entry_read": 1614,
+          "first_log_index_assertion": 549,
+          "node_addition_flag": 34,
+          "log_file_write": 22,
+          "configuration_change_assertion": 9,
+          "before_sleep_assertion": 18,
+          "appendentries_response_assertion": 3,
+          "peer_connection": 1
+        },
+        "multilabel": 10,
+        "unknown": 0
+      },
+      {
+        "n": 1,
+        "label_counts": {
+          "first_log_index_assertion": 1
+        },
+        "membership_purity": 1.0,
+        "exclusive_labels_present": 1,
+        "merges_distinct_exclusive_labels": false,
+        "exclusive_counts": {
+          "first_log_index_assertion": 1
+        },
+        "multilabel": 0,
+        "unknown": 0
+      }
+    ],
+    "matching": "Independent maximum F1 per reference label; ties use earliest group; many-to-one allowed.",
+    "merging_groups": 3,
+    "assessed_failures": 3897,
+    "excluded_failures": 5253
+  },
+  "campaigns": {
+    "run_0": {
+      "per_label": {
+        "first_log_index_assertion": {
+          "support": 1115,
+          "matched_group": 2,
+          "precision": 0.5622710622710623,
+          "recall": 0.5506726457399103,
+          "f1": 0.5564114182147711,
+          "tp": 614,
+          "fragmentation": 4,
+          "largest_fragment_recall": 0.5506726457399103,
+          "execution_coverage": 1.0,
+          "unidentified": []
+        },
+        "log_entry_read": {
+          "support": 648,
+          "matched_group": 2,
+          "precision": 0.37545787545787546,
+          "recall": 0.6327160493827161,
+          "f1": 0.47126436781609204,
+          "tp": 410,
+          "fragmentation": 3,
+          "largest_fragment_recall": 0.6327160493827161,
+          "execution_coverage": 1.0,
+          "unidentified": []
+        },
+        "node_addition_flag": {
+          "support": 85,
+          "matched_group": 2,
+          "precision": 0.04945054945054945,
+          "recall": 0.6352941176470588,
+          "f1": 0.09175870858113848,
+          "tp": 54,
+          "fragmentation": 2,
+          "largest_fragment_recall": 0.6352941176470588,
+          "execution_coverage": 1.0,
+          "unidentified": []
+        }
+      },
+      "macro": {
+        "precision": 0.32905982905982906,
+        "recall": 0.6062276042565617,
+        "f1": 0.37314483153733385,
+        "execution_coverage": 1.0
+      },
+      "groups": [
+        {
+          "n": 19,
+          "label_counts": {
+            "log_entry_read": 10,
+            "first_log_index_assertion": 9
+          },
+          "membership_purity": 0.5263157894736842,
+          "exclusive_labels_present": 2,
+          "merges_distinct_exclusive_labels": true,
+          "exclusive_counts": {
+            "log_entry_read": 10,
+            "first_log_index_assertion": 9
+          },
+          "multilabel": 0,
+          "unknown": 0
+        },
+        {
+          "n": 748,
+          "label_counts": {
+            "log_entry_read": 228,
+            "first_log_index_assertion": 488,
+            "node_addition_flag": 31,
+            "configuration_change_assertion": 7,
+            "peer_connection": 1,
+            "entry_cache": 1
+          },
+          "membership_purity": 0.6524064171122995,
+          "exclusive_labels_present": 6,
+          "merges_distinct_exclusive_labels": true,
+          "exclusive_counts": {
+            "log_entry_read": 220,
+            "first_log_index_assertion": 480,
+            "node_addition_flag": 31,
+            "configuration_change_assertion": 7,
+            "peer_connection": 1,
+            "entry_cache": 1
+          },
+          "multilabel": 8,
+          "unknown": 0
+        },
+        {
+          "n": 1092,
+          "label_counts": {
+            "first_log_index_assertion": 614,
+            "log_entry_read": 410,
+            "before_sleep_assertion": 10,
+            "node_addition_flag": 54,
+            "peer_connection": 4,
+            "log_file_write": 2,
+            "configuration_change_assertion": 5,
+            "appendentries_response_assertion": 2
+          },
+          "membership_purity": 0.5622710622710623,
+          "exclusive_labels_present": 8,
+          "merges_distinct_exclusive_labels": true,
+          "exclusive_counts": {
+            "first_log_index_assertion": 605,
+            "log_entry_read": 402,
+            "before_sleep_assertion": 10,
+            "node_addition_flag": 53,
+            "peer_connection": 4,
+            "log_file_write": 2,
+            "configuration_change_assertion": 5,
+            "appendentries_response_assertion": 2
+          },
+          "multilabel": 9,
+          "unknown": 0
+        },
+        {
+          "n": 4,
+          "label_counts": {
+            "first_log_index_assertion": 4
+          },
+          "membership_purity": 1.0,
+          "exclusive_labels_present": 1,
+          "merges_distinct_exclusive_labels": false,
+          "exclusive_counts": {
+            "first_log_index_assertion": 4
+          },
+          "multilabel": 0,
+          "unknown": 0
+        }
+      ],
+      "matching": "Independent maximum F1 per reference label; ties use earliest group; many-to-one allowed.",
+      "merging_groups": 3
+    },
+    "run_1": {
+      "per_label": {
+        "first_log_index_assertion": {
+          "support": 1044,
+          "matched_group": 1,
+          "precision": 0.6623544631306598,
+          "recall": 0.4904214559386973,
+          "f1": 0.5635663181067694,
+          "tp": 512,
+          "fragmentation": 3,
+          "largest_fragment_recall": 0.5019157088122606,
+          "execution_coverage": 1.0,
+          "unidentified": []
+        },
+        "log_entry_read": {
+          "support": 567,
+          "matched_group": 2,
+          "precision": 0.3565217391304348,
+          "recall": 0.5784832451499118,
+          "f1": 0.4411566913248151,
+          "tp": 328,
+          "fragmentation": 3,
+          "largest_fragment_recall": 0.5784832451499118,
+          "execution_coverage": 1.0,
+          "unidentified": []
+        },
+        "node_addition_flag": {
+          "support": 90,
+          "matched_group": 2,
+          "precision": 0.06630434782608696,
+          "recall": 0.6777777777777778,
+          "f1": 0.1207920792079208,
+          "tp": 61,
+          "fragmentation": 2,
+          "largest_fragment_recall": 0.6777777777777778,
+          "execution_coverage": 1.0,
+          "unidentified": []
+        }
+      },
+      "macro": {
+        "precision": 0.3617268500290605,
+        "recall": 0.5822274929554623,
+        "f1": 0.3751716962131684,
+        "execution_coverage": 1.0
+      },
+      "groups": [
+        {
+          "n": 15,
+          "label_counts": {
+            "log_entry_read": 8,
+            "first_log_index_assertion": 8
+          },
+          "membership_purity": 0.5333333333333333,
+          "exclusive_labels_present": 2,
+          "merges_distinct_exclusive_labels": true,
+          "exclusive_counts": {
+            "log_entry_read": 7,
+            "first_log_index_assertion": 7
+          },
+          "multilabel": 1,
+          "unknown": 0
+        },
+        {
+          "n": 773,
+          "label_counts": {
+            "log_entry_read": 231,
+            "first_log_index_assertion": 512,
+            "node_addition_flag": 29,
+            "configuration_change_assertion": 7,
+            "before_sleep_assertion": 2,
+            "peer_connection": 1
+          },
+          "membership_purity": 0.6623544631306598,
+          "exclusive_labels_present": 6,
+          "merges_distinct_exclusive_labels": true,
+          "exclusive_counts": {
+            "log_entry_read": 223,
+            "first_log_index_assertion": 505,
+            "node_addition_flag": 27,
+            "configuration_change_assertion": 7,
+            "before_sleep_assertion": 1,
+            "peer_connection": 1
+          },
+          "multilabel": 9,
+          "unknown": 0
+        },
+        {
+          "n": 920,
+          "label_counts": {
+            "log_entry_read": 328,
+            "node_addition_flag": 61,
+            "first_log_index_assertion": 524,
+            "log_file_write": 1,
+            "before_sleep_assertion": 7,
+            "configuration_change_assertion": 6,
+            "peer_connection": 2,
+            "appendentries_response_assertion": 1
+          },
+          "membership_purity": 0.5695652173913044,
+          "exclusive_labels_present": 8,
+          "merges_distinct_exclusive_labels": true,
+          "exclusive_counts": {
+            "log_entry_read": 321,
+            "node_addition_flag": 59,
+            "first_log_index_assertion": 514,
+            "log_file_write": 1,
+            "before_sleep_assertion": 7,
+            "configuration_change_assertion": 5,
+            "peer_connection": 2,
+            "appendentries_response_assertion": 1
+          },
+          "multilabel": 10,
+          "unknown": 0
+        },
+        {
+          "n": 0,
+          "label_counts": {},
+          "membership_purity": null,
+          "exclusive_labels_present": 0,
+          "merges_distinct_exclusive_labels": false,
+          "exclusive_counts": {},
+          "multilabel": 0,
+          "unknown": 0
+        }
+      ],
+      "matching": "Independent maximum F1 per reference label; ties use earliest group; many-to-one allowed.",
+      "merging_groups": 3
+    },
+    "run_2": {
+      "per_label": {
+        "first_log_index_assertion": {
+          "support": 1245,
+          "matched_group": 2,
+          "precision": 0.41710914454277287,
+          "recall": 0.5678714859437751,
+          "f1": 0.4809523809523809,
+          "tp": 707,
+          "fragmentation": 4,
+          "largest_fragment_recall": 0.5678714859437751,
+          "execution_coverage": 1.0,
+          "unidentified": []
+        },
+        "log_entry_read": {
+          "support": 1456,
+          "matched_group": 2,
+          "precision": 0.5528023598820059,
+          "recall": 0.6435439560439561,
+          "f1": 0.5947318311647096,
+          "tp": 937,
+          "fragmentation": 3,
+          "largest_fragment_recall": 0.6435439560439561,
+          "execution_coverage": 1.0,
+          "unidentified": []
+        },
+        "node_addition_flag": {
+          "support": 15,
+          "matched_group": 1,
+          "precision": 0.005676442762535478,
+          "recall": 0.4,
+          "f1": 0.011194029850746268,
+          "tp": 6,
+          "fragmentation": 2,
+          "largest_fragment_recall": 0.6,
+          "execution_coverage": 1.0,
+          "unidentified": []
+        }
+      },
+      "macro": {
+        "precision": 0.3251959823957714,
+        "recall": 0.5371384806625771,
+        "f1": 0.3622927473226123,
+        "execution_coverage": 1.0
+      },
+      "groups": [
+        {
+          "n": 20,
+          "label_counts": {
+            "log_entry_read": 10,
+            "first_log_index_assertion": 11
+          },
+          "membership_purity": 0.55,
+          "exclusive_labels_present": 2,
+          "merges_distinct_exclusive_labels": true,
+          "exclusive_counts": {
+            "log_entry_read": 9,
+            "first_log_index_assertion": 10
+          },
+          "multilabel": 1,
+          "unknown": 0
+        },
+        {
+          "n": 1057,
+          "label_counts": {
+            "first_log_index_assertion": 525,
+            "configuration_change_assertion": 11,
+            "log_entry_read": 509,
+            "log_file_write": 5,
+            "before_sleep_assertion": 15,
+            "peer_connection": 3,
+            "node_addition_flag": 6,
+            "entry_cache": 2
+          },
+          "membership_purity": 0.4966887417218543,
+          "exclusive_labels_present": 8,
+          "merges_distinct_exclusive_labels": true,
+          "exclusive_counts": {
+            "first_log_index_assertion": 507,
+            "configuration_change_assertion": 11,
+            "log_entry_read": 491,
+            "log_file_write": 5,
+            "before_sleep_assertion": 13,
+            "peer_connection": 3,
+            "node_addition_flag": 6,
+            "entry_cache": 2
+          },
+          "multilabel": 19,
+          "unknown": 0
+        },
+        {
+          "n": 1695,
+          "label_counts": {
+            "first_log_index_assertion": 707,
+            "log_entry_read": 937,
+            "log_file_write": 16,
+            "configuration_change_assertion": 26,
+            "node_addition_flag": 9,
+            "before_sleep_assertion": 24,
+            "peer_connection": 2
+          },
+          "membership_purity": 0.5528023598820059,
+          "exclusive_labels_present": 7,
+          "merges_distinct_exclusive_labels": true,
+          "exclusive_counts": {
+            "first_log_index_assertion": 687,
+            "log_entry_read": 912,
+            "log_file_write": 14,
+            "configuration_change_assertion": 23,
+            "node_addition_flag": 8,
+            "before_sleep_assertion": 23,
+            "peer_connection": 2
+          },
+          "multilabel": 26,
+          "unknown": 0
+        },
+        {
+          "n": 3,
+          "label_counts": {
+            "peer_connection": 1,
+            "first_log_index_assertion": 2
+          },
+          "membership_purity": 0.6666666666666666,
+          "exclusive_labels_present": 2,
+          "merges_distinct_exclusive_labels": true,
+          "exclusive_counts": {
+            "peer_connection": 1,
+            "first_log_index_assertion": 2
+          },
+          "multilabel": 0,
+          "unknown": 0
+        }
+      ],
+      "matching": "Independent maximum F1 per reference label; ties use earliest group; many-to-one allowed.",
+      "merging_groups": 4
+    },
+    "run_5": {
+      "per_label": {
+        "first_log_index_assertion": {
+          "support": 1227,
+          "matched_group": 2,
+          "precision": 0.40687160940325495,
+          "recall": 0.5501222493887531,
+          "f1": 0.46777546777546775,
+          "tp": 675,
+          "fragmentation": 4,
+          "largest_fragment_recall": 0.5501222493887531,
+          "execution_coverage": 1.0,
+          "unidentified": []
+        },
+        "log_entry_read": {
+          "support": 1501,
+          "matched_group": 2,
+          "precision": 0.5533453887884268,
+          "recall": 0.6115922718187875,
+          "f1": 0.5810126582278481,
+          "tp": 918,
+          "fragmentation": 3,
+          "largest_fragment_recall": 0.6115922718187875,
+          "execution_coverage": 1.0,
+          "unidentified": []
+        },
+        "node_addition_flag": {
+          "support": 23,
+          "matched_group": 2,
+          "precision": 0.009041591320072333,
+          "recall": 0.6521739130434783,
+          "f1": 0.017835909631391204,
+          "tp": 15,
+          "fragmentation": 2,
+          "largest_fragment_recall": 0.6521739130434783,
+          "execution_coverage": 1.0,
+          "unidentified": []
+        }
+      },
+      "macro": {
+        "precision": 0.323086196503918,
+        "recall": 0.604629478083673,
+        "f1": 0.355541345211569,
+        "execution_coverage": 1.0
+      },
+      "groups": [
+        {
+          "n": 31,
+          "label_counts": {
+            "log_entry_read": 20,
+            "first_log_index_assertion": 11,
+            "configuration_change_assertion": 1
+          },
+          "membership_purity": 0.6451612903225806,
+          "exclusive_labels_present": 3,
+          "merges_distinct_exclusive_labels": true,
+          "exclusive_counts": {
+            "log_entry_read": 19,
+            "first_log_index_assertion": 10,
+            "configuration_change_assertion": 1
+          },
+          "multilabel": 1,
+          "unknown": 0
+        },
+        {
+          "n": 1113,
+          "label_counts": {
+            "log_entry_read": 563,
+            "first_log_index_assertion": 540,
+            "before_sleep_assertion": 8,
+            "node_addition_flag": 8,
+            "configuration_change_assertion": 17,
+            "entry_cache": 1,
+            "peer_connection": 1,
+            "log_file_write": 1
+          },
+          "membership_purity": 0.5058400718778078,
+          "exclusive_labels_present": 7,
+          "merges_distinct_exclusive_labels": true,
+          "exclusive_counts": {
+            "log_entry_read": 538,
+            "first_log_index_assertion": 518,
+            "before_sleep_assertion": 6,
+            "node_addition_flag": 8,
+            "configuration_change_assertion": 15,
+            "peer_connection": 1,
+            "log_file_write": 1
+          },
+          "multilabel": 26,
+          "unknown": 0
+        },
+        {
+          "n": 1659,
+          "label_counts": {
+            "configuration_change_assertion": 27,
+            "first_log_index_assertion": 675,
+            "log_entry_read": 918,
+            "before_sleep_assertion": 31,
+            "node_addition_flag": 15,
+            "log_file_write": 5,
+            "peer_connection": 3
+          },
+          "membership_purity": 0.5533453887884268,
+          "exclusive_labels_present": 7,
+          "merges_distinct_exclusive_labels": true,
+          "exclusive_counts": {
+            "configuration_change_assertion": 23,
+            "first_log_index_assertion": 666,
+            "log_entry_read": 904,
+            "before_sleep_assertion": 30,
+            "node_addition_flag": 13,
+            "log_file_write": 5,
+            "peer_connection": 3
+          },
+          "multilabel": 15,
+          "unknown": 0
+        },
+        {
+          "n": 1,
+          "label_counts": {
+            "first_log_index_assertion": 1
+          },
+          "membership_purity": 1.0,
+          "exclusive_labels_present": 1,
+          "merges_distinct_exclusive_labels": false,
+          "exclusive_counts": {
+            "first_log_index_assertion": 1
+          },
+          "multilabel": 0,
+          "unknown": 0
+        }
+      ],
+      "matching": "Independent maximum F1 per reference label; ties use earliest group; many-to-one allowed.",
+      "merging_groups": 3
+    }
+  }
+}

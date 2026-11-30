@@ -1,0 +1,36 @@
+{
+  "all_native_selections_verified": true,
+  "base_candidates": 39728,
+  "candidates": 158912,
+  "caveat": "Diagnosis-guided candidate scores are an exploratory audit. No algorithm or labels changed.",
+  "ever_observed_base": 12790,
+  "initial_top": {
+    "context": 0.15,
+    "diagnosis": "Quorum Stall",
+    "f1": 0.5858585858585859,
+    "failed_observed": 420,
+    "failed_true": 150,
+    "failure_probability": 0.9803921568627451,
+    "hits_by_selected_group": [
+      {
+        "count": 150,
+        "group": 1
+      }
+    ],
+    "importance": 0.8299660586420755,
+    "increase": 0.830392156862745,
+    "initial_rank": 1,
+    "key": 11934,
+    "passed_observed": 2380,
+    "passed_true": 3,
+    "precision": 0.9666666666666667,
+    "predicate": "\"Predicate(at least 1 PrePrepare -> Commit where view_no gt view_no, seq_no gt seq_no, peers issubset peers)\" > 2",
+    "recall": 0.42028985507246375,
+    "selected_group": 1,
+    "support": 345,
+    "tp": 145
+  },
+  "observational_collisions": [],
+  "positive_initial_increase": 27228,
+  "seconds": 17.313000000000102
+}

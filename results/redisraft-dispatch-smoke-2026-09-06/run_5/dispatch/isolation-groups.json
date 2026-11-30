@@ -1,0 +1,44 @@
+{
+  "groups": [
+    {
+      "predicate": "DispatchAppendEntries->DispatchAppendEntries:msg_id gt msg_id AND entries eq entries",
+      "importance": 0.6636726338334249,
+      "increase": 0.7,
+      "failure": 1.0,
+      "context": 0.3,
+      "failure_true": 2,
+      "failure_false": 1,
+      "successful_true": 0,
+      "successful_false": 7,
+      "assigned": [
+        "run_5/00001",
+        "run_5/00003"
+      ],
+      "all_failure_hits": [
+        "run_5/00001",
+        "run_5/00003"
+      ],
+      "previously_assigned_hits": []
+    },
+    {
+      "predicate": "DispatchAppendEntries->DispatchAppendEntries:from_ eq from_ AND prev_log_idx gt leader_commit",
+      "importance": 0,
+      "increase": 0.01785714285714285,
+      "failure": 0.14285714285714285,
+      "context": 0.125,
+      "failure_true": 1,
+      "failure_false": 0,
+      "successful_true": 6,
+      "successful_false": 1,
+      "assigned": [
+        "run_5/00009"
+      ],
+      "all_failure_hits": [
+        "run_5/00009"
+      ],
+      "previously_assigned_hits": []
+    }
+  ],
+  "unassigned": [],
+  "failures": 3
+}

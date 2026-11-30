@@ -1,0 +1,127 @@
+{
+  "excluded_multilabel": 4,
+  "failures": 420,
+  "groups": 7,
+  "isolation": {
+    "bcubed": {
+      "f0.5": 0.566964630732896,
+      "f1": 0.36237465206925984,
+      "precision": 0.9091618679566882,
+      "recall": 0.22628347325552292
+    },
+    "excluded": [
+      "out copy/tests-D1-C1-as/out136.txt",
+      "out copy/tests-D1-C1-ss/out136.txt",
+      "out copy/tests-D1-C1-ss/out85.txt",
+      "out copy/tests-D2-C2-ss/out87.txt"
+    ],
+    "fragmentation": {
+      "Operation Corruption": {
+        "assigned_groups": 9,
+        "support": 49,
+        "unassigned": 0
+      },
+      "Quorum Stall": {
+        "assigned_groups": 21,
+        "support": 345,
+        "unassigned": 0
+      },
+      "Split Brain": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "View-Change Fault": {
+        "assigned_groups": 9,
+        "support": 21,
+        "unassigned": 0
+      }
+    },
+    "fragmentation_rate": 0.773194348384547,
+    "matched_fraction": 0.4014423076923077,
+    "matching": [
+      {
+        "family": "Quorum Stall",
+        "group": 1,
+        "overlap": 145
+      },
+      {
+        "family": "View-Change Fault",
+        "group": 2,
+        "overlap": 5
+      },
+      {
+        "family": "Split Brain",
+        "group": 3,
+        "overlap": 1
+      },
+      {
+        "family": "Operation Corruption",
+        "group": 28,
+        "overlap": 16
+      }
+    ],
+    "merge_rate": 0.04950378995076971,
+    "merged_pair_fraction": 0.08424202127659575,
+    "n": 416,
+    "unassigned": 0
+  },
+  "pred": {
+    "bcubed": {
+      "f0.5": 0.7513564485687343,
+      "f1": 0.678036356598581,
+      "precision": 0.8097304162926685,
+      "recall": 0.5831871544604463
+    },
+    "fragmentation": {
+      "Operation Corruption": {
+        "assigned_groups": 5,
+        "support": 49,
+        "unassigned": 0
+      },
+      "Quorum Stall": {
+        "assigned_groups": 6,
+        "support": 345,
+        "unassigned": 0
+      },
+      "Split Brain": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "View-Change Fault": {
+        "assigned_groups": 4,
+        "support": 21,
+        "unassigned": 0
+      }
+    },
+    "fragmentation_rate": 0.39063992359121297,
+    "matched_fraction": 0.6947115384615384,
+    "matching": [
+      {
+        "family": "Quorum Stall",
+        "group": 1,
+        "overlap": 267
+      },
+      {
+        "family": "View-Change Fault",
+        "group": 3,
+        "overlap": 2
+      },
+      {
+        "family": "Operation Corruption",
+        "group": 6,
+        "overlap": 20
+      }
+    ],
+    "merge_rate": 0.27611940298507465,
+    "merged_pair_fraction": 0.16035488189512379,
+    "n": 416,
+    "unassigned": 0
+  },
+  "predicates": 76,
+  "runs": 2800,
+  "scored_failures": 416,
+  "seconds": 8.375,
+  "unassigned": 0
+}

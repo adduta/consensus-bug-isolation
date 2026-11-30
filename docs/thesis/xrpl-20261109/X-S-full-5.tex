@@ -1,0 +1,36 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{X-S complete category scores (5-8), percent}
+\label{tab:xrpl-X-S-full-5}
+\begin{tabular}{lp{.34\textwidth}rp{.20\textwidth}rrrrr}
+\toprule
+ID & Predicate & Assigned & Category & TP & Prec. & Recall & F1 & F0.5 \\
+\midrule
+X-S5 & \textbf{at least 1 Validation$\rightarrow$Validation}\par $\mathrm{peers}_L = \mathrm{peers}_R$\par $\mathrm{ledger\_\allowbreak{}hash}_L = \mathrm{ledger\_\allowbreak{}hash}_R$\par $\mathrm{signing\_\allowbreak{}time}_L \ne \mathrm{signing\_\allowbreak{}time}_R$\par observers $>5$ & 17 & byzzfuzz\_\allowbreak{}4424 & 17 & 100.00 & 8.63 & 15.89 & 32.08 \\
+ &  &  & close\_\allowbreak{}time\_\allowbreak{}zero & 0 & 0.00 & 0.00 & 0.00 & 0.00 \\
+ &  &  & flip\_\allowbreak{}flags & 0 & 0.00 & 0.00 & 0.00 & 0.00 \\
+ &  &  & insufficient\_\allowbreak{}unl\_\allowbreak{}overlap & 0 & 0.00 & 0.00 & 0.00 & 0.00 \\
+ &  &  & random\_\allowbreak{}ledger\_\allowbreak{}hash & 0 & 0.00 & 0.00 & 0.00 & 0.00 \\
+ &  &  & rare\_\allowbreak{}or\_\allowbreak{}unknown & 0 & 0.00 & 0.00 & 0.00 & 0.00 \\
+X-S6 & \textbf{at least 2 Validation$\rightarrow$Validation}\par $\mathrm{flags}_L \ne \mathrm{flags}_R$\par $\mathrm{ledger\_\allowbreak{}hash}_L \ne \mathrm{ledger\_\allowbreak{}hash}_R$\par $\mathrm{signing\_\allowbreak{}time}_L = \mathrm{signing\_\allowbreak{}time}_R$\par observers $>5$ & 15 & byzzfuzz\_\allowbreak{}4424 & 0 & 0.00 & 0.00 & 0.00 & 0.00 \\
+ &  &  & close\_\allowbreak{}time\_\allowbreak{}zero & 14 & 93.33 & 7.04 & 13.08 & 27.03 \\
+ &  &  & flip\_\allowbreak{}flags & 0 & 0.00 & 0.00 & 0.00 & 0.00 \\
+ &  &  & insufficient\_\allowbreak{}unl\_\allowbreak{}overlap & 0 & 0.00 & 0.00 & 0.00 & 0.00 \\
+ &  &  & random\_\allowbreak{}ledger\_\allowbreak{}hash & 0 & 0.00 & 0.00 & 0.00 & 0.00 \\
+ &  &  & rare\_\allowbreak{}or\_\allowbreak{}unknown & 1 & 6.67 & 20.00 & 10.00 & 7.69 \\
+X-S7 & \textbf{at least 4 Proposal$\rightarrow$Proposal}\par $\mathrm{peers}_L \subseteq \mathrm{peers}_R$\par $\mathrm{previous\_\allowbreak{}ledger}_L \ne \mathrm{previous\_\allowbreak{}ledger}_R$\par $\mathrm{propose\_\allowbreak{}seq}_L < \mathrm{propose\_\allowbreak{}seq}_R$\par observers $>5$ & 66 & byzzfuzz\_\allowbreak{}4424 & 49 & 74.24 & 24.87 & 37.26 & 53.15 \\
+ &  &  & close\_\allowbreak{}time\_\allowbreak{}zero & 17 & 25.76 & 8.54 & 12.83 & 18.36 \\
+ &  &  & flip\_\allowbreak{}flags & 0 & 0.00 & 0.00 & 0.00 & 0.00 \\
+ &  &  & insufficient\_\allowbreak{}unl\_\allowbreak{}overlap & 0 & 0.00 & 0.00 & 0.00 & 0.00 \\
+ &  &  & random\_\allowbreak{}ledger\_\allowbreak{}hash & 0 & 0.00 & 0.00 & 0.00 & 0.00 \\
+ &  &  & rare\_\allowbreak{}or\_\allowbreak{}unknown & 0 & 0.00 & 0.00 & 0.00 & 0.00 \\
+X-S8 & \textbf{at least 3 Validation$\rightarrow$Validation}\par $\mathrm{flags}_L = \mathrm{flags}_R$\par $\mathrm{ledger\_\allowbreak{}hash}_L \ne \mathrm{ledger\_\allowbreak{}hash}_R$\par $\mathrm{signing\_\allowbreak{}time}_L = \mathrm{signing\_\allowbreak{}time}_R$\par observers $>6$ & 44 & byzzfuzz\_\allowbreak{}4424 & 21 & 47.73 & 10.66 & 17.43 & 28.15 \\
+ &  &  & close\_\allowbreak{}time\_\allowbreak{}zero & 22 & 50.00 & 11.06 & 18.11 & 29.33 \\
+ &  &  & flip\_\allowbreak{}flags & 0 & 0.00 & 0.00 & 0.00 & 0.00 \\
+ &  &  & insufficient\_\allowbreak{}unl\_\allowbreak{}overlap & 0 & 0.00 & 0.00 & 0.00 & 0.00 \\
+ &  &  & random\_\allowbreak{}ledger\_\allowbreak{}hash & 0 & 0.00 & 0.00 & 0.00 & 0.00 \\
+ &  &  & rare\_\allowbreak{}or\_\allowbreak{}unknown & 1 & 2.27 & 20.00 & 4.08 & 2.76 \\
+\bottomrule
+\end{tabular}
+\end{table*}

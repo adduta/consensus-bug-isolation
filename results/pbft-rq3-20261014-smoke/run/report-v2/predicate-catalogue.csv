@@ -1,0 +1,5 @@
+view,rank,predicate,left,right,family,tolerance,assigned,all_failure_hits,successful_true,failure_false,successful_false,increase,importance
+P-N,1,"""Predicate(at least 1 PrePrepare -> Commit where seq_no gt seq_no, peers eq peers)"" > 3",PrePrepare,Commit,network-network,3,4,4,0,1,23,0.8214285714285714,0.8409172323612158
+P-N,2,"""Predicate(at least 1 Commit -> Prepare where )"" > 3",Commit,Prepare,network-network,3,1,5,22,0,1,0.0018115942028985518,0
+P-NC,1,"""Predicate(at least 1 PrePrepare -> Commit where seq_no gt seq_no, peers eq peers)"" > 3",PrePrepare,Commit,network-network,3,4,4,0,1,23,0.8214285714285714,0.8409172323612158
+P-NC,2,"""Predicate(at least 1 Commit -> Prepare where )"" > 3",Commit,Prepare,network-network,3,1,5,22,0,1,0.0018115942028985518,0

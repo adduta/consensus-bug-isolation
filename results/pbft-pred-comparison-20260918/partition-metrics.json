@@ -1,0 +1,53 @@
+{
+  "bcubed": {
+    "f0.5": 0.7513564485687343,
+    "f1": 0.678036356598581,
+    "precision": 0.8097304162926685,
+    "recall": 0.5831871544604463
+  },
+  "fragmentation": {
+    "Operation Corruption": {
+      "assigned_groups": 5,
+      "support": 49,
+      "unassigned": 0
+    },
+    "Quorum Stall": {
+      "assigned_groups": 6,
+      "support": 345,
+      "unassigned": 0
+    },
+    "Split Brain": {
+      "assigned_groups": 1,
+      "support": 1,
+      "unassigned": 0
+    },
+    "View-Change Fault": {
+      "assigned_groups": 4,
+      "support": 21,
+      "unassigned": 0
+    }
+  },
+  "fragmentation_rate": 0.39063992359121297,
+  "matched_fraction": 0.6947115384615384,
+  "matching": [
+    {
+      "family": "Quorum Stall",
+      "group": 1,
+      "overlap": 267
+    },
+    {
+      "family": "View-Change Fault",
+      "group": 3,
+      "overlap": 2
+    },
+    {
+      "family": "Operation Corruption",
+      "group": 6,
+      "overlap": 20
+    }
+  ],
+  "merge_rate": 0.27611940298507465,
+  "merged_pair_fraction": 0.16035488189512379,
+  "n": 416,
+  "unassigned": 0
+}

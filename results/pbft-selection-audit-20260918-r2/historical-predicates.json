@@ -1,0 +1,194 @@
+{
+  "commit": {
+    "context": 0.15,
+    "diagnosis": "View-Change Fault",
+    "f1": 0.30769230769230765,
+    "failed_observed": 420,
+    "failed_true": 17,
+    "failure_probability": 0.85,
+    "hits_by_selected_group": [
+      {
+        "count": 8,
+        "group": 3
+      },
+      {
+        "count": 3,
+        "group": 5
+      },
+      {
+        "count": 3,
+        "group": 7
+      },
+      {
+        "count": 1,
+        "group": 10
+      },
+      {
+        "count": 1,
+        "group": 12
+      },
+      {
+        "count": 1,
+        "group": 13
+      }
+    ],
+    "importance": 0.5617162852311542,
+    "increase": 0.7,
+    "initial_rank": 3667,
+    "key": 23779,
+    "passed_observed": 2380,
+    "passed_true": 3,
+    "precision": 0.35294117647058826,
+    "predicate": "\"Predicate(at least 1 ReplicaCommit -> Commit where view_no ne view_no, seq_no gt seq_no)\" > 3",
+    "recall": 0.2727272727272727,
+    "selected_group": null,
+    "support": 22,
+    "tp": 6
+  },
+  "newview_preprepare": {
+    "context": 0.29199372056514916,
+    "diagnosis": "Quorum Stall",
+    "f1": 0.7353463587921848,
+    "failed_observed": 372,
+    "failed_true": 218,
+    "failure_probability": 0.9276595744680851,
+    "hits_by_selected_group": [
+      {
+        "count": 143,
+        "group": 1
+      },
+      {
+        "count": 17,
+        "group": 2
+      },
+      {
+        "count": 50,
+        "group": 3
+      },
+      {
+        "count": 1,
+        "group": 5
+      },
+      {
+        "count": 1,
+        "group": 7
+      },
+      {
+        "count": 3,
+        "group": 9
+      },
+      {
+        "count": 1,
+        "group": 10
+      },
+      {
+        "count": 1,
+        "group": 13
+      },
+      {
+        "count": 1,
+        "group": 19
+      }
+    ],
+    "importance": 0.7421314911784541,
+    "increase": 0.635665853902936,
+    "initial_rank": 327,
+    "key": 10799,
+    "passed_observed": 902,
+    "passed_true": 17,
+    "precision": 0.9495412844036697,
+    "predicate": "\"Predicate(at least 1 NewView -> PrePrepare where peers ne peers)\" > 3",
+    "recall": 0.6,
+    "selected_group": null,
+    "support": 345,
+    "tp": 207
+  },
+  "operation": {
+    "context": 0.15,
+    "diagnosis": "Operation Corruption",
+    "f1": 0.2535211267605634,
+    "failed_observed": 420,
+    "failed_true": 19,
+    "failure_probability": 0.8636363636363636,
+    "hits_by_selected_group": [
+      {
+        "count": 1,
+        "group": 1
+      },
+      {
+        "count": 2,
+        "group": 2
+      },
+      {
+        "count": 5,
+        "group": 3
+      },
+      {
+        "count": 1,
+        "group": 5
+      },
+      {
+        "count": 1,
+        "group": 7
+      },
+      {
+        "count": 9,
+        "group": 8
+      }
+    ],
+    "importance": 0.5792593378632875,
+    "increase": 0.7136363636363636,
+    "initial_rank": 2984,
+    "key": 17368,
+    "passed_observed": 2380,
+    "passed_true": 3,
+    "precision": 0.47368421052631576,
+    "predicate": "\"Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no eq view_no, seq_no eq seq_no, operation_first ne operation_first)\" > 0",
+    "recall": 0.17307692307692307,
+    "selected_group": 8,
+    "support": 52,
+    "tp": 9
+  },
+  "quorum": {
+    "context": 0.40540540540540543,
+    "diagnosis": "Quorum Stall",
+    "f1": 0.5200845665961945,
+    "failed_observed": 345,
+    "failed_true": 128,
+    "failure_probability": 0.9846153846153847,
+    "hits_by_selected_group": [
+      {
+        "count": 111,
+        "group": 1
+      },
+      {
+        "count": 12,
+        "group": 2
+      },
+      {
+        "count": 3,
+        "group": 3
+      },
+      {
+        "count": 1,
+        "group": 6
+      },
+      {
+        "count": 1,
+        "group": 15
+      }
+    ],
+    "importance": 0.6730875160070776,
+    "increase": 0.5792099792099792,
+    "initial_rank": 825,
+    "key": 74332,
+    "passed_observed": 506,
+    "passed_true": 2,
+    "precision": 0.9609375,
+    "predicate": "\"Predicate(at least 2 ViewChange -> NewView where new_view_no gt new_view_no)\" > 0",
+    "recall": 0.3565217391304348,
+    "selected_group": null,
+    "support": 345,
+    "tp": 123
+  }
+}

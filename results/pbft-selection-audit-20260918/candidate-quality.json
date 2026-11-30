@@ -1,0 +1,1490 @@
+{
+  "Operation Corruption": [
+    {
+      "context": 0.15,
+      "diagnosis": "Operation Corruption",
+      "f1": 0.661764705882353,
+      "failed_observed": 420,
+      "failed_true": 84,
+      "failure_probability": 0.04897959183673469,
+      "hits_by_selected_group": [
+        {
+          "count": 9,
+          "group": 2
+        },
+        {
+          "count": 12,
+          "group": 3
+        },
+        {
+          "count": 13,
+          "group": 4
+        },
+        {
+          "count": 5,
+          "group": 5
+        },
+        {
+          "count": 2,
+          "group": 6
+        },
+        {
+          "count": 5,
+          "group": 7
+        },
+        {
+          "count": 7,
+          "group": 8
+        },
+        {
+          "count": 2,
+          "group": 10
+        },
+        {
+          "count": 3,
+          "group": 11
+        },
+        {
+          "count": 1,
+          "group": 12
+        },
+        {
+          "count": 2,
+          "group": 13
+        },
+        {
+          "count": 1,
+          "group": 18
+        },
+        {
+          "count": 2,
+          "group": 20
+        },
+        {
+          "count": 1,
+          "group": 23
+        },
+        {
+          "count": 1,
+          "group": 25
+        },
+        {
+          "count": 2,
+          "group": 26
+        },
+        {
+          "count": 16,
+          "group": 28
+        }
+      ],
+      "importance": 0.0,
+      "increase": -0.1010204081632653,
+      "initial_rank": 25628,
+      "key": 41627,
+      "passed_observed": 2380,
+      "passed_true": 1631,
+      "precision": 0.5357142857142857,
+      "predicate": "\"Predicate(at least 2 Commit -> ReplicaCommit where seq_no lt seq_no)\" > 3",
+      "recall": 0.8653846153846154,
+      "selected_group": null,
+      "support": 52,
+      "tp": 45
+    },
+    {
+      "context": 0.14972875226039783,
+      "diagnosis": "Operation Corruption",
+      "f1": 0.6614173228346457,
+      "failed_observed": 414,
+      "failed_true": 75,
+      "failure_probability": 0.050505050505050504,
+      "hits_by_selected_group": [
+        {
+          "count": 6,
+          "group": 2
+        },
+        {
+          "count": 12,
+          "group": 3
+        },
+        {
+          "count": 13,
+          "group": 4
+        },
+        {
+          "count": 4,
+          "group": 5
+        },
+        {
+          "count": 2,
+          "group": 6
+        },
+        {
+          "count": 4,
+          "group": 7
+        },
+        {
+          "count": 6,
+          "group": 8
+        },
+        {
+          "count": 2,
+          "group": 10
+        },
+        {
+          "count": 3,
+          "group": 11
+        },
+        {
+          "count": 2,
+          "group": 13
+        },
+        {
+          "count": 1,
+          "group": 18
+        },
+        {
+          "count": 1,
+          "group": 23
+        },
+        {
+          "count": 1,
+          "group": 25
+        },
+        {
+          "count": 2,
+          "group": 26
+        },
+        {
+          "count": 16,
+          "group": 28
+        }
+      ],
+      "importance": 0.0,
+      "increase": -0.09922370175534734,
+      "initial_rank": 25628,
+      "key": 81355,
+      "passed_observed": 2351,
+      "passed_true": 1410,
+      "precision": 0.56,
+      "predicate": "\"Predicate(at least 3 Commit -> ReplicaCommit where seq_no lt seq_no)\" > 3",
+      "recall": 0.8076923076923077,
+      "selected_group": null,
+      "support": 52,
+      "tp": 42
+    },
+    {
+      "context": 0.15,
+      "diagnosis": "Operation Corruption",
+      "f1": 0.6511627906976744,
+      "failed_observed": 420,
+      "failed_true": 77,
+      "failure_probability": 0.04715248009797918,
+      "hits_by_selected_group": [
+        {
+          "count": 6,
+          "group": 2
+        },
+        {
+          "count": 11,
+          "group": 3
+        },
+        {
+          "count": 13,
+          "group": 4
+        },
+        {
+          "count": 5,
+          "group": 5
+        },
+        {
+          "count": 2,
+          "group": 6
+        },
+        {
+          "count": 5,
+          "group": 7
+        },
+        {
+          "count": 5,
+          "group": 8
+        },
+        {
+          "count": 2,
+          "group": 10
+        },
+        {
+          "count": 2,
+          "group": 11
+        },
+        {
+          "count": 1,
+          "group": 12
+        },
+        {
+          "count": 2,
+          "group": 13
+        },
+        {
+          "count": 1,
+          "group": 18
+        },
+        {
+          "count": 2,
+          "group": 20
+        },
+        {
+          "count": 1,
+          "group": 23
+        },
+        {
+          "count": 1,
+          "group": 25
+        },
+        {
+          "count": 2,
+          "group": 26
+        },
+        {
+          "count": 16,
+          "group": 28
+        }
+      ],
+      "importance": 0.0,
+      "increase": -0.10284751990202082,
+      "initial_rank": 25628,
+      "key": 41747,
+      "passed_observed": 2380,
+      "passed_true": 1556,
+      "precision": 0.5454545454545454,
+      "predicate": "\"Predicate(at least 2 Commit -> ReplicaCommit where view_no eq view_no, seq_no lt seq_no)\" > 3",
+      "recall": 0.8076923076923077,
+      "selected_group": null,
+      "support": 52,
+      "tp": 42
+    },
+    {
+      "context": 0.14972875226039783,
+      "diagnosis": "Operation Corruption",
+      "f1": 0.6333333333333334,
+      "failed_observed": 414,
+      "failed_true": 68,
+      "failure_probability": 0.048675733715103794,
+      "hits_by_selected_group": [
+        {
+          "count": 5,
+          "group": 2
+        },
+        {
+          "count": 10,
+          "group": 3
+        },
+        {
+          "count": 12,
+          "group": 4
+        },
+        {
+          "count": 4,
+          "group": 5
+        },
+        {
+          "count": 2,
+          "group": 6
+        },
+        {
+          "count": 4,
+          "group": 7
+        },
+        {
+          "count": 4,
+          "group": 8
+        },
+        {
+          "count": 2,
+          "group": 10
+        },
+        {
+          "count": 2,
+          "group": 11
+        },
+        {
+          "count": 2,
+          "group": 13
+        },
+        {
+          "count": 1,
+          "group": 18
+        },
+        {
+          "count": 1,
+          "group": 23
+        },
+        {
+          "count": 1,
+          "group": 25
+        },
+        {
+          "count": 2,
+          "group": 26
+        },
+        {
+          "count": 16,
+          "group": 28
+        }
+      ],
+      "importance": 0.0,
+      "increase": -0.10105301854529404,
+      "initial_rank": 25628,
+      "key": 81475,
+      "passed_observed": 2351,
+      "passed_true": 1329,
+      "precision": 0.5588235294117647,
+      "predicate": "\"Predicate(at least 3 Commit -> ReplicaCommit where view_no eq view_no, seq_no lt seq_no)\" > 3",
+      "recall": 0.7307692307692307,
+      "selected_group": 28,
+      "support": 52,
+      "tp": 38
+    },
+    {
+      "context": 0.14972875226039783,
+      "diagnosis": "Operation Corruption",
+      "f1": 0.5970149253731344,
+      "failed_observed": 414,
+      "failed_true": 82,
+      "failure_probability": 0.05589638718473074,
+      "hits_by_selected_group": [
+        {
+          "count": 4,
+          "group": 1
+        },
+        {
+          "count": 9,
+          "group": 2
+        },
+        {
+          "count": 13,
+          "group": 3
+        },
+        {
+          "count": 12,
+          "group": 4
+        },
+        {
+          "count": 4,
+          "group": 5
+        },
+        {
+          "count": 3,
+          "group": 6
+        },
+        {
+          "count": 4,
+          "group": 7
+        },
+        {
+          "count": 5,
+          "group": 8
+        },
+        {
+          "count": 2,
+          "group": 10
+        },
+        {
+          "count": 3,
+          "group": 11
+        },
+        {
+          "count": 2,
+          "group": 13
+        },
+        {
+          "count": 1,
+          "group": 18
+        },
+        {
+          "count": 1,
+          "group": 23
+        },
+        {
+          "count": 1,
+          "group": 25
+        },
+        {
+          "count": 2,
+          "group": 26
+        },
+        {
+          "count": 16,
+          "group": 28
+        }
+      ],
+      "importance": 0.0,
+      "increase": -0.09383236507566708,
+      "initial_rank": 25628,
+      "key": 81499,
+      "passed_observed": 2351,
+      "passed_true": 1385,
+      "precision": 0.4878048780487805,
+      "predicate": "\"Predicate(at least 3 Commit -> ReplicaCommit where view_no eq view_no, seq_no ne seq_no)\" > 3",
+      "recall": 0.7692307692307693,
+      "selected_group": null,
+      "support": 52,
+      "tp": 40
+    }
+  ],
+  "Quorum Stall": [
+    {
+      "context": 0.15,
+      "diagnosis": "Quorum Stall",
+      "f1": 0.9500000000000001,
+      "failed_observed": 420,
+      "failed_true": 375,
+      "failure_probability": 0.2739225712198685,
+      "hits_by_selected_group": [
+        {
+          "count": 150,
+          "group": 1
+        },
+        {
+          "count": 62,
+          "group": 2
+        },
+        {
+          "count": 53,
+          "group": 3
+        },
+        {
+          "count": 1,
+          "group": 4
+        },
+        {
+          "count": 14,
+          "group": 5
+        },
+        {
+          "count": 12,
+          "group": 6
+        },
+        {
+          "count": 13,
+          "group": 7
+        },
+        {
+          "count": 3,
+          "group": 8
+        },
+        {
+          "count": 8,
+          "group": 9
+        },
+        {
+          "count": 14,
+          "group": 10
+        },
+        {
+          "count": 1,
+          "group": 11
+        },
+        {
+          "count": 6,
+          "group": 12
+        },
+        {
+          "count": 4,
+          "group": 13
+        },
+        {
+          "count": 2,
+          "group": 15
+        },
+        {
+          "count": 2,
+          "group": 16
+        },
+        {
+          "count": 2,
+          "group": 17
+        },
+        {
+          "count": 2,
+          "group": 18
+        },
+        {
+          "count": 2,
+          "group": 19
+        },
+        {
+          "count": 1,
+          "group": 20
+        },
+        {
+          "count": 3,
+          "group": 21
+        },
+        {
+          "count": 2,
+          "group": 22
+        },
+        {
+          "count": 2,
+          "group": 23
+        },
+        {
+          "count": 2,
+          "group": 24
+        },
+        {
+          "count": 2,
+          "group": 25
+        },
+        {
+          "count": 1,
+          "group": 26
+        },
+        {
+          "count": 9,
+          "group": 27
+        },
+        {
+          "count": 1,
+          "group": 28
+        },
+        {
+          "count": 1,
+          "group": 29
+        }
+      ],
+      "importance": 0.2200540551731268,
+      "increase": 0.12392257121986852,
+      "initial_rank": 17264,
+      "key": 11732,
+      "passed_observed": 2380,
+      "passed_true": 994,
+      "precision": 0.912,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> Commit where seq_no ne seq_no, peers eq peers)\" > 0",
+      "recall": 0.991304347826087,
+      "selected_group": null,
+      "support": 345,
+      "tp": 342
+    },
+    {
+      "context": 0.15,
+      "diagnosis": "Quorum Stall",
+      "f1": 0.9489655172413793,
+      "failed_observed": 420,
+      "failed_true": 380,
+      "failure_probability": 0.24005053695514844,
+      "hits_by_selected_group": [
+        {
+          "count": 150,
+          "group": 1
+        },
+        {
+          "count": 62,
+          "group": 2
+        },
+        {
+          "count": 53,
+          "group": 3
+        },
+        {
+          "count": 2,
+          "group": 4
+        },
+        {
+          "count": 14,
+          "group": 5
+        },
+        {
+          "count": 12,
+          "group": 6
+        },
+        {
+          "count": 14,
+          "group": 7
+        },
+        {
+          "count": 3,
+          "group": 8
+        },
+        {
+          "count": 8,
+          "group": 9
+        },
+        {
+          "count": 14,
+          "group": 10
+        },
+        {
+          "count": 1,
+          "group": 11
+        },
+        {
+          "count": 6,
+          "group": 12
+        },
+        {
+          "count": 4,
+          "group": 13
+        },
+        {
+          "count": 2,
+          "group": 15
+        },
+        {
+          "count": 2,
+          "group": 16
+        },
+        {
+          "count": 2,
+          "group": 17
+        },
+        {
+          "count": 2,
+          "group": 18
+        },
+        {
+          "count": 3,
+          "group": 19
+        },
+        {
+          "count": 2,
+          "group": 20
+        },
+        {
+          "count": 3,
+          "group": 21
+        },
+        {
+          "count": 2,
+          "group": 22
+        },
+        {
+          "count": 2,
+          "group": 23
+        },
+        {
+          "count": 2,
+          "group": 24
+        },
+        {
+          "count": 2,
+          "group": 25
+        },
+        {
+          "count": 2,
+          "group": 26
+        },
+        {
+          "count": 9,
+          "group": 27
+        },
+        {
+          "count": 1,
+          "group": 28
+        },
+        {
+          "count": 1,
+          "group": 29
+        }
+      ],
+      "importance": 0.16499303147812253,
+      "increase": 0.09005053695514845,
+      "initial_rank": 20339,
+      "key": 11636,
+      "passed_observed": 2380,
+      "passed_true": 1203,
+      "precision": 0.9052631578947369,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> Commit where peers eq peers)\" > 0",
+      "recall": 0.9971014492753624,
+      "selected_group": null,
+      "support": 345,
+      "tp": 344
+    },
+    {
+      "context": 0.15,
+      "diagnosis": "Quorum Stall",
+      "f1": 0.9482517482517483,
+      "failed_observed": 420,
+      "failed_true": 370,
+      "failure_probability": 0.2815829528158295,
+      "hits_by_selected_group": [
+        {
+          "count": 149,
+          "group": 1
+        },
+        {
+          "count": 61,
+          "group": 2
+        },
+        {
+          "count": 52,
+          "group": 3
+        },
+        {
+          "count": 1,
+          "group": 4
+        },
+        {
+          "count": 14,
+          "group": 5
+        },
+        {
+          "count": 12,
+          "group": 6
+        },
+        {
+          "count": 13,
+          "group": 7
+        },
+        {
+          "count": 2,
+          "group": 8
+        },
+        {
+          "count": 8,
+          "group": 9
+        },
+        {
+          "count": 14,
+          "group": 10
+        },
+        {
+          "count": 1,
+          "group": 11
+        },
+        {
+          "count": 6,
+          "group": 12
+        },
+        {
+          "count": 4,
+          "group": 13
+        },
+        {
+          "count": 2,
+          "group": 15
+        },
+        {
+          "count": 2,
+          "group": 16
+        },
+        {
+          "count": 2,
+          "group": 17
+        },
+        {
+          "count": 2,
+          "group": 18
+        },
+        {
+          "count": 2,
+          "group": 19
+        },
+        {
+          "count": 1,
+          "group": 20
+        },
+        {
+          "count": 3,
+          "group": 21
+        },
+        {
+          "count": 2,
+          "group": 22
+        },
+        {
+          "count": 2,
+          "group": 23
+        },
+        {
+          "count": 2,
+          "group": 24
+        },
+        {
+          "count": 2,
+          "group": 25
+        },
+        {
+          "count": 1,
+          "group": 26
+        },
+        {
+          "count": 9,
+          "group": 27
+        },
+        {
+          "count": 1,
+          "group": 28
+        }
+      ],
+      "importance": 0.23198618738535123,
+      "increase": 0.13158295281582952,
+      "initial_rank": 16339,
+      "key": 11708,
+      "passed_observed": 2380,
+      "passed_true": 944,
+      "precision": 0.9162162162162162,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> Commit where seq_no lt seq_no, peers eq peers)\" > 0",
+      "recall": 0.9826086956521739,
+      "selected_group": null,
+      "support": 345,
+      "tp": 339
+    },
+    {
+      "context": 0.15,
+      "diagnosis": "Quorum Stall",
+      "f1": 0.9473684210526316,
+      "failed_observed": 420,
+      "failed_true": 377,
+      "failure_probability": 0.2630844382414515,
+      "hits_by_selected_group": [
+        {
+          "count": 150,
+          "group": 1
+        },
+        {
+          "count": 60,
+          "group": 2
+        },
+        {
+          "count": 53,
+          "group": 3
+        },
+        {
+          "count": 2,
+          "group": 4
+        },
+        {
+          "count": 14,
+          "group": 5
+        },
+        {
+          "count": 12,
+          "group": 6
+        },
+        {
+          "count": 14,
+          "group": 7
+        },
+        {
+          "count": 4,
+          "group": 8
+        },
+        {
+          "count": 8,
+          "group": 9
+        },
+        {
+          "count": 14,
+          "group": 10
+        },
+        {
+          "count": 1,
+          "group": 11
+        },
+        {
+          "count": 6,
+          "group": 12
+        },
+        {
+          "count": 4,
+          "group": 13
+        },
+        {
+          "count": 2,
+          "group": 15
+        },
+        {
+          "count": 2,
+          "group": 16
+        },
+        {
+          "count": 2,
+          "group": 17
+        },
+        {
+          "count": 2,
+          "group": 18
+        },
+        {
+          "count": 3,
+          "group": 19
+        },
+        {
+          "count": 1,
+          "group": 20
+        },
+        {
+          "count": 3,
+          "group": 21
+        },
+        {
+          "count": 2,
+          "group": 22
+        },
+        {
+          "count": 2,
+          "group": 23
+        },
+        {
+          "count": 2,
+          "group": 24
+        },
+        {
+          "count": 2,
+          "group": 25
+        },
+        {
+          "count": 2,
+          "group": 26
+        },
+        {
+          "count": 8,
+          "group": 27
+        },
+        {
+          "count": 1,
+          "group": 28
+        },
+        {
+          "count": 1,
+          "group": 29
+        }
+      ],
+      "importance": 0.2028159596912507,
+      "increase": 0.11308443824145151,
+      "initial_rank": 18062,
+      "key": 59936,
+      "passed_observed": 2380,
+      "passed_true": 1056,
+      "precision": 0.9071618037135278,
+      "predicate": "\"Predicate(at least 2 Prepare -> Commit where seq_no ne seq_no, peers isdisjoint peers)\" > 0",
+      "recall": 0.991304347826087,
+      "selected_group": null,
+      "support": 345,
+      "tp": 342
+    },
+    {
+      "context": 0.2747979426891991,
+      "diagnosis": "Quorum Stall",
+      "f1": 0.9469153515064562,
+      "failed_observed": 374,
+      "failed_true": 352,
+      "failure_probability": 0.47696476964769646,
+      "hits_by_selected_group": [
+        {
+          "count": 150,
+          "group": 1
+        },
+        {
+          "count": 62,
+          "group": 2
+        },
+        {
+          "count": 53,
+          "group": 3
+        },
+        {
+          "count": 1,
+          "group": 4
+        },
+        {
+          "count": 14,
+          "group": 5
+        },
+        {
+          "count": 12,
+          "group": 6
+        },
+        {
+          "count": 11,
+          "group": 7
+        },
+        {
+          "count": 8,
+          "group": 9
+        },
+        {
+          "count": 14,
+          "group": 10
+        },
+        {
+          "count": 6,
+          "group": 12
+        },
+        {
+          "count": 4,
+          "group": 13
+        },
+        {
+          "count": 2,
+          "group": 15
+        },
+        {
+          "count": 2,
+          "group": 16
+        },
+        {
+          "count": 2,
+          "group": 17
+        },
+        {
+          "count": 2,
+          "group": 18
+        },
+        {
+          "count": 2,
+          "group": 19
+        },
+        {
+          "count": 3,
+          "group": 21
+        },
+        {
+          "count": 2,
+          "group": 22
+        },
+        {
+          "count": 2,
+          "group": 23
+        }
+      ],
+      "importance": 0.334642241952776,
+      "increase": 0.20216682695849736,
+      "initial_rank": 10382,
+      "key": 12235,
+      "passed_observed": 987,
+      "passed_true": 386,
+      "precision": 0.9375,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> NewView where )\" > 3",
+      "recall": 0.9565217391304348,
+      "selected_group": null,
+      "support": 345,
+      "tp": 330
+    }
+  ],
+  "Split Brain": [
+    {
+      "context": 0.15,
+      "diagnosis": "Split Brain",
+      "f1": 0.5714285714285715,
+      "failed_observed": 420,
+      "failed_true": 2,
+      "failure_probability": 1.0,
+      "hits_by_selected_group": [
+        {
+          "count": 1,
+          "group": 4
+        },
+        {
+          "count": 1,
+          "group": 23
+        }
+      ],
+      "importance": 0.2022098277400436,
+      "increase": 0.85,
+      "initial_rank": 18115,
+      "key": 16329,
+      "passed_observed": 2380,
+      "passed_true": 0,
+      "precision": 1.0,
+      "predicate": "\"Predicate(at least 1 PrePrepare -> ReplicaCommit where seq_no eq seq_no, operation_first ne operation_first, operation_second eq operation_second)\" > 1",
+      "recall": 0.4,
+      "selected_group": null,
+      "support": 5,
+      "tp": 2
+    },
+    {
+      "context": 0.1489437880415324,
+      "diagnosis": "Split Brain",
+      "f1": 0.5,
+      "failed_observed": 416,
+      "failed_true": 3,
+      "failure_probability": 1.0,
+      "hits_by_selected_group": [
+        {
+          "count": 1,
+          "group": 2
+        },
+        {
+          "count": 1,
+          "group": 7
+        },
+        {
+          "count": 1,
+          "group": 8
+        }
+      ],
+      "importance": 0.29971134974572167,
+      "increase": 0.8510562119584676,
+      "initial_rank": 11815,
+      "key": 25400,
+      "passed_observed": 2377,
+      "passed_true": 0,
+      "precision": 0.6666666666666666,
+      "predicate": "\"Predicate(at least 1 ReplicaCommit -> PrePrepare where view_no eq view_no, seq_no eq seq_no, operation_first ne operation_first)\" > 0",
+      "recall": 0.4,
+      "selected_group": null,
+      "support": 5,
+      "tp": 2
+    },
+    {
+      "context": 0.1499261447562777,
+      "diagnosis": "Split Brain",
+      "f1": 0.4444444444444445,
+      "failed_observed": 406,
+      "failed_true": 4,
+      "failure_probability": 0.5,
+      "hits_by_selected_group": [
+        {
+          "count": 1,
+          "group": 2
+        },
+        {
+          "count": 1,
+          "group": 3
+        },
+        {
+          "count": 2,
+          "group": 7
+        }
+      ],
+      "importance": 0.2772516602823239,
+      "increase": 0.3500738552437223,
+      "initial_rank": 12989,
+      "key": 101530,
+      "passed_observed": 2302,
+      "passed_true": 4,
+      "precision": 0.5,
+      "predicate": "\"Predicate(at least 3 Prepare -> ReplicaCommit where view_no eq view_no, seq_no eq seq_no)\" > 2",
+      "recall": 0.4,
+      "selected_group": null,
+      "support": 5,
+      "tp": 2
+    },
+    {
+      "context": 0.1490883089023954,
+      "diagnosis": "Split Brain",
+      "f1": 0.4444444444444445,
+      "failed_observed": 417,
+      "failed_true": 4,
+      "failure_probability": 0.36363636363636365,
+      "hits_by_selected_group": [
+        {
+          "count": 1,
+          "group": 2
+        },
+        {
+          "count": 2,
+          "group": 3
+        },
+        {
+          "count": 1,
+          "group": 15
+        }
+      ],
+      "importance": 0.22177661830668546,
+      "increase": 0.21454805473396824,
+      "initial_rank": 17122,
+      "key": 40386,
+      "passed_observed": 2380,
+      "passed_true": 7,
+      "precision": 0.5,
+      "predicate": "\"Predicate(at least 2 Commit -> PrePrepare where seq_no eq seq_no, peers isdisjoint peers)\" > 2",
+      "recall": 0.4,
+      "selected_group": null,
+      "support": 5,
+      "tp": 2
+    },
+    {
+      "context": 0.1489437880415324,
+      "diagnosis": "Split Brain",
+      "f1": 0.42857142857142855,
+      "failed_observed": 416,
+      "failed_true": 9,
+      "failure_probability": 0.6428571428571429,
+      "hits_by_selected_group": [
+        {
+          "count": 1,
+          "group": 2
+        },
+        {
+          "count": 4,
+          "group": 3
+        },
+        {
+          "count": 2,
+          "group": 7
+        },
+        {
+          "count": 1,
+          "group": 8
+        },
+        {
+          "count": 1,
+          "group": 15
+        }
+      ],
+      "importance": 0.418963547064103,
+      "increase": 0.4939133548156105,
+      "initial_rank": 6978,
+      "key": 24358,
+      "passed_observed": 2377,
+      "passed_true": 5,
+      "precision": 0.3333333333333333,
+      "predicate": "\"Predicate(at least 1 ReplicaCommit -> PrePrepare where seq_no eq seq_no, operation_first ne operation_first)\" > 2",
+      "recall": 0.6,
+      "selected_group": null,
+      "support": 5,
+      "tp": 3
+    }
+  ],
+  "View-Change Fault": [
+    {
+      "context": 0.15,
+      "diagnosis": "View-Change Fault",
+      "f1": 0.30769230769230765,
+      "failed_observed": 420,
+      "failed_true": 17,
+      "failure_probability": 0.85,
+      "hits_by_selected_group": [
+        {
+          "count": 8,
+          "group": 3
+        },
+        {
+          "count": 3,
+          "group": 5
+        },
+        {
+          "count": 3,
+          "group": 7
+        },
+        {
+          "count": 1,
+          "group": 10
+        },
+        {
+          "count": 1,
+          "group": 12
+        },
+        {
+          "count": 1,
+          "group": 13
+        }
+      ],
+      "importance": 0.5617162852311542,
+      "increase": 0.7,
+      "initial_rank": 3667,
+      "key": 23659,
+      "passed_observed": 2380,
+      "passed_true": 3,
+      "precision": 0.35294117647058826,
+      "predicate": "\"Predicate(at least 1 ReplicaCommit -> Commit where view_no lt view_no, seq_no gt seq_no)\" > 3",
+      "recall": 0.2727272727272727,
+      "selected_group": null,
+      "support": 22,
+      "tp": 6
+    },
+    {
+      "context": 0.27220216606498193,
+      "diagnosis": "View-Change Fault",
+      "f1": 0.3076923076923077,
+      "failed_observed": 377,
+      "failed_true": 4,
+      "failure_probability": 1.0,
+      "hits_by_selected_group": [
+        {
+          "count": 2,
+          "group": 1
+        },
+        {
+          "count": 2,
+          "group": 14
+        }
+      ],
+      "importance": 0.3489712774524333,
+      "increase": 0.7277978339350181,
+      "initial_rank": 9456,
+      "key": 36300,
+      "passed_observed": 1008,
+      "passed_true": 0,
+      "precision": 1.0,
+      "predicate": "\"Predicate(at least 1 ViewChange -> ViewChange where last_seq_no lt last_seq_no)\" > 0",
+      "recall": 0.18181818181818182,
+      "selected_group": 14,
+      "support": 22,
+      "tp": 4
+    },
+    {
+      "context": 0.1490883089023954,
+      "diagnosis": "View-Change Fault",
+      "f1": 0.2790697674418604,
+      "failed_observed": 417,
+      "failed_true": 21,
+      "failure_probability": 0.65625,
+      "hits_by_selected_group": [
+        {
+          "count": 1,
+          "group": 2
+        },
+        {
+          "count": 11,
+          "group": 3
+        },
+        {
+          "count": 2,
+          "group": 5
+        },
+        {
+          "count": 3,
+          "group": 7
+        },
+        {
+          "count": 1,
+          "group": 10
+        },
+        {
+          "count": 1,
+          "group": 12
+        },
+        {
+          "count": 1,
+          "group": 13
+        },
+        {
+          "count": 1,
+          "group": 18
+        }
+      ],
+      "importance": 0.5055953984615499,
+      "increase": 0.5071616910976046,
+      "initial_rank": 4919,
+      "key": 27267,
+      "passed_observed": 2380,
+      "passed_true": 11,
+      "precision": 0.2857142857142857,
+      "predicate": "\"Predicate(at least 1 ReplicaCommit -> Prepare where view_no lt view_no, seq_no gt seq_no)\" > 3",
+      "recall": 0.2727272727272727,
+      "selected_group": null,
+      "support": 22,
+      "tp": 6
+    },
+    {
+      "context": 0.15,
+      "diagnosis": "View-Change Fault",
+      "f1": 0.2790697674418604,
+      "failed_observed": 420,
+      "failed_true": 21,
+      "failure_probability": 0.35,
+      "hits_by_selected_group": [
+        {
+          "count": 1,
+          "group": 2
+        },
+        {
+          "count": 8,
+          "group": 3
+        },
+        {
+          "count": 3,
+          "group": 5
+        },
+        {
+          "count": 1,
+          "group": 6
+        },
+        {
+          "count": 4,
+          "group": 7
+        },
+        {
+          "count": 1,
+          "group": 10
+        },
+        {
+          "count": 1,
+          "group": 12
+        },
+        {
+          "count": 1,
+          "group": 13
+        },
+        {
+          "count": 1,
+          "group": 18
+        }
+      ],
+      "importance": 0.28636989095186643,
+      "increase": 0.19999999999999998,
+      "initial_rank": 12376,
+      "key": 23299,
+      "passed_observed": 2380,
+      "passed_true": 39,
+      "precision": 0.2857142857142857,
+      "predicate": "\"Predicate(at least 1 ReplicaCommit -> Commit where seq_no gt seq_no)\" > 3",
+      "recall": 0.2727272727272727,
+      "selected_group": null,
+      "support": 22,
+      "tp": 6
+    },
+    {
+      "context": 0.25478547854785477,
+      "diagnosis": "View-Change Fault",
+      "f1": 0.27450980392156865,
+      "failed_observed": 386,
+      "failed_true": 29,
+      "failure_probability": 0.3918918918918919,
+      "hits_by_selected_group": [
+        {
+          "count": 10,
+          "group": 1
+        },
+        {
+          "count": 6,
+          "group": 2
+        },
+        {
+          "count": 4,
+          "group": 3
+        },
+        {
+          "count": 1,
+          "group": 5
+        },
+        {
+          "count": 2,
+          "group": 6
+        },
+        {
+          "count": 3,
+          "group": 7
+        },
+        {
+          "count": 1,
+          "group": 14
+        },
+        {
+          "count": 1,
+          "group": 15
+        },
+        {
+          "count": 1,
+          "group": 19
+        }
+      ],
+      "importance": 0.22008483951185887,
+      "increase": 0.13710641334403711,
+      "initial_rank": 17257,
+      "key": 42780,
+      "passed_observed": 1129,
+      "passed_true": 45,
+      "precision": 0.2413793103448276,
+      "predicate": "\"Predicate(at least 2 Commit -> ViewChange where seq_no eq last_seq_no, peers eq peers)\" > 0",
+      "recall": 0.3181818181818182,
+      "selected_group": null,
+      "support": 22,
+      "tp": 7
+    }
+  ]
+}

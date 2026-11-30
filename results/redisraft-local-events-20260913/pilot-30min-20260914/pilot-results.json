@@ -1,0 +1,124 @@
+{
+  "status": "analysis_complete_collection_stopped_by_user",
+  "attempts": 1126,
+  "retained": 815,
+  "failures": 39,
+  "excluded": 311,
+  "exclusions": {
+    "missing_artifacts": 253,
+    "logger_error": 58
+  },
+  "excluded_with_failure_marker": 7,
+  "views": {
+    "network": {
+      "groups": 9,
+      "candidates": 9336,
+      "partition_failures": 27,
+      "f0_5": 0.5220272338664269,
+      "f1": 0.42004503591249087,
+      "precision": 0.6228395061728395,
+      "recall": 0.3168724279835391,
+      "fragmentation": 0.8544303797468354,
+      "top_predicate": {
+        "assigned_failures": 3,
+        "importance": 0.26974828875816725,
+        "increase": 0.2451219512195122,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where term lt request_term)\" > 1",
+        "rank": 1,
+        "remaining_false_failures": 6,
+        "successful_false": 148,
+        "successful_true": 7
+      }
+    },
+    "restoration": {
+      "groups": 11,
+      "candidates": 15975,
+      "partition_failures": 27,
+      "f0_5": 0.6474157773592802,
+      "f1": 0.5379933924534863,
+      "precision": 0.7489711934156378,
+      "recall": 0.4197530864197531,
+      "fragmentation": 0.8417721518987342,
+      "top_predicate": {
+        "assigned_failures": 3,
+        "importance": 0.45609617114931333,
+        "increase": 0.952088452088452,
+        "predicate": "\"Predicate(at least 1 LogRestore -> LogRestore where applied eq index)\" > 0",
+        "rank": 1,
+        "remaining_false_failures": 36,
+        "successful_false": 775,
+        "successful_true": 0
+      }
+    },
+    "application": {
+      "groups": 11,
+      "candidates": 15975,
+      "partition_failures": 27,
+      "f0_5": 0.48343079922027293,
+      "f1": 0.3908589440504334,
+      "precision": 0.5740740740740741,
+      "recall": 0.2962962962962963,
+      "fragmentation": 0.8860759493670886,
+      "top_predicate": {
+        "assigned_failures": 3,
+        "importance": 0.26974828875816725,
+        "increase": 0.2451219512195122,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where term lt request_term)\" > 1",
+        "rank": 1,
+        "remaining_false_failures": 6,
+        "successful_false": 148,
+        "successful_true": 7
+      }
+    },
+    "restoration-application": {
+      "groups": 13,
+      "candidates": 27672,
+      "partition_failures": 27,
+      "f0_5": 0.6177511475524722,
+      "f1": 0.48278222769904844,
+      "precision": 0.7592592592592593,
+      "recall": 0.35390946502057613,
+      "fragmentation": 0.8924050632911392,
+      "top_predicate": {
+        "assigned_failures": 3,
+        "importance": 0.45609617114931333,
+        "increase": 0.952088452088452,
+        "predicate": "\"Predicate(at least 1 LogRestore -> LogRestore where applied eq index)\" > 0",
+        "rank": 1,
+        "remaining_false_failures": 36,
+        "successful_false": 775,
+        "successful_true": 0
+      }
+    }
+  },
+  "verification": {
+    "analysis_sha256": "18117fc0358bf960d709bb9b36e980b96cfcec222a27779ab4b5cf40ec5c8036",
+    "cases": 815,
+    "created_at": "2026-09-14T18:00:06.099422+00:00",
+    "helpers_sha256": "a5c64e260170ccdc3e596f623be27add37976dc58157648b9914e22229ab0587",
+    "labels_used_for_selection": false,
+    "native_group_assignments_and_scores_verified": true,
+    "native_network_replay_identical": true,
+    "shared_predicates": 9336,
+    "shared_true_and_observed_identical": true,
+    "status": "passed"
+  },
+  "limitations": [
+    "One exploratory campaign; no held-out validation.",
+    "Partition metrics use 27 complete single-primary diagnoses, excluding 12 failures.",
+    "Recording exclusions may bias the retained cohort.",
+    "The empty-log restoration diagnosis has only three examples.",
+    "LogApply exit does not establish successful application.",
+    "No explicit random seed was available/recorded for this run."
+  ],
+  "sha256": {
+    "processed\\validation.json": "d1c6e7cc98d7350f057a8d40a77bc5b786a45bdba9b5a4f7def4c54b5f097507",
+    "processed\\labels\\scenarios.jsonl": "341c4ad9861473dfc81d271d5566dd71701d29f0254f9db8277da3588b300343",
+    "processed\\analysis-verified\\comparison.json": "5bf6ffbe3aa7c282a962141d94218f07e4352e6d51a2dd521612a7017b1a77f2",
+    "processed\\analysis-verified\\selected-scores.csv": "5120eeeb1e6641dcbdf51e292df92477d82eafd46e18cedcd7d449fef8514ab5",
+    "processed\\analysis-verified\\verification.json": "f01f2cd3379105da61394f7115825ce61ce82baf693ad68ea934010d26d4c1da",
+    "processed\\analysis-verified\\independent-partition-check.json": "61c01fc359156dbd201b61ba59c535b869ecac6a01f74f24c3247ffaa0bfff0c",
+    "processed\\analysis-verified\\restoration-predicate-witnesses.json": "e07c96e8b7248b3667ae28496b4a1048eb48f81b672c4f7138dfbb97d2b4fb4c",
+    "processed\\analysis-verified\\analysis-source.py": "18117fc0358bf960d709bb9b36e980b96cfcec222a27779ab4b5cf40ec5c8036"
+  }
+}

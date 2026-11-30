@@ -1,0 +1,103 @@
+{
+  "protocol": "redisraft",
+  "source_run": "results/redisraft-local-full-20260916-run1/read-decode-one-comparison-20260916/run",
+  "max_comparisons": 1,
+  "expected_runs": 24968,
+  "expected_failures": 2618,
+  "labels": [
+    "model_fuzz_appendentries_deserialization_failure",
+    "model_fuzz_http_handler_lifecycle_failure",
+    "model_fuzz_http_poll_memory_failure",
+    "model_fuzz_message_id_registry_concurrency_failure",
+    "model_fuzz_message_queue_mutex_corruption",
+    "process_heap_corruption_detected_by_allocator",
+    "redis_crash_report_memory_test_failure",
+    "redis_crash_report_thread_shutdown_failure",
+    "redisraft_appendentries_log_file_write_failure",
+    "redisraft_appendentries_receive_log_entry_decode_failure",
+    "redisraft_appendentries_send_log_entry_decode_failure",
+    "redisraft_apply_log_entry_decode_failure",
+    "redisraft_flush_error_assertion",
+    "redisraft_info_log_entry_decode_failure",
+    "redisraft_membership_node_allocation_failure",
+    "redisraft_missing_membership_node_on_apply",
+    "redisraft_peer_connection_state_failure",
+    "redisraft_persisted_log_entry_decode_failure_unknown_caller",
+    "redisraft_post_restore_empty_log_index_failure",
+    "redisraft_requestvote_last_log_entry_decode_failure",
+    "redisraft_restore_log_entry_decode_failure",
+    "redisraft_restore_membership_reconstruction_failure"
+  ],
+  "expected_label_support": {
+    "model_fuzz_appendentries_deserialization_failure": 2,
+    "model_fuzz_http_handler_lifecycle_failure": 16,
+    "model_fuzz_http_poll_memory_failure": 22,
+    "model_fuzz_message_id_registry_concurrency_failure": 7,
+    "model_fuzz_message_queue_mutex_corruption": 3,
+    "process_heap_corruption_detected_by_allocator": 11,
+    "redis_crash_report_memory_test_failure": 7,
+    "redis_crash_report_thread_shutdown_failure": 1,
+    "redisraft_appendentries_log_file_write_failure": 14,
+    "redisraft_appendentries_receive_log_entry_decode_failure": 12,
+    "redisraft_appendentries_send_log_entry_decode_failure": 7,
+    "redisraft_apply_log_entry_decode_failure": 49,
+    "redisraft_flush_error_assertion": 8,
+    "redisraft_info_log_entry_decode_failure": 468,
+    "redisraft_membership_node_allocation_failure": 1,
+    "redisraft_missing_membership_node_on_apply": 24,
+    "redisraft_peer_connection_state_failure": 2,
+    "redisraft_persisted_log_entry_decode_failure_unknown_caller": 336,
+    "redisraft_post_restore_empty_log_index_failure": 293,
+    "redisraft_requestvote_last_log_entry_decode_failure": 2055,
+    "redisraft_restore_log_entry_decode_failure": 1028,
+    "redisraft_restore_membership_reconstruction_failure": 150
+  },
+  "local_events": [
+    "LogRestore",
+    "RestoreResult",
+    "LogRead",
+    "LogDecode"
+  ],
+  "full_view": "R-NRD",
+  "expected_input_sha256": {
+    "metadata.json": "27e0dcf3aa1d98aff3578ae9163701a6a6a4b21b3213a5a70f7a76a440ec98ac",
+    "predicates.json": "efade5eb3f3564ef601d2ab32a11f4ccebff256ccd6c23e4088b2e855b0211df",
+    "labels.jsonl": "6293c9c4434769421344866a1654d48daa0e38a88c1c150f0a1ef0d4594f691e",
+    "cohort.jsonl": "3359ad7e6cb88feaa02d8be7dcf4c8a5181872dc8837786936130e8f1dedf3ae",
+    "observations.jsonl.gz": "1b244901aa9471fcde6a9a7134fa7070ac64a79130607a04ac9baf84993ef865"
+  },
+  "views": [
+    {
+      "name": "R-N",
+      "events": [
+        "AppendEntries",
+        "AppendEntriesResp",
+        "RequestVote",
+        "RequestVoteResp"
+      ]
+    },
+    {
+      "name": "R-NR",
+      "events": [
+        "AppendEntries",
+        "AppendEntriesResp",
+        "RequestVote",
+        "RequestVoteResp",
+        "LogRestore"
+      ]
+    },
+    {
+      "name": "R-NRD",
+      "events": [
+        "AppendEntries",
+        "AppendEntriesResp",
+        "RequestVote",
+        "RequestVoteResp",
+        "LogRestore",
+        "RestoreResult",
+        "LogRead",
+        "LogDecode"
+      ]
+    }
+  ]
+}

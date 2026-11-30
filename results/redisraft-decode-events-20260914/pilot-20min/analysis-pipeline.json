@@ -1,0 +1,104 @@
+{
+  "status": "complete",
+  "started_at": "2026-09-14T18:28:19.928810+00:00",
+  "commands": [
+    {
+      "name": "prepare",
+      "command": [
+        "C:\\Users\\Alexandra\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\prepare_pilot.py",
+        "--raw",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\pilot-20min",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\pilot-20min\\processed"
+      ],
+      "environment": {},
+      "started_at": "2026-09-14T18:45:40.309607+00:00",
+      "finished_at": "2026-09-14T18:49:52.224633+00:00"
+    },
+    {
+      "name": "label",
+      "command": [
+        "C:\\Users\\Alexandra\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\thesis\\consensus-bug-isolation\\scripts\\label_redisraft_directory.py",
+        "--input",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\pilot-20min\\processed\\cohort",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\pilot-20min\\processed\\labels",
+        "--expected-count",
+        "1252",
+        "--run-id",
+        "0"
+      ],
+      "environment": {},
+      "started_at": "2026-09-14T18:49:52.261852+00:00",
+      "finished_at": "2026-09-14T18:50:44.794474+00:00"
+    },
+    {
+      "name": "network",
+      "command": [
+        "C:\\Users\\Alexandra\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\run_local_capture.py",
+        "--data-dir",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\pilot-20min\\processed\\cohort",
+        "--labels",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\pilot-20min\\processed\\labels\\scenarios.jsonl",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\pilot-20min\\processed\\network",
+        "--receiver",
+        "--receipt-validation",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\pilot-20min\\processed\\validation.json",
+        "--max-comparisons",
+        "2",
+        "--workers",
+        "3"
+      ],
+      "environment": {
+        "RR_LOCAL_MODE": "network"
+      },
+      "started_at": "2026-09-14T18:50:44.878752+00:00",
+      "finished_at": "2026-09-14T18:53:13.696232+00:00"
+    },
+    {
+      "name": "all",
+      "command": [
+        "C:\\Users\\Alexandra\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\run_local_capture.py",
+        "--data-dir",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\pilot-20min\\processed\\cohort",
+        "--labels",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\pilot-20min\\processed\\labels\\scenarios.jsonl",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\pilot-20min\\processed\\all",
+        "--receiver",
+        "--receipt-validation",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\pilot-20min\\processed\\validation.json",
+        "--max-comparisons",
+        "2",
+        "--workers",
+        "3"
+      ],
+      "environment": {
+        "RR_LOCAL_MODE": "all"
+      },
+      "started_at": "2026-09-14T18:53:13.701526+00:00",
+      "finished_at": "2026-09-14T19:44:26.975397+00:00"
+    },
+    {
+      "name": "compare",
+      "command": [
+        "C:\\Users\\Alexandra\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\analyze_pilot.py",
+        "--base",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\pilot-20min\\processed",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\pilot-20min\\processed\\analysis"
+      ],
+      "environment": {},
+      "started_at": "2026-09-14T19:44:26.980064+00:00",
+      "finished_at": "2026-09-14T19:46:03.674685+00:00"
+    }
+  ],
+  "step": "compare",
+  "finished_at": "2026-09-14T19:46:03.690095+00:00"
+}

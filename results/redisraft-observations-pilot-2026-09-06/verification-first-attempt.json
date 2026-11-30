@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "reason": "Assertion requiring equality of aggregate raw and normalized direction/type counts failed.",
+  "checks_completed_before_failure": [
+    "All 4000 sampled send schemas and endpoints",
+    "Exact group equivalence across the three cohorts"
+  ],
+  "observed": [
+    {
+      "campaign": "run_2",
+      "raw_append_send": 874435,
+      "normalized_append_send": 874434
+    },
+    {
+      "campaign": "run_5",
+      "raw_append_send": 870948,
+      "normalized_append_send": 870947
+    }
+  ]
+}

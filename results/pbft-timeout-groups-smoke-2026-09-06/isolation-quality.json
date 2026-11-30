@@ -1,0 +1,63 @@
+{
+  "per_label": {
+    "Execution Timeout: Uncommitted Request": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    },
+    "Execution Timeout: Partial Replica Commitment": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    },
+    "Execution Timeout: Three-Replica Commitment": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    }
+  },
+  "macro": {
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "execution_coverage": null
+  },
+  "groups": [
+    {
+      "n": 1,
+      "label_counts": {
+        "Agreement Violation": 1,
+        "Operation Corruption": 1
+      },
+      "membership_purity": 1.0,
+      "exclusive_labels_present": 0,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {},
+      "multilabel": 1,
+      "unknown": 0
+    }
+  ],
+  "matching": "Independent maximum F1 per reference label; ties use earliest group; many-to-one allowed.",
+  "merging_groups": 0
+}

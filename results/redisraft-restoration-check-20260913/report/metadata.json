@@ -1,0 +1,22 @@
+{
+  "command": [
+    "tmp/rq2-worktree/scripts/redisraft_restoration_report.py",
+    "--checks",
+    "results/redisraft-restoration-check-20260913/september-08-audited",
+    "results/redisraft-restoration-check-20260913/september-10-audited",
+    "--out",
+    "results/redisraft-restoration-check-20260913/report",
+    "--source-root",
+    "C:/modelfuzz_artifact",
+    "--source-manifest",
+    "redisraft/receiver-logging-run-20260908/build/source-sha256.json"
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "status": "complete",
+  "report_script_sha256": "5875c89edac0107d92aadfce3347341e4276fd1686cba6f1c8da35fe1a318056",
+  "input_summary_sha256": {
+    "results\\redisraft-restoration-check-20260913\\september-08-audited": "9bf10dd7f9828a7bab476a6e08006de5889ca0c98027dd4f79b338296d679fed",
+    "results\\redisraft-restoration-check-20260913\\september-10-audited": "884c40cb5ad62acc7d825c41557969afca28f82e5aa715c9fc3dc60c30492e9d"
+  },
+  "note": "Descriptive fixed-predicate occurrence metrics; no fitting, random sampling, or causal effect estimation."
+}

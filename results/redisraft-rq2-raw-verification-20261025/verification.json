@@ -1,0 +1,47 @@
+{
+  "status": "superseded",
+  "started_at": "2026-10-25T14:16:12.972276+00:00",
+  "command": [
+    "scripts/audit_redisraft_raw_rq2.py",
+    "--audit",
+    "results/redisraft-rq2-raw-verification-20261025",
+    "--raw-parent",
+    "data/redisraft-local-events-restored-20261025",
+    "--reference",
+    "results/redisraft-local-full-20260916-run1",
+    "--workers",
+    "6"
+  ],
+  "original_cases": 24968,
+  "supplemental_cases_used": 0,
+  "stages": [
+    {
+      "stage": "labels",
+      "command": [
+        "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\scripts\\label_redisraft_directory.py",
+        "--input",
+        "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run",
+        "--out",
+        "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\results\\redisraft-rq2-raw-verification-20261025\\labels",
+        "--expected-count",
+        "24968",
+        "--run-id",
+        "0",
+        "--iterations-file",
+        "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\results\\redisraft-rq2-raw-verification-20261025\\historical-iterations.json"
+      ],
+      "started_at": "2026-10-25T14:16:13.279672+00:00",
+      "status": "running"
+    }
+  ],
+  "checks": {
+    "instrumented_sources": {
+      "files": 33,
+      "all_hashes_match": true
+    }
+  },
+  "reason": "User narrowed scope to ISOLATION only before PRED started. Controller stopped; partial label worker also terminated. Direct ISOLATION and separate label replay started in fresh outputs.",
+  "superseded_at": "2026-10-25T14:30:41.980238+00:00"
+}

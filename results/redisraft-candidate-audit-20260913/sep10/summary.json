@@ -1,0 +1,70 @@
+{
+  "candidate_score_rows": 131040,
+  "candidates": 1260,
+  "cases": 24534,
+  "collision": {
+    "ternary": {
+      "all_cross_diagnosis_pairs": 811386,
+      "cases": 1720,
+      "cases_in_mixed_buckets": 16,
+      "colliding_cross_diagnosis_pairs": 9,
+      "distinct_vectors": 1688,
+      "family_support": {
+        "model_fuzz_message_id_registry_concurrency_failure": 6,
+        "redisraft_appendentries_log_file_write_failure": 19,
+        "redisraft_appendentries_receive_log_entry_decode_failure": 8,
+        "redisraft_appendentries_send_log_entry_decode_failure": 5,
+        "redisraft_apply_log_entry_decode_failure": 21,
+        "redisraft_flush_error_assertion": 41,
+        "redisraft_membership_reply_type_invariant": 1,
+        "redisraft_missing_membership_node_on_apply": 17,
+        "redisraft_peer_connection_state_failure": 2,
+        "redisraft_post_restore_empty_log_index_failure": 257,
+        "redisraft_requestvote_last_log_entry_decode_failure": 1108,
+        "redisraft_restore_log_entry_decode_failure": 193,
+        "redisraft_restore_membership_reconstruction_failure": 42
+      },
+      "minimum_deterministic_classification_errors": 7,
+      "minimum_error_fraction": 0.004069767441860465,
+      "mixed_diagnosis_buckets": 7,
+      "repeated_vector_buckets": 26
+    },
+    "truth": {
+      "all_cross_diagnosis_pairs": 811386,
+      "cases": 1720,
+      "cases_in_mixed_buckets": 16,
+      "colliding_cross_diagnosis_pairs": 9,
+      "distinct_vectors": 1688,
+      "family_support": {
+        "model_fuzz_message_id_registry_concurrency_failure": 6,
+        "redisraft_appendentries_log_file_write_failure": 19,
+        "redisraft_appendentries_receive_log_entry_decode_failure": 8,
+        "redisraft_appendentries_send_log_entry_decode_failure": 5,
+        "redisraft_apply_log_entry_decode_failure": 21,
+        "redisraft_flush_error_assertion": 41,
+        "redisraft_membership_reply_type_invariant": 1,
+        "redisraft_missing_membership_node_on_apply": 17,
+        "redisraft_peer_connection_state_failure": 2,
+        "redisraft_post_restore_empty_log_index_failure": 257,
+        "redisraft_requestvote_last_log_entry_decode_failure": 1108,
+        "redisraft_restore_log_entry_decode_failure": 193,
+        "redisraft_restore_membership_reconstruction_failure": 42
+      },
+      "minimum_deterministic_classification_errors": 7,
+      "minimum_error_fraction": 0.004069767441860465,
+      "mixed_diagnosis_buckets": 7,
+      "repeated_vector_buckets": 26
+    }
+  },
+  "collision_exclusions": {
+    "incomplete_diagnosis": 135,
+    "zero_or_multiple_primary_diagnoses": 493
+  },
+  "diagnosis_labels": 22,
+  "failures": 2348,
+  "native_groups_reproduced": 26,
+  "previous_score_rows_verified": 2028,
+  "primary_diagnosis_labels": 17,
+  "scalar_score_checks": 354,
+  "single_primary_failures": 1720
+}

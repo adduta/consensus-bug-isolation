@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "started_at": "2026-10-25T14:08:08.188312+00:00",
+  "command": [
+    "scripts/verify_redisraft_restored_archive.py",
+    "--bundle-root",
+    "redisraft/local-events",
+    "--reference",
+    "results/redisraft-local-full-20260916-run1",
+    "--extract-root",
+    "data/redisraft-local-events-restored-20261025",
+    "--out",
+    "results/redisraft-rq2-raw-verification-20261025"
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "git_commit": "dfbf0e8532edabd578815ed9478aa30a8395a9bc",
+  "bundle_root": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\redisraft\\local-events",
+  "reference": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1",
+  "extract_root": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025",
+  "original_cohort_only": true,
+  "bundles": [
+    {
+      "run": 1,
+      "archive_sha256": "dd315101f9b348bf0dc25f05e847a97087d40129a06dbf1cfd9592ee042477fd",
+      "inventory_sha256": "f1d37a9ccbbafaa8f1f748456911229c97de0f0795920f968218024d800ea626",
+      "compressed_hashes_match": true,
+      "source_bytes": 10638872963,
+      "source_files": 335860
+    },
+    {
+      "run": 2,
+      "archive_sha256": "a928ac599682c7b6039e7071e3699995b34d304ccaacec945fc13151784b5e0f",
+      "inventory_sha256": "9bcb7d122e531856dcc899eadc21be0d3ebe57b1099091ebd9f2108766928b4e",
+      "compressed_hashes_match": true,
+      "source_bytes": 10293220197,
+      "source_files": 338233
+    }
+  ],
+  "historical_artifacts_matched": 334017,
+  "historical_cases": 24968,
+  "receipt_inventory_cases": 24968,
+  "historical_inventory_matches": true,
+  "all_run1_payload_hashes_match": true,
+  "verified_files": 335860,
+  "verified_bytes": 10638872963,
+  "archived_files_by_root": {
+    "isolation_local_events_run_1": 334583,
+    "ile_r1_topup_001": 442,
+    "ile_r1_topup_002": 345,
+    "ile_r1_topup_003": 288,
+    "ile_r1_topup_004": 202
+  },
+  "extracted_original_files": 334583,
+  "extracted_original_bytes": 10613830313,
+  "elapsed_seconds": 476.5630000000001,
+  "completed_at": "2026-10-25T14:16:04.792536+00:00"
+}

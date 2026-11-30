@@ -1,0 +1,66 @@
+{
+  "status": "complete",
+  "pid": 30468,
+  "started_at": "2026-09-16T18:11:23.377354+00:00",
+  "total": 24968,
+  "max_comparisons": 1,
+  "workers": 6,
+  "commands": [
+    {
+      "name": "isolation",
+      "command": [
+        "C:\\Users\\Alexandra\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "C:\\thesis\\consensus-bug-isolation\\scripts\\redisraft_isolation.py",
+        "--data-dir",
+        "C:\\modelfuzz_artifact\\results\\local-events-integration-20260915\\isolation_local_events_run_1\\run",
+        "--labels",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\labels\\scenarios.jsonl",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\read-decode-one-comparison-20260916\\run",
+        "--receiver",
+        "--receipt-validation",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\validation.json",
+        "--local-events",
+        "read-decode",
+        "--max-comparisons",
+        "1",
+        "--workers",
+        "6",
+        "--save-observations",
+        "--observations-gzip",
+        "--progress-every",
+        "100"
+      ],
+      "started_at": "2026-09-16T18:11:23.388452+00:00",
+      "pid": 5336,
+      "exit_code": 0,
+      "finished_at": "2026-09-16T18:36:54.144278+00:00"
+    },
+    {
+      "name": "analysis",
+      "command": [
+        "C:\\Users\\Alexandra\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\analyze_run.py",
+        "--run",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\read-decode-one-comparison-20260916\\run",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\read-decode-one-comparison-20260916\\analysis"
+      ],
+      "started_at": "2026-09-16T18:36:54.144278+00:00",
+      "pid": 5712,
+      "exit_code": 0,
+      "finished_at": "2026-09-16T18:37:24.167040+00:00"
+    }
+  ],
+  "updated_at": "2026-09-16T18:37:24.182983+00:00",
+  "stage": "analysis",
+  "progress": {
+    "completed": 24600,
+    "total": 24968,
+    "eligible": 24600,
+    "reported_elapsed_seconds": 1514.0
+  },
+  "finished_at": "2026-09-16T18:37:24.182983+00:00"
+}

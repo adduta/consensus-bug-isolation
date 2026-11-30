@@ -1,0 +1,72 @@
+{
+  "status": "complete",
+  "started_at": "2026-09-14T18:28:07.810354+00:00",
+  "commands": [
+    {
+      "name": "network",
+      "command": [
+        "C:\\Users\\Alexandra\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\run_local_capture.py",
+        "--data-dir",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\smoke-20\\cohort",
+        "--labels",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\smoke-20\\labels\\scenarios.jsonl",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\smoke-20\\network",
+        "--receiver",
+        "--receipt-validation",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\smoke-20\\validation.json",
+        "--max-comparisons",
+        "2",
+        "--workers",
+        "1"
+      ],
+      "environment": {
+        "RR_LOCAL_MODE": "network"
+      },
+      "started_at": "2026-09-14T18:28:07.930646+00:00",
+      "finished_at": "2026-09-14T18:28:29.058933+00:00"
+    },
+    {
+      "name": "all",
+      "command": [
+        "C:\\Users\\Alexandra\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\run_local_capture.py",
+        "--data-dir",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\smoke-20\\cohort",
+        "--labels",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\smoke-20\\labels\\scenarios.jsonl",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\smoke-20\\all",
+        "--receiver",
+        "--receipt-validation",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\smoke-20\\validation.json",
+        "--max-comparisons",
+        "2",
+        "--workers",
+        "1"
+      ],
+      "environment": {
+        "RR_LOCAL_MODE": "all"
+      },
+      "started_at": "2026-09-14T18:28:29.062231+00:00",
+      "finished_at": "2026-09-14T18:33:27.202771+00:00"
+    },
+    {
+      "name": "compare",
+      "command": [
+        "C:\\Users\\Alexandra\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\analyze_pilot.py",
+        "--base",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\smoke-20",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\smoke-20\\analysis"
+      ],
+      "environment": {},
+      "started_at": "2026-09-14T18:33:27.202771+00:00",
+      "finished_at": "2026-09-14T18:33:33.686916+00:00"
+    }
+  ],
+  "step": "compare",
+  "finished_at": "2026-09-14T18:33:33.686916+00:00"
+}

@@ -1,0 +1,124 @@
+{
+  "started_at": "2026-09-06T11:48:01.430059+00:00",
+  "git_commit": "8deae2d7179c9adf96011f19cf9046085303c698",
+  "branch": "adduta/extend-to-more-consensus-protocols",
+  "git_dirty": true,
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "executable": "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "foobar",
+  "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "scope": "Fresh archive extraction; 3212 predicates with up to two same-pair comparisons; no new fuzzing",
+  "seeds": [
+    20260905,
+    20260906,
+    20260907
+  ],
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_redisraft_grammar.py",
+        "tests/test_group_quality.py",
+        "tests/test_redisraft_protocol.py",
+        "tests/test_run_analysis_cli.py",
+        "tests/test_cache_protocol.py",
+        "tests/test_predicates_generic.py",
+        "-q"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.7518185999942943
+    },
+    {
+      "name": "features",
+      "command": [
+        "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.rq2_redisraft_features",
+        "--max-comparisons",
+        "2",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-two-comparisons-2026-09-06\\data"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 521.7158698999992
+    },
+    {
+      "name": "compatibility",
+      "command": [
+        "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.rq2_compatibility",
+        "--data",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-two-comparisons-2026-09-06\\data",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-two-comparisons-2026-09-06\\compatibility.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 115.54965330001141
+    },
+    {
+      "name": "isolation",
+      "command": [
+        "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.rq2_evaluate",
+        "--stream-features",
+        "--data",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-two-comparisons-2026-09-06\\data",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-two-comparisons-2026-09-06\\groups"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 176.03895820000616
+    },
+    {
+      "name": "verification",
+      "command": [
+        "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.rq2_verify",
+        "--data",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-two-comparisons-2026-09-06\\data",
+        "--results",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-two-comparisons-2026-09-06\\groups"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 32.54553649999434
+    },
+    {
+      "name": "tables",
+      "command": [
+        "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.rq2_tables",
+        "--results",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-two-comparisons-2026-09-06\\groups",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-two-comparisons-2026-09-06\\tables"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.17518160000327043
+    },
+    {
+      "name": "single-control",
+      "command": [
+        "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.rq2_evaluate",
+        "--stream-features",
+        "--data",
+        "results/redisraft-isolation-2026-09-06-fresh/data",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-two-comparisons-2026-09-06\\single-control"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 45.17990830000781
+    }
+  ],
+  "completed_at": "2026-09-06T12:02:54.558724+00:00",
+  "status": "completed"
+}

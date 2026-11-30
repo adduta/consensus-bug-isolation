@@ -1,0 +1,2434 @@
+{
+  "september-08-audited": [
+    {
+      "family": "redisraft_post_restore_empty_log_index_failure",
+      "outcome": "failed",
+      "scenario": "run_0/iter_00048",
+      "node": 3,
+      "pid": 41390,
+      "log": "C:\\thesis\\consensus-bug-isolation\\redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_48.log",
+      "log_sha256": "584b5633a1eac42b70f56224eca69e11a83e5985703822291a167e711bb52a1b",
+      "excerpts": [
+        {
+          "line": 2717,
+          "text": "41390:C 07 Sep 2026 22:37:13.371 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo"
+        },
+        {
+          "line": 2725,
+          "text": "41390:M 07 Sep 2026 22:37:13.385 * <raft> Raft module loaded, state is 'loading'"
+        },
+        {
+          "line": 2733,
+          "text": "41390:M 07 Sep 2026 22:37:13.485 * <raft> Loading: Redis loading complete, snapshot NOT LOADED"
+        },
+        {
+          "line": 2735,
+          "text": "41390:M 07 Sep 2026 22:37:13.487 * <raft> Test network starting message polling thread"
+        },
+        {
+          "line": 2739,
+          "text": "41390:M 07 Sep 2026 22:37:13.488 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 3850,
+          "text": "PRED BRANCH redisraft/src/raft.c:1556:5 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 3950,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 3952,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+          "stream": "stderr"
+        }
+      ],
+      "receipts": [
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_48.receipts\\node_3_boot_1.jsonl",
+          "sha256": "acdf3c8151d1d7a1f2edec005bce3a0e69f1e2fc509088bb0799f4a38b1196a5",
+          "scope": "previous_boot",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "3",
+              "boot": 1,
+              "pid": 41035,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "3",
+              "boot": 1,
+              "pid": 41035,
+              "receive_seq": 1,
+              "message": {
+                "from": "1",
+                "to": "3",
+                "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 4.0, \"prev_log_term\": 1.0, \"leader_commit\": 4.0, \"msg_id\": 10.0, \"entries\": [ ] }",
+                "type": "append_entries_request",
+                "id": "1_3_1"
+              }
+            }
+          ]
+        },
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_48.receipts\\node_3_boot_3.jsonl",
+          "sha256": "05e7580a321bb731cf8b239af6d90326284c559dba472903e863bf2d691e1773",
+          "scope": "current_boot_not_temporally_cut",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "3",
+              "boot": 3,
+              "pid": 41390,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "3",
+              "boot": 3,
+              "pid": 41390,
+              "receive_seq": 1,
+              "message": {
+                "from": "1",
+                "to": "3",
+                "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 4.0, \"prev_log_term\": 1.0, \"leader_commit\": 4.0, \"msg_id\": 10.0, \"entries\": [ ] }",
+                "type": "append_entries_request",
+                "id": "1_3_1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "redisraft_post_restore_empty_log_index_failure",
+      "outcome": "successful",
+      "scenario": "run_0/iter_00003",
+      "node": 1,
+      "pid": 33454,
+      "log": "C:\\thesis\\consensus-bug-isolation\\redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_3.log",
+      "log_sha256": "6e6e9ea98a13489b0bee52aae6b67f957b1d0d1187679e1539e23483215a382f",
+      "excerpts": [
+        {
+          "line": 36,
+          "text": "33454:C 07 Sep 2026 22:36:31.276 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo"
+        },
+        {
+          "line": 44,
+          "text": "33454:M 07 Sep 2026 22:36:31.302 * <raft> Raft module loaded, state is 'loading'"
+        },
+        {
+          "line": 53,
+          "text": "33454:M 07 Sep 2026 22:36:31.402 * <raft> Loading: Redis loading complete, snapshot NOT LOADED"
+        },
+        {
+          "line": 55,
+          "text": "33454:M 07 Sep 2026 22:36:31.405 * <raft> Test network starting message polling thread"
+        },
+        {
+          "line": 58,
+          "text": "33454:M 07 Sep 2026 22:36:31.406 * <raft> Raft state after loading log: log_count=5, first_idx=1, current_idx=5, last_applied_idx=0"
+        },
+        {
+          "line": 59,
+          "text": "33454:M 07 Sep 2026 22:36:31.406 . <raft> Raft term=1, vote=-1"
+        },
+        {
+          "line": 61,
+          "text": "33454:signal-handler (1788820591) Received SIGINT scheduling shutdown..."
+        },
+        {
+          "line": 953,
+          "text": "PRED BRANCH redisraft/src/raft.c:1556:5 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 1093,
+          "text": "PRED BRANCH redisraft/src/raft.c:1591:9 0",
+          "stream": "stderr"
+        }
+      ],
+      "receipts": [
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_3.receipts\\node_1_boot_1.jsonl",
+          "sha256": "0db1d029b00365b2548059edbd0344351c35452f5e256bca1a32024c60e3deaa",
+          "scope": "previous_boot",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 1,
+              "pid": 32928,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 1,
+              "pid": 32928,
+              "receive_seq": 1,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 7.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_0"
+              }
+            }
+          ]
+        },
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_3.receipts\\node_1_boot_2.jsonl",
+          "sha256": "dbba8024844a91bfccfd49b95658190646f1b5085b2e1c6bdf5dde09277b478c",
+          "scope": "current_boot_not_temporally_cut",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 2,
+              "pid": 33454,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 33454,
+              "receive_seq": 1,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 0, \"current_idx\": 0.0, \"msg_id\": 6.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_2"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 33454,
+              "receive_seq": 2,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 0, \"current_idx\": 0.0, \"msg_id\": 6.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_2"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 33454,
+              "receive_seq": 3,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 3.0, \"msg_id\": 1.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_3"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 33454,
+              "receive_seq": 4,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 0, \"current_idx\": 0.0, \"msg_id\": 6.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "redisraft_restore_log_entry_decode_failure",
+      "outcome": "failed",
+      "scenario": "run_0/iter_00039",
+      "node": 1,
+      "pid": 39322,
+      "log": "C:\\thesis\\consensus-bug-isolation\\redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_39.log",
+      "log_sha256": "ee11a42241ef78eb43d52e55a48132127cb4017e6196851e183fa8259be5d1d3",
+      "excerpts": [
+        {
+          "line": 45,
+          "text": "39322:C 07 Sep 2026 22:37:03.076 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo"
+        },
+        {
+          "line": 53,
+          "text": "39322:M 07 Sep 2026 22:37:03.091 * <raft> Raft module loaded, state is 'loading'"
+        },
+        {
+          "line": 61,
+          "text": "39322:M 07 Sep 2026 22:37:03.191 * <raft> Loading: Redis loading complete, snapshot NOT LOADED"
+        },
+        {
+          "line": 63,
+          "text": "39322:M 07 Sep 2026 22:37:03.193 * <raft> Test network starting message polling thread"
+        },
+        {
+          "line": 68,
+          "text": "39322:M 07 Sep 2026 22:37:03.195 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 69,
+          "text": "39322:M 07 Sep 2026 22:37:03.195 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 86,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)[0x7efe4952a7a2]"
+        },
+        {
+          "line": 568,
+          "text": "39322:M 07 Sep 2026 22:37:03.196 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 570,
+          "text": "39322:M 07 Sep 2026 22:37:03.196 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 596,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)[0x7efe4952a7a2]"
+        },
+        {
+          "line": 2126,
+          "text": "PRED BRANCH redisraft/src/raft.c:1556:5 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 2227,
+          "text": "PRED BRANCH redisraft/src/test_network_wrapper.c:387:9 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 2274,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 2277,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+          "stream": "stderr"
+        }
+      ],
+      "receipts": [
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_39.receipts\\node_1_boot_1.jsonl",
+          "sha256": "0e97d23ea71592409d7b25524b9a41f7334afe4254a113d444bb2d1d2e271e90",
+          "scope": "previous_boot",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 1,
+              "pid": 39024,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 1,
+              "pid": 39024,
+              "receive_seq": 1,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 2.0, \"last_log_idx\": 3.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "2_1_1"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 1,
+              "pid": 39024,
+              "receive_seq": 2,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 3.0, \"msg_id\": 1.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_0"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 1,
+              "pid": 39024,
+              "receive_seq": 3,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 0, \"current_idx\": 0.0, \"msg_id\": 13.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_0"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 1,
+              "pid": 39024,
+              "receive_seq": 4,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 7.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_1"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 1,
+              "pid": 39024,
+              "receive_seq": 5,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 10.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_3"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 1,
+              "pid": 39024,
+              "receive_seq": 6,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 5.0, \"msg_id\": 15.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_2"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 1,
+              "pid": 39024,
+              "receive_seq": 7,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 3.0, \"last_log_idx\": 5.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "3_1_5"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 1,
+              "pid": 39024,
+              "receive_seq": 8,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 3.0, \"msg_id\": 1.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_1"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 1,
+              "pid": 39024,
+              "receive_seq": 9,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 3.0, \"msg_id\": 1.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_0"
+              }
+            }
+          ]
+        },
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_39.receipts\\node_1_boot_2.jsonl",
+          "sha256": "d2b75a7ca999a58bfc559e17d3d00282fbf50a4806c196bb25e342240c4c2f1a",
+          "scope": "current_boot_not_temporally_cut",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 2,
+              "pid": 39322,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 39322,
+              "receive_seq": 1,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 2.0, \"last_log_idx\": 3.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "2_1_3"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 39322,
+              "receive_seq": 2,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 2.0, \"last_log_idx\": 3.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "2_1_2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "redisraft_restore_log_entry_decode_failure",
+      "outcome": "successful",
+      "scenario": "run_0/iter_00002",
+      "node": 1,
+      "pid": 33323,
+      "log": "C:\\thesis\\consensus-bug-isolation\\redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_2.log",
+      "log_sha256": "3f855e93370f243704c7a771ce8d6452614a5902f766bb34822fa7b6c3ffd217",
+      "excerpts": [
+        {
+          "line": 41,
+          "text": "33323:C 07 Sep 2026 22:36:30.762 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo"
+        },
+        {
+          "line": 49,
+          "text": "33323:M 07 Sep 2026 22:36:30.782 * <raft> Raft module loaded, state is 'loading'"
+        },
+        {
+          "line": 58,
+          "text": "33323:M 07 Sep 2026 22:36:30.882 * <raft> Loading: Redis loading complete, snapshot NOT LOADED"
+        },
+        {
+          "line": 60,
+          "text": "33323:M 07 Sep 2026 22:36:30.887 * <raft> Test network starting message polling thread"
+        },
+        {
+          "line": 63,
+          "text": "33323:M 07 Sep 2026 22:36:30.890 * <raft> Raft state after loading log: log_count=6, first_idx=1, current_idx=6, last_applied_idx=0"
+        },
+        {
+          "line": 64,
+          "text": "33323:M 07 Sep 2026 22:36:30.890 . <raft> Raft term=1, vote=-1"
+        },
+        {
+          "line": 65,
+          "text": "33323:signal-handler (1788820591) Received SIGINT scheduling shutdown..."
+        },
+        {
+          "line": 1088,
+          "text": "PRED BRANCH redisraft/src/raft.c:1556:5 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 1225,
+          "text": "PRED BRANCH redisraft/src/test_network_wrapper.c:387:9 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 1242,
+          "text": "PRED BRANCH redisraft/src/raft.c:1591:9 0",
+          "stream": "stderr"
+        }
+      ],
+      "receipts": [
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_2.receipts\\node_1_boot_1.jsonl",
+          "sha256": "e312a7da67750956ea35e47b147cf009bf76cc525e986741cb83cb2eaf9157a4",
+          "scope": "previous_boot",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 1,
+              "pid": 32925,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 1,
+              "pid": 32925,
+              "receive_seq": 1,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 12.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_1"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 1,
+              "pid": 32925,
+              "receive_seq": 2,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 6.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_0"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 1,
+              "pid": 32925,
+              "receive_seq": 3,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 9.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_2"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 1,
+              "pid": 32925,
+              "receive_seq": 4,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 12.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_1"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 1,
+              "pid": 32925,
+              "receive_seq": 5,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 2.0, \"last_log_idx\": 3.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "2_1_3"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 1,
+              "pid": 32925,
+              "receive_seq": 6,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 0, \"current_idx\": 0.0, \"msg_id\": 5.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_0"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 1,
+              "pid": 32925,
+              "receive_seq": 7,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 3.0, \"msg_id\": 2.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_1"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 1,
+              "pid": 32925,
+              "receive_seq": 8,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 3.0, \"msg_id\": 4.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_2"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 1,
+              "pid": 32925,
+              "receive_seq": 9,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 3.0, \"last_log_idx\": 4.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "3_1_4"
+              }
+            }
+          ]
+        },
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_2.receipts\\node_1_boot_2.jsonl",
+          "sha256": "a633c1ef8beb9ce79ee7fbb4f2341aca2a2f1ae2665d82e48bbfea46f7e8fbdb",
+          "scope": "current_boot_not_temporally_cut",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 2,
+              "pid": 33323,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 33323,
+              "receive_seq": 1,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 5.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_0"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 33323,
+              "receive_seq": 2,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 12.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_7"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 33323,
+              "receive_seq": 3,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 3.0, \"last_log_idx\": 4.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "3_1_5"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 33323,
+              "receive_seq": 4,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 3.0, \"last_log_idx\": 4.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "3_1_6"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 33323,
+              "receive_seq": 5,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 5.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_0"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 33323,
+              "receive_seq": 6,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 2.0, \"last_log_idx\": 4.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "2_1_1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "redisraft_restore_membership_reconstruction_failure",
+      "outcome": "failed",
+      "scenario": "run_0/iter_00760",
+      "node": 1,
+      "pid": 54077,
+      "log": "C:\\thesis\\consensus-bug-isolation\\redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_760.log",
+      "log_sha256": "e912b9c7ffa478eeaa9787a463ce0d089bf44a699f230c006800c3b2bec9f2de",
+      "excerpts": [
+        {
+          "line": 61,
+          "text": "54077:C 07 Sep 2026 22:47:33.720 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo"
+        },
+        {
+          "line": 69,
+          "text": "54077:M 07 Sep 2026 22:47:33.736 * <raft> Raft module loaded, state is 'loading'"
+        },
+        {
+          "line": 77,
+          "text": "54077:M 07 Sep 2026 22:47:33.836 * <raft> Loading: Redis loading complete, snapshot NOT LOADED"
+        },
+        {
+          "line": 79,
+          "text": "54077:M 07 Sep 2026 22:47:33.838 * <raft> Test network starting message polling thread"
+        },
+        {
+          "line": 84,
+          "text": "54077:M 07 Sep 2026 22:47:33.839 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 98,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_append_cfg_change+0x482)[0x7fe9d619ac82]"
+        },
+        {
+          "line": 99,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0x190)[0x7fe9d61a1890]"
+        },
+        {
+          "line": 484,
+          "text": ".O.O.O.O.O.O.O.O.O.O.O.O.O.O.O.O.O.O.O.O.O.O.O.O.O.O.O.54077:signal-handler (1788821254) Received SIGINT scheduling shutdown..."
+        },
+        {
+          "line": 1863,
+          "text": "PRED BRANCH redisraft/src/raft.c:1556:5 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 1940,
+          "text": "PRED BRANCH redisraft/src/test_network_wrapper.c:387:9 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 2020,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 2023,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+          "stream": "stderr"
+        }
+      ],
+      "receipts": [
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_760.receipts\\node_1_boot_2.jsonl",
+          "sha256": "ebc56a41b69e66106076c30cbcc411cfd01d5fc55a9fba06337484c8ed6ceda5",
+          "scope": "previous_boot",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 2,
+              "pid": 53847,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 53847,
+              "receive_seq": 1,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 3.0, \"last_log_idx\": 4.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "3_1_3"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 53847,
+              "receive_seq": 2,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 5.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_2"
+              }
+            }
+          ]
+        },
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_760.receipts\\node_1_boot_3.jsonl",
+          "sha256": "4e0ad77e98ef862a09f83dc36dc4cc72854a514c1ace6b9434851957707e6d8c",
+          "scope": "current_boot_not_temporally_cut",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 3,
+              "pid": 54077,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 54077,
+              "receive_seq": 1,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 3.0, \"last_log_idx\": 4.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "3_1_3"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 54077,
+              "receive_seq": 2,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 14.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_5"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 54077,
+              "receive_seq": 3,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 14.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_4"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 54077,
+              "receive_seq": 4,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 14.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_5"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 54077,
+              "receive_seq": 5,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 3.0, \"last_log_idx\": 4.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "3_1_0"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 54077,
+              "receive_seq": 6,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 3.0, \"last_log_idx\": 4.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "3_1_0"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 54077,
+              "receive_seq": 7,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 17.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_2"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 54077,
+              "receive_seq": 8,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 3.0, \"last_log_idx\": 4.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "3_1_1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "redisraft_restore_membership_reconstruction_failure",
+      "outcome": "successful",
+      "scenario": "run_0/iter_01017",
+      "node": 1,
+      "pid": 94661,
+      "log": "C:\\thesis\\consensus-bug-isolation\\redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_1017.log",
+      "log_sha256": "8249b5921ff906eb7ebbf2b54168eb472945c9e4a31ca1df5134aead397204cc",
+      "excerpts": [
+        {
+          "line": 60,
+          "text": "94661:C 07 Sep 2026 22:51:17.697 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo"
+        },
+        {
+          "line": 68,
+          "text": "94661:M 07 Sep 2026 22:51:17.712 * <raft> Raft module loaded, state is 'loading'"
+        },
+        {
+          "line": 77,
+          "text": "94661:M 07 Sep 2026 22:51:17.812 * <raft> Loading: Redis loading complete, snapshot NOT LOADED"
+        },
+        {
+          "line": 79,
+          "text": "94661:M 07 Sep 2026 22:51:17.814 * <raft> Test network starting message polling thread"
+        },
+        {
+          "line": 82,
+          "text": "94661:M 07 Sep 2026 22:51:17.815 * <raft> Raft state after loading log: log_count=5, first_idx=1, current_idx=5, last_applied_idx=0"
+        },
+        {
+          "line": 83,
+          "text": "94661:M 07 Sep 2026 22:51:17.815 . <raft> Raft term=1, vote=-1"
+        },
+        {
+          "line": 88,
+          "text": "94661:signal-handler (1788821478) Received SIGINT scheduling shutdown..."
+        },
+        {
+          "line": 1266,
+          "text": "PRED BRANCH redisraft/src/raft.c:1556:5 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 1398,
+          "text": "PRED BRANCH redisraft/src/raft.c:1591:9 0",
+          "stream": "stderr"
+        }
+      ],
+      "receipts": [
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_1017.receipts\\node_1_boot_2.jsonl",
+          "sha256": "c204f19d6fd8a6bac43a73837330a1b9cb6d90acbbc16681af8f7ca4abf618e6",
+          "scope": "previous_boot",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 2,
+              "pid": 94631,
+              "receive_seq": 0
+            }
+          ]
+        },
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_1017.receipts\\node_1_boot_3.jsonl",
+          "sha256": "f2ebb688f5e92dc1113549898ff79f94d5d129db0a2df4884dac868ee619aa88",
+          "scope": "current_boot_not_temporally_cut",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 3,
+              "pid": 94661,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 94661,
+              "receive_seq": 1,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 5.0, \"msg_id\": 11.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_0"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "september-10-audited": [
+    {
+      "family": "redisraft_post_restore_empty_log_index_failure",
+      "outcome": "failed",
+      "scenario": "run_0/iter_02091",
+      "node": 1,
+      "pid": 35605,
+      "log": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run\\0\\tlc_2091.log",
+      "log_sha256": "b94dbe833d460cc36d945e28e3998add5b304656fb053286e7cf8271496f5165",
+      "excerpts": [
+        {
+          "line": 13023,
+          "text": "35605:C 09 Sep 2026 22:31:19.510 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo"
+        },
+        {
+          "line": 13031,
+          "text": "35605:M 09 Sep 2026 22:31:19.550 * <raft> Raft module loaded, state is 'loading'"
+        },
+        {
+          "line": 13037,
+          "text": "35605:M 09 Sep 2026 22:31:19.649 * <raft> Loading: Redis loading complete, snapshot NOT LOADED"
+        },
+        {
+          "line": 13039,
+          "text": "35605:M 09 Sep 2026 22:31:19.651 * <raft> Test network starting message polling thread"
+        },
+        {
+          "line": 13043,
+          "text": "35605:M 09 Sep 2026 22:31:19.651 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 13428,
+          "text": ".O.O.O.35605:signal-handler (1788993079) Received SIGINT scheduling shutdown..."
+        },
+        {
+          "line": 15473,
+          "text": "PRED BRANCH redisraft/src/raft.c:1556:5 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 15563,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 15565,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+          "stream": "stderr"
+        }
+      ],
+      "receipts": [
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run\\0\\tlc_2091.receipts\\node_1_boot_3.jsonl",
+          "sha256": "a9679babdfd6970b42a8bf27988820e3325f464018dc1dba83a99680f2d95de6",
+          "scope": "previous_boot",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 3,
+              "pid": 35552,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 35552,
+              "receive_seq": 1,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 3.0, \"last_log_idx\": 5.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "3_1_0"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 35552,
+              "receive_seq": 2,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 6.0, \"msg_id\": 12.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_1"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 35552,
+              "receive_seq": 3,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 6.0, \"msg_id\": 15.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_2"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 35552,
+              "receive_seq": 4,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 6.0, \"msg_id\": 12.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_1"
+              }
+            }
+          ]
+        },
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run\\0\\tlc_2091.receipts\\node_1_boot_4.jsonl",
+          "sha256": "8432eff9c031d2584709c7f4908ab6b2a1ac6fd53464fb9f0c6e4b6a7157f41a",
+          "scope": "current_boot_not_temporally_cut",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 4,
+              "pid": 35605,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 35605,
+              "receive_seq": 1,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 3.0, \"msg_id\": 3.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_3"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 35605,
+              "receive_seq": 2,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 0, \"current_idx\": 3.0, \"msg_id\": 6.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_2"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 35605,
+              "receive_seq": 3,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 3.0, \"msg_id\": 1.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "redisraft_post_restore_empty_log_index_failure",
+      "outcome": "successful",
+      "scenario": "run_0/iter_00774",
+      "node": 1,
+      "pid": 19261,
+      "log": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run\\0\\tlc_774.log",
+      "log_sha256": "5b1501f10935d3a0e57963ff6d5acf62537a89c42b622e72c28f9b798044e581",
+      "excerpts": [
+        {
+          "line": 78,
+          "text": "19261:C 09 Sep 2026 22:12:21.760 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo"
+        },
+        {
+          "line": 86,
+          "text": "19261:M 09 Sep 2026 22:12:21.774 * <raft> Raft module loaded, state is 'loading'"
+        },
+        {
+          "line": 92,
+          "text": "19261:M 09 Sep 2026 22:12:21.874 * <raft> Loading: Redis loading complete, snapshot NOT LOADED"
+        },
+        {
+          "line": 94,
+          "text": "19261:M 09 Sep 2026 22:12:21.876 * <raft> Test network starting message polling thread"
+        },
+        {
+          "line": 97,
+          "text": "19261:M 09 Sep 2026 22:12:21.877 * <raft> Raft state after loading log: log_count=6, first_idx=1, current_idx=6, last_applied_idx=0"
+        },
+        {
+          "line": 98,
+          "text": "19261:M 09 Sep 2026 22:12:21.877 . <raft> Raft term=1, vote=-1"
+        },
+        {
+          "line": 102,
+          "text": "19261:signal-handler (1788991942) Received SIGINT scheduling shutdown..."
+        },
+        {
+          "line": 1805,
+          "text": "PRED BRANCH redisraft/src/raft.c:1556:5 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 1937,
+          "text": "PRED BRANCH redisraft/src/raft.c:1591:9 0",
+          "stream": "stderr"
+        },
+        {
+          "line": 2016,
+          "text": "PRED BRANCH redisraft/src/test_network_wrapper.c:387:9 1",
+          "stream": "stderr"
+        }
+      ],
+      "receipts": [
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run\\0\\tlc_774.receipts\\node_1_boot_3.jsonl",
+          "sha256": "2b2e94d760a71a41c6e96091956d98f1b5abecfef0320a51c1dbc3a35965b686",
+          "scope": "previous_boot",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 3,
+              "pid": 19203,
+              "receive_seq": 0
+            }
+          ]
+        },
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run\\0\\tlc_774.receipts\\node_1_boot_4.jsonl",
+          "sha256": "048e98982bae7cbda4522070f3f1ec195b3f747226c85e37bcab798a0e4277a3",
+          "scope": "current_boot_not_temporally_cut",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 4,
+              "pid": 19261,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 19261,
+              "receive_seq": 1,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 3.0, \"last_log_idx\": 5.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "3_1_4"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 19261,
+              "receive_seq": 2,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 5.0, \"msg_id\": 13.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_5"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 19261,
+              "receive_seq": 3,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 5.0, \"msg_id\": 13.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_6"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 19261,
+              "receive_seq": 4,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 5.0, \"msg_id\": 16.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_0"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 19261,
+              "receive_seq": 5,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 5.0, \"msg_id\": 19.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_2"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 19261,
+              "receive_seq": 6,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 5.0, \"msg_id\": 13.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_1"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 19261,
+              "receive_seq": 7,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 5.0, \"msg_id\": 16.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_0"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 19261,
+              "receive_seq": 8,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 5.0, \"msg_id\": 22.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_3"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 19261,
+              "receive_seq": 9,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 5.0, \"msg_id\": 22.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_3"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 19261,
+              "receive_seq": 10,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 0, \"current_idx\": 3.0, \"msg_id\": 12.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_5"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 19261,
+              "receive_seq": 11,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 4.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_7"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 19261,
+              "receive_seq": 12,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 0, \"current_idx\": 3.0, \"msg_id\": 7.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_6"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 19261,
+              "receive_seq": 13,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 0, \"current_idx\": 3.0, \"msg_id\": 12.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "redisraft_restore_log_entry_decode_failure",
+      "outcome": "failed",
+      "scenario": "run_0/iter_00216",
+      "node": 1,
+      "pid": 17846,
+      "log": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run\\0\\tlc_216.log",
+      "log_sha256": "7318218ff2b64f4e9350304be8604d85920873f3f247228e9a6d31985c3703fb",
+      "excerpts": [
+        {
+          "line": 90,
+          "text": "17846:C 09 Sep 2026 22:04:16.338 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo"
+        },
+        {
+          "line": 98,
+          "text": "17846:M 09 Sep 2026 22:04:16.353 * <raft> Raft module loaded, state is 'loading'"
+        },
+        {
+          "line": 107,
+          "text": "17846:M 09 Sep 2026 22:04:16.454 * <raft> Loading: Redis loading complete, snapshot NOT LOADED"
+        },
+        {
+          "line": 109,
+          "text": "17846:M 09 Sep 2026 22:04:16.455 * <raft> Test network starting message polling thread"
+        },
+        {
+          "line": 113,
+          "text": "17846:M 09 Sep 2026 22:04:16.455 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 360,
+          "text": "17846:M 09 Sep 2026 22:04:16.456 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 362,
+          "text": "17846:M 09 Sep 2026 22:04:16.456 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 377,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)[0x7f8a165a17a2]"
+        },
+        {
+          "line": 857,
+          "text": "17846:M 09 Sep 2026 22:04:16.458 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 2914,
+          "text": "PRED BRANCH redisraft/src/raft.c:1556:5 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 2994,
+          "text": "PRED BRANCH redisraft/src/test_network_wrapper.c:387:9 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 3054,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 3057,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+          "stream": "stderr"
+        }
+      ],
+      "receipts": [
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run\\0\\tlc_216.receipts\\node_1_boot_3.jsonl",
+          "sha256": "f0f12e655333e4f4a212e8aff5c29140d454a39ddc9b6e1d58c415c6aae4d681",
+          "scope": "previous_boot",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 3,
+              "pid": 17739,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 17739,
+              "receive_seq": 1,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 0, \"current_idx\": 0.0, \"msg_id\": 3.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_1"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 17739,
+              "receive_seq": 2,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 3.0, \"msg_id\": 1.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_2"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 17739,
+              "receive_seq": 3,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 0, \"current_idx\": 0.0, \"msg_id\": 3.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_1"
+              }
+            }
+          ]
+        },
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run\\0\\tlc_216.receipts\\node_1_boot_4.jsonl",
+          "sha256": "cfcc1f2ef47490f5bbafd77b88f719d0b33e21b42bfb34967519914148bf50ea",
+          "scope": "current_boot_not_temporally_cut",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 4,
+              "pid": 17846,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 17846,
+              "receive_seq": 1,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 3.0, \"candidate_id\": 3.0, \"last_log_idx\": 5.0, \"last_log_term\": 2.0 }",
+                "type": "request_vote_request",
+                "id": "3_1_2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "redisraft_restore_log_entry_decode_failure",
+      "outcome": "successful",
+      "scenario": "run_0/iter_00773",
+      "node": 1,
+      "pid": 19052,
+      "log": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run\\0\\tlc_773.log",
+      "log_sha256": "1dd4bb65f09dd98271333685618396bc634e9a46580b2a958cc37ea951c0f4a5",
+      "excerpts": [
+        {
+          "line": 1288,
+          "text": "19052:C 09 Sep 2026 22:12:20.987 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo"
+        },
+        {
+          "line": 1296,
+          "text": "19052:M 09 Sep 2026 22:12:21.024 * <raft> Raft module loaded, state is 'loading'"
+        },
+        {
+          "line": 1302,
+          "text": "19052:M 09 Sep 2026 22:12:21.124 * <raft> Loading: Redis loading complete, snapshot NOT LOADED"
+        },
+        {
+          "line": 1304,
+          "text": "19052:M 09 Sep 2026 22:12:21.128 * <raft> Test network starting message polling thread"
+        },
+        {
+          "line": 1307,
+          "text": "19052:M 09 Sep 2026 22:12:21.129 * <raft> Raft state after loading log: log_count=6, first_idx=1, current_idx=6, last_applied_idx=0"
+        },
+        {
+          "line": 1308,
+          "text": "19052:M 09 Sep 2026 22:12:21.129 . <raft> Raft term=2, vote=-1"
+        },
+        {
+          "line": 1313,
+          "text": "19052:signal-handler (1788991941) Received SIGINT scheduling shutdown..."
+        },
+        {
+          "line": 3138,
+          "text": "PRED BRANCH redisraft/src/raft.c:1556:5 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 3270,
+          "text": "PRED BRANCH redisraft/src/raft.c:1591:9 0",
+          "stream": "stderr"
+        }
+      ],
+      "receipts": [
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run\\0\\tlc_773.receipts\\node_1_boot_3.jsonl",
+          "sha256": "86a38662a3ded62d0e5f48ceb971be638febcdb0c8c13be461e71b55654b34b4",
+          "scope": "previous_boot",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 3,
+              "pid": 19004,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 19004,
+              "receive_seq": 1,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 8.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_3"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 19004,
+              "receive_seq": 2,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 0, \"current_idx\": 0.0, \"msg_id\": 11.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_1"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 19004,
+              "receive_seq": 3,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 5.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_2"
+              }
+            }
+          ]
+        },
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run\\0\\tlc_773.receipts\\node_1_boot_4.jsonl",
+          "sha256": "02f5064314bfd5f1348263ea791a9997e6a8ceb15f212f15a7026620433bb133",
+          "scope": "current_boot_not_temporally_cut",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 4,
+              "pid": 19052,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 19052,
+              "receive_seq": 1,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 8.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_3"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 19052,
+              "receive_seq": 2,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 8.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_3"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 19052,
+              "receive_seq": 3,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 8.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_3"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 4,
+              "pid": 19052,
+              "receive_seq": 4,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 0, \"current_idx\": 3.0, \"msg_id\": 12.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "redisraft_restore_membership_reconstruction_failure",
+      "outcome": "failed",
+      "scenario": "run_0/iter_01942",
+      "node": 1,
+      "pid": 11401,
+      "log": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run\\0\\tlc_1942.log",
+      "log_sha256": "f2d81e5ef5295c5e60c2eac84ec836e8e7d9238aacd219aca8d2fb6471d85305",
+      "excerpts": [
+        {
+          "line": 67,
+          "text": "11401:C 09 Sep 2026 22:29:08.494 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo"
+        },
+        {
+          "line": 75,
+          "text": "11401:M 09 Sep 2026 22:29:08.512 * <raft> Raft module loaded, state is 'loading'"
+        },
+        {
+          "line": 83,
+          "text": "11401:M 09 Sep 2026 22:29:08.612 * <raft> Loading: Redis loading complete, snapshot NOT LOADED"
+        },
+        {
+          "line": 85,
+          "text": "11401:M 09 Sep 2026 22:29:08.614 * <raft> Test network starting message polling thread"
+        },
+        {
+          "line": 89,
+          "text": "11401:M 09 Sep 2026 22:29:08.614 # === ASSERTION FAILED ==="
+        },
+        {
+          "line": 91,
+          "text": "11401:M 09 Sep 2026 22:29:08.614 # Redis 255.255.255 crashed by signal: 6, si_code: -6"
+        },
+        {
+          "line": 120,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_append_cfg_change+0x482)[0x7fa1f9883c82]"
+        },
+        {
+          "line": 121,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0x190)[0x7fa1f988a890]"
+        },
+        {
+          "line": 2183,
+          "text": "PRED BRANCH redisraft/src/raft.c:1556:5 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 2263,
+          "text": "PRED BRANCH redisraft/src/test_network_wrapper.c:387:9 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 2314,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 2316,
+          "text": "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+          "stream": "stderr"
+        }
+      ],
+      "receipts": [
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run\\0\\tlc_1942.receipts\\node_1_boot_2.jsonl",
+          "sha256": "52f5ca421b50abc0769da87b8b71d049babbade46a3dc6c1d5ab4cc19dd369f1",
+          "scope": "previous_boot",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 2,
+              "pid": 11122,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 11122,
+              "receive_seq": 1,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 3.0, \"last_log_idx\": 4.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "3_1_5"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 11122,
+              "receive_seq": 2,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 5.0, \"msg_id\": 16.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_6"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 11122,
+              "receive_seq": 3,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 5.0, \"msg_id\": 16.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_6"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 11122,
+              "receive_seq": 4,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 14.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_7"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 11122,
+              "receive_seq": 5,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 7.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_2"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 11122,
+              "receive_seq": 6,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 10.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_1"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 11122,
+              "receive_seq": 7,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 4.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_0"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 11122,
+              "receive_seq": 8,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 7.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_2"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 11122,
+              "receive_seq": 9,
+              "message": {
+                "from": "2",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 5.0, \"msg_id\": 15.0 }",
+                "type": "append_entries_response",
+                "id": "2_1_3"
+              }
+            }
+          ]
+        },
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run\\0\\tlc_1942.receipts\\node_1_boot_3.jsonl",
+          "sha256": "03602631e8a19d148fd2db9d835824df8948692ac8721fc39ec371602d2b8903",
+          "scope": "current_boot_not_temporally_cut",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 3,
+              "pid": 11401,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 11401,
+              "receive_seq": 1,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 3.0, \"last_log_idx\": 5.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "3_1_10"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 11401,
+              "receive_seq": 2,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 3.0, \"last_log_idx\": 5.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "3_1_8"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 11401,
+              "receive_seq": 3,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 3.0, \"last_log_idx\": 5.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "3_1_9"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 3,
+              "pid": 11401,
+              "receive_seq": 4,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 4.0, \"msg_id\": 14.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_7"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "redisraft_restore_membership_reconstruction_failure",
+      "outcome": "successful",
+      "scenario": "run_0/iter_00091",
+      "node": 1,
+      "pid": 98940,
+      "log": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run\\0\\tlc_91.log",
+      "log_sha256": "5bf32b326ff5262e2605f34e674b11ac37718c3ed82e318413513424316bd519",
+      "excerpts": [
+        {
+          "line": 73,
+          "text": "98940:C 09 Sep 2026 22:02:30.595 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo"
+        },
+        {
+          "line": 81,
+          "text": "98940:M 09 Sep 2026 22:02:30.613 * <raft> Raft module loaded, state is 'loading'"
+        },
+        {
+          "line": 87,
+          "text": "98940:M 09 Sep 2026 22:02:30.713 * <raft> Loading: Redis loading complete, snapshot NOT LOADED"
+        },
+        {
+          "line": 89,
+          "text": "98940:M 09 Sep 2026 22:02:30.714 * <raft> Test network starting message polling thread"
+        },
+        {
+          "line": 92,
+          "text": "98940:M 09 Sep 2026 22:02:30.715 * <raft> Raft state after loading log: log_count=5, first_idx=1, current_idx=5, last_applied_idx=0"
+        },
+        {
+          "line": 93,
+          "text": "98940:M 09 Sep 2026 22:02:30.715 . <raft> Raft term=1, vote=-1"
+        },
+        {
+          "line": 94,
+          "text": "98940:signal-handler (1788991350) Received SIGINT scheduling shutdown..."
+        },
+        {
+          "line": 1531,
+          "text": "PRED BRANCH redisraft/src/raft.c:1556:5 1",
+          "stream": "stderr"
+        },
+        {
+          "line": 1663,
+          "text": "PRED BRANCH redisraft/src/raft.c:1591:9 0",
+          "stream": "stderr"
+        }
+      ],
+      "receipts": [
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run\\0\\tlc_91.receipts\\node_1_boot_2.jsonl",
+          "sha256": "ab6c8d6219c419e6b13de26c97a4efb1970c153330f72269239d5ff44f2b10ae",
+          "scope": "previous_boot",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 2,
+              "pid": 98512,
+              "receive_seq": 0
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 98512,
+              "receive_seq": 1,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"request_vote_request\", \"prevote\": 1, \"term\": 2.0, \"candidate_id\": 3.0, \"last_log_idx\": 5.0, \"last_log_term\": 1.0 }",
+                "type": "request_vote_request",
+                "id": "3_1_10"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 98512,
+              "receive_seq": 2,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 5.0, \"msg_id\": 19.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_9"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 98512,
+              "receive_seq": 3,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 5.0, \"msg_id\": 25.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_8"
+              }
+            },
+            {
+              "schema_version": 3,
+              "event": "message_received",
+              "node": "1",
+              "boot": 2,
+              "pid": 98512,
+              "receive_seq": 4,
+              "message": {
+                "from": "3",
+                "to": "1",
+                "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 1, \"current_idx\": 5.0, \"msg_id\": 18.0 }",
+                "type": "append_entries_response",
+                "id": "3_1_7"
+              }
+            }
+          ]
+        },
+        {
+          "path": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run\\0\\tlc_91.receipts\\node_1_boot_3.jsonl",
+          "sha256": "f10ac5dd99836aa5a76b010db5316d041ee7266e554f95fdda203cdf5832bac0",
+          "scope": "current_boot_not_temporally_cut",
+          "records": [
+            {
+              "schema_version": 3,
+              "event": "process_start",
+              "node": "1",
+              "boot": 3,
+              "pid": 98940,
+              "receive_seq": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

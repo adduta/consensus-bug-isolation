@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{X-I best labels (9-12), percent}
+\label{tab:xrpl-X-I-best-9}
+\begin{tabular}{lp{.36\textwidth}rp{.20\textwidth}rrrr}
+\toprule
+ID & Predicate & Assigned & Best label & Prec. & Recall & F1 & F0.5 \\
+\midrule
+X-I9 & \textbf{at least 4 Proposal$\rightarrow$Validation}\par $\mathrm{close\_\allowbreak{}time}_L = \mathrm{signing\_\allowbreak{}time}_R$\par $\mathrm{previous\_\allowbreak{}ledger}_L = \mathrm{ledger\_\allowbreak{}hash}_R$\par observers $>4$ & 13 & byzzfuzz\_\allowbreak{}4424 & 100.00 & 6.60 & 12.38 & 26.10 \\
+X-I10 & \textbf{at least 4 Proposal$\rightarrow$Proposal}\par $\mathrm{peers}_L \supseteq \mathrm{peers}_R$\par $\mathrm{close\_\allowbreak{}time}_L \ne \mathrm{close\_\allowbreak{}time}_R$\par $\mathrm{previous\_\allowbreak{}ledger}_L = \mathrm{previous\_\allowbreak{}ledger}_R$\par observers $>0$ & 10 & byzzfuzz\_\allowbreak{}4424 & 80.00 & 4.06 & 7.73 & 16.88 \\
+X-I11 & \textbf{at least 1 Validation$\rightarrow$Validation}\par $\mathrm{ledger\_\allowbreak{}hash}_L = \mathrm{ledger\_\allowbreak{}hash}_R$\par $\mathrm{ledger\_\allowbreak{}sequence}_L \ne \mathrm{ledger\_\allowbreak{}sequence}_R$\par $\mathrm{signing\_\allowbreak{}time}_L \ne \mathrm{signing\_\allowbreak{}time}_R$\par observers $>6$ & 6 & byzzfuzz\_\allowbreak{}4424 & 100.00 & 3.05 & 5.91 & 13.57 \\
+X-I12 & \textbf{at least 2 Proposal$\rightarrow$Validation}\par $\mathrm{peers}_L \supseteq \mathrm{peers}_R$\par $\mathrm{close\_\allowbreak{}time}_L = \mathrm{signing\_\allowbreak{}time}_R$\par $\mathrm{previous\_\allowbreak{}ledger}_L = \mathrm{ledger\_\allowbreak{}hash}_R$\par observers $>0$ & 2 & rare\_\allowbreak{}or\_\allowbreak{}unknown & 50.00 & 20.00 & 28.57 & 38.46 \\
+\bottomrule
+\end{tabular}
+\end{table*}

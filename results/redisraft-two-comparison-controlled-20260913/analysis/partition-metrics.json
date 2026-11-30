@@ -1,0 +1,662 @@
+{
+  "sep08-comparisons-1": {
+    "all_failures": 2010,
+    "all_unassigned": 5,
+    "bcubed": {
+      "f0_5": 0.4016145430642667,
+      "f1": 0.2978196844094379,
+      "precision": 0.5231698380688041,
+      "recall": 0.2081578017795568
+    },
+    "excluded_failures": {
+      "incomplete_diagnosis": 85,
+      "zero_or_multiple_primary_diagnoses": 409
+    },
+    "family_support": {
+      "model_fuzz_message_id_registry_concurrency_failure": 5,
+      "redisraft_appendentries_log_file_write_failure": 16,
+      "redisraft_appendentries_receive_log_entry_decode_failure": 9,
+      "redisraft_appendentries_send_log_entry_decode_failure": 6,
+      "redisraft_apply_log_entry_decode_failure": 20,
+      "redisraft_entry_cache_contiguity_invariant": 1,
+      "redisraft_flush_error_assertion": 38,
+      "redisraft_missing_membership_node_on_apply": 15,
+      "redisraft_peer_connection_state_failure": 4,
+      "redisraft_post_restore_empty_log_index_failure": 331,
+      "redisraft_requestvote_last_log_entry_decode_failure": 885,
+      "redisraft_restore_log_entry_decode_failure": 146,
+      "redisraft_restore_membership_reconstruction_failure": 40
+    },
+    "fragmentation": {
+      "model_fuzz_message_id_registry_concurrency_failure": {
+        "assigned_groups": 5,
+        "support": 5,
+        "unassigned": 0
+      },
+      "redisraft_appendentries_log_file_write_failure": {
+        "assigned_groups": 1,
+        "support": 16,
+        "unassigned": 0
+      },
+      "redisraft_appendentries_receive_log_entry_decode_failure": {
+        "assigned_groups": 6,
+        "support": 9,
+        "unassigned": 0
+      },
+      "redisraft_appendentries_send_log_entry_decode_failure": {
+        "assigned_groups": 3,
+        "support": 6,
+        "unassigned": 0
+      },
+      "redisraft_apply_log_entry_decode_failure": {
+        "assigned_groups": 8,
+        "support": 20,
+        "unassigned": 0
+      },
+      "redisraft_entry_cache_contiguity_invariant": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "redisraft_flush_error_assertion": {
+        "assigned_groups": 11,
+        "support": 38,
+        "unassigned": 0
+      },
+      "redisraft_missing_membership_node_on_apply": {
+        "assigned_groups": 9,
+        "support": 15,
+        "unassigned": 0
+      },
+      "redisraft_peer_connection_state_failure": {
+        "assigned_groups": 3,
+        "support": 4,
+        "unassigned": 0
+      },
+      "redisraft_post_restore_empty_log_index_failure": {
+        "assigned_groups": 19,
+        "support": 331,
+        "unassigned": 4
+      },
+      "redisraft_requestvote_last_log_entry_decode_failure": {
+        "assigned_groups": 31,
+        "support": 885,
+        "unassigned": 0
+      },
+      "redisraft_restore_log_entry_decode_failure": {
+        "assigned_groups": 23,
+        "support": 146,
+        "unassigned": 0
+      },
+      "redisraft_restore_membership_reconstruction_failure": {
+        "assigned_groups": 13,
+        "support": 40,
+        "unassigned": 0
+      }
+    },
+    "fragmentation_rate": 0.791274940818397,
+    "matched_fraction": 0.3476253298153034,
+    "matching": [
+      {
+        "family": "redisraft_appendentries_log_file_write_failure",
+        "group": 1,
+        "overlap": 16
+      },
+      {
+        "family": "redisraft_restore_membership_reconstruction_failure",
+        "group": 3,
+        "overlap": 5
+      },
+      {
+        "family": "redisraft_appendentries_send_log_entry_decode_failure",
+        "group": 5,
+        "overlap": 2
+      },
+      {
+        "family": "redisraft_missing_membership_node_on_apply",
+        "group": 6,
+        "overlap": 3
+      },
+      {
+        "family": "redisraft_restore_log_entry_decode_failure",
+        "group": 7,
+        "overlap": 16
+      },
+      {
+        "family": "redisraft_appendentries_receive_log_entry_decode_failure",
+        "group": 11,
+        "overlap": 1
+      },
+      {
+        "family": "redisraft_peer_connection_state_failure",
+        "group": 12,
+        "overlap": 1
+      },
+      {
+        "family": "redisraft_apply_log_entry_decode_failure",
+        "group": 14,
+        "overlap": 2
+      },
+      {
+        "family": "model_fuzz_message_id_registry_concurrency_failure",
+        "group": 15,
+        "overlap": 1
+      },
+      {
+        "family": "redisraft_flush_error_assertion",
+        "group": 20,
+        "overlap": 8
+      },
+      {
+        "family": "redisraft_requestvote_last_log_entry_decode_failure",
+        "group": 21,
+        "overlap": 389
+      },
+      {
+        "family": "redisraft_entry_cache_contiguity_invariant",
+        "group": 26,
+        "overlap": 1
+      },
+      {
+        "family": "redisraft_post_restore_empty_log_index_failure",
+        "group": 32,
+        "overlap": 82
+      }
+    ],
+    "merge_rate": 0.1332062866376343,
+    "merged_pair_fraction": 0.4900070901947405,
+    "n": 1516,
+    "native_groups": 33,
+    "unassigned": 4
+  },
+  "sep08-comparisons-2": {
+    "all_failures": 2010,
+    "all_unassigned": 5,
+    "bcubed": {
+      "f0_5": 0.34963025005879533,
+      "f1": 0.22977719364946048,
+      "precision": 0.5360265156307347,
+      "recall": 0.14623079872803513
+    },
+    "excluded_failures": {
+      "incomplete_diagnosis": 85,
+      "zero_or_multiple_primary_diagnoses": 409
+    },
+    "family_support": {
+      "model_fuzz_message_id_registry_concurrency_failure": 5,
+      "redisraft_appendentries_log_file_write_failure": 16,
+      "redisraft_appendentries_receive_log_entry_decode_failure": 9,
+      "redisraft_appendentries_send_log_entry_decode_failure": 6,
+      "redisraft_apply_log_entry_decode_failure": 20,
+      "redisraft_entry_cache_contiguity_invariant": 1,
+      "redisraft_flush_error_assertion": 38,
+      "redisraft_missing_membership_node_on_apply": 15,
+      "redisraft_peer_connection_state_failure": 4,
+      "redisraft_post_restore_empty_log_index_failure": 331,
+      "redisraft_requestvote_last_log_entry_decode_failure": 885,
+      "redisraft_restore_log_entry_decode_failure": 146,
+      "redisraft_restore_membership_reconstruction_failure": 40
+    },
+    "fragmentation": {
+      "model_fuzz_message_id_registry_concurrency_failure": {
+        "assigned_groups": 4,
+        "support": 5,
+        "unassigned": 0
+      },
+      "redisraft_appendentries_log_file_write_failure": {
+        "assigned_groups": 1,
+        "support": 16,
+        "unassigned": 0
+      },
+      "redisraft_appendentries_receive_log_entry_decode_failure": {
+        "assigned_groups": 7,
+        "support": 9,
+        "unassigned": 0
+      },
+      "redisraft_appendentries_send_log_entry_decode_failure": {
+        "assigned_groups": 3,
+        "support": 6,
+        "unassigned": 0
+      },
+      "redisraft_apply_log_entry_decode_failure": {
+        "assigned_groups": 9,
+        "support": 20,
+        "unassigned": 0
+      },
+      "redisraft_entry_cache_contiguity_invariant": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "redisraft_flush_error_assertion": {
+        "assigned_groups": 14,
+        "support": 38,
+        "unassigned": 0
+      },
+      "redisraft_missing_membership_node_on_apply": {
+        "assigned_groups": 10,
+        "support": 15,
+        "unassigned": 0
+      },
+      "redisraft_peer_connection_state_failure": {
+        "assigned_groups": 3,
+        "support": 4,
+        "unassigned": 0
+      },
+      "redisraft_post_restore_empty_log_index_failure": {
+        "assigned_groups": 23,
+        "support": 331,
+        "unassigned": 4
+      },
+      "redisraft_requestvote_last_log_entry_decode_failure": {
+        "assigned_groups": 43,
+        "support": 885,
+        "unassigned": 0
+      },
+      "redisraft_restore_log_entry_decode_failure": {
+        "assigned_groups": 25,
+        "support": 146,
+        "unassigned": 0
+      },
+      "redisraft_restore_membership_reconstruction_failure": {
+        "assigned_groups": 12,
+        "support": 40,
+        "unassigned": 0
+      }
+    },
+    "fragmentation_rate": 0.8680986614594128,
+    "matched_fraction": 0.2836411609498681,
+    "matching": [
+      {
+        "family": "redisraft_appendentries_log_file_write_failure",
+        "group": 2,
+        "overlap": 16
+      },
+      {
+        "family": "redisraft_appendentries_send_log_entry_decode_failure",
+        "group": 4,
+        "overlap": 2
+      },
+      {
+        "family": "redisraft_restore_membership_reconstruction_failure",
+        "group": 7,
+        "overlap": 5
+      },
+      {
+        "family": "model_fuzz_message_id_registry_concurrency_failure",
+        "group": 11,
+        "overlap": 1
+      },
+      {
+        "family": "redisraft_restore_log_entry_decode_failure",
+        "group": 13,
+        "overlap": 20
+      },
+      {
+        "family": "redisraft_missing_membership_node_on_apply",
+        "group": 15,
+        "overlap": 3
+      },
+      {
+        "family": "redisraft_appendentries_receive_log_entry_decode_failure",
+        "group": 17,
+        "overlap": 1
+      },
+      {
+        "family": "redisraft_peer_connection_state_failure",
+        "group": 18,
+        "overlap": 1
+      },
+      {
+        "family": "redisraft_post_restore_empty_log_index_failure",
+        "group": 20,
+        "overlap": 90
+      },
+      {
+        "family": "redisraft_flush_error_assertion",
+        "group": 26,
+        "overlap": 6
+      },
+      {
+        "family": "redisraft_requestvote_last_log_entry_decode_failure",
+        "group": 31,
+        "overlap": 280
+      },
+      {
+        "family": "redisraft_entry_cache_contiguity_invariant",
+        "group": 37,
+        "overlap": 1
+      },
+      {
+        "family": "redisraft_apply_log_entry_decode_failure",
+        "group": 46,
+        "overlap": 4
+      }
+    ],
+    "merge_rate": 0.07641061685276834,
+    "merged_pair_fraction": 0.4658555764660146,
+    "n": 1516,
+    "native_groups": 47,
+    "unassigned": 4
+  },
+  "sep10-comparisons-1": {
+    "all_failures": 2348,
+    "all_unassigned": 2,
+    "bcubed": {
+      "f0_5": 0.47961145518666054,
+      "f1": 0.4398862512992776,
+      "precision": 0.510336394110953,
+      "recall": 0.3865274916607857
+    },
+    "excluded_failures": {
+      "incomplete_diagnosis": 135,
+      "zero_or_multiple_primary_diagnoses": 493
+    },
+    "family_support": {
+      "model_fuzz_message_id_registry_concurrency_failure": 6,
+      "redisraft_appendentries_log_file_write_failure": 19,
+      "redisraft_appendentries_receive_log_entry_decode_failure": 8,
+      "redisraft_appendentries_send_log_entry_decode_failure": 5,
+      "redisraft_apply_log_entry_decode_failure": 21,
+      "redisraft_flush_error_assertion": 41,
+      "redisraft_membership_reply_type_invariant": 1,
+      "redisraft_missing_membership_node_on_apply": 17,
+      "redisraft_peer_connection_state_failure": 2,
+      "redisraft_post_restore_empty_log_index_failure": 257,
+      "redisraft_requestvote_last_log_entry_decode_failure": 1108,
+      "redisraft_restore_log_entry_decode_failure": 193,
+      "redisraft_restore_membership_reconstruction_failure": 42
+    },
+    "fragmentation": {
+      "model_fuzz_message_id_registry_concurrency_failure": {
+        "assigned_groups": 4,
+        "support": 6,
+        "unassigned": 0
+      },
+      "redisraft_appendentries_log_file_write_failure": {
+        "assigned_groups": 1,
+        "support": 19,
+        "unassigned": 0
+      },
+      "redisraft_appendentries_receive_log_entry_decode_failure": {
+        "assigned_groups": 6,
+        "support": 8,
+        "unassigned": 0
+      },
+      "redisraft_appendentries_send_log_entry_decode_failure": {
+        "assigned_groups": 3,
+        "support": 5,
+        "unassigned": 0
+      },
+      "redisraft_apply_log_entry_decode_failure": {
+        "assigned_groups": 5,
+        "support": 21,
+        "unassigned": 0
+      },
+      "redisraft_flush_error_assertion": {
+        "assigned_groups": 8,
+        "support": 41,
+        "unassigned": 0
+      },
+      "redisraft_membership_reply_type_invariant": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "redisraft_missing_membership_node_on_apply": {
+        "assigned_groups": 7,
+        "support": 17,
+        "unassigned": 0
+      },
+      "redisraft_peer_connection_state_failure": {
+        "assigned_groups": 2,
+        "support": 2,
+        "unassigned": 0
+      },
+      "redisraft_post_restore_empty_log_index_failure": {
+        "assigned_groups": 6,
+        "support": 257,
+        "unassigned": 1
+      },
+      "redisraft_requestvote_last_log_entry_decode_failure": {
+        "assigned_groups": 24,
+        "support": 1108,
+        "unassigned": 1
+      },
+      "redisraft_restore_log_entry_decode_failure": {
+        "assigned_groups": 14,
+        "support": 193,
+        "unassigned": 0
+      },
+      "redisraft_restore_membership_reconstruction_failure": {
+        "assigned_groups": 12,
+        "support": 42,
+        "unassigned": 0
+      }
+    },
+    "fragmentation_rate": 0.6274810556650083,
+    "matched_fraction": 0.44302325581395346,
+    "matching": [
+      {
+        "family": "redisraft_appendentries_log_file_write_failure",
+        "group": 1,
+        "overlap": 19
+      },
+      {
+        "family": "model_fuzz_message_id_registry_concurrency_failure",
+        "group": 5,
+        "overlap": 1
+      },
+      {
+        "family": "redisraft_restore_log_entry_decode_failure",
+        "group": 6,
+        "overlap": 45
+      },
+      {
+        "family": "redisraft_appendentries_receive_log_entry_decode_failure",
+        "group": 7,
+        "overlap": 1
+      },
+      {
+        "family": "redisraft_peer_connection_state_failure",
+        "group": 11,
+        "overlap": 1
+      },
+      {
+        "family": "redisraft_missing_membership_node_on_apply",
+        "group": 13,
+        "overlap": 4
+      },
+      {
+        "family": "redisraft_requestvote_last_log_entry_decode_failure",
+        "group": 15,
+        "overlap": 640
+      },
+      {
+        "family": "redisraft_flush_error_assertion",
+        "group": 20,
+        "overlap": 6
+      },
+      {
+        "family": "redisraft_restore_membership_reconstruction_failure",
+        "group": 24,
+        "overlap": 3
+      },
+      {
+        "family": "redisraft_post_restore_empty_log_index_failure",
+        "group": 26,
+        "overlap": 42
+      }
+    ],
+    "merge_rate": 0.32975057494213605,
+    "merged_pair_fraction": 0.5185094029549929,
+    "n": 1720,
+    "native_groups": 26,
+    "unassigned": 2
+  },
+  "sep10-comparisons-2": {
+    "all_failures": 2348,
+    "all_unassigned": 2,
+    "bcubed": {
+      "f0_5": 0.33022337541322394,
+      "f1": 0.20277086334371866,
+      "precision": 0.5684061581402429,
+      "recall": 0.12339517379405428
+    },
+    "excluded_failures": {
+      "incomplete_diagnosis": 135,
+      "zero_or_multiple_primary_diagnoses": 493
+    },
+    "family_support": {
+      "model_fuzz_message_id_registry_concurrency_failure": 6,
+      "redisraft_appendentries_log_file_write_failure": 19,
+      "redisraft_appendentries_receive_log_entry_decode_failure": 8,
+      "redisraft_appendentries_send_log_entry_decode_failure": 5,
+      "redisraft_apply_log_entry_decode_failure": 21,
+      "redisraft_flush_error_assertion": 41,
+      "redisraft_membership_reply_type_invariant": 1,
+      "redisraft_missing_membership_node_on_apply": 17,
+      "redisraft_peer_connection_state_failure": 2,
+      "redisraft_post_restore_empty_log_index_failure": 257,
+      "redisraft_requestvote_last_log_entry_decode_failure": 1108,
+      "redisraft_restore_log_entry_decode_failure": 193,
+      "redisraft_restore_membership_reconstruction_failure": 42
+    },
+    "fragmentation": {
+      "model_fuzz_message_id_registry_concurrency_failure": {
+        "assigned_groups": 6,
+        "support": 6,
+        "unassigned": 0
+      },
+      "redisraft_appendentries_log_file_write_failure": {
+        "assigned_groups": 1,
+        "support": 19,
+        "unassigned": 0
+      },
+      "redisraft_appendentries_receive_log_entry_decode_failure": {
+        "assigned_groups": 6,
+        "support": 8,
+        "unassigned": 0
+      },
+      "redisraft_appendentries_send_log_entry_decode_failure": {
+        "assigned_groups": 5,
+        "support": 5,
+        "unassigned": 0
+      },
+      "redisraft_apply_log_entry_decode_failure": {
+        "assigned_groups": 11,
+        "support": 21,
+        "unassigned": 0
+      },
+      "redisraft_flush_error_assertion": {
+        "assigned_groups": 22,
+        "support": 41,
+        "unassigned": 0
+      },
+      "redisraft_membership_reply_type_invariant": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "redisraft_missing_membership_node_on_apply": {
+        "assigned_groups": 9,
+        "support": 17,
+        "unassigned": 0
+      },
+      "redisraft_peer_connection_state_failure": {
+        "assigned_groups": 2,
+        "support": 2,
+        "unassigned": 0
+      },
+      "redisraft_post_restore_empty_log_index_failure": {
+        "assigned_groups": 27,
+        "support": 257,
+        "unassigned": 1
+      },
+      "redisraft_requestvote_last_log_entry_decode_failure": {
+        "assigned_groups": 59,
+        "support": 1108,
+        "unassigned": 1
+      },
+      "redisraft_restore_log_entry_decode_failure": {
+        "assigned_groups": 35,
+        "support": 193,
+        "unassigned": 0
+      },
+      "redisraft_restore_membership_reconstruction_failure": {
+        "assigned_groups": 19,
+        "support": 42,
+        "unassigned": 0
+      }
+    },
+    "fragmentation_rate": 0.898291336433997,
+    "matched_fraction": 0.24476744186046512,
+    "matching": [
+      {
+        "family": "redisraft_appendentries_log_file_write_failure",
+        "group": 1,
+        "overlap": 19
+      },
+      {
+        "family": "model_fuzz_message_id_registry_concurrency_failure",
+        "group": 9,
+        "overlap": 1
+      },
+      {
+        "family": "redisraft_restore_membership_reconstruction_failure",
+        "group": 10,
+        "overlap": 3
+      },
+      {
+        "family": "redisraft_appendentries_receive_log_entry_decode_failure",
+        "group": 12,
+        "overlap": 1
+      },
+      {
+        "family": "redisraft_missing_membership_node_on_apply",
+        "group": 24,
+        "overlap": 5
+      },
+      {
+        "family": "redisraft_appendentries_send_log_entry_decode_failure",
+        "group": 28,
+        "overlap": 1
+      },
+      {
+        "family": "redisraft_restore_log_entry_decode_failure",
+        "group": 29,
+        "overlap": 24
+      },
+      {
+        "family": "redisraft_flush_error_assertion",
+        "group": 32,
+        "overlap": 3
+      },
+      {
+        "family": "redisraft_apply_log_entry_decode_failure",
+        "group": 33,
+        "overlap": 4
+      },
+      {
+        "family": "redisraft_requestvote_last_log_entry_decode_failure",
+        "group": 51,
+        "overlap": 264
+      },
+      {
+        "family": "redisraft_peer_connection_state_failure",
+        "group": 65,
+        "overlap": 1
+      },
+      {
+        "family": "redisraft_post_restore_empty_log_index_failure",
+        "group": 66,
+        "overlap": 95
+      }
+    ],
+    "merge_rate": 0.0645697608782996,
+    "merged_pair_fraction": 0.43577096468318,
+    "n": 1720,
+    "native_groups": 66,
+    "unassigned": 2
+  }
+}

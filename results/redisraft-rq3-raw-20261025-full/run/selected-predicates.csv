@@ -1,0 +1,78 @@
+configuration,configuration_id,round,predicate,assigned,full_failure_matches,successful_matches,failure_false,successful_false,increase,importance
+Network only,R-N,1,"""Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where term gt term)"" > 0",3,3,4,42,262,0.2838768948093707,0.18715398469113412
+Network only,R-N,2,"""Predicate(at least 1 RequestVote -> AppendEntries where log_term gt log_term)"" > 0",38,38,89,373,1480,0.0916368408494393,0.15295320551261174
+Network only,R-N,3,"""Predicate(at least 1 RequestVote -> RequestVote where peers eq peers)"" > 1",235,246,907,1242,8775,0.07341980407700255,0.1328114386343294
+Network only,R-N,4,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where term gt term)"" > 0",106,126,459,423,3601,0.07233496028401892,0.12912959618944325
+Network only,R-N,5,"""Predicate(at least 1 RequestVote -> AppendEntries where index lt commit)"" > 0",2,2,5,241,1564,0.15160832544938505,0.11284995137008745
+Network only,R-N,6,"""Predicate(at least 1 RequestVote -> AppendEntries where index lt index)"" > 0",34,46,156,207,1413,0.0457981971503344,0.08325788065022963
+Network only,R-N,7,"""Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where reject ne reject)"" > 0",7,14,62,5,123,0.0405355697785625,0.06986957561061359
+Network only,R-N,8,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where term lt term)"" > 0",64,76,476,334,3584,0.029240815512686313,0.05548072704909089
+Network only,R-N,9,"""Predicate(at least 1 RequestVoteResp -> AppendEntries where peers isdisjoint peers)"" > 0",25,47,196,229,2811,0.035231954221077014,0.06501084848194671
+Network only,R-N,10,"""Predicate(at least 1 RequestVoteResp -> RequestVote where peers isdisjoint peers)"" > 0",18,37,232,40,755,0.016497607655502386,0.031614495582974564
+Network only,R-N,11,"""Predicate(at least 1 RequestVote -> RequestVoteResp where term gt request_term)"" > 0",2,5,24,55,887,0.018038779402415772,0.030092090769468883
+Network only,R-N,12,"""Predicate(at least 1 RequestVoteResp -> AppendEntries where request_term gt term)"" > 0",193,369,2176,26,831,0.013583047406349372,0.026640630212716114
+Network only,R-N,13,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where peers isdisjoint peers)"" > 0",32,119,533,87,3527,0.0281614562487956,0.053069381727350345
+Network only,R-N,14,"""Predicate(at least 1 RequestVoteResp -> AppendEntries where request_term eq term)"" > 0",23,102,782,3,2225,0.019999057981253825,0.038165617760353106
+Network only,R-N,15,"""Predicate(at least 1 RequestVoteResp -> AppendEntries where request_term lt term)"" > 0",3,22,207,0,2800,0.013289036544850499,0.024363277488880244
+Network only,R-N,16,"""Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where peers eq peers)"" > 0",10,42,217,0,49,0.007820979378152335,0.015252692854839128
+Network only,R-N,17,"""Predicate(at least 1 RequestVote -> AppendEntries where index gt index)"" > 0",62,198,658,73,911,0.006885758998435049,0.01360113880412484
+Network only,R-N,18,"""Predicate(at least 1 RequestVote -> AppendEntries where peers eq peers)"" > 0",55,170,792,18,777,0.020477086859547265,0.03944768378514131
+Network only,R-N,19,"""Predicate(at least 1 RequestVote -> AppendEntries where index eq commit)"" > 0",2,17,68,16,1501,0.017229273561976774,0.029079423550842493
+Network only,R-N,20,"""Predicate(at least 1 RequestVote -> AppendEntries where peers isdisjoint peers)"" > 0",16,262,871,0,698,0.007943694230365709,0.015555765781228187
+Network only,R-N,21,"""Predicate(at least 1 AppendEntries -> RequestVote where peers isdisjoint peers)"" > 0",60,303,1302,48,1382,0.0053709150120545834,0.010638126428500995
+Network only,R-N,22,"""Predicate(at least 1 AppendEntries -> RequestVote where peers eq peers)"" > 0",48,258,1640,0,1044,0.010866472837287405,0.02129098550173978
+Network only,R-N,23,"""Predicate(at least 1 AppendEntries -> AppendEntries where term gt term)"" > 1",22,29,287,1552,22034,0.005325889764483366,0.010518299555688053
+Network only,R-N,24,"""Predicate(at least 1 RequestVote -> RequestVote where index eq index)"" > 0",643,1400,8653,37,1029,0.003545138449405197,0.007061815260034133
+Network only,R-N,25,"""Predicate(at least 1 RequestVote -> RequestVote where index ne index)"" > 0",37,450,3777,0,5905,0.005894125179742694,0.011658484722872335
+Network only,R-N,26,"""Predicate(at least 2 AppendEntriesResp -> RequestVote where index lt index)"" > 0",50,353,2855,32,2160,0.0011238091185898878,0.002243250586855549
+Network only,R-N,27,"""Predicate(at least 2 AppendEntriesResp -> RequestVote where index eq index)"" > 0",30,368,3389,2,1626,0.002434095228745667,0.004844893700307489
+Network only,R-N,28,"""Predicate(at least 2 AppendEntriesResp -> RequestVote where index gt index)"" > 0",2,56,537,0,4478,0.0033119305308148953,0.006418918962584508
+Network only,R-N,29,"""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers eq peers)"" > 0",378,1766,11262,31,1623,0.0017084678151061128,0.003410378002727636
+Network only,R-N,30,"""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers ne peers)"" > 0",31,1044,8293,0,4592,0.0013240471942387796,0.002641946291694541
+Network only,R-N,31,"""Predicate(at least 1 AppendEntriesResp -> RequestVote where term eq term)"" > 0",5,77,617,96,13171,0.0007666433845378105,0.001528947234853992
+Network only,R-N,32,"""Predicate(at least 1 AppendEntriesResp -> RequestVote where peers eq peers)"" > 0",94,1862,13009,2,779,0.0002594957537088464,0.0005188153281816576
+Network only,R-N,33,"""Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where term gt term)"" > 0",10,91,734,235,19778,0.0016376131176890196,0.0032620880667371434
+Network only,R-N,34,"""Predicate(at least 1 AppendEntriesResp -> RequestVote where peers isdisjoint peers)"" > 0",2,972,8157,0,5631,0.00010009544707922075,0.00020002833732228031
+Network only,R-N,35,"""Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where term eq term)"" > 0",81,1082,8682,0,19,1.9998267596467792e-05,3.999551221448188e-05
+Network only,R-N,36,"""Predicate(at least 1 AppendEntries -> AppendEntries where term gt term)"" > 0",22,202,2120,171,20201,0.0016983311639185896,0.003386850021250065
+Network only,R-N,37,"""Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where term eq term)"" > 0",133,2508,20504,0,8,2.4973543945273555e-06,4.994695644857751e-06
+Network only,R-N,38,"""Predicate(at least 1 AppendEntries -> AppendEntries where commit eq commit)"" > 0",38,2611,22314,0,7,5.322465706752554e-07,1.0644925667888016e-06
+Network + restoration,R-NR,1,"""Predicate(at least 1 LogRestore -> LogRestore where applied eq index)"" > 0",294,294,0,2318,22199,0.8947241143041393,0.7992382150058019
+Network + restoration,R-NR,2,"""Predicate(at least 1 AppendEntriesResp -> LogRestore where index gt index)"" > 0",68,86,2,1564,8152,0.804659717964439,0.6494104884865274
+Network + restoration,R-NR,3,"""Predicate(at least 1 RequestVote -> LogRestore where index ne index)"" > 1",44,48,16,2115,2497,0.271218607305936,0.3491933496999698
+Network + restoration,R-NR,4,"""Predicate(at least 1 LogRestore -> RequestVote where index lt index)"" > 1",3,7,2,1117,10606,0.5045020463847203,0.2224075963542559
+Network + restoration,R-NR,5,"""Predicate(at least 1 RequestVoteResp -> LogRestore where )"" > 1",8,8,20,119,856,0.15909414613302947,0.2002273456052196
+Network + restoration,R-NR,6,"""Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where term gt term)"" > 0",3,3,4,34,262,0.30645921735030646,0.19476310798414945
+Network + restoration,R-NR,7,"""Predicate(at least 1 RequestVote -> AppendEntries where index gt commit)"" > 1",2,2,1,361,1568,0.47877846790890266,0.15162284601104994
+Network + restoration,R-NR,8,"""Predicate(at least 1 AppendEntries -> LogRestore where term eq term)"" > 0",10,10,43,935,9859,0.10155838237161481,0.15165088608022398
+Network + restoration,R-NR,9,"""Predicate(at least 1 RequestVote -> LogRestore where )"" > 1",56,107,48,2041,2465,0.08358084431837143,0.14414608183636352
+Network + restoration,R-NR,10,"""Predicate(at least 2 AppendEntriesResp -> LogRestore where index eq applied)"" > 0",7,8,16,39,158,0.09525691699604746,0.13853889413059253
+Network + restoration,R-NR,11,"""Predicate(at least 1 RequestVote -> AppendEntries where log_term gt log_term)"" > 0",31,38,89,308,1480,0.0806603773584906,0.13671965637868264
+Network + restoration,R-NR,12,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where term gt term)"" > 0",103,126,459,437,3601,0.06588271700448707,0.11884826764093567
+Network + restoration,R-NR,13,"""Predicate(at least 1 RequestVote -> AppendEntries where index lt commit)"" > 0",2,2,5,288,1564,0.12971643740874508,0.10714122639456385
+Network + restoration,R-NR,14,"""Predicate(at least 1 RequestVote -> RequestVote where peers eq peers)"" > 1",173,246,907,980,8775,0.05377078740022902,0.09964549139245495
+Network + restoration,R-NR,15,"""Predicate(at least 1 RequestVote -> AppendEntries where index lt index)"" > 0",33,46,156,168,1413,0.06104385256927629,0.1079470378724179
+Network + restoration,R-NR,16,"""Predicate(at least 2 AppendEntriesResp -> LogRestore where index eq index)"" > 0",4,5,14,31,160,0.05475810738968631,0.08452595288942498
+Network + restoration,R-NR,17,"""Predicate(at least 1 AppendEntriesResp -> LogRestore where index eq index)"" > 0",339,495,1615,910,6539,0.04066032846722084,0.07728465870789314
+Network + restoration,R-NR,18,"""Predicate(at least 1 RequestVote -> LogRestore where index gt index)"" > 0",218,486,338,1141,2175,0.041104925976574114,0.07788664016192938
+Network + restoration,R-NR,19,"""Predicate(at least 1 RequestVote -> LogRestore where index lt index)"" > 0",973,1369,1613,168,900,0.06399623080957584,0.12005667003363646
+Network + restoration,R-NR,20,"""Predicate(at least 1 RequestVote -> LogRestore where index eq index)"" > 0",168,632,647,0,1866,0.1434717839465633,0.2485944602939951
+Network + restoration,R-NR,21,"""Predicate(at least 1 AppendEntries -> LogRestore where commit gt index)"" > 1",4,22,300,44,9602,0.008333774133827028,0.016240945050138293
+Network + restoration,R-NR,22,"""Predicate(at least 1 LogRestore -> AppendEntries where index lt commit)"" > 1",11,171,1524,53,15223,0.0033590926679192717,0.0066777969835586405
+Network + restoration,R-NR,23,"""Predicate(at least 1 LogRestore -> AppendEntries where index gt index)"" > 1",3,64,517,50,16230,0.002614468864468865,0.005177692669444304
+Network + restoration,R-NR,24,"""Predicate(at least 1 AppendEntriesResp -> RequestVote where term eq term)"" > 0",3,77,617,39,13171,0.001801833321670982,0.0035795325698279746
+Network + restoration,R-NR,25,"""Predicate(at least 1 AppendEntriesResp -> LogRestore where index eq applied)"" > 0",7,337,1632,13,6522,0.0018241144073091174,0.0036343952257912745
+Network + restoration,R-NR,26,"""Predicate(at least 1 AppendEntries -> LogRestore where commit eq index)"" > 1",3,36,658,27,9244,0.0015180382424998312,0.003019670884896135
+Network + restoration,R-NR,27,"""Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where index lt index)"" > 0",21,740,6132,2,2569,0.0007765639646152857,0.001551595845906805
+Network + restoration,R-NR,28,"""Predicate(at least 1 LogRestore -> AppendEntries where index gt index)"" > 0",10,645,6178,13,10569,0.0002445343074618039,0.0004888974922227459
+Network + restoration,R-NR,29,"""Predicate(at least 1 AppendEntries -> AppendEntries where term gt term)"" > 0",3,202,2120,14,20201,0.000652059669733032,0.0013019300166368917
+Network + restoration,R-NR,30,"""Predicate(at least 1 LogRestore -> AppendEntries where index gt commit)"" > 0",4,450,3686,6,13061,0.00048724530928546137,0.0009735875597256294
+Network + restoration,R-NR,31,"""Predicate(at least 1 AppendEntries -> LogRestore where commit eq index)"" > 0",3,641,6163,0,3739,0.0001836617506270648,0.0003671821591582097
+Network + restoration,R-NR,32,"""Predicate(at least 1 LogRestore -> AppendEntries where index eq commit)"" > 0",4,1150,11100,0,5647,0.00012143883362290554,0.00024283627314311028
+Network + restoration,R-NR,33,"""Predicate(at least 1 LogRestore -> RequestVote where index gt index)"" > 0",2,737,7747,0,2861,6.95964053128256e-05,0.00013917745828136542
+Network + restoration,R-NR,34,"""Predicate(at least 1 AppendEntries -> AppendEntries where )"" > 1",1,2440,20536,0,1785,3.893750444154773e-06,0
+"Network + restoration, read and decode",R-NRD,1,"""Predicate(at least 1 LogRestore -> LogRead where applied eq target)"" > 0",2383,2383,26,235,22173,0.8837149369666574,0.9329744573407401
+"Network + restoration, read and decode",R-NRD,2,"""Predicate(at least 1 LogDecode -> LogRestore where applied eq index)"" > 0",210,294,0,25,22199,0.9895248283854863,0.9844354081247723
+"Network + restoration, read and decode",R-NRD,3,"""Predicate(at least 1 LogRead -> LogDecode where index lt target)"" > 0",21,932,130,4,22068,0.13794788705574113,0.24077871143129548
+"Network + restoration, read and decode",R-NRD,4,"""Predicate(at least 2 AppendEntriesResp -> LogDecode where index lt applied)"" > 0",2,24,169,0,2051,0.010795816423747637,0.02113528748009872
+"Network + restoration, read and decode",R-NRD,5,"""Predicate(at least 1 RestoreResult -> AppendEntries where count eq entries_count)"" > 0",2,361,2547,0,14185,0.0006651042694536434,0.0013293243995736415

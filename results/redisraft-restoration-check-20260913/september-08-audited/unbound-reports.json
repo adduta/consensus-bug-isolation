@@ -1,0 +1,837 @@
+{
+  "run_0/iter_00813": [
+    {
+      "node": 3,
+      "pid": 62972,
+      "line": 4225,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 4233
+        }
+      ]
+    }
+  ],
+  "run_0/iter_02313": [
+    {
+      "node": 3,
+      "pid": 98843,
+      "line": 2988,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 2996
+        }
+      ]
+    }
+  ],
+  "run_0/iter_02387": [
+    {
+      "node": 3,
+      "pid": 12961,
+      "line": 3772,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3780
+        }
+      ]
+    }
+  ],
+  "run_0/iter_04172": [
+    {
+      "node": 3,
+      "pid": 4511,
+      "line": 3574,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3582
+        },
+        {
+          "label": "model_fuzz_http_handler_lifecycle_failure",
+          "confidence": "supported",
+          "role": "primary",
+          "basis": "the detached test-network handler failed during pthread_create",
+          "stack_line": 3968
+        }
+      ]
+    }
+  ],
+  "run_0/iter_04559": [
+    {
+      "node": 3,
+      "pid": 64993,
+      "line": 4113,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 4121
+        }
+      ]
+    }
+  ],
+  "run_0/iter_05149": [
+    {
+      "node": 3,
+      "pid": 58979,
+      "line": 458,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 466
+        }
+      ]
+    }
+  ],
+  "run_0/iter_06169": [
+    {
+      "node": 3,
+      "pid": 24352,
+      "line": 4118,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 4126
+        }
+      ]
+    }
+  ],
+  "run_0/iter_07205": [
+    {
+      "node": 3,
+      "pid": 91624,
+      "line": 4147,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 4155
+        },
+        {
+          "label": "process_heap_corruption_detected_by_allocator",
+          "confidence": "unresolved",
+          "role": "primary",
+          "basis": "allocator detected invalid heap state without an owning allocation witness",
+          "stack_line": 4544
+        }
+      ]
+    }
+  ],
+  "run_0/iter_07526": [
+    {
+      "node": 1,
+      "pid": 48230,
+      "line": 473,
+      "findings": [
+        {
+          "label": "redisraft_requestvote_last_log_entry_decode_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+          "stack_line": 483
+        },
+        {
+          "label": "redisraft_restore_log_entry_decode_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "Persisted log read inside raft_restore_log",
+          "stack_line": 483
+        }
+      ]
+    }
+  ],
+  "run_0/iter_08953": [
+    {
+      "node": 3,
+      "pid": 78558,
+      "line": 879,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 887
+        }
+      ]
+    }
+  ],
+  "run_0/iter_09246": [
+    {
+      "node": 1,
+      "pid": 25707,
+      "line": 1066,
+      "findings": [
+        {
+          "label": "redisraft_requestvote_last_log_entry_decode_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+          "stack_line": 1072
+        }
+      ]
+    }
+  ],
+  "run_0/iter_11500": [
+    {
+      "node": 3,
+      "pid": 8146,
+      "line": 3513,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3521
+        }
+      ]
+    }
+  ],
+  "run_0/iter_11728": [
+    {
+      "node": 2,
+      "pid": 44250,
+      "line": 3232,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3240
+        }
+      ]
+    }
+  ],
+  "run_0/iter_12139": [
+    {
+      "node": 3,
+      "pid": 9527,
+      "line": 3376,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3384
+        }
+      ]
+    }
+  ],
+  "run_0/iter_13278": [
+    {
+      "node": 3,
+      "pid": 91747,
+      "line": 4139,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 4147
+        }
+      ]
+    }
+  ],
+  "run_0/iter_13348": [
+    {
+      "node": 3,
+      "pid": 3249,
+      "line": 3923,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3931
+        }
+      ]
+    }
+  ],
+  "run_0/iter_13828": [
+    {
+      "node": 3,
+      "pid": 79931,
+      "line": 455,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 463
+        }
+      ]
+    }
+  ],
+  "run_0/iter_14420": [
+    {
+      "node": 3,
+      "pid": 74998,
+      "line": 2921,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 2929
+        }
+      ]
+    },
+    {
+      "node": 3,
+      "pid": 75097,
+      "line": 3334,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3342
+        }
+      ]
+    }
+  ],
+  "run_0/iter_15058": [
+    {
+      "node": 3,
+      "pid": 87519,
+      "line": 2032,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 2040
+        }
+      ]
+    }
+  ],
+  "run_0/iter_15160": [
+    {
+      "node": 3,
+      "pid": 4274,
+      "line": 4378,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 4386
+        }
+      ]
+    }
+  ],
+  "run_0/iter_15224": [
+    {
+      "node": 3,
+      "pid": 14584,
+      "line": 1262,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 1270
+        }
+      ]
+    }
+  ],
+  "run_0/iter_15454": [
+    {
+      "node": 3,
+      "pid": 51926,
+      "line": 3267,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3275
+        }
+      ]
+    }
+  ],
+  "run_0/iter_16031": [
+    {
+      "node": 3,
+      "pid": 46337,
+      "line": 3451,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3459
+        }
+      ]
+    }
+  ],
+  "run_0/iter_16376": [
+    {
+      "node": 3,
+      "pid": 1621,
+      "line": 3901,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3909
+        }
+      ]
+    }
+  ],
+  "run_0/iter_16391": [
+    {
+      "node": 3,
+      "pid": 4119,
+      "line": 2965,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 2973
+        }
+      ]
+    }
+  ],
+  "run_0/iter_16475": [
+    {
+      "node": 3,
+      "pid": 17646,
+      "line": 479,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 487
+        }
+      ]
+    }
+  ],
+  "run_0/iter_16873": [
+    {
+      "node": 3,
+      "pid": 82817,
+      "line": 461,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 469
+        }
+      ]
+    }
+  ],
+  "run_0/iter_16901": [
+    {
+      "node": 3,
+      "pid": 87300,
+      "line": 456,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 464
+        }
+      ]
+    }
+  ],
+  "run_0/iter_16984": [
+    {
+      "node": 3,
+      "pid": 1745,
+      "line": 3311,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3319
+        }
+      ]
+    }
+  ],
+  "run_0/iter_17027": [
+    {
+      "node": 3,
+      "pid": 8703,
+      "line": 1928,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 1936
+        }
+      ]
+    }
+  ],
+  "run_0/iter_17028": [
+    {
+      "node": 3,
+      "pid": 8841,
+      "line": 1352,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 1360
+        }
+      ]
+    }
+  ],
+  "run_0/iter_17041": [
+    {
+      "node": 3,
+      "pid": 11098,
+      "line": 458,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 466
+        }
+      ]
+    }
+  ],
+  "run_0/iter_17078": [
+    {
+      "node": 3,
+      "pid": 17732,
+      "line": 3258,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3266
+        }
+      ]
+    }
+  ],
+  "run_0/iter_17081": [
+    {
+      "node": 3,
+      "pid": 18154,
+      "line": 1928,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 1936
+        }
+      ]
+    }
+  ],
+  "run_0/iter_17109": [
+    {
+      "node": 3,
+      "pid": 22763,
+      "line": 3192,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3200
+        }
+      ]
+    }
+  ],
+  "run_0/iter_17233": [
+    {
+      "node": 3,
+      "pid": 43713,
+      "line": 3730,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3738
+        }
+      ]
+    }
+  ],
+  "run_0/iter_17242": [
+    {
+      "node": 3,
+      "pid": 45483,
+      "line": 465,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 473
+        }
+      ]
+    }
+  ],
+  "run_0/iter_17267": [
+    {
+      "node": 3,
+      "pid": 49393,
+      "line": 491,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 499
+        }
+      ]
+    }
+  ],
+  "run_0/iter_17302": [
+    {
+      "node": 3,
+      "pid": 55019,
+      "line": 3204,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3212
+        }
+      ]
+    }
+  ],
+  "run_0/iter_17329": [
+    {
+      "node": 3,
+      "pid": 59465,
+      "line": 3005,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3013
+        }
+      ]
+    }
+  ],
+  "run_0/iter_17381": [
+    {
+      "node": 3,
+      "pid": 68420,
+      "line": 2387,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 2396
+        }
+      ]
+    }
+  ],
+  "run_0/iter_17422": [
+    {
+      "node": 3,
+      "pid": 74564,
+      "line": 3792,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3800
+        }
+      ]
+    }
+  ],
+  "run_0/iter_17764": [
+    {
+      "node": 3,
+      "pid": 34203,
+      "line": 3006,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3014
+        }
+      ]
+    }
+  ],
+  "run_0/iter_17791": [
+    {
+      "node": 3,
+      "pid": 38732,
+      "line": 2720,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 2728
+        }
+      ]
+    }
+  ],
+  "run_0/iter_18911": [
+    {
+      "node": 3,
+      "pid": 15742,
+      "line": 3704,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3712
+        }
+      ]
+    }
+  ],
+  "run_0/iter_19400": [
+    {
+      "node": 3,
+      "pid": 90796,
+      "line": 3285,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3293
+        }
+      ]
+    }
+  ],
+  "run_0/iter_20695": [
+    {
+      "node": 3,
+      "pid": 95457,
+      "line": 2617,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 2625
+        }
+      ]
+    }
+  ],
+  "run_0/iter_21146": [
+    {
+      "node": 3,
+      "pid": 66664,
+      "line": 2811,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 2819
+        }
+      ]
+    }
+  ],
+  "run_0/iter_23121": [
+    {
+      "node": 3,
+      "pid": 78262,
+      "line": 3074,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 3082
+        }
+      ]
+    }
+  ],
+  "run_0/iter_23714": [
+    {
+      "node": 3,
+      "pid": 70540,
+      "line": 2911,
+      "findings": [
+        {
+          "label": "redisraft_post_restore_empty_log_index_failure",
+          "confidence": "confirmed",
+          "role": "primary",
+          "basis": "First-entry accessor aborts in post-restoration notice",
+          "stack_line": 2919
+        }
+      ]
+    }
+  ]
+}

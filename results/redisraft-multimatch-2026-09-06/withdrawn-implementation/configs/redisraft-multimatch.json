@@ -1,0 +1,14 @@
+{
+  "campaigns": ["run_2", "run_5"],
+  "seeds": [20260905, 20260906, 20260907],
+  "max_iterations": 50,
+  "features": "predicates selected by saved greedy ISOLATION in training cohort",
+  "categories": {"0": "unobserved", "1": "observed_false", "2": "true"},
+  "distance": "unweighted categorical Hamming",
+  "initialization": "random first row, farthest-first remaining centers; seeded distance ties",
+  "requested_groups": "number of saved greedy training groups",
+  "primary_metrics": ["exclusive B-cubed precision, recall, F1", "exclusive adjusted Rand index"],
+  "secondary_metrics": ["exclusive pair precision, recall, F1", "legacy frequent-family best-group F1", "assigned coverage"],
+  "transfer": ["run_2 to run_5", "run_5 to run_2"],
+  "policy": "Report every seed; no family labels in fitting; no choosing settings after seeing scores. Exploratory because both campaigns were previously inspected."
+}

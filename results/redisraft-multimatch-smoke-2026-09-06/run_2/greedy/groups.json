@@ -1,0 +1,116 @@
+{
+  "groups": [
+    {
+      "predicate": "RequestVote->AppendEntries:from_ ne from_ AND log_term gt log_term",
+      "assigned": [
+        "run_2/00044",
+        "run_2/00046",
+        "run_2/00052",
+        "run_2/00059",
+        "run_2/00061",
+        "run_2/00063",
+        "run_2/00074"
+      ]
+    },
+    {
+      "predicate": "RequestVote->AppendEntries:index lt index AND index gt commit",
+      "assigned": [
+        "run_2/00081",
+        "run_2/00083"
+      ]
+    },
+    {
+      "predicate": "RequestVoteResp->AppendEntriesResp:from_ ne from_ AND term gt term",
+      "assigned": [
+        "run_2/00400"
+      ]
+    },
+    {
+      "predicate": "RequestVote->BecomeLeader:from_ ne node AND term eq term",
+      "assigned": [
+        "run_2/00075"
+      ]
+    },
+    {
+      "predicate": "AppendEntries->AppendEntries:index eq commit AND log_term gt log_term",
+      "assigned": [
+        "run_2/00030",
+        "run_2/00127",
+        "run_2/00131",
+        "run_2/00161",
+        "run_2/00329",
+        "run_2/00337",
+        "run_2/00406",
+        "run_2/00428",
+        "run_2/00433",
+        "run_2/00434"
+      ]
+    },
+    {
+      "predicate": "RequestVote->AppendEntriesResp:term gt term AND index gt index",
+      "assigned": [
+        "run_2/00045",
+        "run_2/00050",
+        "run_2/00084",
+        "run_2/00092",
+        "run_2/00143",
+        "run_2/00149",
+        "run_2/00228",
+        "run_2/00319",
+        "run_2/00429",
+        "run_2/00436"
+      ]
+    },
+    {
+      "predicate": "RequestVote->AppendEntries:index gt index AND log_term eq log_term",
+      "assigned": [
+        "run_2/00048"
+      ]
+    },
+    {
+      "predicate": "AppendEntries->RequestVote:from_ eq from_ AND index eq index",
+      "assigned": [
+        "run_2/00118",
+        "run_2/00126"
+      ]
+    },
+    {
+      "predicate": "BecomeLeader->AppendEntriesResp:node eq to AND term ne term",
+      "assigned": [
+        "run_2/00000",
+        "run_2/00206",
+        "run_2/00370",
+        "run_2/00417"
+      ]
+    },
+    {
+      "predicate": "RequestVote->AppendEntriesResp:from_ eq from_ AND term gt term",
+      "assigned": [
+        "run_2/00057",
+        "run_2/00144",
+        "run_2/00191",
+        "run_2/00210",
+        "run_2/00220",
+        "run_2/00249",
+        "run_2/00265",
+        "run_2/00426"
+      ]
+    },
+    {
+      "predicate": "RequestVote->AppendEntriesResp:from_ ne from_ AND index lt index",
+      "assigned": [
+        "run_2/00196"
+      ]
+    },
+    {
+      "predicate": "AppendEntries->AppendEntries:log_term eq log_term AND entries_count eq entries_count",
+      "assigned": [
+        "run_2/00139",
+        "run_2/00245",
+        "run_2/00324"
+      ]
+    }
+  ],
+  "unassigned": [],
+  "failures": 50
+}

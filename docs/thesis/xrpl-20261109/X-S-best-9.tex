@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{X-S best labels (9-12), percent}
+\label{tab:xrpl-X-S-best-9}
+\begin{tabular}{lp{.36\textwidth}rp{.20\textwidth}rrrr}
+\toprule
+ID & Predicate & Assigned & Best label & Prec. & Recall & F1 & F0.5 \\
+\midrule
+X-S9 & \textbf{at least 4 Proposal$\rightarrow$Proposal}\par $\mathrm{peers}_L \perp \mathrm{peers}_R$\par $\mathrm{close\_\allowbreak{}time}_L = \mathrm{close\_\allowbreak{}time}_R$\par $\mathrm{propose\_\allowbreak{}seq}_L < \mathrm{propose\_\allowbreak{}seq}_R$\par observers $>6$ & 26 & close\_\allowbreak{}time\_\allowbreak{}zero & 84.62 & 11.06 & 19.56 & 36.30 \\
+X-S10 & \textbf{at least 1 Validation$\rightarrow$Validation}\par $\mathrm{ledger\_\allowbreak{}hash}_L \ne \mathrm{ledger\_\allowbreak{}hash}_R$\par $\mathrm{ledger\_\allowbreak{}sequence}_L < \mathrm{ledger\_\allowbreak{}sequence}_R$\par $\mathrm{signing\_\allowbreak{}time}_L = \mathrm{signing\_\allowbreak{}time}_R$\par observers $>5$ & 28 & close\_\allowbreak{}time\_\allowbreak{}zero & 85.71 & 12.06 & 21.15 & 38.59 \\
+X-S11 & \textbf{at least 3 Validation$\rightarrow$Validation}\par $\mathrm{ledger\_\allowbreak{}hash}_L = \mathrm{ledger\_\allowbreak{}hash}_R$\par $\mathrm{ledger\_\allowbreak{}sequence}_L < \mathrm{ledger\_\allowbreak{}sequence}_R$\par $\mathrm{signing\_\allowbreak{}time}_L \ne \mathrm{signing\_\allowbreak{}time}_R$\par observers $>6$ & 9 & byzzfuzz\_\allowbreak{}4424 & 100.00 & 4.57 & 8.74 & 19.31 \\
+X-S12 & \textbf{at least 1 Validation$\rightarrow$Validation}\par $\mathrm{ledger\_\allowbreak{}hash}_L = \mathrm{ledger\_\allowbreak{}hash}_R$\par $\mathrm{ledger\_\allowbreak{}sequence}_L < \mathrm{ledger\_\allowbreak{}sequence}_R$\par $\mathrm{signing\_\allowbreak{}time}_L \ne \mathrm{signing\_\allowbreak{}time}_R$\par observers $>6$ & 11 & byzzfuzz\_\allowbreak{}4424 & 100.00 & 5.58 & 10.58 & 22.82 \\
+\bottomrule
+\end{tabular}
+\end{table*}

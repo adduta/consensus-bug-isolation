@@ -1,0 +1,313 @@
+{
+  "cases": 1252,
+  "cohort_and_labels_identical": true,
+  "created_at": "2026-09-15T19:39:50.096763+00:00",
+  "failures": 127,
+  "independent_partition_checks": {
+    "control": {
+      "bcubed": {
+        "f0_5": 0.6637738302094219,
+        "f1": 0.5251508814111302,
+        "precision": 0.8055298115539081,
+        "recall": 0.3895582329317272
+      },
+      "fragmentation": 0.74983922829582,
+      "group_diagnoses": {
+        "1": {
+          "redisraft_post_restore_empty_log_index_failure": 13
+        },
+        "10": {
+          "redisraft_appendentries_receive_log_entry_decode_failure": 1,
+          "redisraft_flush_error_assertion": 1
+        },
+        "11": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 1
+        },
+        "12": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 6
+        },
+        "13": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 1
+        },
+        "14": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 3,
+          "redisraft_restore_log_entry_decode_failure": 1
+        },
+        "15": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 1
+        },
+        "16": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 1,
+          "redisraft_restore_log_entry_decode_failure": 1
+        },
+        "17": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 23,
+          "redisraft_restore_log_entry_decode_failure": 3
+        },
+        "18": {
+          "redisraft_appendentries_receive_log_entry_decode_failure": 1
+        },
+        "19": {
+          "model_fuzz_message_id_registry_concurrency_failure": 1,
+          "redisraft_peer_connection_state_failure": 1
+        },
+        "2": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 1
+        },
+        "3": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 1,
+          "redisraft_restore_log_entry_decode_failure": 2
+        },
+        "4": {},
+        "5": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 2
+        },
+        "6": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 8
+        },
+        "7": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 1
+        },
+        "8": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 1,
+          "redisraft_restore_log_entry_decode_failure": 1
+        },
+        "9": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 4,
+          "redisraft_restore_log_entry_decode_failure": 2,
+          "redisraft_restore_membership_reconstruction_failure": 1
+        }
+      }
+    },
+    "extended": {
+      "bcubed": {
+        "f0_5": 0.7607955727043278,
+        "f1": 0.8299986279311395,
+        "precision": 0.7207336809926271,
+        "recall": 0.9783132530120484
+      },
+      "fragmentation": 0.005787781350482315,
+      "group_diagnoses": {
+        "1": {
+          "redisraft_appendentries_receive_log_entry_decode_failure": 2,
+          "redisraft_flush_error_assertion": 1,
+          "redisraft_requestvote_last_log_entry_decode_failure": 54,
+          "redisraft_restore_log_entry_decode_failure": 9,
+          "redisraft_restore_membership_reconstruction_failure": 1
+        },
+        "2": {
+          "redisraft_post_restore_empty_log_index_failure": 13
+        },
+        "3": {
+          "model_fuzz_message_id_registry_concurrency_failure": 1,
+          "redisraft_restore_log_entry_decode_failure": 1
+        },
+        "4": {
+          "redisraft_peer_connection_state_failure": 1
+        }
+      }
+    },
+    "pred-current": {
+      "bcubed": {
+        "f0_5": 0.5192038765488308,
+        "f1": 0.6334060702241618,
+        "precision": 0.4634925243141239,
+        "recall": 1.0
+      },
+      "fragmentation": 0.0,
+      "group_diagnoses": {
+        "1": {
+          "model_fuzz_message_id_registry_concurrency_failure": 1,
+          "redisraft_appendentries_receive_log_entry_decode_failure": 2,
+          "redisraft_flush_error_assertion": 1,
+          "redisraft_peer_connection_state_failure": 1,
+          "redisraft_post_restore_empty_log_index_failure": 13,
+          "redisraft_requestvote_last_log_entry_decode_failure": 54,
+          "redisraft_restore_log_entry_decode_failure": 10,
+          "redisraft_restore_membership_reconstruction_failure": 1
+        },
+        "2": {}
+      }
+    },
+    "pred-site-observed": {
+      "bcubed": {
+        "f0_5": 0.7985303693341002,
+        "f1": 0.7937805032831659,
+        "precision": 0.8017286537454168,
+        "recall": 0.7859883980365917
+      },
+      "fragmentation": 0.2829581993569132,
+      "group_diagnoses": {
+        "1": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 45,
+          "redisraft_restore_log_entry_decode_failure": 1
+        },
+        "2": {
+          "redisraft_flush_error_assertion": 1,
+          "redisraft_post_restore_empty_log_index_failure": 13,
+          "redisraft_restore_log_entry_decode_failure": 9,
+          "redisraft_restore_membership_reconstruction_failure": 1
+        },
+        "3": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 3
+        },
+        "4": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 4
+        },
+        "5": {},
+        "6": {
+          "redisraft_appendentries_receive_log_entry_decode_failure": 2
+        },
+        "7": {
+          "redisraft_requestvote_last_log_entry_decode_failure": 2
+        },
+        "8": {
+          "model_fuzz_message_id_registry_concurrency_failure": 1,
+          "redisraft_peer_connection_state_failure": 1
+        }
+      }
+    }
+  },
+  "labels_used_for_selection": false,
+  "manifest_sha256": "07e8f9f6d9981e31155b3cd66a2d7e6d38244c98c968eda0505846e430d0a282",
+  "native_selected_counts_and_scores_verified": true,
+  "partition_cases": 83,
+  "raw_pred_occurrences_verified_all_cases": true,
+  "script_sha256": "46bbca7418f29fd2d10b5f91b76b0eeb13a19f7af38a3e7565e9dd15de40165e",
+  "source_audit": {
+    "redisraft/deps/raft/src/raft_log.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\deps\\raft\\src\\raft_log.c",
+      "sha256": "c2eece5f1b4522cd7e880fe557bb78b84f6067054ee34bdcca1d8c04c7df20bf"
+    },
+    "redisraft/deps/raft/src/raft_node.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\deps\\raft\\src\\raft_node.c",
+      "sha256": "d770e7f83ef09344fa672d2ac8946e6cb5239e2e468947447b8622e66f085f7a"
+    },
+    "redisraft/deps/raft/src/raft_server.c": {
+      "path": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\overlay-final\\redis-instrumented\\redisraft\\deps\\raft\\src\\raft_server.c",
+      "sha256": "477cb9c32dc5001d318bfdf373a169227b146c456cef7d97386bc2be7edfdaa6"
+    },
+    "redisraft/deps/raft/src/raft_server_properties.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\deps\\raft\\src\\raft_server_properties.c",
+      "sha256": "0eedd7df70e75521a53fd95637b18bc4cd79d62f91c4088b06e3119ad07e832e"
+    },
+    "redisraft/src/blocked.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\blocked.c",
+      "sha256": "6c81caffe55271c1cf739708e490ff0c331e614960534766e180df5a6e38b96d"
+    },
+    "redisraft/src/clientstate.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\clientstate.c",
+      "sha256": "615144aee51141cd6e972d9f80790b0b51a903dbcdbd345ed2c1fc4406bbcaa7"
+    },
+    "redisraft/src/cluster.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\cluster.c",
+      "sha256": "fbd87aecc853ebebc3b6c22994dd882c1cce8a12e4205dee742f9c25e112d704"
+    },
+    "redisraft/src/commands.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\commands.c",
+      "sha256": "8b26508ea3643f4caf9d809828307c33618602005e483d33e66327ff046cd733"
+    },
+    "redisraft/src/common.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\common.c",
+      "sha256": "89c072e70b7f23e6da248f1feea72606b53340bbc3e2852e5280a412283376b6"
+    },
+    "redisraft/src/config.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\config.c",
+      "sha256": "d5a8f8d055fbda12a5f629113f03c990611b5274d02a41c62becb6b15ee8d1f1"
+    },
+    "redisraft/src/connection.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\connection.c",
+      "sha256": "bc999d451ad246b1c977975f5f993178d430f38f0bccd508eba4b9af060a41dc"
+    },
+    "redisraft/src/entrycache.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\entrycache.c",
+      "sha256": "b4c7dec88027150ca2a833516de0d0a58fecfaa78e7c73471a7401f4ee85e36a"
+    },
+    "redisraft/src/file.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\file.c",
+      "sha256": "0abebffca35eb1c8e2e36c752919cb7aa5b7e320f1157a63e9729f3b5223f66f"
+    },
+    "redisraft/src/fsync.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\fsync.c",
+      "sha256": "0d63bfb4ec966aa4e928e5ed54116ab32d26ba35cffe3f453fe06890e7089941"
+    },
+    "redisraft/src/hiredis_redismodule.h": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\hiredis_redismodule.h",
+      "sha256": "d2c2c27f8c6e1bd6d7d87888c1749fddfe3b069ec697ff33bc1839cd7d3009e6"
+    },
+    "redisraft/src/join.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\join.c",
+      "sha256": "b28c0c4c4fd91796720d42087730459315983f578934ac36202bc6982040bfd9"
+    },
+    "redisraft/src/log.c": {
+      "path": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\overlay-final\\redis-instrumented\\redisraft\\src\\log.c",
+      "sha256": "fc89c95602a819225a5ddbdf797e0d10bc8b0a47478fcc749af9b9b5bab30bae"
+    },
+    "redisraft/src/metadata.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\metadata.c",
+      "sha256": "a7c2eac4caf28d31f47703372b901ded5c02e4cf94a52bcc59e25d7752cebb1e"
+    },
+    "redisraft/src/migrate.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\migrate.c",
+      "sha256": "9518af039094d58e1af548ce0b3b9d1f35bde12d177afa92f12fc8ff8c8e90a3"
+    },
+    "redisraft/src/multi.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\multi.c",
+      "sha256": "ec425c0c0c8c65ab852cbd9db85f31a5d59a3253724cc693030847755d62a7f7"
+    },
+    "redisraft/src/node.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\node.c",
+      "sha256": "3700b25e8d4543b5b5eafa96e7d6c00785ef378306772d62f564cb86c42b76c8"
+    },
+    "redisraft/src/node_addr.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\node_addr.c",
+      "sha256": "dc7a106074f30c0f110ea43d06b1363ff4410a205232350b6d0cd6722ce08057"
+    },
+    "redisraft/src/proxy.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\proxy.c",
+      "sha256": "15f638232f41d764c62adac62c463df915f761df7df7cacd08d424fa86d28906"
+    },
+    "redisraft/src/raft.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\raft.c",
+      "sha256": "11e8b009d0c1247f88e193e4ee85fc39a33d8c02a1f49d21ebe6e20464251f6b"
+    },
+    "redisraft/src/redisraft.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\redisraft.c",
+      "sha256": "f473c8d10f1df49e021099ab644ff53c86cad10a16118e24ee31d5f0103a9e64"
+    },
+    "redisraft/src/redisraft.h": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\redisraft.h",
+      "sha256": "b990d98ee8182f1fca4582f4932a5eda7dd30ba3b5f929ecbbe8b47ba5a0783e"
+    },
+    "redisraft/src/serialization.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\serialization.c",
+      "sha256": "6fe33e40a54769aca0237b5f00c293ed50d4801b1dae2fa145590702867e5ff3"
+    },
+    "redisraft/src/serialization_utils.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\serialization_utils.c",
+      "sha256": "084fcb7c54dfa670c46af1167cc27495bfa08c7fb9303e75c2fb48a733d96512"
+    },
+    "redisraft/src/snapshot.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\snapshot.c",
+      "sha256": "2a0adf6e106e60a0464a5ff5035e4b4aecf8492cb7154ab768d903cf5530e270"
+    },
+    "redisraft/src/sort.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\sort.c",
+      "sha256": "f4ec7efaae1edf23118b655fa7ba36af4c1fb3b7238087c31706f6f2c0ac1485"
+    },
+    "redisraft/src/test_network_wrapper.c": {
+      "path": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\overlay-final\\redis-instrumented\\redisraft\\src\\test_network_wrapper.c",
+      "sha256": "d03ce4753cd9afb71c3335199f2b07f2a02770420b15741b3ca8d72d761f2980"
+    },
+    "redisraft/src/threadpool.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\threadpool.c",
+      "sha256": "79c86114d3f2a0285818476011aa5240a88c607b730c1312821178131fba04ca"
+    },
+    "redisraft/src/util.c": {
+      "path": "C:\\modelfuzz_artifact\\redis-instrumented\\redisraft\\src\\util.c",
+      "sha256": "d0741be473a8e0910a284a01f38ba07a69beb166dd1c2dca727d6a01b735de06"
+    }
+  },
+  "status": "passed",
+  "timing_limit": "PRED lines lack timestamps and logs concatenate output streams; line positions are witnesses, not pre/post-crash timing evidence."
+}

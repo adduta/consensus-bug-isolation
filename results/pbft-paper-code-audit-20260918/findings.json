@@ -1,0 +1,63 @@
+{
+  "verdict": "Core algorithm closely matches supplied repository. End-to-end PBFT paper fidelity is not validated.",
+  "upstream_commit": "00544b714cc6f52eef6444604978c65002a30bdc",
+  "production_changed": false,
+  "findings": [
+    {
+      "id": "core",
+      "category": "verified code fidelity",
+      "evidence": {
+        "evaluations": 32736,
+        "score_configurations": 400,
+        "greedy_cohorts": 40,
+        "upstream_grammar_predicates": 4496
+      }
+    },
+    {
+      "id": "unobserved",
+      "category": "inherited paper/code discrepancy",
+      "local_matches_upstream": true,
+      "paper_uses_observed_context": true
+    },
+    {
+      "id": "removal",
+      "category": "verified inherited behavior",
+      "description": "Both codebases remove matching failures only. Paper Section 5.2 supports this, Section 3.4 is less precise."
+    },
+    {
+      "id": "parser",
+      "category": "confirmed PBFT-specific input defects",
+      "counts": {
+        "network_sends": 535767,
+        "body_changing_mutations": 1269,
+        "mutation_ignored": 556,
+        "logged_omitted": 407,
+        "omitted_retained": 407,
+        "logged_dropped": 13281,
+        "dropped_retained": 3995
+      },
+      "affected_runs": {
+        "mutation_ignored": 417,
+        "omitted_retained": 217,
+        "dropped_retained": 1375
+      }
+    },
+    {
+      "id": "identity",
+      "category": "PBFT-specific semantic abstraction requiring justification",
+      "top_predicate_historical_hits": 233,
+      "full_record_identity_hits": 128,
+      "full_ranking_rerun": false
+    },
+    {
+      "id": "local_events",
+      "category": "protocol extension",
+      "description": "ReplicaCommit is local to its replica, not a cross-node history join."
+    },
+    {
+      "id": "repeat_evaluation",
+      "category": "inherited mutable-input hazard",
+      "description": "Both implementations change results if already-mutated message objects are reused. No attribution to historical one-pass results."
+    }
+  ]
+}

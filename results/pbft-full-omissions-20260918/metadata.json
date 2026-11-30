@@ -1,0 +1,53 @@
+{
+  "before_commit": "32167ad5",
+  "command": [
+    "scripts/compare_pbft_full.py",
+    "--out",
+    "results/pbft-full-omissions-20260918",
+    "--workers",
+    "3",
+    "--reuse-run",
+    "results/pbft-full-repair-20260918-r2",
+    "--fixed-adapter",
+    "src/protocols/pbft.py",
+    "--wait"
+  ],
+  "failures": 420,
+  "fixed_adapter_override": "src\\protocols\\pbft.py",
+  "fixed_commit": "8deae2d7",
+  "git_head": "3e0a3d8e5716d809e66f500a3194f72e2a146c8a",
+  "labels": {
+    "Non-PP Mutation": 9,
+    "Operation Corruption": 52,
+    "Partition Timeout": 336,
+    "Split Brain": 5,
+    "View-Change Fault": 22
+  },
+  "limitations": [
+    "Send-record order reconstruction, not independently verified receipt order.",
+    "Diagnosis labels are heuristics and can overlap.",
+    "Archived 56-run audit included additional uncommitted parser/classifier changes, not reproduced here."
+  ],
+  "platform": "Windows-11-10.0.26200-SP0",
+  "predicates": 39728,
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "reuse_run": "results\\pbft-full-repair-20260918-r2",
+  "runs": 2800,
+  "scope": "All numeric out*.txt logs. No sampling. Fixed binary outcomes and diagnosis labels.",
+  "sources": {
+    "source\\before\\scripts\\main.py": "80a67f25006a994d3544aa3db32a6a3059309329014f6293039a5c5e88446cbc",
+    "source\\before\\src\\analysis\\cache.py": "c083a7e34cc83e0212d2817e7bf136b0c0f8343345f02ef20278b0ecf53a9fbc",
+    "source\\before\\src\\analysis\\fault_localization.py": "ae9380d29913aca036aa015453d1f3863c3f383c7fbef0ce7c26018a5bca5883",
+    "source\\before\\src\\models\\predicates.py": "160bb583aefe4f846416290b16a08e4c5988a3c3642bf72da1ce6cfe2d2052c2",
+    "source\\before\\src\\protocols\\pbft.py": "64a8cf8e7074e85cdc8b1b7d4a7836667fb6ec27f34e9dc8f767f66ebb1d07c5",
+    "source\\fixed\\scripts\\main.py": "8986c2210b45d50d6946eb5e141e6b8ac826c22a426763864dac1781de32ad9d",
+    "source\\fixed\\src\\analysis\\cache.py": "fe6cde9d643e01199852402a42ac5a13ee094c89ce041ad0c44956fc3db5d2ac",
+    "source\\fixed\\src\\analysis\\fault_localization.py": "ae9380d29913aca036aa015453d1f3863c3f383c7fbef0ce7c26018a5bca5883",
+    "source\\fixed\\src\\models\\predicates.py": "160bb583aefe4f846416290b16a08e4c5988a3c3642bf72da1ce6cfe2d2052c2",
+    "source\\fixed\\src\\protocols\\pbft.py": "547a4133ffc0fd9ad4b52c9bca9a06f9e32740888fe63c9cbc2fbef1d45a585e"
+  },
+  "started": "2026-09-18T12:22:00.912702+00:00",
+  "tie_break": "Sorted base predicate text, then numeric tolerance, matching archived controlled audit.",
+  "workers": 3,
+  "wrapped_predicates": 158912
+}

@@ -1,0 +1,412 @@
+{
+  "before": {
+    "labels": {
+      "bcubed": {
+        "f0.5": 0.742187105905137,
+        "f1": 0.6103015331294989,
+        "precision": 0.8671078921078922,
+        "recall": 0.47085200266003835
+      },
+      "excluded": [
+        "out copy/tests-D1-C1-as/out136.txt",
+        "out copy/tests-D1-C1-ss/out136.txt",
+        "out copy/tests-D1-C1-ss/out85.txt",
+        "out copy/tests-D2-C2-ss/out87.txt"
+      ],
+      "fragmentation": {
+        "Non-PP Mutation": {
+          "assigned_groups": 4,
+          "support": 9,
+          "unassigned": 0
+        },
+        "Operation Corruption": {
+          "assigned_groups": 3,
+          "support": 49,
+          "unassigned": 0
+        },
+        "Partition Timeout": {
+          "assigned_groups": 18,
+          "support": 336,
+          "unassigned": 0
+        },
+        "Split Brain": {
+          "assigned_groups": 1,
+          "support": 1,
+          "unassigned": 0
+        },
+        "View-Change Fault": {
+          "assigned_groups": 5,
+          "support": 21,
+          "unassigned": 0
+        }
+      },
+      "fragmentation_rate": 0.5634466742920523,
+      "matched_fraction": 0.6370192307692307,
+      "matching": [
+        {
+          "family": "Partition Timeout",
+          "group": 1,
+          "overlap": 215
+        },
+        {
+          "family": "Operation Corruption",
+          "group": 2,
+          "overlap": 43
+        },
+        {
+          "family": "View-Change Fault",
+          "group": 3,
+          "overlap": 4
+        },
+        {
+          "family": "Non-PP Mutation",
+          "group": 20,
+          "overlap": 3
+        }
+      ],
+      "merge_rate": 0.13505486057725907,
+      "merged_pair_fraction": 0.13302357597659611,
+      "n": 416,
+      "unassigned": 0
+    },
+    "thesis_labels": {
+      "bcubed": {
+        "f0.5": 0.7595211623633221,
+        "f1": 0.6146395239746026,
+        "precision": 0.9011294955044955,
+        "recall": 0.4663697586057835
+      },
+      "excluded": [
+        "out copy/tests-D1-C1-as/out136.txt",
+        "out copy/tests-D1-C1-ss/out136.txt",
+        "out copy/tests-D1-C1-ss/out85.txt",
+        "out copy/tests-D2-C2-ss/out87.txt"
+      ],
+      "fragmentation": {
+        "Operation Corruption": {
+          "assigned_groups": 3,
+          "support": 49,
+          "unassigned": 0
+        },
+        "Quorum Stall": {
+          "assigned_groups": 18,
+          "support": 345,
+          "unassigned": 0
+        },
+        "Split Brain": {
+          "assigned_groups": 1,
+          "support": 1,
+          "unassigned": 0
+        },
+        "View-Change Fault": {
+          "assigned_groups": 5,
+          "support": 21,
+          "unassigned": 0
+        }
+      },
+      "fragmentation_rate": 0.5726706847149491,
+      "matched_fraction": 0.6370192307692307,
+      "matching": [
+        {
+          "family": "Quorum Stall",
+          "group": 1,
+          "overlap": 218
+        },
+        {
+          "family": "Operation Corruption",
+          "group": 2,
+          "overlap": 43
+        },
+        {
+          "family": "View-Change Fault",
+          "group": 3,
+          "overlap": 4
+        }
+      ],
+      "merge_rate": 0.12131749628819255,
+      "merged_pair_fraction": 0.10686628807434176,
+      "n": 416,
+      "unassigned": 0
+    }
+  },
+  "fixed": {
+    "labels": {
+      "bcubed": {
+        "f0.5": 0.5597296603022797,
+        "f1": 0.3636585368104249,
+        "precision": 0.8738154755695026,
+        "recall": 0.2296075080673295
+      },
+      "excluded": [
+        "out copy/tests-D1-C1-as/out136.txt",
+        "out copy/tests-D1-C1-ss/out136.txt",
+        "out copy/tests-D1-C1-ss/out85.txt",
+        "out copy/tests-D2-C2-ss/out87.txt"
+      ],
+      "fragmentation": {
+        "Non-PP Mutation": {
+          "assigned_groups": 5,
+          "support": 9,
+          "unassigned": 0
+        },
+        "Operation Corruption": {
+          "assigned_groups": 9,
+          "support": 49,
+          "unassigned": 0
+        },
+        "Partition Timeout": {
+          "assigned_groups": 21,
+          "support": 336,
+          "unassigned": 0
+        },
+        "Split Brain": {
+          "assigned_groups": 1,
+          "support": 1,
+          "unassigned": 0
+        },
+        "View-Change Fault": {
+          "assigned_groups": 9,
+          "support": 21,
+          "unassigned": 0
+        }
+      },
+      "fragmentation_rate": 0.7694533984957194,
+      "matched_fraction": 0.40384615384615385,
+      "matching": [
+        {
+          "family": "Partition Timeout",
+          "group": 1,
+          "overlap": 143
+        },
+        {
+          "family": "View-Change Fault",
+          "group": 2,
+          "overlap": 5
+        },
+        {
+          "family": "Split Brain",
+          "group": 3,
+          "overlap": 1
+        },
+        {
+          "family": "Non-PP Mutation",
+          "group": 27,
+          "overlap": 3
+        },
+        {
+          "family": "Operation Corruption",
+          "group": 28,
+          "overlap": 16
+        }
+      ],
+      "merge_rate": 0.060696065413376195,
+      "merged_pair_fraction": 0.11549202127659575,
+      "n": 416,
+      "unassigned": 0
+    },
+    "thesis_labels": {
+      "bcubed": {
+        "f0.5": 0.566964630732896,
+        "f1": 0.36237465206925984,
+        "precision": 0.9091618679566882,
+        "recall": 0.22628347325552292
+      },
+      "excluded": [
+        "out copy/tests-D1-C1-as/out136.txt",
+        "out copy/tests-D1-C1-ss/out136.txt",
+        "out copy/tests-D1-C1-ss/out85.txt",
+        "out copy/tests-D2-C2-ss/out87.txt"
+      ],
+      "fragmentation": {
+        "Operation Corruption": {
+          "assigned_groups": 9,
+          "support": 49,
+          "unassigned": 0
+        },
+        "Quorum Stall": {
+          "assigned_groups": 21,
+          "support": 345,
+          "unassigned": 0
+        },
+        "Split Brain": {
+          "assigned_groups": 1,
+          "support": 1,
+          "unassigned": 0
+        },
+        "View-Change Fault": {
+          "assigned_groups": 9,
+          "support": 21,
+          "unassigned": 0
+        }
+      },
+      "fragmentation_rate": 0.773194348384547,
+      "matched_fraction": 0.4014423076923077,
+      "matching": [
+        {
+          "family": "Quorum Stall",
+          "group": 1,
+          "overlap": 145
+        },
+        {
+          "family": "View-Change Fault",
+          "group": 2,
+          "overlap": 5
+        },
+        {
+          "family": "Split Brain",
+          "group": 3,
+          "overlap": 1
+        },
+        {
+          "family": "Operation Corruption",
+          "group": 28,
+          "overlap": 16
+        }
+      ],
+      "merge_rate": 0.04950378995076971,
+      "merged_pair_fraction": 0.08424202127659575,
+      "n": 416,
+      "unassigned": 0
+    }
+  },
+  "fixed_old_context": {
+    "labels": {
+      "bcubed": {
+        "f0.5": 0.6394183603014777,
+        "f1": 0.4584164518733063,
+        "precision": 0.8678643569940613,
+        "recall": 0.31146909885749174
+      },
+      "excluded": [
+        "out copy/tests-D1-C1-as/out136.txt",
+        "out copy/tests-D1-C1-ss/out136.txt",
+        "out copy/tests-D1-C1-ss/out85.txt",
+        "out copy/tests-D2-C2-ss/out87.txt"
+      ],
+      "fragmentation": {
+        "Non-PP Mutation": {
+          "assigned_groups": 5,
+          "support": 9,
+          "unassigned": 0
+        },
+        "Operation Corruption": {
+          "assigned_groups": 9,
+          "support": 49,
+          "unassigned": 0
+        },
+        "Partition Timeout": {
+          "assigned_groups": 18,
+          "support": 336,
+          "unassigned": 0
+        },
+        "Split Brain": {
+          "assigned_groups": 1,
+          "support": 1,
+          "unassigned": 0
+        },
+        "View-Change Fault": {
+          "assigned_groups": 5,
+          "support": 21,
+          "unassigned": 0
+        }
+      },
+      "fragmentation_rate": 0.6806003258119303,
+      "matched_fraction": 0.4375,
+      "matching": [
+        {
+          "family": "Partition Timeout",
+          "group": 1,
+          "overlap": 153
+        },
+        {
+          "family": "View-Change Fault",
+          "group": 2,
+          "overlap": 9
+        },
+        {
+          "family": "Split Brain",
+          "group": 12,
+          "overlap": 1
+        },
+        {
+          "family": "Non-PP Mutation",
+          "group": 22,
+          "overlap": 3
+        },
+        {
+          "family": "Operation Corruption",
+          "group": 25,
+          "overlap": 16
+        }
+      ],
+      "merge_rate": 0.09546439303934587,
+      "merged_pair_fraction": 0.12909932898591817,
+      "n": 416,
+      "unassigned": 0
+    },
+    "thesis_labels": {
+      "bcubed": {
+        "f0.5": 0.6488206052570348,
+        "f1": 0.45656905853501484,
+        "precision": 0.9020407596684479,
+        "recall": 0.30563272131595115
+      },
+      "excluded": [
+        "out copy/tests-D1-C1-as/out136.txt",
+        "out copy/tests-D1-C1-ss/out136.txt",
+        "out copy/tests-D1-C1-ss/out85.txt",
+        "out copy/tests-D2-C2-ss/out87.txt"
+      ],
+      "fragmentation": {
+        "Operation Corruption": {
+          "assigned_groups": 9,
+          "support": 49,
+          "unassigned": 0
+        },
+        "Quorum Stall": {
+          "assigned_groups": 18,
+          "support": 345,
+          "unassigned": 0
+        },
+        "Split Brain": {
+          "assigned_groups": 1,
+          "support": 1,
+          "unassigned": 0
+        },
+        "View-Change Fault": {
+          "assigned_groups": 5,
+          "support": 21,
+          "unassigned": 0
+        }
+      },
+      "fragmentation_rate": 0.6894904983038567,
+      "matched_fraction": 0.4326923076923077,
+      "matching": [
+        {
+          "family": "Quorum Stall",
+          "group": 1,
+          "overlap": 154
+        },
+        {
+          "family": "View-Change Fault",
+          "group": 2,
+          "overlap": 9
+        },
+        {
+          "family": "Split Brain",
+          "group": 12,
+          "overlap": 1
+        },
+        {
+          "family": "Operation Corruption",
+          "group": 25,
+          "overlap": 16
+        }
+      ],
+      "merge_rate": 0.09009924200984606,
+      "merged_pair_fraction": 0.10896890653057367,
+      "n": 416,
+      "unassigned": 0
+    }
+  }
+}

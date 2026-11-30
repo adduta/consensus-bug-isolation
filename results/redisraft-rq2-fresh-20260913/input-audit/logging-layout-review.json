@@ -1,0 +1,6 @@
+{
+  "conclusion": "The predicate-timing files count physical file position, not event time. Do not use those counts as evidence of a pre-crash trigger or post-crash consequence.",
+  "cause": "redisraft-fuzzing/cluster.go:393-395 appends stdout then stderr per node. predicate_runtime.c:24 writes PRED observations to stderr.",
+  "predicate_semantics": "Each outcome is printed once per site per process lifetime; no timestamps.",
+  "causal_limit": "Use source interpretation and crash evidence, not relative stdout/stderr line positions."
+}

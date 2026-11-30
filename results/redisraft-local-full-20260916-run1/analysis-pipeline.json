@@ -1,0 +1,88 @@
+{
+  "status": "running",
+  "pid": 28440,
+  "started_at": "2026-09-16T07:30:00.280303+00:00",
+  "stage": "read-decode",
+  "commands": [
+    {
+      "name": "restoration",
+      "command": [
+        "C:\\Users\\Alexandra\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "C:\\thesis\\consensus-bug-isolation\\scripts\\redisraft_isolation.py",
+        "--data-dir",
+        "C:\\modelfuzz_artifact\\results\\local-events-integration-20260915\\isolation_local_events_run_1\\run",
+        "--labels",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\labels\\scenarios.jsonl",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\restoration",
+        "--receiver",
+        "--receipt-validation",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\validation.json",
+        "--local-events",
+        "restoration",
+        "--max-comparisons",
+        "2",
+        "--workers",
+        "3",
+        "--save-observations",
+        "--observations-gzip",
+        "--progress-every",
+        "100"
+      ],
+      "started_at": "2026-09-16T07:37:31.618554+00:00",
+      "pid": 4120,
+      "exit_code": 0,
+      "finished_at": "2026-09-16T08:14:31.946744+00:00"
+    },
+    {
+      "name": "restoration-analysis",
+      "command": [
+        "C:\\Users\\Alexandra\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\analyze_run.py",
+        "--run",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\restoration",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\restoration-analysis"
+      ],
+      "started_at": "2026-09-16T08:14:31.946744+00:00",
+      "pid": 25452,
+      "exit_code": 0,
+      "finished_at": "2026-09-16T08:16:02.005900+00:00"
+    },
+    {
+      "name": "read-decode",
+      "command": [
+        "C:\\Users\\Alexandra\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "C:\\thesis\\consensus-bug-isolation\\scripts\\redisraft_isolation.py",
+        "--data-dir",
+        "C:\\modelfuzz_artifact\\results\\local-events-integration-20260915\\isolation_local_events_run_1\\run",
+        "--labels",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\labels\\scenarios.jsonl",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\read-decode",
+        "--receiver",
+        "--receipt-validation",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\validation.json",
+        "--local-events",
+        "read-decode",
+        "--max-comparisons",
+        "2",
+        "--workers",
+        "3",
+        "--save-observations",
+        "--observations-gzip",
+        "--progress-every",
+        "100"
+      ],
+      "started_at": "2026-09-16T08:16:02.005900+00:00",
+      "pid": 24708
+    }
+  ],
+  "updated_at": "2026-09-16T17:48:06.092196+00:00",
+  "retained": 24968,
+  "recorded_failures": 2618,
+  "label_artifact_hashes_match_collection": true
+}

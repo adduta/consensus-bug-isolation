@@ -1,0 +1,848 @@
+[
+  {
+    "execution": "run_0/iter_03570",
+    "pairs": [
+      {
+        "boot": 1,
+        "left": {
+          "fields": {
+            "commit": 3,
+            "entries_count": 3,
+            "index": 0,
+            "log_term": 0,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 1,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 0.0, \"prev_log_term\": 0.0, \"leader_commit\": 3.0, \"msg_id\": 1.0, \"entries\": [ { \"term\": 1.0, \"id\": 0, \"session\": 0.0, \"type\": 4, \"data\": \"\", \"data_len\": 0 }, { \"term\": 1.0, \"id\": 249151785, \"session\": 0.0, \"type\": 2, \"data\": \"AQAAAKcTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 429442896, \"session\": 0.0, \"type\": 1, \"data\": \"AgAAAKgTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 } ] }",
+              "from": "1",
+              "id": "1_2_0",
+              "to": "2",
+              "type": "append_entries_request"
+            },
+            "node": "2",
+            "pid": 76645,
+            "receive_seq": 2,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_3570.receipts\\node_2_boot_1.jsonl",
+          "source_line": 3,
+          "type": "AppendEntries"
+        },
+        "left_index": 1,
+        "node": 1,
+        "right": {
+          "fields": {
+            "commit": 3,
+            "entries_count": 0,
+            "index": 3,
+            "log_term": 1,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 1,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 3.0, \"prev_log_term\": 1.0, \"leader_commit\": 3.0, \"msg_id\": 3.0, \"entries\": [ ] }",
+              "from": "1",
+              "id": "1_2_1",
+              "to": "2",
+              "type": "append_entries_request"
+            },
+            "node": "2",
+            "pid": 76645,
+            "receive_seq": 3,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_3570.receipts\\node_2_boot_1.jsonl",
+          "source_line": 4,
+          "type": "AppendEntries"
+        },
+        "right_index": 2
+      },
+      {
+        "boot": 1,
+        "left": {
+          "fields": {
+            "commit": 4,
+            "entries_count": 4,
+            "index": 0,
+            "log_term": 0,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 1,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 0.0, \"prev_log_term\": 0.0, \"leader_commit\": 4.0, \"msg_id\": 5.0, \"entries\": [ { \"term\": 1.0, \"id\": 0, \"session\": 0.0, \"type\": 4, \"data\": \"\", \"data_len\": 0 }, { \"term\": 1.0, \"id\": 249151785, \"session\": 0.0, \"type\": 2, \"data\": \"AQAAAKcTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 429442896, \"session\": 0.0, \"type\": 1, \"data\": \"AgAAAKgTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 2116771997, \"session\": 0.0, \"type\": 1, \"data\": \"AwAAAKkTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 } ] }",
+              "from": "1",
+              "id": "1_3_0",
+              "to": "3",
+              "type": "append_entries_request"
+            },
+            "node": "3",
+            "pid": 76688,
+            "receive_seq": 1,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_3570.receipts\\node_3_boot_1.jsonl",
+          "source_line": 2,
+          "type": "AppendEntries"
+        },
+        "left_index": 0,
+        "node": 2,
+        "right": {
+          "fields": {
+            "commit": 4,
+            "entries_count": 0,
+            "index": 4,
+            "log_term": 1,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 1,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 4.0, \"prev_log_term\": 1.0, \"leader_commit\": 4.0, \"msg_id\": 8.0, \"entries\": [ ] }",
+              "from": "1",
+              "id": "1_3_1",
+              "to": "3",
+              "type": "append_entries_request"
+            },
+            "node": "3",
+            "pid": 76688,
+            "receive_seq": 2,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_3570.receipts\\node_3_boot_1.jsonl",
+          "source_line": 3,
+          "type": "AppendEntries"
+        },
+        "right_index": 1
+      }
+    ],
+    "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index)\" > 1",
+    "rank": 1,
+    "role": "assigned_failure",
+    "view": "R-N"
+  },
+  {
+    "execution": "run_0/iter_00000",
+    "pairs": [
+      {
+        "boot": 1,
+        "left": {
+          "fields": {
+            "commit": 3,
+            "entries_count": 0,
+            "index": 3,
+            "log_term": 1,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 1,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 3.0, \"prev_log_term\": 1.0, \"leader_commit\": 3.0, \"msg_id\": 4.0, \"entries\": [ ] }",
+              "from": "1",
+              "id": "1_2_1",
+              "to": "2",
+              "type": "append_entries_request"
+            },
+            "node": "2",
+            "pid": 138,
+            "receive_seq": 2,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_0.receipts\\node_2_boot_1.jsonl",
+          "source_line": 3,
+          "type": "AppendEntries"
+        },
+        "left_index": 1,
+        "node": 1,
+        "right": {
+          "fields": {
+            "commit": 3,
+            "entries_count": 0,
+            "index": 3,
+            "log_term": 1,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 1,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 3.0, \"prev_log_term\": 1.0, \"leader_commit\": 3.0, \"msg_id\": 4.0, \"entries\": [ ] }",
+              "from": "1",
+              "id": "1_2_1",
+              "to": "2",
+              "type": "append_entries_request"
+            },
+            "node": "2",
+            "pid": 138,
+            "receive_seq": 5,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_0.receipts\\node_2_boot_1.jsonl",
+          "source_line": 6,
+          "type": "AppendEntries"
+        },
+        "right_index": 4
+      },
+      {
+        "boot": 2,
+        "left": {
+          "fields": {
+            "commit": 4,
+            "entries_count": 0,
+            "index": 4,
+            "log_term": 1,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 2,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 4.0, \"prev_log_term\": 1.0, \"leader_commit\": 4.0, \"msg_id\": 9.0, \"entries\": [ ] }",
+              "from": "1",
+              "id": "1_3_1",
+              "to": "3",
+              "type": "append_entries_request"
+            },
+            "node": "3",
+            "pid": 366,
+            "receive_seq": 32,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_0.receipts\\node_3_boot_2.jsonl",
+          "source_line": 33,
+          "type": "AppendEntries"
+        },
+        "left_index": 31,
+        "node": 2,
+        "right": {
+          "fields": {
+            "commit": 4,
+            "entries_count": 0,
+            "index": 4,
+            "log_term": 1,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 2,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 4.0, \"prev_log_term\": 1.0, \"leader_commit\": 4.0, \"msg_id\": 15.0, \"entries\": [ ] }",
+              "from": "1",
+              "id": "1_3_3",
+              "to": "3",
+              "type": "append_entries_request"
+            },
+            "node": "3",
+            "pid": 366,
+            "receive_seq": 33,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_0.receipts\\node_3_boot_2.jsonl",
+          "source_line": 34,
+          "type": "AppendEntries"
+        },
+        "right_index": 32
+      }
+    ],
+    "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index)\" > 1",
+    "rank": 1,
+    "role": "successful_match",
+    "view": "R-N"
+  },
+  {
+    "execution": "run_0/iter_03570",
+    "pairs": [
+      {
+        "boot": 1,
+        "left": {
+          "fields": {
+            "commit": 3,
+            "entries_count": 3,
+            "index": 0,
+            "log_term": 0,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 1,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 0.0, \"prev_log_term\": 0.0, \"leader_commit\": 3.0, \"msg_id\": 1.0, \"entries\": [ { \"term\": 1.0, \"id\": 0, \"session\": 0.0, \"type\": 4, \"data\": \"\", \"data_len\": 0 }, { \"term\": 1.0, \"id\": 249151785, \"session\": 0.0, \"type\": 2, \"data\": \"AQAAAKcTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 429442896, \"session\": 0.0, \"type\": 1, \"data\": \"AgAAAKgTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 } ] }",
+              "from": "1",
+              "id": "1_2_0",
+              "to": "2",
+              "type": "append_entries_request"
+            },
+            "node": "2",
+            "pid": 76645,
+            "receive_seq": 2,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_3570.receipts\\node_2_boot_1.jsonl",
+          "source_line": 3,
+          "type": "AppendEntries"
+        },
+        "left_index": 1,
+        "node": 1,
+        "right": {
+          "fields": {
+            "commit": 3,
+            "entries_count": 0,
+            "index": 3,
+            "log_term": 1,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 1,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 3.0, \"prev_log_term\": 1.0, \"leader_commit\": 3.0, \"msg_id\": 3.0, \"entries\": [ ] }",
+              "from": "1",
+              "id": "1_2_1",
+              "to": "2",
+              "type": "append_entries_request"
+            },
+            "node": "2",
+            "pid": 76645,
+            "receive_seq": 3,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_3570.receipts\\node_2_boot_1.jsonl",
+          "source_line": 4,
+          "type": "AppendEntries"
+        },
+        "right_index": 2
+      },
+      {
+        "boot": 1,
+        "left": {
+          "fields": {
+            "commit": 4,
+            "entries_count": 4,
+            "index": 0,
+            "log_term": 0,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 1,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 0.0, \"prev_log_term\": 0.0, \"leader_commit\": 4.0, \"msg_id\": 5.0, \"entries\": [ { \"term\": 1.0, \"id\": 0, \"session\": 0.0, \"type\": 4, \"data\": \"\", \"data_len\": 0 }, { \"term\": 1.0, \"id\": 249151785, \"session\": 0.0, \"type\": 2, \"data\": \"AQAAAKcTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 429442896, \"session\": 0.0, \"type\": 1, \"data\": \"AgAAAKgTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 2116771997, \"session\": 0.0, \"type\": 1, \"data\": \"AwAAAKkTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 } ] }",
+              "from": "1",
+              "id": "1_3_0",
+              "to": "3",
+              "type": "append_entries_request"
+            },
+            "node": "3",
+            "pid": 76688,
+            "receive_seq": 1,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_3570.receipts\\node_3_boot_1.jsonl",
+          "source_line": 2,
+          "type": "AppendEntries"
+        },
+        "left_index": 0,
+        "node": 2,
+        "right": {
+          "fields": {
+            "commit": 4,
+            "entries_count": 0,
+            "index": 4,
+            "log_term": 1,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 1,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 4.0, \"prev_log_term\": 1.0, \"leader_commit\": 4.0, \"msg_id\": 8.0, \"entries\": [ ] }",
+              "from": "1",
+              "id": "1_3_1",
+              "to": "3",
+              "type": "append_entries_request"
+            },
+            "node": "3",
+            "pid": 76688,
+            "receive_seq": 2,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_3570.receipts\\node_3_boot_1.jsonl",
+          "source_line": 3,
+          "type": "AppendEntries"
+        },
+        "right_index": 1
+      }
+    ],
+    "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index)\" > 1",
+    "rank": 1,
+    "role": "assigned_failure",
+    "view": "R-NR"
+  },
+  {
+    "execution": "run_0/iter_00000",
+    "pairs": [
+      {
+        "boot": 1,
+        "left": {
+          "fields": {
+            "commit": 3,
+            "entries_count": 0,
+            "index": 3,
+            "log_term": 1,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 1,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 3.0, \"prev_log_term\": 1.0, \"leader_commit\": 3.0, \"msg_id\": 4.0, \"entries\": [ ] }",
+              "from": "1",
+              "id": "1_2_1",
+              "to": "2",
+              "type": "append_entries_request"
+            },
+            "node": "2",
+            "pid": 138,
+            "receive_seq": 2,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_0.receipts\\node_2_boot_1.jsonl",
+          "source_line": 3,
+          "type": "AppendEntries"
+        },
+        "left_index": 1,
+        "node": 1,
+        "right": {
+          "fields": {
+            "commit": 3,
+            "entries_count": 0,
+            "index": 3,
+            "log_term": 1,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 1,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 3.0, \"prev_log_term\": 1.0, \"leader_commit\": 3.0, \"msg_id\": 4.0, \"entries\": [ ] }",
+              "from": "1",
+              "id": "1_2_1",
+              "to": "2",
+              "type": "append_entries_request"
+            },
+            "node": "2",
+            "pid": 138,
+            "receive_seq": 5,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_0.receipts\\node_2_boot_1.jsonl",
+          "source_line": 6,
+          "type": "AppendEntries"
+        },
+        "right_index": 4
+      },
+      {
+        "boot": 2,
+        "left": {
+          "fields": {
+            "commit": 4,
+            "entries_count": 0,
+            "index": 4,
+            "log_term": 1,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 2,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 4.0, \"prev_log_term\": 1.0, \"leader_commit\": 4.0, \"msg_id\": 9.0, \"entries\": [ ] }",
+              "from": "1",
+              "id": "1_3_1",
+              "to": "3",
+              "type": "append_entries_request"
+            },
+            "node": "3",
+            "pid": 366,
+            "receive_seq": 32,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_0.receipts\\node_3_boot_2.jsonl",
+          "source_line": 33,
+          "type": "AppendEntries"
+        },
+        "left_index": 31,
+        "node": 2,
+        "right": {
+          "fields": {
+            "commit": 4,
+            "entries_count": 0,
+            "index": 4,
+            "log_term": 1,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 2,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 4.0, \"prev_log_term\": 1.0, \"leader_commit\": 4.0, \"msg_id\": 15.0, \"entries\": [ ] }",
+              "from": "1",
+              "id": "1_3_3",
+              "to": "3",
+              "type": "append_entries_request"
+            },
+            "node": "3",
+            "pid": 366,
+            "receive_seq": 33,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_0.receipts\\node_3_boot_2.jsonl",
+          "source_line": 34,
+          "type": "AppendEntries"
+        },
+        "right_index": 32
+      }
+    ],
+    "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index)\" > 1",
+    "rank": 1,
+    "role": "successful_match",
+    "view": "R-NR"
+  },
+  {
+    "execution": "run_0/iter_03570",
+    "pairs": [
+      {
+        "boot": 1,
+        "left": {
+          "fields": {
+            "commit": 3,
+            "entries_count": 3,
+            "index": 0,
+            "log_term": 0,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 1,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 0.0, \"prev_log_term\": 0.0, \"leader_commit\": 3.0, \"msg_id\": 1.0, \"entries\": [ { \"term\": 1.0, \"id\": 0, \"session\": 0.0, \"type\": 4, \"data\": \"\", \"data_len\": 0 }, { \"term\": 1.0, \"id\": 249151785, \"session\": 0.0, \"type\": 2, \"data\": \"AQAAAKcTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 429442896, \"session\": 0.0, \"type\": 1, \"data\": \"AgAAAKgTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 } ] }",
+              "from": "1",
+              "id": "1_2_0",
+              "to": "2",
+              "type": "append_entries_request"
+            },
+            "node": "2",
+            "pid": 76645,
+            "receive_seq": 2,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_3570.receipts\\node_2_boot_1.jsonl",
+          "source_line": 3,
+          "type": "AppendEntries"
+        },
+        "left_index": 1,
+        "node": 1,
+        "right": {
+          "fields": {
+            "commit": 3,
+            "entries_count": 0,
+            "index": 3,
+            "log_term": 1,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 1,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 3.0, \"prev_log_term\": 1.0, \"leader_commit\": 3.0, \"msg_id\": 3.0, \"entries\": [ ] }",
+              "from": "1",
+              "id": "1_2_1",
+              "to": "2",
+              "type": "append_entries_request"
+            },
+            "node": "2",
+            "pid": 76645,
+            "receive_seq": 3,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_3570.receipts\\node_2_boot_1.jsonl",
+          "source_line": 4,
+          "type": "AppendEntries"
+        },
+        "right_index": 2
+      },
+      {
+        "boot": 1,
+        "left": {
+          "fields": {
+            "commit": 4,
+            "entries_count": 4,
+            "index": 0,
+            "log_term": 0,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 1,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 0.0, \"prev_log_term\": 0.0, \"leader_commit\": 4.0, \"msg_id\": 5.0, \"entries\": [ { \"term\": 1.0, \"id\": 0, \"session\": 0.0, \"type\": 4, \"data\": \"\", \"data_len\": 0 }, { \"term\": 1.0, \"id\": 249151785, \"session\": 0.0, \"type\": 2, \"data\": \"AQAAAKcTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 429442896, \"session\": 0.0, \"type\": 1, \"data\": \"AgAAAKgTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 2116771997, \"session\": 0.0, \"type\": 1, \"data\": \"AwAAAKkTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 } ] }",
+              "from": "1",
+              "id": "1_3_0",
+              "to": "3",
+              "type": "append_entries_request"
+            },
+            "node": "3",
+            "pid": 76688,
+            "receive_seq": 1,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_3570.receipts\\node_3_boot_1.jsonl",
+          "source_line": 2,
+          "type": "AppendEntries"
+        },
+        "left_index": 0,
+        "node": 2,
+        "right": {
+          "fields": {
+            "commit": 4,
+            "entries_count": 0,
+            "index": 4,
+            "log_term": 1,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 1,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 4.0, \"prev_log_term\": 1.0, \"leader_commit\": 4.0, \"msg_id\": 8.0, \"entries\": [ ] }",
+              "from": "1",
+              "id": "1_3_1",
+              "to": "3",
+              "type": "append_entries_request"
+            },
+            "node": "3",
+            "pid": 76688,
+            "receive_seq": 2,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_3570.receipts\\node_3_boot_1.jsonl",
+          "source_line": 3,
+          "type": "AppendEntries"
+        },
+        "right_index": 1
+      }
+    ],
+    "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index)\" > 1",
+    "rank": 1,
+    "role": "assigned_failure",
+    "view": "R-NRD"
+  },
+  {
+    "execution": "run_0/iter_00000",
+    "pairs": [
+      {
+        "boot": 1,
+        "left": {
+          "fields": {
+            "commit": 3,
+            "entries_count": 0,
+            "index": 3,
+            "log_term": 1,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 1,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 3.0, \"prev_log_term\": 1.0, \"leader_commit\": 3.0, \"msg_id\": 4.0, \"entries\": [ ] }",
+              "from": "1",
+              "id": "1_2_1",
+              "to": "2",
+              "type": "append_entries_request"
+            },
+            "node": "2",
+            "pid": 138,
+            "receive_seq": 2,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_0.receipts\\node_2_boot_1.jsonl",
+          "source_line": 3,
+          "type": "AppendEntries"
+        },
+        "left_index": 1,
+        "node": 1,
+        "right": {
+          "fields": {
+            "commit": 3,
+            "entries_count": 0,
+            "index": 3,
+            "log_term": 1,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 1,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 3.0, \"prev_log_term\": 1.0, \"leader_commit\": 3.0, \"msg_id\": 4.0, \"entries\": [ ] }",
+              "from": "1",
+              "id": "1_2_1",
+              "to": "2",
+              "type": "append_entries_request"
+            },
+            "node": "2",
+            "pid": 138,
+            "receive_seq": 5,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_0.receipts\\node_2_boot_1.jsonl",
+          "source_line": 6,
+          "type": "AppendEntries"
+        },
+        "right_index": 4
+      },
+      {
+        "boot": 2,
+        "left": {
+          "fields": {
+            "commit": 4,
+            "entries_count": 0,
+            "index": 4,
+            "log_term": 1,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 2,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 4.0, \"prev_log_term\": 1.0, \"leader_commit\": 4.0, \"msg_id\": 9.0, \"entries\": [ ] }",
+              "from": "1",
+              "id": "1_3_1",
+              "to": "3",
+              "type": "append_entries_request"
+            },
+            "node": "3",
+            "pid": 366,
+            "receive_seq": 32,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_0.receipts\\node_3_boot_2.jsonl",
+          "source_line": 33,
+          "type": "AppendEntries"
+        },
+        "left_index": 31,
+        "node": 2,
+        "right": {
+          "fields": {
+            "commit": 4,
+            "entries_count": 0,
+            "index": 4,
+            "log_term": 1,
+            "peers": [
+              0
+            ],
+            "term": 1
+          },
+          "raw_event": {
+            "boot": 2,
+            "event": "message_received",
+            "message": {
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 4.0, \"prev_log_term\": 1.0, \"leader_commit\": 4.0, \"msg_id\": 15.0, \"entries\": [ ] }",
+              "from": "1",
+              "id": "1_3_3",
+              "to": "3",
+              "type": "append_entries_request"
+            },
+            "node": "3",
+            "pid": 366,
+            "receive_seq": 33,
+            "schema_version": 5
+          },
+          "source_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run\\0\\tlc_0.receipts\\node_3_boot_2.jsonl",
+          "source_line": 34,
+          "type": "AppendEntries"
+        },
+        "right_index": 32
+      }
+    ],
+    "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index)\" > 1",
+    "rank": 1,
+    "role": "successful_match",
+    "view": "R-NRD"
+  }
+]

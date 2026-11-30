@@ -1,0 +1,71 @@
+{
+  "command": [
+    "rg",
+    "--files",
+    "--hidden",
+    "-g",
+    "manifest.json",
+    "-g",
+    "!.git/**",
+    "-g",
+    "!.venv/**",
+    "-g",
+    "!cache/**"
+  ],
+  "roots": {
+    "redisraft/receiver-logging-run-20260908/smoke-200-6g/run": {
+      "manifests": 200,
+      "schema": 3,
+      "sample": "redisraft\\receiver-logging-run-20260908\\smoke-200-6g\\run\\0\\tlc_99.receipts\\manifest.json",
+      "iteration": 99
+    },
+    "results/redisraft-decode-events-20260914/smoke-20/cohort": {
+      "manifests": 20,
+      "schema": 5,
+      "sample": "results\\redisraft-decode-events-20260914\\smoke-20\\cohort\\0\\tlc_96.receipts\\manifest.json",
+      "iteration": 96
+    },
+    "results/redisraft-decode-events-20260914/pilot-20min/run": {
+      "manifests": 1601,
+      "schema": 5,
+      "sample": "results\\redisraft-decode-events-20260914\\pilot-20min\\run\\0\\tlc_1024.receipts\\manifest.json",
+      "iteration": 1024
+    },
+    "results/redisraft-local-events-20260913/pipeline-smoke-complete-20260914/cohort": {
+      "manifests": 14,
+      "schema": 4,
+      "sample": "results\\redisraft-local-events-20260913\\pipeline-smoke-complete-20260914\\cohort\\0\\tlc_82.receipts\\manifest.json",
+      "iteration": 82
+    },
+    "results/redisraft-decode-events-20260914/pilot-20min/processed/cohort": {
+      "manifests": 1252,
+      "schema": 5,
+      "sample": "results\\redisraft-decode-events-20260914\\pilot-20min\\processed\\cohort\\0\\tlc_1029.receipts\\manifest.json",
+      "iteration": 1029
+    },
+    "results/redisraft-local-events-20260913/pilot-30min-20260914/run": {
+      "manifests": 1122,
+      "schema": 4,
+      "sample": "results\\redisraft-local-events-20260913\\pilot-30min-20260914\\run\\0\\tlc_999.receipts\\manifest.json",
+      "iteration": 999
+    },
+    "results/redisraft-local-events-20260913/pilot-30min-20260914/processed/cohort": {
+      "manifests": 815,
+      "schema": 4,
+      "sample": "results\\redisraft-local-events-20260913\\pilot-30min-20260914\\processed\\cohort\\0\\tlc_1037.receipts\\manifest.json",
+      "iteration": 1037
+    },
+    "redisraft/full-25000-20260910/run": {
+      "manifests": 25000,
+      "schema": 3,
+      "sample": "redisraft\\full-25000-20260910\\run\\0\\tlc_10019.receipts\\manifest.json",
+      "iteration": 10019
+    },
+    "redisraft/receiver-logging-run-20260908/full-25000/run": {
+      "manifests": 24808,
+      "schema": 3,
+      "sample": "redisraft\\receiver-logging-run-20260908\\full-25000\\run\\0\\tlc_10024.receipts\\manifest.json",
+      "iteration": 10024
+    }
+  }
+}

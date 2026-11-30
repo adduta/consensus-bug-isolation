@@ -1,0 +1,33 @@
+{
+  "started": 1788691063.933442,
+  "python": "3.12.10",
+  "numpy": "2.2.6",
+  "command": [
+    "C:\\thesis\\consensus-bug-isolation\\scripts\\evaluate_pbft_timeout_groups.py",
+    "--out",
+    "results/pbft-timeout-groups-smoke-2026-09-06",
+    "--workers",
+    "4",
+    "--limit",
+    "20"
+  ],
+  "n": 20,
+  "base_predicates": 39728,
+  "run_features": 158912,
+  "git_commit": "32167ad5c1dfc2395ea7e26e5a9a3f6d46c59796",
+  "git_dirty": true,
+  "sources": {
+    "src/protocols/pbft.py": "0afa002af64b4a68a90d1a4561ad40bc0e767293dfd7c0191fa885eba7fdbe0c",
+    "src/analysis/cache.py": "ff15e5a2d0b61d91a50149e6b9cd6260b4d721c7ff892771335651e89b8b206e",
+    "src/models/predicates.py": "c79811f8fccd73f3decf0999cd1bb52b827878ea58e971c6cdf1a91956e89c7c",
+    "src/analysis/predicate_bits.py": "e3dd60fd42dea418003dfa27302c5c5c0a29f05f773431186427a0e53368b016",
+    "src/analysis/group_quality.py": "f0fd9ec83c42b2cb3b40761fde4435b8e81756281722ee70542973c375586c66",
+    "src/analysis/fault_localization.py": "63ae1ec4bff48e2218c3ca843d5ede4ee7e1fd975acb0377e7fcdc57aae143c2",
+    "C:\\thesis\\consensus-bug-isolation\\scripts\\evaluate_pbft_timeout_groups.py": "dc73c9e4c5f6aa2604d1b1a93930bc6f4410440790ba9628f209474f52e31bde"
+  },
+  "input_census_sha256": "6c78128e293a66e4dc2ad7cef872a7938f773c647aab51f54112510deba493e3",
+  "tie_policy": "lexical predicate name",
+  "observation_policy": "main.py semantics: unobserved node predicates become False at run level",
+  "label_kind": "diagnostic request progress, not distinct defect identity",
+  "completed": 1788691066.4528513
+}

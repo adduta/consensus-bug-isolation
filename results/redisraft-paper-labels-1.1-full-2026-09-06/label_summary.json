@@ -1,0 +1,79 @@
+{
+  "version": "1.1",
+  "script_sha256": "7f4547d5470d94d82faf7133a4da939d24877c3692344b03ff4b34d652512423",
+  "inputs": [
+    {
+      "run": 2,
+      "archive": "C:\\modelfuzz_artifact\\results\\run_2.tar.gz",
+      "file_counts": {
+        "log": 25000,
+        "messages.json": 24992,
+        "status.json": 25000,
+        "model_trace": 24992
+      }
+    },
+    {
+      "run": 5,
+      "archive": "C:\\modelfuzz_artifact\\results\\run_5.tar.gz",
+      "file_counts": {
+        "log": 25000,
+        "messages.json": 24991,
+        "status.json": 25000,
+        "model_trace": 24991
+      }
+    }
+  ],
+  "counts": {
+    "paper_matched": 2515,
+    "total_scenarios": 50000,
+    "bug_report_scenarios": 5601,
+    "status_redis_bug_scenarios": 1952,
+    "multi_label_scenarios": 5,
+    "scheduled_crash_choices": 499830,
+    "sigint_notices": 422498,
+    "instrumentation_path_scenarios": 237,
+    "diagnostic_callback_scenarios": 392,
+    "interleaved_stack_scenarios": 759,
+    "no_recorded_failure": 44382,
+    "partial_paper_match": 1065,
+    "unmatched_failure": 2021,
+    "execution_error": 17
+  },
+  "per_bug_scenarios": {
+    "1": 0,
+    "2": 0,
+    "3": 3527,
+    "4": 10,
+    "5": 38,
+    "6": 0,
+    "7": 0,
+    "8": 9,
+    "9": 0,
+    "10": 1,
+    "11": 0,
+    "12": 0,
+    "13": 0
+  },
+  "per_artifact_rule_scenarios": {
+    "ConnIsConnected": 10,
+    "handleBeforeSleep": 79,
+    "ignore": 376,
+    "raft_append_entry": 49,
+    "raft_apply_entry": 38,
+    "raft_become_follower_requestvote_response": 1,
+    "raft_get_entry_from_idx": 2169,
+    "raft_restore_log": 3680,
+    "unclassified": 135
+  },
+  "per_rule_scenarios": {
+    "B10_HIGHER_TERM_TRANSITION": 1,
+    "B3_RESTORE_CONFIGURATION": 188,
+    "B3_RESTORE_EMPTY_LOG_NOTICE": 2474,
+    "B3_RESTORE_READ": 884,
+    "B4_PEER_POLL": 10,
+    "B5_APPLY_NODE_ADDITION": 38,
+    "B8_SEND_AE_LOG_READ": 9
+  },
+  "failure_scope": "Recorded crash reports/assertions and explicit execution errors; not a client-history oracle",
+  "unmatched_groups": 728
+}

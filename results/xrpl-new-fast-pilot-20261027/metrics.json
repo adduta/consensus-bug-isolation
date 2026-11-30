@@ -1,0 +1,74 @@
+{
+  "best": {
+    "close_time_zero": {
+      "assigned": 2,
+      "f0_5": 0.5555555555555556,
+      "f1": 0.6666666666666666,
+      "fn": 0,
+      "fp": 1,
+      "known": 2,
+      "label": "close_time_zero",
+      "precision": 0.5,
+      "predicate": "\"Predicate(at least 1 Proposal -> Proposal where close_time ne close_time, previous_ledger eq previous_ledger)\" > 3",
+      "rank": 1,
+      "recall": 1.0,
+      "support": 1,
+      "tn": 0,
+      "tp": 1,
+      "unknown": 0
+    },
+    "rare_or_unknown": {
+      "assigned": 2,
+      "f0_5": 0.5555555555555556,
+      "f1": 0.6666666666666666,
+      "fn": 0,
+      "fp": 1,
+      "known": 2,
+      "label": "rare_or_unknown",
+      "precision": 0.5,
+      "predicate": "\"Predicate(at least 1 Proposal -> Proposal where close_time ne close_time, previous_ledger eq previous_ledger)\" > 3",
+      "rank": 1,
+      "recall": 1.0,
+      "support": 1,
+      "tn": 0,
+      "tp": 1,
+      "unknown": 0
+    }
+  },
+  "per_group": [
+    {
+      "assigned": 2,
+      "f0_5": 0.5555555555555556,
+      "f1": 0.6666666666666666,
+      "fn": 0,
+      "fp": 1,
+      "known": 2,
+      "label": "close_time_zero",
+      "precision": 0.5,
+      "predicate": "\"Predicate(at least 1 Proposal -> Proposal where close_time ne close_time, previous_ledger eq previous_ledger)\" > 3",
+      "rank": 1,
+      "recall": 1.0,
+      "support": 1,
+      "tn": 0,
+      "tp": 1,
+      "unknown": 0
+    },
+    {
+      "assigned": 2,
+      "f0_5": 0.5555555555555556,
+      "f1": 0.6666666666666666,
+      "fn": 0,
+      "fp": 1,
+      "known": 2,
+      "label": "rare_or_unknown",
+      "precision": 0.5,
+      "predicate": "\"Predicate(at least 1 Proposal -> Proposal where close_time ne close_time, previous_ledger eq previous_ledger)\" > 3",
+      "rank": 1,
+      "recall": 1.0,
+      "support": 1,
+      "tn": 0,
+      "tp": 1,
+      "unknown": 0
+    }
+  ]
+}

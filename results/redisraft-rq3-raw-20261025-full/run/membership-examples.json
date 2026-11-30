@@ -1,0 +1,618 @@
+[
+  {
+    "assigned_example": "run_0/iter_02633",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where term gt term)\" > 0",
+    "rank": 1,
+    "successful_example": "run_0/iter_15359",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00325",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where log_term gt log_term)\" > 0",
+    "rank": 2,
+    "successful_example": "run_0/iter_00422",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00126",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where peers eq peers)\" > 1",
+    "rank": 3,
+    "successful_example": "run_0/iter_00119",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00118",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where term gt term)\" > 0",
+    "rank": 4,
+    "successful_example": "run_0/iter_00002",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_05891",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where index lt commit)\" > 0",
+    "rank": 5,
+    "successful_example": "run_0/iter_05357",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_02558",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where index lt index)\" > 0",
+    "rank": 6,
+    "successful_example": "run_0/iter_00204",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_05129",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where reject ne reject)\" > 0",
+    "rank": 7,
+    "successful_example": "run_0/iter_00526",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00047",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where term lt term)\" > 0",
+    "rank": 8,
+    "successful_example": "run_0/iter_00024",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00229",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntries where peers isdisjoint peers)\" > 0",
+    "rank": 9,
+    "successful_example": "run_0/iter_00000",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_01965",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVoteResp -> RequestVote where peers isdisjoint peers)\" > 0",
+    "rank": 10,
+    "successful_example": "run_0/iter_00119",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_06304",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> RequestVoteResp where term gt request_term)\" > 0",
+    "rank": 11,
+    "successful_example": "run_0/iter_01794",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00009",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntries where request_term gt term)\" > 0",
+    "rank": 12,
+    "successful_example": "run_0/iter_00000",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00265",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where peers isdisjoint peers)\" > 0",
+    "rank": 13,
+    "successful_example": "run_0/iter_00000",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00018",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntries where request_term eq term)\" > 0",
+    "rank": 14,
+    "successful_example": "run_0/iter_00002",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_03745",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntries where request_term lt term)\" > 0",
+    "rank": 15,
+    "successful_example": "run_0/iter_00075",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00802",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where peers eq peers)\" > 0",
+    "rank": 16,
+    "successful_example": "run_0/iter_00436",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00208",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where index gt index)\" > 0",
+    "rank": 17,
+    "successful_example": "run_0/iter_00190",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_01960",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where peers eq peers)\" > 0",
+    "rank": 18,
+    "successful_example": "run_0/iter_00257",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_01940",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where index eq commit)\" > 0",
+    "rank": 19,
+    "successful_example": "run_0/iter_01922",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_02076",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where peers isdisjoint peers)\" > 0",
+    "rank": 20,
+    "successful_example": "run_0/iter_00120",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_01006",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVote where peers isdisjoint peers)\" > 0",
+    "rank": 21,
+    "successful_example": "run_0/iter_00000",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00496",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVote where peers eq peers)\" > 0",
+    "rank": 22,
+    "successful_example": "run_0/iter_00113",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00228",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where term gt term)\" > 1",
+    "rank": 23,
+    "successful_example": "run_0/iter_00217",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00038",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where index eq index)\" > 0",
+    "rank": 24,
+    "successful_example": "run_0/iter_00002",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00809",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where index ne index)\" > 0",
+    "rank": 25,
+    "successful_example": "run_0/iter_00013",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00645",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 2 AppendEntriesResp -> RequestVote where index lt index)\" > 0",
+    "rank": 26,
+    "successful_example": "run_0/iter_00120",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_01408",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 2 AppendEntriesResp -> RequestVote where index eq index)\" > 0",
+    "rank": 27,
+    "successful_example": "run_0/iter_00089",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_04312",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 2 AppendEntriesResp -> RequestVote where index gt index)\" > 0",
+    "rank": 28,
+    "successful_example": "run_0/iter_00237",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00065",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntriesResp where peers eq peers)\" > 0",
+    "rank": 29,
+    "successful_example": "run_0/iter_00002",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00851",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntriesResp where peers ne peers)\" > 0",
+    "rank": 30,
+    "successful_example": "run_0/iter_00000",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_03311",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVote where term eq term)\" > 0",
+    "rank": 31,
+    "successful_example": "run_0/iter_00002",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00513",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVote where peers eq peers)\" > 0",
+    "rank": 32,
+    "successful_example": "run_0/iter_00000",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_02011",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where term gt term)\" > 0",
+    "rank": 33,
+    "successful_example": "run_0/iter_00081",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_06400",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVote where peers isdisjoint peers)\" > 0",
+    "rank": 34,
+    "successful_example": "run_0/iter_00019",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00293",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where term eq term)\" > 0",
+    "rank": 35,
+    "successful_example": "run_0/iter_00006",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_02683",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where term gt term)\" > 0",
+    "rank": 36,
+    "successful_example": "run_0/iter_00021",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00072",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where term eq term)\" > 0",
+    "rank": 37,
+    "successful_example": "run_0/iter_00000",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_02212",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where commit eq commit)\" > 0",
+    "rank": 38,
+    "successful_example": "run_0/iter_00000",
+    "view": "R-N"
+  },
+  {
+    "assigned_example": "run_0/iter_00371",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 LogRestore -> LogRestore where applied eq index)\" > 0",
+    "rank": 1,
+    "successful_example": null,
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_02055",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> LogRestore where index gt index)\" > 0",
+    "rank": 2,
+    "successful_example": "run_0/iter_05569",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_01335",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> LogRestore where index ne index)\" > 1",
+    "rank": 3,
+    "successful_example": "run_0/iter_01964",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_09881",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 LogRestore -> RequestVote where index lt index)\" > 1",
+    "rank": 4,
+    "successful_example": "run_0/iter_18157",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_03599",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVoteResp -> LogRestore where )\" > 1",
+    "rank": 5,
+    "successful_example": "run_0/iter_02706",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_02633",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where term gt term)\" > 0",
+    "rank": 6,
+    "successful_example": "run_0/iter_15359",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_01912",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where index gt commit)\" > 1",
+    "rank": 7,
+    "successful_example": "run_0/iter_18842",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_04422",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> LogRestore where term eq term)\" > 0",
+    "rank": 8,
+    "successful_example": "run_0/iter_01961",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_00121",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> LogRestore where )\" > 1",
+    "rank": 9,
+    "successful_example": "run_0/iter_00006",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_03401",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 2 AppendEntriesResp -> LogRestore where index eq applied)\" > 0",
+    "rank": 10,
+    "successful_example": "run_0/iter_02230",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_00325",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where log_term gt log_term)\" > 0",
+    "rank": 11,
+    "successful_example": "run_0/iter_00422",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_00118",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where term gt term)\" > 0",
+    "rank": 12,
+    "successful_example": "run_0/iter_00002",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_05891",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where index lt commit)\" > 0",
+    "rank": 13,
+    "successful_example": "run_0/iter_05357",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_00126",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where peers eq peers)\" > 1",
+    "rank": 14,
+    "successful_example": "run_0/iter_00119",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_02558",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where index lt index)\" > 0",
+    "rank": 15,
+    "successful_example": "run_0/iter_00204",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_14994",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 2 AppendEntriesResp -> LogRestore where index eq index)\" > 0",
+    "rank": 16,
+    "successful_example": "run_0/iter_00186",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_00018",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> LogRestore where index eq index)\" > 0",
+    "rank": 17,
+    "successful_example": "run_0/iter_00002",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_00208",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> LogRestore where index gt index)\" > 0",
+    "rank": 18,
+    "successful_example": "run_0/iter_00319",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_00038",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> LogRestore where index lt index)\" > 0",
+    "rank": 19,
+    "successful_example": "run_0/iter_00002",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_00009",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RequestVote -> LogRestore where index eq index)\" > 0",
+    "rank": 20,
+    "successful_example": "run_0/iter_00006",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_04712",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> LogRestore where commit gt index)\" > 1",
+    "rank": 21,
+    "successful_example": "run_0/iter_00414",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_00709",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 LogRestore -> AppendEntries where index lt commit)\" > 1",
+    "rank": 22,
+    "successful_example": "run_0/iter_00215",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_02573",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 LogRestore -> AppendEntries where index gt index)\" > 1",
+    "rank": 23,
+    "successful_example": "run_0/iter_00136",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_03311",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVote where term eq term)\" > 0",
+    "rank": 24,
+    "successful_example": "run_0/iter_00002",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_02333",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> LogRestore where index eq applied)\" > 0",
+    "rank": 25,
+    "successful_example": "run_0/iter_00006",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_03428",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> LogRestore where commit eq index)\" > 1",
+    "rank": 26,
+    "successful_example": "run_0/iter_00002",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_00645",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where index lt index)\" > 0",
+    "rank": 27,
+    "successful_example": "run_0/iter_00046",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_02468",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 LogRestore -> AppendEntries where index gt index)\" > 0",
+    "rank": 28,
+    "successful_example": "run_0/iter_00000",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_00083",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where term gt term)\" > 0",
+    "rank": 29,
+    "successful_example": "run_0/iter_00021",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_07007",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 LogRestore -> AppendEntries where index gt commit)\" > 0",
+    "rank": 30,
+    "successful_example": "run_0/iter_00000",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_10820",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> LogRestore where commit eq index)\" > 0",
+    "rank": 31,
+    "successful_example": "run_0/iter_00002",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_00931",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 LogRestore -> AppendEntries where index eq commit)\" > 0",
+    "rank": 32,
+    "successful_example": "run_0/iter_00000",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_04403",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 LogRestore -> RequestVote where index gt index)\" > 0",
+    "rank": 33,
+    "successful_example": "run_0/iter_00004",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_10523",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where )\" > 1",
+    "rank": 34,
+    "successful_example": "run_0/iter_00000",
+    "view": "R-NR"
+  },
+  {
+    "assigned_example": "run_0/iter_00009",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 LogRestore -> LogRead where applied eq target)\" > 0",
+    "rank": 1,
+    "successful_example": "run_0/iter_04303",
+    "view": "R-NRD"
+  },
+  {
+    "assigned_example": "run_0/iter_00371",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 LogDecode -> LogRestore where applied eq index)\" > 0",
+    "rank": 2,
+    "successful_example": null,
+    "view": "R-NRD"
+  },
+  {
+    "assigned_example": "run_0/iter_01553",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 LogRead -> LogDecode where index lt target)\" > 0",
+    "rank": 3,
+    "successful_example": "run_0/iter_00182",
+    "view": "R-NRD"
+  },
+  {
+    "assigned_example": "run_0/iter_07953",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 2 AppendEntriesResp -> LogDecode where index lt applied)\" > 0",
+    "rank": 4,
+    "successful_example": "run_0/iter_02111",
+    "view": "R-NRD"
+  },
+  {
+    "assigned_example": "run_0/iter_18889",
+    "evidence_type": "raw-event pair witness",
+    "predicate": "\"Predicate(at least 1 RestoreResult -> AppendEntries where count eq entries_count)\" > 0",
+    "rank": 5,
+    "successful_example": "run_0/iter_00019",
+    "view": "R-NRD"
+  }
+]

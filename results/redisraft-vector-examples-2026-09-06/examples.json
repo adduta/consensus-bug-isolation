@@ -1,0 +1,110 @@
+{
+  "selection": "First 200 lexicographically sorted exclusive log_entry_read failures in run_2; closest distinct and most different pair by ternary Hamming distance within that bounded set. Illustrative selection, not an estimate of overall similarity.",
+  "examples": {
+    "closest": {
+      "a": "run_2/00429",
+      "b": "run_2/00560",
+      "different_answers": 2,
+      "equal_answers": 3210,
+      "both_unobserved": 1812,
+      "observed_in_either": 1400,
+      "examples": [
+        {
+          "predicate": "RequestVote->AppendEntriesResp:from_ ne from_ AND index lt index",
+          "a": "false",
+          "b": "true"
+        },
+        {
+          "predicate": "AppendEntriesResp->AppendEntriesResp:from_ eq from_ AND index gt index",
+          "a": "false",
+          "b": "true"
+        }
+      ]
+    },
+    "most_different": {
+      "a": "run_2/02028",
+      "b": "run_2/03456",
+      "different_answers": 1494,
+      "equal_answers": 1718,
+      "both_unobserved": 748,
+      "observed_in_either": 2464,
+      "examples": [
+        {
+          "predicate": "RequestVote->RequestVote:exists",
+          "a": "unobserved",
+          "b": "true"
+        },
+        {
+          "predicate": "Timeout->RequestVoteResp:exists",
+          "a": "unobserved",
+          "b": "true"
+        },
+        {
+          "predicate": "AppendEntries->RequestVote:exists",
+          "a": "unobserved",
+          "b": "true"
+        },
+        {
+          "predicate": "BecomeLeader->BecomeLeader:exists",
+          "a": "true",
+          "b": "unobserved"
+        },
+        {
+          "predicate": "RequestVote->AppendEntries:exists",
+          "a": "unobserved",
+          "b": "true"
+        },
+        {
+          "predicate": "RequestVote->RequestVote:to eq to",
+          "a": "unobserved",
+          "b": "true"
+        },
+        {
+          "predicate": "RequestVote->RequestVote:to ne to",
+          "a": "unobserved",
+          "b": "false"
+        },
+        {
+          "predicate": "ClientRequest->BecomeLeader:exists",
+          "a": "true",
+          "b": "unobserved"
+        },
+        {
+          "predicate": "AppendEntries->RequestVote:to eq to",
+          "a": "unobserved",
+          "b": "true"
+        },
+        {
+          "predicate": "AppendEntries->RequestVote:to ne to",
+          "a": "unobserved",
+          "b": "false"
+        },
+        {
+          "predicate": "RequestVote->AppendEntries:to eq to",
+          "a": "unobserved",
+          "b": "true"
+        },
+        {
+          "predicate": "RequestVote->AppendEntries:to ne to",
+          "a": "unobserved",
+          "b": "false"
+        },
+        {
+          "predicate": "RequestVote->RequestVoteResp:exists",
+          "a": "unobserved",
+          "b": "true"
+        },
+        {
+          "predicate": "RequestVoteResp->RequestVote:exists",
+          "a": "unobserved",
+          "b": "true"
+        },
+        {
+          "predicate": "Timeout->RequestVoteResp:node eq to",
+          "a": "unobserved",
+          "b": "true"
+        }
+      ]
+    }
+  }
+}

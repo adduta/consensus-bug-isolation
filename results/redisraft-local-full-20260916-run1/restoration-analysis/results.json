@@ -1,0 +1,1320 @@
+{
+  "excluded_from_partition": {
+    "incomplete_diagnosis": 347,
+    "zero_or_multiple_primary_diagnoses": 662
+  },
+  "groups": [
+    {
+      "all_diagnoses": {
+        "model_fuzz_appendentries_deserialization_failure": 2,
+        "model_fuzz_http_handler_lifecycle_failure": 11,
+        "model_fuzz_http_poll_memory_failure": 11,
+        "model_fuzz_message_queue_mutex_corruption": 3,
+        "process_heap_corruption_detected_by_allocator": 10,
+        "redisraft_apply_log_entry_decode_failure": 1,
+        "redisraft_info_log_entry_decode_failure": 53,
+        "redisraft_membership_node_allocation_failure": 1,
+        "redisraft_missing_membership_node_on_apply": 1,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 48,
+        "redisraft_post_restore_empty_log_index_failure": 293,
+        "redisraft_requestvote_last_log_entry_decode_failure": 55,
+        "redisraft_restore_log_entry_decode_failure": 53,
+        "redisraft_restore_membership_reconstruction_failure": 1
+      },
+      "group": 1,
+      "primary_diagnoses": {
+        "model_fuzz_http_handler_lifecycle_failure": 1,
+        "redisraft_post_restore_empty_log_index_failure": 201
+      },
+      "size": 294
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_apply_log_entry_decode_failure": 1,
+        "redisraft_info_log_entry_decode_failure": 23,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 22,
+        "redisraft_requestvote_last_log_entry_decode_failure": 67,
+        "redisraft_restore_log_entry_decode_failure": 29,
+        "redisraft_restore_membership_reconstruction_failure": 3
+      },
+      "group": 2,
+      "primary_diagnoses": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 37,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "size": 68
+    },
+    {
+      "all_diagnoses": {
+        "model_fuzz_http_poll_memory_failure": 1,
+        "redisraft_info_log_entry_decode_failure": 4,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 4,
+        "redisraft_requestvote_last_log_entry_decode_failure": 40,
+        "redisraft_restore_log_entry_decode_failure": 21,
+        "redisraft_restore_membership_reconstruction_failure": 11
+      },
+      "group": 3,
+      "primary_diagnoses": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 15,
+        "redisraft_restore_log_entry_decode_failure": 2,
+        "redisraft_restore_membership_reconstruction_failure": 1
+      },
+      "size": 44
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 3
+      },
+      "group": 4,
+      "primary_diagnoses": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 3
+      },
+      "size": 3
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_info_log_entry_decode_failure": 2,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 3,
+        "redisraft_requestvote_last_log_entry_decode_failure": 2,
+        "redisraft_restore_log_entry_decode_failure": 2,
+        "redisraft_restore_membership_reconstruction_failure": 1
+      },
+      "group": 5,
+      "primary_diagnoses": {},
+      "size": 3
+    },
+    {
+      "all_diagnoses": {
+        "model_fuzz_http_handler_lifecycle_failure": 1,
+        "redisraft_requestvote_last_log_entry_decode_failure": 1,
+        "redisraft_restore_log_entry_decode_failure": 2
+      },
+      "group": 6,
+      "primary_diagnoses": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 1,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "size": 3
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_apply_log_entry_decode_failure": 1,
+        "redisraft_info_log_entry_decode_failure": 2,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 3,
+        "redisraft_requestvote_last_log_entry_decode_failure": 7,
+        "redisraft_restore_log_entry_decode_failure": 8,
+        "redisraft_restore_membership_reconstruction_failure": 1
+      },
+      "group": 7,
+      "primary_diagnoses": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 4,
+        "redisraft_restore_log_entry_decode_failure": 6
+      },
+      "size": 14
+    },
+    {
+      "all_diagnoses": {
+        "redis_crash_report_memory_test_failure": 1,
+        "redisraft_apply_log_entry_decode_failure": 1,
+        "redisraft_info_log_entry_decode_failure": 3,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 2,
+        "redisraft_requestvote_last_log_entry_decode_failure": 6,
+        "redisraft_restore_log_entry_decode_failure": 4
+      },
+      "group": 8,
+      "primary_diagnoses": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 4,
+        "redisraft_restore_log_entry_decode_failure": 2
+      },
+      "size": 8
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_appendentries_receive_log_entry_decode_failure": 4,
+        "redisraft_apply_log_entry_decode_failure": 1
+      },
+      "group": 9,
+      "primary_diagnoses": {
+        "redisraft_appendentries_receive_log_entry_decode_failure": 4,
+        "redisraft_apply_log_entry_decode_failure": 1
+      },
+      "size": 5
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_appendentries_log_file_write_failure": 14,
+        "redisraft_info_log_entry_decode_failure": 1,
+        "redisraft_missing_membership_node_on_apply": 1,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 2,
+        "redisraft_requestvote_last_log_entry_decode_failure": 19,
+        "redisraft_restore_log_entry_decode_failure": 6,
+        "redisraft_restore_membership_reconstruction_failure": 2
+      },
+      "group": 10,
+      "primary_diagnoses": {
+        "redisraft_appendentries_log_file_write_failure": 13,
+        "redisraft_missing_membership_node_on_apply": 1,
+        "redisraft_requestvote_last_log_entry_decode_failure": 11,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "size": 34
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_appendentries_send_log_entry_decode_failure": 1,
+        "redisraft_requestvote_last_log_entry_decode_failure": 2,
+        "redisraft_restore_membership_reconstruction_failure": 1
+      },
+      "group": 11,
+      "primary_diagnoses": {
+        "redisraft_appendentries_send_log_entry_decode_failure": 1,
+        "redisraft_requestvote_last_log_entry_decode_failure": 1
+      },
+      "size": 3
+    },
+    {
+      "all_diagnoses": {
+        "model_fuzz_http_poll_memory_failure": 1,
+        "redisraft_info_log_entry_decode_failure": 2,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 1,
+        "redisraft_requestvote_last_log_entry_decode_failure": 16,
+        "redisraft_restore_log_entry_decode_failure": 18,
+        "redisraft_restore_membership_reconstruction_failure": 4
+      },
+      "group": 12,
+      "primary_diagnoses": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 12,
+        "redisraft_restore_log_entry_decode_failure": 13,
+        "redisraft_restore_membership_reconstruction_failure": 3
+      },
+      "size": 33
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_info_log_entry_decode_failure": 4,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 2,
+        "redisraft_requestvote_last_log_entry_decode_failure": 6,
+        "redisraft_restore_log_entry_decode_failure": 7
+      },
+      "group": 13,
+      "primary_diagnoses": {
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "size": 7
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_info_log_entry_decode_failure": 2,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 2,
+        "redisraft_requestvote_last_log_entry_decode_failure": 5,
+        "redisraft_restore_log_entry_decode_failure": 6,
+        "redisraft_restore_membership_reconstruction_failure": 1
+      },
+      "group": 14,
+      "primary_diagnoses": {
+        "redisraft_restore_log_entry_decode_failure": 2
+      },
+      "size": 7
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_apply_log_entry_decode_failure": 1,
+        "redisraft_requestvote_last_log_entry_decode_failure": 2
+      },
+      "group": 15,
+      "primary_diagnoses": {
+        "redisraft_apply_log_entry_decode_failure": 1,
+        "redisraft_requestvote_last_log_entry_decode_failure": 2
+      },
+      "size": 3
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_appendentries_receive_log_entry_decode_failure": 1,
+        "redisraft_info_log_entry_decode_failure": 1,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 2,
+        "redisraft_requestvote_last_log_entry_decode_failure": 30,
+        "redisraft_restore_log_entry_decode_failure": 8,
+        "redisraft_restore_membership_reconstruction_failure": 4
+      },
+      "group": 16,
+      "primary_diagnoses": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 22,
+        "redisraft_restore_log_entry_decode_failure": 2
+      },
+      "size": 33
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_missing_membership_node_on_apply": 1,
+        "redisraft_requestvote_last_log_entry_decode_failure": 3,
+        "redisraft_restore_log_entry_decode_failure": 3
+      },
+      "group": 17,
+      "primary_diagnoses": {
+        "redisraft_missing_membership_node_on_apply": 1,
+        "redisraft_requestvote_last_log_entry_decode_failure": 2,
+        "redisraft_restore_log_entry_decode_failure": 2
+      },
+      "size": 6
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_info_log_entry_decode_failure": 1,
+        "redisraft_requestvote_last_log_entry_decode_failure": 5,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "group": 18,
+      "primary_diagnoses": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 4
+      },
+      "size": 5
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_restore_log_entry_decode_failure": 2
+      },
+      "group": 19,
+      "primary_diagnoses": {
+        "redisraft_restore_log_entry_decode_failure": 2
+      },
+      "size": 2
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_info_log_entry_decode_failure": 16,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 10,
+        "redisraft_requestvote_last_log_entry_decode_failure": 43,
+        "redisraft_restore_log_entry_decode_failure": 23,
+        "redisraft_restore_membership_reconstruction_failure": 5
+      },
+      "group": 20,
+      "primary_diagnoses": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 20,
+        "redisraft_restore_log_entry_decode_failure": 2,
+        "redisraft_restore_membership_reconstruction_failure": 2
+      },
+      "size": 49
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_apply_log_entry_decode_failure": 1,
+        "redisraft_info_log_entry_decode_failure": 44,
+        "redisraft_missing_membership_node_on_apply": 4,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 28,
+        "redisraft_requestvote_last_log_entry_decode_failure": 162,
+        "redisraft_restore_log_entry_decode_failure": 77,
+        "redisraft_restore_membership_reconstruction_failure": 6
+      },
+      "group": 21,
+      "primary_diagnoses": {
+        "redisraft_apply_log_entry_decode_failure": 1,
+        "redisraft_missing_membership_node_on_apply": 4,
+        "redisraft_requestvote_last_log_entry_decode_failure": 91,
+        "redisraft_restore_log_entry_decode_failure": 10,
+        "redisraft_restore_membership_reconstruction_failure": 2
+      },
+      "size": 179
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 3,
+        "redisraft_restore_log_entry_decode_failure": 5,
+        "redisraft_restore_membership_reconstruction_failure": 1
+      },
+      "group": 22,
+      "primary_diagnoses": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 2,
+        "redisraft_restore_log_entry_decode_failure": 4,
+        "redisraft_restore_membership_reconstruction_failure": 1
+      },
+      "size": 8
+    },
+    {
+      "all_diagnoses": {
+        "model_fuzz_http_poll_memory_failure": 4,
+        "redis_crash_report_memory_test_failure": 1,
+        "redisraft_appendentries_send_log_entry_decode_failure": 2,
+        "redisraft_apply_log_entry_decode_failure": 1,
+        "redisraft_flush_error_assertion": 1,
+        "redisraft_info_log_entry_decode_failure": 46,
+        "redisraft_missing_membership_node_on_apply": 5,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 44,
+        "redisraft_requestvote_last_log_entry_decode_failure": 325,
+        "redisraft_restore_log_entry_decode_failure": 155,
+        "redisraft_restore_membership_reconstruction_failure": 20
+      },
+      "group": 23,
+      "primary_diagnoses": {
+        "redisraft_apply_log_entry_decode_failure": 1,
+        "redisraft_flush_error_assertion": 1,
+        "redisraft_missing_membership_node_on_apply": 5,
+        "redisraft_requestvote_last_log_entry_decode_failure": 189,
+        "redisraft_restore_log_entry_decode_failure": 28,
+        "redisraft_restore_membership_reconstruction_failure": 2
+      },
+      "size": 366
+    },
+    {
+      "all_diagnoses": {
+        "model_fuzz_http_handler_lifecycle_failure": 1,
+        "redisraft_info_log_entry_decode_failure": 5,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 2,
+        "redisraft_requestvote_last_log_entry_decode_failure": 25,
+        "redisraft_restore_log_entry_decode_failure": 6,
+        "redisraft_restore_membership_reconstruction_failure": 1
+      },
+      "group": 24,
+      "primary_diagnoses": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 19,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "size": 26
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_info_log_entry_decode_failure": 3,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 2,
+        "redisraft_requestvote_last_log_entry_decode_failure": 7,
+        "redisraft_restore_log_entry_decode_failure": 3,
+        "redisraft_restore_membership_reconstruction_failure": 1
+      },
+      "group": 25,
+      "primary_diagnoses": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 3
+      },
+      "size": 7
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 1,
+        "redisraft_requestvote_last_log_entry_decode_failure": 3,
+        "redisraft_restore_log_entry_decode_failure": 4,
+        "redisraft_restore_membership_reconstruction_failure": 1
+      },
+      "group": 26,
+      "primary_diagnoses": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 1,
+        "redisraft_restore_log_entry_decode_failure": 2,
+        "redisraft_restore_membership_reconstruction_failure": 1
+      },
+      "size": 6
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_apply_log_entry_decode_failure": 2
+      },
+      "group": 27,
+      "primary_diagnoses": {
+        "redisraft_apply_log_entry_decode_failure": 2
+      },
+      "size": 2
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_info_log_entry_decode_failure": 3,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 3,
+        "redisraft_requestvote_last_log_entry_decode_failure": 5,
+        "redisraft_restore_log_entry_decode_failure": 4
+      },
+      "group": 28,
+      "primary_diagnoses": {
+        "redisraft_requestvote_last_log_entry_decode_failure": 1
+      },
+      "size": 5
+    },
+    {
+      "all_diagnoses": {
+        "model_fuzz_http_handler_lifecycle_failure": 2,
+        "model_fuzz_http_poll_memory_failure": 4,
+        "process_heap_corruption_detected_by_allocator": 1,
+        "redis_crash_report_memory_test_failure": 2,
+        "redisraft_appendentries_receive_log_entry_decode_failure": 1,
+        "redisraft_appendentries_send_log_entry_decode_failure": 1,
+        "redisraft_apply_log_entry_decode_failure": 3,
+        "redisraft_flush_error_assertion": 1,
+        "redisraft_info_log_entry_decode_failure": 221,
+        "redisraft_missing_membership_node_on_apply": 9,
+        "redisraft_peer_connection_state_failure": 1,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 135,
+        "redisraft_requestvote_last_log_entry_decode_failure": 1059,
+        "redisraft_restore_log_entry_decode_failure": 511,
+        "redisraft_restore_membership_reconstruction_failure": 67
+      },
+      "group": 29,
+      "primary_diagnoses": {
+        "redisraft_apply_log_entry_decode_failure": 2,
+        "redisraft_missing_membership_node_on_apply": 7,
+        "redisraft_requestvote_last_log_entry_decode_failure": 579,
+        "redisraft_restore_log_entry_decode_failure": 74,
+        "redisraft_restore_membership_reconstruction_failure": 10
+      },
+      "size": 1159
+    },
+    {
+      "all_diagnoses": {
+        "model_fuzz_http_handler_lifecycle_failure": 1,
+        "model_fuzz_message_id_registry_concurrency_failure": 1,
+        "redisraft_info_log_entry_decode_failure": 28,
+        "redisraft_missing_membership_node_on_apply": 3,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 15,
+        "redisraft_requestvote_last_log_entry_decode_failure": 145,
+        "redisraft_restore_log_entry_decode_failure": 58,
+        "redisraft_restore_membership_reconstruction_failure": 18
+      },
+      "group": 30,
+      "primary_diagnoses": {
+        "model_fuzz_message_id_registry_concurrency_failure": 1,
+        "redisraft_missing_membership_node_on_apply": 3,
+        "redisraft_requestvote_last_log_entry_decode_failure": 79,
+        "redisraft_restore_log_entry_decode_failure": 6,
+        "redisraft_restore_membership_reconstruction_failure": 4
+      },
+      "size": 159
+    },
+    {
+      "all_diagnoses": {
+        "model_fuzz_http_poll_memory_failure": 1,
+        "redisraft_apply_log_entry_decode_failure": 1,
+        "redisraft_flush_error_assertion": 1,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "group": 31,
+      "primary_diagnoses": {
+        "redisraft_apply_log_entry_decode_failure": 1,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "size": 3
+    },
+    {
+      "all_diagnoses": {
+        "redis_crash_report_memory_test_failure": 1,
+        "redisraft_appendentries_send_log_entry_decode_failure": 2,
+        "redisraft_peer_connection_state_failure": 1
+      },
+      "group": 32,
+      "primary_diagnoses": {
+        "redisraft_appendentries_send_log_entry_decode_failure": 2,
+        "redisraft_peer_connection_state_failure": 1
+      },
+      "size": 3
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_apply_log_entry_decode_failure": 1,
+        "redisraft_flush_error_assertion": 1
+      },
+      "group": 33,
+      "primary_diagnoses": {
+        "redisraft_apply_log_entry_decode_failure": 1,
+        "redisraft_flush_error_assertion": 1
+      },
+      "size": 2
+    },
+    {
+      "all_diagnoses": {
+        "redis_crash_report_memory_test_failure": 1,
+        "redisraft_apply_log_entry_decode_failure": 4,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 1,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "group": 34,
+      "primary_diagnoses": {
+        "redisraft_apply_log_entry_decode_failure": 3,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "size": 5
+    },
+    {
+      "all_diagnoses": {
+        "model_fuzz_message_id_registry_concurrency_failure": 1,
+        "redisraft_apply_log_entry_decode_failure": 6,
+        "redisraft_info_log_entry_decode_failure": 1,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 2,
+        "redisraft_requestvote_last_log_entry_decode_failure": 1,
+        "redisraft_restore_membership_reconstruction_failure": 1
+      },
+      "group": 35,
+      "primary_diagnoses": {
+        "model_fuzz_message_id_registry_concurrency_failure": 1,
+        "redisraft_apply_log_entry_decode_failure": 4,
+        "redisraft_requestvote_last_log_entry_decode_failure": 1,
+        "redisraft_restore_membership_reconstruction_failure": 1
+      },
+      "size": 9
+    },
+    {
+      "all_diagnoses": {
+        "model_fuzz_message_id_registry_concurrency_failure": 2,
+        "redisraft_appendentries_receive_log_entry_decode_failure": 3,
+        "redisraft_apply_log_entry_decode_failure": 6,
+        "redisraft_flush_error_assertion": 1,
+        "redisraft_requestvote_last_log_entry_decode_failure": 1,
+        "redisraft_restore_log_entry_decode_failure": 2
+      },
+      "group": 36,
+      "primary_diagnoses": {
+        "model_fuzz_message_id_registry_concurrency_failure": 2,
+        "redisraft_appendentries_receive_log_entry_decode_failure": 3,
+        "redisraft_apply_log_entry_decode_failure": 6,
+        "redisraft_flush_error_assertion": 1,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "size": 14
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_apply_log_entry_decode_failure": 2,
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 1,
+        "redisraft_requestvote_last_log_entry_decode_failure": 2,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "group": 37,
+      "primary_diagnoses": {
+        "redisraft_apply_log_entry_decode_failure": 1,
+        "redisraft_requestvote_last_log_entry_decode_failure": 2,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "size": 5
+    },
+    {
+      "all_diagnoses": {
+        "model_fuzz_message_id_registry_concurrency_failure": 2,
+        "redis_crash_report_memory_test_failure": 1,
+        "redis_crash_report_thread_shutdown_failure": 1,
+        "redisraft_appendentries_send_log_entry_decode_failure": 1,
+        "redisraft_apply_log_entry_decode_failure": 9,
+        "redisraft_flush_error_assertion": 2,
+        "redisraft_info_log_entry_decode_failure": 2,
+        "redisraft_requestvote_last_log_entry_decode_failure": 4,
+        "redisraft_restore_log_entry_decode_failure": 2
+      },
+      "group": 38,
+      "primary_diagnoses": {
+        "model_fuzz_message_id_registry_concurrency_failure": 1,
+        "redisraft_apply_log_entry_decode_failure": 9,
+        "redisraft_flush_error_assertion": 2,
+        "redisraft_requestvote_last_log_entry_decode_failure": 4,
+        "redisraft_restore_log_entry_decode_failure": 2
+      },
+      "size": 19
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_appendentries_receive_log_entry_decode_failure": 1,
+        "redisraft_apply_log_entry_decode_failure": 1,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "group": 39,
+      "primary_diagnoses": {
+        "redisraft_appendentries_receive_log_entry_decode_failure": 1,
+        "redisraft_apply_log_entry_decode_failure": 1,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "size": 3
+    },
+    {
+      "all_diagnoses": {
+        "model_fuzz_message_id_registry_concurrency_failure": 1,
+        "redisraft_apply_log_entry_decode_failure": 3
+      },
+      "group": 40,
+      "primary_diagnoses": {
+        "model_fuzz_message_id_registry_concurrency_failure": 1,
+        "redisraft_apply_log_entry_decode_failure": 3
+      },
+      "size": 4
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_appendentries_receive_log_entry_decode_failure": 1,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "group": 41,
+      "primary_diagnoses": {
+        "redisraft_appendentries_receive_log_entry_decode_failure": 1,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "size": 2
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_apply_log_entry_decode_failure": 2
+      },
+      "group": 42,
+      "primary_diagnoses": {
+        "redisraft_apply_log_entry_decode_failure": 2
+      },
+      "size": 2
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_flush_error_assertion": 1,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "group": 43,
+      "primary_diagnoses": {
+        "redisraft_flush_error_assertion": 1,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "size": 2
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_appendentries_receive_log_entry_decode_failure": 1,
+        "redisraft_apply_log_entry_decode_failure": 1,
+        "redisraft_info_log_entry_decode_failure": 1,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "group": 44,
+      "primary_diagnoses": {
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "size": 2
+    },
+    {
+      "all_diagnoses": {
+        "redisraft_persisted_log_entry_decode_failure_unknown_caller": 1,
+        "redisraft_requestvote_last_log_entry_decode_failure": 1,
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "group": 45,
+      "primary_diagnoses": {
+        "redisraft_restore_log_entry_decode_failure": 1
+      },
+      "size": 2
+    }
+  ],
+  "limits": [
+    "Diagnosis labels describe failure manifestations, not independently repaired defects.",
+    "Full recordings include diagnostic callbacks; post-failure signatures are valid for clustering but not proof of upstream causality."
+  ],
+  "partition": {
+    "bcubed": {
+      "f0_5": 0.6344066414577388,
+      "f1": 0.5133896063629744,
+      "precision": 0.7526902185035497,
+      "recall": 0.38954325287450897
+    },
+    "fragmentation": {
+      "model_fuzz_http_handler_lifecycle_failure": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "model_fuzz_message_id_registry_concurrency_failure": {
+        "assigned_groups": 5,
+        "support": 6,
+        "unassigned": 0
+      },
+      "redisraft_appendentries_log_file_write_failure": {
+        "assigned_groups": 1,
+        "support": 13,
+        "unassigned": 0
+      },
+      "redisraft_appendentries_receive_log_entry_decode_failure": {
+        "assigned_groups": 4,
+        "support": 9,
+        "unassigned": 0
+      },
+      "redisraft_appendentries_send_log_entry_decode_failure": {
+        "assigned_groups": 2,
+        "support": 3,
+        "unassigned": 0
+      },
+      "redisraft_apply_log_entry_decode_failure": {
+        "assigned_groups": 16,
+        "support": 39,
+        "unassigned": 0
+      },
+      "redisraft_flush_error_assertion": {
+        "assigned_groups": 5,
+        "support": 6,
+        "unassigned": 0
+      },
+      "redisraft_missing_membership_node_on_apply": {
+        "assigned_groups": 6,
+        "support": 21,
+        "unassigned": 0
+      },
+      "redisraft_peer_connection_state_failure": {
+        "assigned_groups": 1,
+        "support": 1,
+        "unassigned": 0
+      },
+      "redisraft_post_restore_empty_log_index_failure": {
+        "assigned_groups": 1,
+        "support": 201,
+        "unassigned": 0
+      },
+      "redisraft_requestvote_last_log_entry_decode_failure": {
+        "assigned_groups": 26,
+        "support": 1109,
+        "unassigned": 0
+      },
+      "redisraft_restore_log_entry_decode_failure": {
+        "assigned_groups": 30,
+        "support": 173,
+        "unassigned": 0
+      },
+      "redisraft_restore_membership_reconstruction_failure": {
+        "assigned_groups": 10,
+        "support": 27,
+        "unassigned": 0
+      }
+    },
+    "fragmentation_rate": 0.6659701020108695,
+    "matched_fraction": 0.526413921690491,
+    "matching": [
+      {
+        "family": "redisraft_post_restore_empty_log_index_failure",
+        "group": 1,
+        "overlap": 201
+      },
+      {
+        "family": "redisraft_appendentries_receive_log_entry_decode_failure",
+        "group": 9,
+        "overlap": 4
+      },
+      {
+        "family": "redisraft_appendentries_log_file_write_failure",
+        "group": 10,
+        "overlap": 13
+      },
+      {
+        "family": "redisraft_missing_membership_node_on_apply",
+        "group": 21,
+        "overlap": 4
+      },
+      {
+        "family": "redisraft_restore_log_entry_decode_failure",
+        "group": 23,
+        "overlap": 28
+      },
+      {
+        "family": "redisraft_requestvote_last_log_entry_decode_failure",
+        "group": 29,
+        "overlap": 579
+      },
+      {
+        "family": "redisraft_restore_membership_reconstruction_failure",
+        "group": 30,
+        "overlap": 4
+      },
+      {
+        "family": "redisraft_appendentries_send_log_entry_decode_failure",
+        "group": 32,
+        "overlap": 2
+      },
+      {
+        "family": "redisraft_flush_error_assertion",
+        "group": 33,
+        "overlap": 1
+      },
+      {
+        "family": "model_fuzz_message_id_registry_concurrency_failure",
+        "group": 36,
+        "overlap": 2
+      },
+      {
+        "family": "redisraft_apply_log_entry_decode_failure",
+        "group": 38,
+        "overlap": 9
+      }
+    ],
+    "merge_rate": 0.10353705452356247,
+    "merged_pair_fraction": 0.2343958555645948,
+    "n": 1609,
+    "unassigned": 0
+  },
+  "primary_supports": {
+    "model_fuzz_http_handler_lifecycle_failure": 1,
+    "model_fuzz_message_id_registry_concurrency_failure": 6,
+    "redisraft_appendentries_log_file_write_failure": 13,
+    "redisraft_appendentries_receive_log_entry_decode_failure": 9,
+    "redisraft_appendentries_send_log_entry_decode_failure": 3,
+    "redisraft_apply_log_entry_decode_failure": 39,
+    "redisraft_flush_error_assertion": 6,
+    "redisraft_missing_membership_node_on_apply": 21,
+    "redisraft_peer_connection_state_failure": 1,
+    "redisraft_post_restore_empty_log_index_failure": 201,
+    "redisraft_requestvote_last_log_entry_decode_failure": 1109,
+    "redisraft_restore_log_entry_decode_failure": 173,
+    "redisraft_restore_membership_reconstruction_failure": 27
+  },
+  "selected": [
+    {
+      "assigned_failures": 294,
+      "importance": 0.7992382150058019,
+      "increase": 0.8947241143041393,
+      "predicate": "\"Predicate(at least 1 LogRestore -> LogRestore where applied eq index)\" > 0",
+      "rank": 1,
+      "remaining_false_failures": 2318,
+      "successful_false": 22199,
+      "successful_true": 0
+    },
+    {
+      "assigned_failures": 68,
+      "importance": 0.6494104884865274,
+      "increase": 0.804659717964439,
+      "predicate": "\"Predicate(at least 1 AppendEntriesResp -> LogRestore where index gt index)\" > 0",
+      "rank": 2,
+      "remaining_false_failures": 1564,
+      "successful_false": 8152,
+      "successful_true": 2
+    },
+    {
+      "assigned_failures": 44,
+      "importance": 0.3491933496999698,
+      "increase": 0.271218607305936,
+      "predicate": "\"Predicate(at least 1 RequestVote -> LogRestore where index ne index)\" > 1",
+      "rank": 3,
+      "remaining_false_failures": 2115,
+      "successful_false": 2497,
+      "successful_true": 16
+    },
+    {
+      "assigned_failures": 3,
+      "importance": 0.2466327967630833,
+      "increase": 0.9100212002609263,
+      "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where term lt term, index eq commit)\" > 0",
+      "rank": 4,
+      "remaining_false_failures": 2204,
+      "successful_false": 22321,
+      "successful_true": 0
+    },
+    {
+      "assigned_failures": 3,
+      "importance": 0.22245314530330235,
+      "increase": 0.5046563192904656,
+      "predicate": "\"Predicate(at least 1 LogRestore -> RequestVote where index lt index)\" > 1",
+      "rank": 5,
+      "remaining_false_failures": 1115,
+      "successful_false": 10606,
+      "successful_true": 2
+    },
+    {
+      "assigned_failures": 3,
+      "importance": 0.21822776955099946,
+      "increase": 0.4636363636363636,
+      "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where term gt term, reject ne reject)\" > 0",
+      "rank": 6,
+      "remaining_false_failures": 39,
+      "successful_false": 264,
+      "successful_true": 2
+    },
+    {
+      "assigned_failures": 14,
+      "importance": 0.20058061453503598,
+      "increase": 0.14175824175824175,
+      "predicate": "\"Predicate(at least 1 RequestVoteResp -> RequestVoteResp where peers ne peers, term lt term)\" > 0",
+      "rank": 7,
+      "remaining_false_failures": 334,
+      "successful_false": 2344,
+      "successful_true": 38
+    },
+    {
+      "assigned_failures": 8,
+      "importance": 0.20031505942796482,
+      "increase": 0.15909414613302947,
+      "predicate": "\"Predicate(at least 1 RequestVoteResp -> LogRestore where )\" > 1",
+      "rank": 8,
+      "remaining_false_failures": 119,
+      "successful_false": 856,
+      "successful_true": 20
+    },
+    {
+      "assigned_failures": 5,
+      "importance": 0.19975406664173684,
+      "increase": 0.19099367743654383,
+      "predicate": "\"Predicate(at least 1 AppendEntries -> LogRestore where term eq term, commit gt commit)\" > 0",
+      "rank": 9,
+      "remaining_false_failures": 936,
+      "successful_false": 9889,
+      "successful_true": 13
+    },
+    {
+      "assigned_failures": 34,
+      "importance": 0.16204631753057058,
+      "increase": 0.0983982683982684,
+      "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where peers isdisjoint peers, log_term gt log_term)\" > 0",
+      "rank": 10,
+      "remaining_false_failures": 322,
+      "successful_false": 1483,
+      "successful_true": 86
+    },
+    {
+      "assigned_failures": 3,
+      "importance": 0.16160066856970648,
+      "increase": 0.18535299846118392,
+      "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where term lt term, log_term gt log_term)\" > 0",
+      "rank": 11,
+      "remaining_false_failures": 2134,
+      "successful_false": 22313,
+      "successful_true": 8
+    },
+    {
+      "assigned_failures": 33,
+      "importance": 0.14556405910936482,
+      "increase": 0.08660570781239008,
+      "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntries where term lt term, request_term gt term)\" > 0",
+      "rank": 12,
+      "remaining_false_failures": 361,
+      "successful_false": 2877,
+      "successful_true": 130
+    },
+    {
+      "assigned_failures": 7,
+      "importance": 0.14563088237546643,
+      "increase": 0.10203331700146986,
+      "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where index lt index, index eq commit)\" > 0",
+      "rank": 13,
+      "remaining_false_failures": 308,
+      "successful_false": 1550,
+      "successful_true": 19
+    },
+    {
+      "assigned_failures": 7,
+      "importance": 0.1407498352007937,
+      "increase": 0.09728867623604466,
+      "predicate": "\"Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where peers isdisjoint peers, reject ne reject)\" > 0",
+      "rank": 14,
+      "remaining_false_failures": 17,
+      "successful_false": 159,
+      "successful_true": 26
+    },
+    {
+      "assigned_failures": 3,
+      "importance": 0.12909377038973685,
+      "increase": 0.11719155242682476,
+      "predicate": "\"Predicate(at least 1 AppendEntries -> LogRestore where index gt commit, commit eq commit)\" > 0",
+      "rank": 15,
+      "remaining_false_failures": 891,
+      "successful_false": 9890,
+      "successful_true": 12
+    },
+    {
+      "assigned_failures": 33,
+      "importance": 0.11327413149664771,
+      "increase": 0.06464134806292318,
+      "predicate": "\"Predicate(at least 1 LogRestore -> AppendEntries where index gt commit, applied eq index)\" > 0",
+      "rank": 16,
+      "remaining_false_failures": 1352,
+      "successful_false": 16546,
+      "successful_true": 201
+    },
+    {
+      "assigned_failures": 6,
+      "importance": 0.1132011238917186,
+      "increase": 0.07457059069962294,
+      "predicate": "\"Predicate(at least 2 AppendEntriesResp -> LogRestore where index eq applied)\" > 0",
+      "rank": 17,
+      "remaining_false_failures": 37,
+      "successful_false": 158,
+      "successful_true": 16
+    },
+    {
+      "assigned_failures": 5,
+      "importance": 0.12401367921036345,
+      "increase": 0.08780244449987526,
+      "predicate": "\"Predicate(at least 2 AppendEntriesResp -> LogRestore where index eq index)\" > 0",
+      "rank": 18,
+      "remaining_false_failures": 32,
+      "successful_false": 160,
+      "successful_true": 14
+    },
+    {
+      "assigned_failures": 2,
+      "importance": 0.11018763017592254,
+      "increase": 0.13980201718341428,
+      "predicate": "\"Predicate(at least 1 RequestVoteResp -> RequestVoteResp where reject ne reject, request_term lt request_term)\" > 0",
+      "rank": 19,
+      "remaining_false_failures": 293,
+      "successful_false": 2376,
+      "successful_true": 6
+    },
+    {
+      "assigned_failures": 49,
+      "importance": 0.10277722915793754,
+      "increase": 0.057139422611860044,
+      "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where index gt commit, commit lt commit)\" > 0",
+      "rank": 20,
+      "remaining_false_failures": 1989,
+      "successful_false": 22022,
+      "successful_true": 299
+    },
+    {
+      "assigned_failures": 179,
+      "importance": 0.10601161027230299,
+      "increase": 0.05746739732330808,
+      "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where peers eq peers, term eq term)\" > 1",
+      "rank": 21,
+      "remaining_false_failures": 991,
+      "successful_false": 8778,
+      "successful_true": 904
+    },
+    {
+      "assigned_failures": 8,
+      "importance": 0.10400012086380717,
+      "increase": 0.06401162545033004,
+      "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where term gt term, index eq index)\" > 0",
+      "rank": 22,
+      "remaining_false_failures": 983,
+      "successful_false": 9639,
+      "successful_true": 43
+    },
+    {
+      "assigned_failures": 366,
+      "importance": 0.09190363276046397,
+      "increase": 0.0488009514141898,
+      "predicate": "\"Predicate(at least 1 AppendEntriesResp -> LogRestore where index eq index)\" > 0",
+      "rank": 23,
+      "remaining_false_failures": 917,
+      "successful_false": 6539,
+      "successful_true": 1615
+    },
+    {
+      "assigned_failures": 26,
+      "importance": 0.09606245784233855,
+      "increase": 0.0537996702645082,
+      "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where index lt index, index gt commit)\" > 0",
+      "rank": 24,
+      "remaining_false_failures": 152,
+      "successful_false": 1428,
+      "successful_true": 141
+    },
+    {
+      "assigned_failures": 7,
+      "importance": 0.07929666398543024,
+      "increase": 0.04652576153376693,
+      "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index, commit gt commit)\" > 1",
+      "rank": 25,
+      "remaining_false_failures": 1406,
+      "successful_false": 22262,
+      "successful_true": 59
+    },
+    {
+      "assigned_failures": 6,
+      "importance": 0.0705943469343023,
+      "increase": 0.04117832617505035,
+      "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where peers isdisjoint peers, term gt term)\" > 0",
+      "rank": 26,
+      "remaining_false_failures": 272,
+      "successful_false": 4009,
+      "successful_true": 51
+    },
+    {
+      "assigned_failures": 2,
+      "importance": 0.06974575914508732,
+      "increase": 0.05487779048587283,
+      "predicate": "\"Predicate(at least 1 AppendEntries -> LogRestore where index eq index, index eq commit)\" > 0",
+      "rank": 27,
+      "remaining_false_failures": 588,
+      "successful_false": 9886,
+      "successful_true": 16
+    },
+    {
+      "assigned_failures": 5,
+      "importance": 0.06283543199327947,
+      "increase": 0.03659239339223972,
+      "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where peers isdisjoint peers, reject ne reject)\" > 0",
+      "rank": 28,
+      "remaining_false_failures": 3,
+      "successful_false": 195,
+      "successful_true": 71
+    },
+    {
+      "assigned_failures": 1159,
+      "importance": 0.059262323339244756,
+      "increase": 0.030560492373565284,
+      "predicate": "\"Predicate(at least 1 RequestVote -> LogRestore where index ne index)\" > 0",
+      "rank": 29,
+      "remaining_false_failures": 159,
+      "successful_false": 578,
+      "successful_true": 1935
+    },
+    {
+      "assigned_failures": 159,
+      "importance": 0.2399037481353167,
+      "increase": 0.13776448344006775,
+      "predicate": "\"Predicate(at least 1 RequestVote -> LogRestore where index eq index)\" > 0",
+      "rank": 30,
+      "remaining_false_failures": 0,
+      "successful_false": 1866,
+      "successful_true": 647
+    },
+    {
+      "assigned_failures": 3,
+      "importance": 0.028753969438083636,
+      "increase": 0.01524350463469645,
+      "predicate": "\"Predicate(at least 1 AppendEntries -> LogRestore where index eq index, commit gt index)\" > 1",
+      "rank": 31,
+      "remaining_false_failures": 43,
+      "successful_false": 9754,
+      "successful_true": 148
+    },
+    {
+      "assigned_failures": 3,
+      "importance": 0.018351317444241278,
+      "increase": 0.00951780223245965,
+      "predicate": "\"Predicate(at least 1 AppendEntriesResp -> RequestVote where term eq term, index eq index)\" > 0",
+      "rank": 32,
+      "remaining_false_failures": 45,
+      "successful_false": 13560,
+      "successful_true": 228
+    },
+    {
+      "assigned_failures": 2,
+      "importance": 0.017928839234033087,
+      "increase": 0.009487452571216665,
+      "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where index eq commit, commit lt commit)\" > 1",
+      "rank": 33,
+      "remaining_false_failures": 69,
+      "successful_false": 22165,
+      "successful_true": 156
+    },
+    {
+      "assigned_failures": 5,
+      "importance": 0.007844590705327654,
+      "increase": 0.003963190596567849,
+      "predicate": "\"Predicate(at least 1 LogRestore -> AppendEntries where index eq index, index lt commit)\" > 1",
+      "rank": 34,
+      "remaining_false_failures": 54,
+      "successful_false": 16083,
+      "successful_true": 664
+    },
+    {
+      "assigned_failures": 9,
+      "importance": 0.006381008216242186,
+      "increase": 0.0032098884702361067,
+      "predicate": "\"Predicate(at least 1 LogRestore -> AppendEntries where index gt index, index lt commit)\" > 0",
+      "rank": 35,
+      "remaining_false_failures": 45,
+      "successful_false": 15355,
+      "successful_true": 1392
+    },
+    {
+      "assigned_failures": 14,
+      "importance": 0.002819193362294891,
+      "increase": 0.001412620299268075,
+      "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where commit gt index, entries_count gt entries_count)\" > 1",
+      "rank": 36,
+      "remaining_false_failures": 41,
+      "successful_false": 18718,
+      "successful_true": 3603
+    },
+    {
+      "assigned_failures": 5,
+      "importance": 0.002915353365115884,
+      "increase": 0.0014625959814588247,
+      "predicate": "\"Predicate(at least 1 AppendEntriesResp -> LogRestore where index eq applied)\" > 0",
+      "rank": 37,
+      "remaining_false_failures": 8,
+      "successful_false": 6522,
+      "successful_true": 1632
+    },
+    {
+      "assigned_failures": 19,
+      "importance": 0.002276369817575625,
+      "increase": 0.0011397637367292152,
+      "predicate": "\"Predicate(at least 1 LogRestore -> AppendEntries where index eq index, index lt commit)\" > 0",
+      "rank": 38,
+      "remaining_false_failures": 12,
+      "successful_false": 10406,
+      "successful_true": 6341
+    },
+    {
+      "assigned_failures": 3,
+      "importance": 0.002641467646445643,
+      "increase": 0.0013252476737809897,
+      "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where peers isdisjoint peers, index eq index)\" > 0",
+      "rank": 39,
+      "remaining_false_failures": 6,
+      "successful_false": 8354,
+      "successful_true": 1328
+    },
+    {
+      "assigned_failures": 4,
+      "importance": 0.0015900145690914097,
+      "increase": 0.0007962123020609532,
+      "predicate": "\"Predicate(at least 1 LogRestore -> AppendEntries where index gt index, applied lt index)\" > 0",
+      "rank": 40,
+      "remaining_false_failures": 5,
+      "successful_false": 13751,
+      "successful_true": 2996
+    },
+    {
+      "assigned_failures": 2,
+      "importance": 0.0013058253639455723,
+      "increase": 0.0006543318813539401,
+      "predicate": "\"Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where peers ne peers, index eq index)\" > 0",
+      "rank": 41,
+      "remaining_false_failures": 1,
+      "successful_false": 6701,
+      "successful_true": 2000
+    },
+    {
+      "assigned_failures": 2,
+      "importance": 0.0007455720301955577,
+      "increase": 0.0003732033901116409,
+      "predicate": "\"Predicate(at least 1 LogRestore -> AppendEntries where index eq index, index gt commit)\" > 0",
+      "rank": 42,
+      "remaining_false_failures": 2,
+      "successful_false": 13481,
+      "successful_true": 3266
+    },
+    {
+      "assigned_failures": 2,
+      "importance": 0.0009238808924720799,
+      "increase": 0.0004624927081920289,
+      "predicate": "\"Predicate(at least 1 LogRestore -> AppendEntries where index lt index, index eq commit)\" > 0",
+      "rank": 43,
+      "remaining_false_failures": 0,
+      "successful_false": 13312,
+      "successful_true": 3435
+    },
+    {
+      "assigned_failures": 2,
+      "importance": 0.0006381006303571271,
+      "increase": 0.0003192540313772294,
+      "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntriesResp where peers issubset peers, index gt index)\" > 0",
+      "rank": 44,
+      "remaining_false_failures": 1,
+      "successful_false": 9264,
+      "successful_true": 3621
+    },
+    {
+      "assigned_failures": 2,
+      "importance": 0.00013918312398054195,
+      "increase": 6.95964053128256e-05,
+      "predicate": "\"Predicate(at least 1 LogRestore -> RequestVote where index gt index)\" > 0",
+      "rank": 45,
+      "remaining_false_failures": 0,
+      "successful_false": 2861,
+      "successful_true": 7747
+    }
+  ],
+  "summary": {
+    "exclusion_reasons": {},
+    "failed": 2618,
+    "groups": 45,
+    "labelled_failures": 1259,
+    "outcomes": {
+      "no_recorded_failure": 22350,
+      "paper_matched": 411,
+      "partial_paper_match": 848,
+      "unmatched_failure": 1359
+    },
+    "per_bug_support": {
+      "3": 1224,
+      "4": 2,
+      "5": 24,
+      "8": 12
+    },
+    "predicate_count": 15975,
+    "requested": 24968,
+    "selected": 24968,
+    "successful": 22350,
+    "unassigned": []
+  }
+}

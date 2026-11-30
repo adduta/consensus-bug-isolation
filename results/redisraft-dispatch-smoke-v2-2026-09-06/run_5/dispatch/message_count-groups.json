@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "predicate": "message_count:floor(log2)=5",
+      "assigned": [
+        "run_5/00001"
+      ],
+      "all_failure_hits": [
+        "run_5/00001"
+      ],
+      "previously_assigned_hits": []
+    },
+    {
+      "predicate": "message_count:floor(log2)=6",
+      "assigned": [
+        "run_5/00003",
+        "run_5/00009"
+      ],
+      "all_failure_hits": [
+        "run_5/00003",
+        "run_5/00009"
+      ],
+      "previously_assigned_hits": []
+    }
+  ],
+  "unassigned": [],
+  "failures": 3
+}

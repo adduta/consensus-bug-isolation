@@ -1,0 +1,20 @@
+﻿{
+    "experiment":  "Native read-decode worker-count benchmark",
+    "sample":  "First 96 retained scenarios in native sorted order",
+    "workers_order":  [
+                          3,
+                          6,
+                          6,
+                          3
+                      ],
+    "repetitions_per_setting":  2,
+    "max_comparisons":  2,
+    "chunksize":  16,
+    "source_changes":  false,
+    "concurrent_full_run_pid":  24708,
+    "caveat":  "Full analysis remains running with 3 workers. This is a contention-affected small-sample benchmark, not an isolated hardware scaling test or a full-run ETA.",
+    "physical_cores":  6,
+    "logical_processors":  12,
+    "command":  "See each trial metadata.json command",
+    "validation":  "Compare decompressed observations, predicate catalogs, cohorts, selected groups, scores and summary across all four trials"
+}

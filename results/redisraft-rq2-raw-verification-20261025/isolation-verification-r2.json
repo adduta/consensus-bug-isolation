@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "scope": "ISOLATION only; PRED not executed",
+  "command": [
+    "scripts/check_redisraft_isolation_raw.py",
+    "--audit",
+    "results/redisraft-rq2-raw-verification-20261025",
+    "--reference",
+    "results/redisraft-local-full-20260916-run1",
+    "--raw-parent",
+    "data/redisraft-local-events-restored-20261025",
+    "--receipt-name",
+    "isolation-verification-r2.json"
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "started_at": "2026-10-25T14:58:07.707813+00:00",
+  "reference": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1",
+  "raw_parent": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025",
+  "code_sha256": {
+    "scripts/check_redisraft_isolation_raw.py": "b894fab4e2e9a08a9f8250351cb84c088a26ce6f6806987a9f40cb9a0af4d34e",
+    "scripts/audit_redisraft_raw_rq2.py": "594d99e9d6b9661bd25c6e5d0843ead96498fa5adf52ca47fd7419f4c45421fd",
+    "results/redisraft-submission-audit-20260918/raw_check.py": "cec125acf6c95ea24c40399d26b19ff494e9645f03a50d19eaa458bf60d9daf6"
+  },
+  "archive_verification_sha256": "1da930b4686da9a0fc32a1146acaea31c2471a46f31814ec1371dfa2ad7a5d47",
+  "checks": {
+    "archive": {
+      "files": 335860,
+      "historical_artifact_hashes_matched": 334017,
+      "status": "passed"
+    },
+    "labels": {
+      "rows": 24968,
+      "structured_equal": true,
+      "reference_sha256": "6293c9c4434769421344866a1654d48daa0e38a88c1c150f0a1ef0d4594f691e",
+      "fresh_sha256": "6293c9c4434769421344866a1654d48daa0e38a88c1c150f0a1ef0d4594f691e"
+    },
+    "raw_isolation": {
+      "predicates.json": "identical",
+      "groups.json": "identical",
+      "summary.json": "identical",
+      "selection_rounds": 5,
+      "selection_predicates_counts_scores_identical": true,
+      "all_predicate_states": {
+        "rows": 24968,
+        "structured_equal": true,
+        "reference_sha256": "1b244901aa9471fcde6a9a7134fa7070ac64a79130607a04ac9baf84993ef865",
+        "fresh_sha256": "92c8bd6d4bc1399b939a10cc937b0f66385445353012f7cab0a24819bccd5254"
+      },
+      "cohort": {
+        "rows": 24968,
+        "structured_equal": true,
+        "reference_sha256": "3359ad7e6cb88feaa02d8be7dcf4c8a5181872dc8837786936130e8f1dedf3ae",
+        "fresh_sha256": "3359ad7e6cb88feaa02d8be7dcf4c8a5181872dc8837786936130e8f1dedf3ae"
+      }
+    },
+    "independent_maxima": {
+      "rounds": 5,
+      "candidates": 6708,
+      "all_maxima_and_counts_verified": true,
+      "membership_and_unassigned_verified": true
+    },
+    "category_scores": {
+      "rows": 110,
+      "all_counts_and_scores_match": true
+    },
+    "local_events": {
+      "attempted": 25000,
+      "retained": 24968,
+      "excluded": 32,
+      "event_counts": {
+        "LogRead:0": 1365158,
+        "LogRead:1": 1340169,
+        "message_received": 953518,
+        "LogDecode:0": 1549463,
+        "LogDecode:1": 1549249,
+        "LogRestore:0": 95524,
+        "RestoreResult:1": 93815,
+        "LogRestore:1": 93813
+      },
+      "outcomes": {
+        "LogRead:0:-1": 1365158,
+        "LogRead:1:0": 397218,
+        "LogDecode:0:-1": 1549463,
+        "LogDecode:1:1": 1429596,
+        "LogDecode:1:0": 119653,
+        "LogRead:1:1": 942951,
+        "RestoreResult:1:0": 93815
+      },
+      "contexts": {
+        "LogRead:0": 1083556,
+        "LogDecode:0": 1676490,
+        "LogRead:1": 1202582,
+        "LogDecode:1": 1003461,
+        "RestoreResult:1": 93815,
+        "LogRead:2": 419189,
+        "LogDecode:2": 418761
+      },
+      "all_cases_match_historical_validation": true,
+      "artifact_path_comparison": "Directory separators normalized to / only; artifact names and SHA256 values unchanged",
+      "incomplete_operation_records": 26914,
+      "uninitialized_or_missing_lifetime_records": 6704
+    },
+    "independent_raw_witnesses": {
+      "status": "passed",
+      "cases": 152,
+      "selected_predicate_evaluations": 760,
+      "method": "Independent occurrence-pair comparison on raw streams; production parser reused"
+    }
+  },
+  "completed_at": "2026-10-25T14:59:22.858138+00:00",
+  "elapsed_seconds": 75.13999999999942
+}

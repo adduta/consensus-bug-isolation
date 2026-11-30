@@ -1,0 +1,3712 @@
+{
+  "status": "passed",
+  "checked_at": "2026-09-16T18:43:56.627936+00:00",
+  "cases": 24968,
+  "partition_cases": 1609,
+  "independent_metrics": {
+    "precision": 0.680300375103138,
+    "recall": 0.958595369770775,
+    "f1": 0.7958197361447915,
+    "f0_5": 0.7222355978666575
+  },
+  "fragmentation": 0.00917467844065807,
+  "same_diagnosis_pairs": 650813,
+  "split_pairs": 5971,
+  "excluded": {
+    "zero_or_multiple_primary_diagnoses": 662,
+    "incomplete_diagnosis": 347
+  },
+  "cohort_labels_and_receipt_hashes_identical_to_restoration": true,
+  "current_sources_match_run_snapshot": true,
+  "selected_scores_csv_ranks_and_importance_verified": true,
+  "raw_witnesses": [
+    {
+      "rank": 1,
+      "name": "run_0/iter_00018",
+      "primary_diagnosis": "redisraft_requestvote_last_log_entry_decode_failure",
+      "predicate": "\"Predicate(at least 1 LogRestore -> LogRead where applied eq target)\" > 0",
+      "witness": {
+        "node": 0,
+        "boot": 2,
+        "left": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "1",
+          "boot": 2,
+          "pid": 2881,
+          "receive_seq": 15,
+          "local": {
+            "operation": 2,
+            "phase": 0,
+            "index": 4,
+            "term": 0,
+            "commit": 0,
+            "applied": 0
+          }
+        },
+        "right": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "1",
+          "boot": 2,
+          "pid": 2881,
+          "receive_seq": 39,
+          "local": {
+            "operation": 5,
+            "phase": 0,
+            "index": 4,
+            "term": 1,
+            "commit": 0,
+            "applied": 0,
+            "target": 0,
+            "context": 0,
+            "outcome": -1,
+            "first": 1,
+            "count": 4,
+            "call_id": 17,
+            "read_id": 17
+          }
+        },
+        "left_senders": [
+          0
+        ],
+        "right_senders": [
+          0
+        ],
+        "earlier_decode_null_returns": [
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 2881,
+            "receive_seq": 14,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": -1,
+              "context": 0,
+              "outcome": 0,
+              "first": 1,
+              "count": 4,
+              "call_id": 5,
+              "read_id": 0
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 2881,
+            "receive_seq": 34,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 4,
+              "context": 0,
+              "outcome": 0,
+              "first": 1,
+              "count": 4,
+              "call_id": 13,
+              "read_id": 12
+            }
+          }
+        ],
+        "nearby_events": [
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 2881,
+            "receive_seq": 35,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 5,
+              "context": 1,
+              "outcome": -1,
+              "first": 1,
+              "count": 4,
+              "call_id": 16,
+              "read_id": 16
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 2881,
+            "receive_seq": 36,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 5,
+              "context": 1,
+              "outcome": 0,
+              "first": 1,
+              "count": 4,
+              "call_id": 16,
+              "read_id": 16
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 2881,
+            "receive_seq": 37,
+            "local": {
+              "operation": 4,
+              "phase": 1,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": -1,
+              "context": 1,
+              "outcome": 0,
+              "first": 1,
+              "count": 4,
+              "call_id": 0,
+              "read_id": 0
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 2881,
+            "receive_seq": 38,
+            "local": {
+              "operation": 2,
+              "phase": 1,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 2881,
+            "receive_seq": 39,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 4,
+              "term": 1,
+              "commit": 0,
+              "applied": 0,
+              "target": 0,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 4,
+              "call_id": 17,
+              "read_id": 17
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 2881,
+            "receive_seq": 40,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 4,
+              "term": 1,
+              "commit": 0,
+              "applied": 0,
+              "target": 0,
+              "context": 0,
+              "outcome": 0,
+              "first": 1,
+              "count": 4,
+              "call_id": 17,
+              "read_id": 17
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 2881,
+            "receive_seq": 41,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 4,
+              "term": 1,
+              "commit": 0,
+              "applied": 0,
+              "target": 1,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 4,
+              "call_id": 18,
+              "read_id": 18
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 2881,
+            "receive_seq": 42,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 4,
+              "term": 1,
+              "commit": 0,
+              "applied": 0,
+              "target": 1,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 4,
+              "call_id": 19,
+              "read_id": 18
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 2881,
+            "receive_seq": 43,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 4,
+              "term": 1,
+              "commit": 0,
+              "applied": 0,
+              "target": 1,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 4,
+              "call_id": 19,
+              "read_id": 18
+            }
+          }
+        ]
+      },
+      "diagnostic_stack_excerpts": [
+        {
+          "finding": {
+            "basis": "raft_recv_requestvote reads the local last entry through raft_get_last_log_term",
+            "confidence": "confirmed",
+            "label": "redisraft_requestvote_last_log_entry_decode_failure",
+            "role": "primary",
+            "stack_line": 62
+          },
+          "lines": [
+            "------ STACK TRACE ------",
+            "",
+            "Backtrace:",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2ff75)[0x7f3331972f75]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogGet+0x17d)[0x7f33319750fd]",
+            "2881:M 15 Sep 2026 20:50:27.628 * <raft> Cluster Membership: term:0 index:4 nodes: id=1,voting=1,active=1,addr=- id=2,voting=0,active=1,addr=localhost:5022 id=3,voting=0,active=1,addr=localhost:5023",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x324de)[0x7f33319754de]",
+            "2881:M 15 Sep 2026 20:50:27.628 * <raft> Raft state after loading log: log_count=4, first_idx=1, current_idx=4, last_applied_idx=0",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_entry_from_idx+0x1e)[0x7f33319982fe]",
+            "2881:M 15 Sep 2026 20:50:27.628 . <raft> Raft term=1, vote=-1",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0xd1)[0x7f33319a2131]"
+          ]
+        }
+      ],
+      "log_diagnostic_markers": [
+        {
+          "line": 56,
+          "text": "=== REDIS BUG REPORT START: Cut & paste starting from here ==="
+        },
+        {
+          "line": 64,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogGet+0x17d)[0x7f33319750fd]"
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "run_0/iter_00181",
+      "primary_diagnosis": "redisraft_restore_log_entry_decode_failure",
+      "predicate": "\"Predicate(at least 1 LogRestore -> LogRead where applied eq target)\" > 0",
+      "witness": {
+        "node": 0,
+        "boot": 2,
+        "left": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "1",
+          "boot": 2,
+          "pid": 27147,
+          "receive_seq": 14,
+          "local": {
+            "operation": 2,
+            "phase": 0,
+            "index": 4,
+            "term": 0,
+            "commit": 0,
+            "applied": 0
+          }
+        },
+        "right": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "1",
+          "boot": 2,
+          "pid": 27147,
+          "receive_seq": 26,
+          "local": {
+            "operation": 5,
+            "phase": 0,
+            "index": 4,
+            "term": 0,
+            "commit": 0,
+            "applied": 0,
+            "target": 0,
+            "context": 1,
+            "outcome": -1,
+            "first": 1,
+            "count": 4,
+            "call_id": 12,
+            "read_id": 12
+          }
+        },
+        "left_senders": [
+          0
+        ],
+        "right_senders": [
+          0
+        ],
+        "earlier_decode_null_returns": [
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 27147,
+            "receive_seq": 13,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": -1,
+              "context": 0,
+              "outcome": 0,
+              "first": 1,
+              "count": 4,
+              "call_id": 5,
+              "read_id": 0
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 27147,
+            "receive_seq": 23,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 2,
+              "context": 1,
+              "outcome": 0,
+              "first": 1,
+              "count": 4,
+              "call_id": 11,
+              "read_id": 9
+            }
+          }
+        ],
+        "nearby_events": [
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 27147,
+            "receive_seq": 22,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 2,
+              "context": 1,
+              "outcome": -1,
+              "first": 1,
+              "count": 4,
+              "call_id": 11,
+              "read_id": 9
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 27147,
+            "receive_seq": 23,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 2,
+              "context": 1,
+              "outcome": 0,
+              "first": 1,
+              "count": 4,
+              "call_id": 11,
+              "read_id": 9
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 27147,
+            "receive_seq": 24,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 4,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 4,
+              "call_id": 10,
+              "read_id": 8
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 27147,
+            "receive_seq": 25,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 4,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 4,
+              "call_id": 8,
+              "read_id": 8
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 27147,
+            "receive_seq": 26,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 0,
+              "context": 1,
+              "outcome": -1,
+              "first": 1,
+              "count": 4,
+              "call_id": 12,
+              "read_id": 12
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 27147,
+            "receive_seq": 27,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 0,
+              "context": 1,
+              "outcome": 0,
+              "first": 1,
+              "count": 4,
+              "call_id": 12,
+              "read_id": 12
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 27147,
+            "receive_seq": 28,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 1,
+              "context": 1,
+              "outcome": -1,
+              "first": 1,
+              "count": 4,
+              "call_id": 13,
+              "read_id": 13
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 27147,
+            "receive_seq": 29,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 1,
+              "context": 1,
+              "outcome": -1,
+              "first": 1,
+              "count": 4,
+              "call_id": 14,
+              "read_id": 13
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 27147,
+            "receive_seq": 30,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 1,
+              "context": 1,
+              "outcome": 1,
+              "first": 1,
+              "count": 4,
+              "call_id": 14,
+              "read_id": 13
+            }
+          }
+        ]
+      },
+      "diagnostic_stack_excerpts": [
+        {
+          "finding": {
+            "basis": "Persisted log read inside raft_restore_log",
+            "confidence": "confirmed",
+            "label": "redisraft_restore_log_entry_decode_failure",
+            "role": "primary",
+            "stack_line": 2210
+          },
+          "lines": [
+            "------ STACK TRACE ------",
+            "",
+            "Backtrace:",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2ff75)[0x7f524ff72f75]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogGet+0x17d)[0x7f524ff750fd]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x324de)[0x7f524ff754de]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xe2)[0x7f524ffa0f32]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x558)[0x7f524ff7f528]",
+            "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5031(moduleTimerHandler+0x21c)[0x5610767ce98c]",
+            "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5031(+0x81705)[0x5610766d8705]",
+            "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5031(aeMain+0x1c8)[0x5610766e2cb8]"
+          ]
+        }
+      ],
+      "log_diagnostic_markers": [
+        {
+          "line": 2204,
+          "text": "=== REDIS BUG REPORT START: Cut & paste starting from here ==="
+        },
+        {
+          "line": 2212,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogGet+0x17d)[0x7f524ff750fd]"
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "run_0/iter_01616",
+      "primary_diagnosis": "redisraft_post_restore_empty_log_index_failure",
+      "predicate": "\"Predicate(at least 1 LogRestore -> LogRead where applied eq target)\" > 0",
+      "witness": {
+        "node": 0,
+        "boot": 2,
+        "left": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "1",
+          "boot": 2,
+          "pid": 61090,
+          "receive_seq": 11,
+          "local": {
+            "operation": 2,
+            "phase": 0,
+            "index": 4,
+            "term": 0,
+            "commit": 0,
+            "applied": 0
+          }
+        },
+        "right": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "1",
+          "boot": 2,
+          "pid": 61090,
+          "receive_seq": 58,
+          "local": {
+            "operation": 5,
+            "phase": 0,
+            "index": 5,
+            "term": 2,
+            "commit": 5,
+            "applied": 5,
+            "target": 0,
+            "context": 0,
+            "outcome": -1,
+            "first": 1,
+            "count": 5,
+            "call_id": 27,
+            "read_id": 27
+          }
+        },
+        "left_senders": [
+          0
+        ],
+        "right_senders": [
+          0
+        ],
+        "earlier_decode_null_returns": [
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 61090,
+            "receive_seq": 10,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": -1,
+              "context": 0,
+              "outcome": 0,
+              "first": 1,
+              "count": 4,
+              "call_id": 5,
+              "read_id": 0
+            }
+          }
+        ],
+        "nearby_events": [
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 61090,
+            "receive_seq": 54,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 5,
+              "term": 2,
+              "commit": 5,
+              "applied": 3,
+              "target": 4,
+              "context": 2,
+              "outcome": 1,
+              "first": 1,
+              "count": 5,
+              "call_id": 26,
+              "read_id": 25
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 61090,
+            "receive_seq": 55,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 5,
+              "term": 2,
+              "commit": 5,
+              "applied": 3,
+              "target": 4,
+              "context": 2,
+              "outcome": 1,
+              "first": 1,
+              "count": 5,
+              "call_id": 25,
+              "read_id": 25
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "message_received",
+            "node": "1",
+            "boot": 2,
+            "pid": 61090,
+            "receive_seq": 56,
+            "message": {
+              "from": "3",
+              "to": "1",
+              "data": "{ \"type\": \"append_entries_response\", \"term\": 2.0, \"success\": 0, \"current_idx\": 0.0, \"msg_id\": 2.0 }",
+              "type": "append_entries_response",
+              "id": "3_1_1"
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "message_received",
+            "node": "1",
+            "boot": 2,
+            "pid": 61090,
+            "receive_seq": 57,
+            "message": {
+              "from": "3",
+              "to": "1",
+              "data": "{ \"type\": \"append_entries_response\", \"term\": 2.0, \"success\": 0, \"current_idx\": 0.0, \"msg_id\": 5.0 }",
+              "type": "append_entries_response",
+              "id": "3_1_2"
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 61090,
+            "receive_seq": 58,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 5,
+              "term": 2,
+              "commit": 5,
+              "applied": 5,
+              "target": 0,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 5,
+              "call_id": 27,
+              "read_id": 27
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 61090,
+            "receive_seq": 59,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 5,
+              "term": 2,
+              "commit": 5,
+              "applied": 5,
+              "target": 0,
+              "context": 0,
+              "outcome": 0,
+              "first": 1,
+              "count": 5,
+              "call_id": 27,
+              "read_id": 27
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "message_received",
+            "node": "1",
+            "boot": 2,
+            "pid": 61090,
+            "receive_seq": 60,
+            "message": {
+              "from": "3",
+              "to": "1",
+              "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 0, \"current_idx\": 0.0, \"msg_id\": 11.0 }",
+              "type": "append_entries_response",
+              "id": "3_1_0"
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 61090,
+            "receive_seq": 61,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 5,
+              "term": 2,
+              "commit": 5,
+              "applied": 5,
+              "target": 1,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 5,
+              "call_id": 28,
+              "read_id": 28
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 61090,
+            "receive_seq": 62,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 5,
+              "term": 2,
+              "commit": 5,
+              "applied": 5,
+              "target": 1,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 5,
+              "call_id": 29,
+              "read_id": 28
+            }
+          }
+        ]
+      },
+      "diagnostic_stack_excerpts": [
+        {
+          "finding": {
+            "basis": "First-entry accessor aborts in post-restoration notice",
+            "confidence": "confirmed",
+            "label": "redisraft_post_restore_empty_log_index_failure",
+            "role": "primary",
+            "stack_line": 3208
+          },
+          "lines": [
+            "/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x12c)[0x7f40d30139fc]",
+            "",
+            "Backtrace:",
+            "/lib/x86_64-linux-gnu/libc.so.6(+0x42520)[0x7f40d2fbf520]",
+            "/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x12c)[0x7f40d30139fc]",
+            "/lib/x86_64-linux-gnu/libc.so.6(raise+0x16)[0x7f40d2fbf476]",
+            "/lib/x86_64-linux-gnu/libc.so.6(abort+0xd3)[0x7f40d2fa57f3]",
+            "/lib/x86_64-linux-gnu/libc.so.6(+0x2871b)[0x7f40d2fa571b]",
+            "/lib/x86_64-linux-gnu/libc.so.6(+0x39e96)[0x7f40d2fb6e96]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x575ce)[0x7f40d2f125ce]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)[0x7f40d2ef7f87]"
+          ]
+        }
+      ],
+      "log_diagnostic_markers": [
+        {
+          "line": 3200,
+          "text": "=== REDIS BUG REPORT START: Cut & paste starting from here ==="
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "name": "run_0/iter_00709",
+      "primary_diagnosis": "redisraft_apply_log_entry_decode_failure",
+      "predicate": "\"Predicate(at least 1 LogRestore -> LogRead where applied eq target)\" > 0",
+      "witness": {
+        "node": 2,
+        "boot": 2,
+        "left": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "3",
+          "boot": 2,
+          "pid": 13727,
+          "receive_seq": 13,
+          "local": {
+            "operation": 2,
+            "phase": 0,
+            "index": 5,
+            "term": 0,
+            "commit": 0,
+            "applied": 0
+          }
+        },
+        "right": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "3",
+          "boot": 2,
+          "pid": 13727,
+          "receive_seq": 60,
+          "local": {
+            "operation": 5,
+            "phase": 0,
+            "index": 6,
+            "term": 1,
+            "commit": 6,
+            "applied": 0,
+            "target": 0,
+            "context": 0,
+            "outcome": -1,
+            "first": 1,
+            "count": 6,
+            "call_id": 28,
+            "read_id": 28
+          }
+        },
+        "left_senders": [
+          2
+        ],
+        "right_senders": [
+          2
+        ],
+        "earlier_decode_null_returns": [
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 13727,
+            "receive_seq": 12,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 5,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": -1,
+              "context": 0,
+              "outcome": 0,
+              "first": 1,
+              "count": 5,
+              "call_id": 6,
+              "read_id": 0
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 13727,
+            "receive_seq": 58,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 6,
+              "term": 1,
+              "commit": 6,
+              "applied": 0,
+              "target": 5,
+              "context": 0,
+              "outcome": 0,
+              "first": 1,
+              "count": 6,
+              "call_id": 26,
+              "read_id": 24
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 13727,
+            "receive_seq": 59,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 6,
+              "term": 1,
+              "commit": 6,
+              "applied": 0,
+              "target": 1,
+              "context": 2,
+              "outcome": 0,
+              "first": 1,
+              "count": 6,
+              "call_id": 27,
+              "read_id": 25
+            }
+          }
+        ],
+        "nearby_events": [
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 13727,
+            "receive_seq": 56,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 6,
+              "term": 1,
+              "commit": 6,
+              "applied": 0,
+              "target": 5,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 6,
+              "call_id": 26,
+              "read_id": 24
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 13727,
+            "receive_seq": 57,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 6,
+              "term": 1,
+              "commit": 6,
+              "applied": 0,
+              "target": 1,
+              "context": 2,
+              "outcome": -1,
+              "first": 1,
+              "count": 6,
+              "call_id": 27,
+              "read_id": 25
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 13727,
+            "receive_seq": 58,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 6,
+              "term": 1,
+              "commit": 6,
+              "applied": 0,
+              "target": 5,
+              "context": 0,
+              "outcome": 0,
+              "first": 1,
+              "count": 6,
+              "call_id": 26,
+              "read_id": 24
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 13727,
+            "receive_seq": 59,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 6,
+              "term": 1,
+              "commit": 6,
+              "applied": 0,
+              "target": 1,
+              "context": 2,
+              "outcome": 0,
+              "first": 1,
+              "count": 6,
+              "call_id": 27,
+              "read_id": 25
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 13727,
+            "receive_seq": 60,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 6,
+              "term": 1,
+              "commit": 6,
+              "applied": 0,
+              "target": 0,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 6,
+              "call_id": 28,
+              "read_id": 28
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 13727,
+            "receive_seq": 61,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 6,
+              "term": 1,
+              "commit": 6,
+              "applied": 0,
+              "target": 0,
+              "context": 0,
+              "outcome": 0,
+              "first": 1,
+              "count": 6,
+              "call_id": 28,
+              "read_id": 28
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 13727,
+            "receive_seq": 62,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 6,
+              "term": 1,
+              "commit": 6,
+              "applied": 0,
+              "target": 1,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 6,
+              "call_id": 29,
+              "read_id": 29
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 13727,
+            "receive_seq": 63,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 6,
+              "term": 1,
+              "commit": 6,
+              "applied": 0,
+              "target": 1,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 6,
+              "call_id": 30,
+              "read_id": 29
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 13727,
+            "receive_seq": 64,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 6,
+              "term": 1,
+              "commit": 6,
+              "applied": 0,
+              "target": 1,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 6,
+              "call_id": 30,
+              "read_id": 29
+            }
+          }
+        ]
+      },
+      "diagnostic_stack_excerpts": [
+        {
+          "finding": {
+            "basis": "persisted entry read failure while applying the next committed entry",
+            "confidence": "confirmed",
+            "label": "redisraft_apply_log_entry_decode_failure",
+            "role": "primary",
+            "stack_line": 1490
+          },
+          "lines": [
+            "------ STACK TRACE ------",
+            "",
+            "Backtrace:",
+            "",
+            "Backtrace:",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2ff75)[0x7f06dc772f75]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2ff75)[0x7f06dc772f75]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogGet+0x17d)[0x7f06dc7750fd]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogGet+0x17d)[0x7f06dc7750fd]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x324de)[0x7f06dc7754de]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x324de)[0x7f06dc7754de]"
+          ]
+        }
+      ],
+      "log_diagnostic_markers": [
+        {
+          "line": 1480,
+          "text": "=== REDIS BUG REPORT START: Cut & paste starting from here ==="
+        },
+        {
+          "line": 1495,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogGet+0x17d)[0x7f06dc7750fd]"
+        },
+        {
+          "line": 1496,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogGet+0x17d)[0x7f06dc7750fd]"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "run_0/iter_00371",
+      "primary_diagnosis": "redisraft_post_restore_empty_log_index_failure",
+      "predicate": "\"Predicate(at least 1 LogDecode -> LogRestore where applied eq index)\" > 0",
+      "witness": {
+        "node": 2,
+        "boot": 2,
+        "left": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "3",
+          "boot": 2,
+          "pid": 58199,
+          "receive_seq": 5,
+          "local": {
+            "operation": 6,
+            "phase": 0,
+            "index": 0,
+            "term": 0,
+            "commit": 0,
+            "applied": 0,
+            "target": -1,
+            "context": 0,
+            "outcome": -1,
+            "first": 1,
+            "count": 0,
+            "call_id": 1,
+            "read_id": 0
+          }
+        },
+        "right": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "3",
+          "boot": 2,
+          "pid": 58199,
+          "receive_seq": 7,
+          "local": {
+            "operation": 2,
+            "phase": 0,
+            "index": 0,
+            "term": 0,
+            "commit": 0,
+            "applied": 0
+          }
+        },
+        "left_senders": [
+          2
+        ],
+        "right_senders": [
+          2
+        ],
+        "earlier_decode_null_returns": [
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 58199,
+            "receive_seq": 6,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 0,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": -1,
+              "context": 0,
+              "outcome": 0,
+              "first": 1,
+              "count": 0,
+              "call_id": 1,
+              "read_id": 0
+            }
+          }
+        ],
+        "nearby_events": [
+          {
+            "schema_version": 5,
+            "event": "message_received",
+            "node": "3",
+            "boot": 2,
+            "pid": 58199,
+            "receive_seq": 3,
+            "message": {
+              "from": "1",
+              "to": "3",
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 4.0, \"prev_log_term\": 1.0, \"leader_commit\": 4.0, \"msg_id\": 14.0, \"entries\": [ ] }",
+              "type": "append_entries_request",
+              "id": "1_3_3"
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "message_received",
+            "node": "3",
+            "boot": 2,
+            "pid": 58199,
+            "receive_seq": 4,
+            "message": {
+              "from": "1",
+              "to": "3",
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 4.0, \"prev_log_term\": 1.0, \"leader_commit\": 4.0, \"msg_id\": 18.0, \"entries\": [ ] }",
+              "type": "append_entries_request",
+              "id": "1_3_5"
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 58199,
+            "receive_seq": 5,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 0,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": -1,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 0,
+              "call_id": 1,
+              "read_id": 0
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 58199,
+            "receive_seq": 6,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 0,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": -1,
+              "context": 0,
+              "outcome": 0,
+              "first": 1,
+              "count": 0,
+              "call_id": 1,
+              "read_id": 0
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 58199,
+            "receive_seq": 7,
+            "local": {
+              "operation": 2,
+              "phase": 0,
+              "index": 0,
+              "term": 0,
+              "commit": 0,
+              "applied": 0
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 58199,
+            "receive_seq": 8,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 0,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 1,
+              "context": 1,
+              "outcome": -1,
+              "first": 1,
+              "count": 0,
+              "call_id": 2,
+              "read_id": 2
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 58199,
+            "receive_seq": 9,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 0,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 1,
+              "context": 1,
+              "outcome": 0,
+              "first": 1,
+              "count": 0,
+              "call_id": 2,
+              "read_id": 2
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 58199,
+            "receive_seq": 10,
+            "local": {
+              "operation": 4,
+              "phase": 1,
+              "index": 0,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": -1,
+              "context": 1,
+              "outcome": 0,
+              "first": 1,
+              "count": 0,
+              "call_id": 0,
+              "read_id": 0
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 58199,
+            "receive_seq": 11,
+            "local": {
+              "operation": 2,
+              "phase": 1,
+              "index": 0,
+              "term": 0,
+              "commit": 0,
+              "applied": 0
+            }
+          }
+        ]
+      },
+      "diagnostic_stack_excerpts": [
+        {
+          "finding": {
+            "basis": "First-entry accessor aborts in post-restoration notice",
+            "confidence": "confirmed",
+            "label": "redisraft_post_restore_empty_log_index_failure",
+            "role": "primary",
+            "stack_line": 2402
+          },
+          "lines": [
+            "/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x12c)[0x7f3a417df9fc]",
+            "",
+            "Backtrace:",
+            "/lib/x86_64-linux-gnu/libc.so.6(+0x42520)[0x7f3a4178b520]",
+            "/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x12c)[0x7f3a417df9fc]",
+            "/lib/x86_64-linux-gnu/libc.so.6(raise+0x16)[0x7f3a4178b476]",
+            "/lib/x86_64-linux-gnu/libc.so.6(abort+0xd3)[0x7f3a417717f3]",
+            "/lib/x86_64-linux-gnu/libc.so.6(+0x2871b)[0x7f3a4177171b]",
+            "/lib/x86_64-linux-gnu/libc.so.6(+0x39e96)[0x7f3a41782e96]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x575ce)[0x7f3a416de5ce]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)[0x7f3a416c3f87]"
+          ]
+        }
+      ],
+      "log_diagnostic_markers": [
+        {
+          "line": 2394,
+          "text": "=== REDIS BUG REPORT START: Cut & paste starting from here ==="
+        },
+        {
+          "line": 2821,
+          "text": "=== REDIS BUG REPORT START: Cut & paste starting from here ==="
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "run_0/iter_10292",
+      "primary_diagnosis": "model_fuzz_http_handler_lifecycle_failure",
+      "predicate": "\"Predicate(at least 1 LogDecode -> LogRestore where applied eq index)\" > 0",
+      "witness": {
+        "node": 2,
+        "boot": 2,
+        "left": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "3",
+          "boot": 2,
+          "pid": 22003,
+          "receive_seq": 5,
+          "local": {
+            "operation": 6,
+            "phase": 0,
+            "index": 0,
+            "term": 0,
+            "commit": 0,
+            "applied": 0,
+            "target": -1,
+            "context": 0,
+            "outcome": -1,
+            "first": 1,
+            "count": 0,
+            "call_id": 1,
+            "read_id": 0
+          }
+        },
+        "right": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "3",
+          "boot": 2,
+          "pid": 22003,
+          "receive_seq": 7,
+          "local": {
+            "operation": 2,
+            "phase": 0,
+            "index": 0,
+            "term": 0,
+            "commit": 0,
+            "applied": 0
+          }
+        },
+        "left_senders": [
+          2
+        ],
+        "right_senders": [
+          2
+        ],
+        "earlier_decode_null_returns": [
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 22003,
+            "receive_seq": 6,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 0,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": -1,
+              "context": 0,
+              "outcome": 0,
+              "first": 1,
+              "count": 0,
+              "call_id": 1,
+              "read_id": 0
+            }
+          }
+        ],
+        "nearby_events": [
+          {
+            "schema_version": 5,
+            "event": "message_received",
+            "node": "3",
+            "boot": 2,
+            "pid": 22003,
+            "receive_seq": 3,
+            "message": {
+              "from": "1",
+              "to": "3",
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 4.0, \"prev_log_term\": 1.0, \"leader_commit\": 4.0, \"msg_id\": 17.0, \"entries\": [ ] }",
+              "type": "append_entries_request",
+              "id": "1_3_4"
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "message_received",
+            "node": "3",
+            "boot": 2,
+            "pid": 22003,
+            "receive_seq": 4,
+            "message": {
+              "from": "1",
+              "to": "3",
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 4.0, \"prev_log_term\": 1.0, \"leader_commit\": 4.0, \"msg_id\": 14.0, \"entries\": [ ] }",
+              "type": "append_entries_request",
+              "id": "1_3_3"
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 22003,
+            "receive_seq": 5,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 0,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": -1,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 0,
+              "call_id": 1,
+              "read_id": 0
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 22003,
+            "receive_seq": 6,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 0,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": -1,
+              "context": 0,
+              "outcome": 0,
+              "first": 1,
+              "count": 0,
+              "call_id": 1,
+              "read_id": 0
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 22003,
+            "receive_seq": 7,
+            "local": {
+              "operation": 2,
+              "phase": 0,
+              "index": 0,
+              "term": 0,
+              "commit": 0,
+              "applied": 0
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 22003,
+            "receive_seq": 8,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 0,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 1,
+              "context": 1,
+              "outcome": -1,
+              "first": 1,
+              "count": 0,
+              "call_id": 2,
+              "read_id": 2
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 22003,
+            "receive_seq": 9,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 0,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 1,
+              "context": 1,
+              "outcome": 0,
+              "first": 1,
+              "count": 0,
+              "call_id": 2,
+              "read_id": 2
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 22003,
+            "receive_seq": 10,
+            "local": {
+              "operation": 4,
+              "phase": 1,
+              "index": 0,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": -1,
+              "context": 1,
+              "outcome": 0,
+              "first": 1,
+              "count": 0,
+              "call_id": 0,
+              "read_id": 0
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 22003,
+            "receive_seq": 11,
+            "local": {
+              "operation": 2,
+              "phase": 1,
+              "index": 0,
+              "term": 0,
+              "commit": 0,
+              "applied": 0
+            }
+          }
+        ]
+      },
+      "diagnostic_stack_excerpts": [
+        {
+          "finding": {
+            "basis": "Mongoose dispatch reached invalidFunctionWasCalled in the test-network HTTP thread",
+            "confidence": "supported",
+            "label": "model_fuzz_http_handler_lifecycle_failure",
+            "role": "primary",
+            "stack_line": 4886
+          },
+          "lines": [
+            "[0x7f9130000c08]",
+            "",
+            "Backtrace:",
+            "O./lib/x86_64-linux-gnu/libc.so.6(+0x42520)[0x7f91364fd520]",
+            "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(invalidFunctionWasCalled+0x0)[0x55dd14c94c00]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(mg_call+0x27)[0x7f9135bb2d67]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(mg_mgr_poll+0x9b)[0x7f9135bbf4fb]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_http_listen+0x36)[0x7f9135baf926]",
+            "/lib/x86_64-linux-gnu/libc.so.6(+0x94ac3)[0x7f913654fac3]",
+            "/lib/x86_64-linux-gnu/libc.so.6(clone+0x44)[0x7f91365e0a04]",
+            ""
+          ]
+        }
+      ],
+      "log_diagnostic_markers": [
+        {
+          "line": 4075,
+          "text": "=== REDIS BUG REPORT START: Cut & paste starting from here ==="
+        },
+        {
+          "line": 4491,
+          "text": "=== REDIS BUG REPORT START: Cut & paste starting from here ==="
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "run_0/iter_01553",
+      "primary_diagnosis": "redisraft_restore_log_entry_decode_failure",
+      "predicate": "\"Predicate(at least 1 LogRead -> LogDecode where index lt target)\" > 0",
+      "witness": {
+        "node": 0,
+        "boot": 2,
+        "left": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "1",
+          "boot": 2,
+          "pid": 51518,
+          "receive_seq": 9,
+          "local": {
+            "operation": 5,
+            "phase": 0,
+            "index": 3,
+            "term": 0,
+            "commit": 0,
+            "applied": 0,
+            "target": 2,
+            "context": 0,
+            "outcome": -1,
+            "first": 1,
+            "count": 3,
+            "call_id": 5,
+            "read_id": 5
+          }
+        },
+        "right": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "1",
+          "boot": 2,
+          "pid": 51518,
+          "receive_seq": 32,
+          "local": {
+            "operation": 6,
+            "phase": 0,
+            "index": 5,
+            "term": 0,
+            "commit": 0,
+            "applied": 0,
+            "target": 4,
+            "context": 0,
+            "outcome": -1,
+            "first": 1,
+            "count": 5,
+            "call_id": 17,
+            "read_id": 16
+          }
+        },
+        "left_senders": [
+          0
+        ],
+        "right_senders": [
+          0
+        ],
+        "earlier_decode_null_returns": [],
+        "nearby_events": [
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 51518,
+            "receive_seq": 28,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 5,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 3,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 5,
+              "call_id": 15,
+              "read_id": 14
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 51518,
+            "receive_seq": 29,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 5,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 3,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 5,
+              "call_id": 15,
+              "read_id": 14
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 51518,
+            "receive_seq": 30,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 5,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 3,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 5,
+              "call_id": 14,
+              "read_id": 14
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 51518,
+            "receive_seq": 31,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 5,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 4,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 5,
+              "call_id": 16,
+              "read_id": 16
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 51518,
+            "receive_seq": 32,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 5,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 4,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 5,
+              "call_id": 17,
+              "read_id": 16
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 51518,
+            "receive_seq": 33,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 5,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 4,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 5,
+              "call_id": 17,
+              "read_id": 16
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 2,
+            "pid": 51518,
+            "receive_seq": 34,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 5,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 4,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 5,
+              "call_id": 16,
+              "read_id": 16
+            }
+          }
+        ]
+      },
+      "diagnostic_stack_excerpts": [
+        {
+          "finding": {
+            "basis": "persisted entry read failure in the restoration call chain",
+            "confidence": "supported",
+            "label": "redisraft_restore_log_entry_decode_failure",
+            "role": "primary",
+            "stack_line": 72
+          },
+          "lines": [
+            "/lib/x86_64-linux-gnu/libc.so.6(+0x1a0815)[0x7fb534946815]",
+            "",
+            "Backtrace:",
+            "/lib/x86_64-linux-gnu/libc.so.6(+0x42520)[0x7fb5347e8520]",
+            "/lib/x86_64-linux-gnu/libc.so.6(+0x1a0815)[0x7fb534946815]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0x223)[0x7fb534711de3]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0xd6)[0x7fb534736e96]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadInt+0x48)[0x7fb534736f78]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2f9dd)[0x7fb5347139dd]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x30333)[0x7fb534714333]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogLoadEntries+0x33)[0x7fb5347158a3]"
+          ]
+        }
+      ],
+      "log_diagnostic_markers": [
+        {
+          "line": 63,
+          "text": "=== REDIS BUG REPORT START: Cut & paste starting from here ==="
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "run_0/iter_03311",
+      "primary_diagnosis": "redisraft_peer_connection_state_failure",
+      "predicate": "\"Predicate(at least 1 LogRead -> LogDecode where index lt target)\" > 0",
+      "witness": {
+        "node": 1,
+        "boot": 1,
+        "left": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "2",
+          "boot": 1,
+          "pid": 33071,
+          "receive_seq": 2,
+          "local": {
+            "operation": 5,
+            "phase": 0,
+            "index": 0,
+            "term": 1,
+            "commit": 0,
+            "applied": 0,
+            "target": 1,
+            "context": 0,
+            "outcome": -1,
+            "first": 1,
+            "count": 0,
+            "call_id": 1,
+            "read_id": 1
+          }
+        },
+        "right": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "2",
+          "boot": 1,
+          "pid": 33071,
+          "receive_seq": 7,
+          "local": {
+            "operation": 6,
+            "phase": 0,
+            "index": 3,
+            "term": 1,
+            "commit": 3,
+            "applied": 0,
+            "target": 1,
+            "context": 0,
+            "outcome": -1,
+            "first": 1,
+            "count": 3,
+            "call_id": 4,
+            "read_id": 3
+          }
+        },
+        "left_senders": [
+          1
+        ],
+        "right_senders": [
+          1
+        ],
+        "earlier_decode_null_returns": [],
+        "nearby_events": [
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "2",
+            "boot": 1,
+            "pid": 33071,
+            "receive_seq": 3,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 0,
+              "term": 1,
+              "commit": 0,
+              "applied": 0,
+              "target": 1,
+              "context": 0,
+              "outcome": 0,
+              "first": 1,
+              "count": 0,
+              "call_id": 1,
+              "read_id": 1
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "2",
+            "boot": 1,
+            "pid": 33071,
+            "receive_seq": 4,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 3,
+              "term": 1,
+              "commit": 3,
+              "applied": 0,
+              "target": 0,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 3,
+              "call_id": 2,
+              "read_id": 2
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "2",
+            "boot": 1,
+            "pid": 33071,
+            "receive_seq": 5,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 3,
+              "term": 1,
+              "commit": 3,
+              "applied": 0,
+              "target": 0,
+              "context": 0,
+              "outcome": 0,
+              "first": 1,
+              "count": 3,
+              "call_id": 2,
+              "read_id": 2
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "2",
+            "boot": 1,
+            "pid": 33071,
+            "receive_seq": 6,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 3,
+              "term": 1,
+              "commit": 3,
+              "applied": 0,
+              "target": 1,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 3,
+              "call_id": 3,
+              "read_id": 3
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "2",
+            "boot": 1,
+            "pid": 33071,
+            "receive_seq": 7,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 3,
+              "term": 1,
+              "commit": 3,
+              "applied": 0,
+              "target": 1,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 3,
+              "call_id": 4,
+              "read_id": 3
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "2",
+            "boot": 1,
+            "pid": 33071,
+            "receive_seq": 8,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 3,
+              "term": 1,
+              "commit": 3,
+              "applied": 0,
+              "target": 1,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 3,
+              "call_id": 4,
+              "read_id": 3
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "2",
+            "boot": 1,
+            "pid": 33071,
+            "receive_seq": 9,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 3,
+              "term": 1,
+              "commit": 3,
+              "applied": 0,
+              "target": 1,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 3,
+              "call_id": 3,
+              "read_id": 3
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "2",
+            "boot": 1,
+            "pid": 33071,
+            "receive_seq": 10,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 3,
+              "term": 1,
+              "commit": 3,
+              "applied": 0,
+              "target": 2,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 3,
+              "call_id": 5,
+              "read_id": 5
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "2",
+            "boot": 1,
+            "pid": 33071,
+            "receive_seq": 11,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 3,
+              "term": 1,
+              "commit": 3,
+              "applied": 0,
+              "target": 2,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 3,
+              "call_id": 6,
+              "read_id": 5
+            }
+          }
+        ]
+      },
+      "diagnostic_stack_excerpts": [
+        {
+          "finding": {
+            "basis": "ConnIsConnected + HandleNodeStates",
+            "confidence": "confirmed",
+            "label": "redisraft_peer_connection_state_failure",
+            "role": "primary",
+            "stack_line": 36
+          },
+          "lines": [
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(ConnIsConnected+0xe)[0x7f247570a13e]",
+            "",
+            "Backtrace:",
+            "/lib/x86_64-linux-gnu/libc.so.6(+0x42520)[0x7f24757e2520]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(ConnIsConnected+0xe)[0x7f247570a13e]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(HandleNodeStates+0x98)[0x7f2475714768]",
+            "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(moduleTimerHandler+0x21c)[0x556b0233798c]",
+            "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(+0x81705)[0x556b02241705]",
+            "33071:M 15 Sep 2026 21:37:53.032 * <raft> Cluster Membership: term:1 index:2 nodes: id=2,voting=0,active=1,addr=- id=1,voting=1,active=1,addr=localhost:5001",
+            "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(aeMain+0x1c8)[0x556b0224bcb8]",
+            "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(main+0x3cd)[0x556b02240e2d]"
+          ]
+        }
+      ],
+      "log_diagnostic_markers": [
+        {
+          "line": 27,
+          "text": "=== REDIS BUG REPORT START: Cut & paste starting from here ==="
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "run_0/iter_04654",
+      "primary_diagnosis": "model_fuzz_message_id_registry_concurrency_failure",
+      "predicate": "\"Predicate(at least 1 LogRead -> LogDecode where index lt target)\" > 0",
+      "witness": {
+        "node": 0,
+        "boot": 1,
+        "left": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "1",
+          "boot": 1,
+          "pid": 58213,
+          "receive_seq": 1,
+          "local": {
+            "operation": 5,
+            "phase": 0,
+            "index": 3,
+            "term": 1,
+            "commit": 3,
+            "applied": 2,
+            "target": 0,
+            "context": 0,
+            "outcome": -1,
+            "first": 1,
+            "count": 3,
+            "call_id": 1,
+            "read_id": 1
+          }
+        },
+        "right": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "1",
+          "boot": 1,
+          "pid": 58213,
+          "receive_seq": 40,
+          "local": {
+            "operation": 6,
+            "phase": 0,
+            "index": 7,
+            "term": 1,
+            "commit": 7,
+            "applied": 7,
+            "target": 4,
+            "context": 0,
+            "outcome": -1,
+            "first": 1,
+            "count": 7,
+            "call_id": 13,
+            "read_id": 12
+          }
+        },
+        "left_senders": [
+          0
+        ],
+        "right_senders": [
+          0
+        ],
+        "earlier_decode_null_returns": [],
+        "nearby_events": [
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 1,
+            "pid": 58213,
+            "receive_seq": 36,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 7,
+              "term": 1,
+              "commit": 7,
+              "applied": 7,
+              "target": 3,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 7,
+              "call_id": 11,
+              "read_id": 10
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 1,
+            "pid": 58213,
+            "receive_seq": 37,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 7,
+              "term": 1,
+              "commit": 7,
+              "applied": 7,
+              "target": 3,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 7,
+              "call_id": 11,
+              "read_id": 10
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 1,
+            "pid": 58213,
+            "receive_seq": 38,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 7,
+              "term": 1,
+              "commit": 7,
+              "applied": 7,
+              "target": 3,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 7,
+              "call_id": 10,
+              "read_id": 10
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 1,
+            "pid": 58213,
+            "receive_seq": 39,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 7,
+              "term": 1,
+              "commit": 7,
+              "applied": 7,
+              "target": 4,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 7,
+              "call_id": 12,
+              "read_id": 12
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 1,
+            "pid": 58213,
+            "receive_seq": 40,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 7,
+              "term": 1,
+              "commit": 7,
+              "applied": 7,
+              "target": 4,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 7,
+              "call_id": 13,
+              "read_id": 12
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 1,
+            "pid": 58213,
+            "receive_seq": 41,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 7,
+              "term": 1,
+              "commit": 7,
+              "applied": 7,
+              "target": 4,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 7,
+              "call_id": 13,
+              "read_id": 12
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 1,
+            "pid": 58213,
+            "receive_seq": 42,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 7,
+              "term": 1,
+              "commit": 7,
+              "applied": 7,
+              "target": 4,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 7,
+              "call_id": 12,
+              "read_id": 12
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 1,
+            "pid": 58213,
+            "receive_seq": 43,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 7,
+              "term": 1,
+              "commit": 7,
+              "applied": 7,
+              "target": 5,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 7,
+              "call_id": 14,
+              "read_id": 14
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 1,
+            "pid": 58213,
+            "receive_seq": 44,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 7,
+              "term": 1,
+              "commit": 7,
+              "applied": 7,
+              "target": 5,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 7,
+              "call_id": 15,
+              "read_id": 14
+            }
+          }
+        ]
+      },
+      "diagnostic_stack_excerpts": [
+        {
+          "finding": {
+            "basis": "get_message_id accesses the source-marked non-thread-safe message_counter map",
+            "confidence": "supported",
+            "label": "model_fuzz_message_id_registry_concurrency_failure",
+            "role": "primary",
+            "stack_line": 46
+          },
+          "lines": [
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(get_message_id+0x81)[0x7f17bbfae721]",
+            "",
+            "Backtrace:",
+            "/lib/x86_64-linux-gnu/libc.so.6(+0x42520)[0x7f17bc8cc520]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(get_message_id+0x81)[0x7f17bbfae721]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_send_message+0x2b)[0x7f17bbfae81b]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(testNetworkSendAppendEntries+0xc5)[0x7f17bbf8cf15]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_send_appendentries+0x33b)[0x7f17bbf9c1db]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_appendentries_response+0x536)[0x7f17bbfa04e6]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleTestNetworkMessage+0x1e9)[0x7f17bbf8d4f9]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(poll_redis_test_messages+0x162)[0x7f17bbf8d882]"
+          ]
+        }
+      ],
+      "log_diagnostic_markers": [
+        {
+          "line": 37,
+          "text": "=== REDIS BUG REPORT START: Cut & paste starting from here ==="
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "run_0/iter_07969",
+      "primary_diagnosis": "model_fuzz_message_id_registry_concurrency_failure",
+      "predicate": "\"Predicate(at least 2 AppendEntriesResp -> LogDecode where index lt applied)\" > 0",
+      "witness": {
+        "node": 0,
+        "boot": 1,
+        "left": {
+          "schema_version": 5,
+          "event": "message_received",
+          "node": "1",
+          "boot": 1,
+          "pid": 29769,
+          "receive_seq": 6,
+          "message": {
+            "from": "3",
+            "to": "1",
+            "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 0, \"current_idx\": 0.0, \"msg_id\": 10.0 }",
+            "type": "append_entries_response",
+            "id": "3_1_0"
+          }
+        },
+        "right": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "1",
+          "boot": 1,
+          "pid": 29769,
+          "receive_seq": 17,
+          "local": {
+            "operation": 6,
+            "phase": 0,
+            "index": 7,
+            "term": 1,
+            "commit": 5,
+            "applied": 5,
+            "target": 1,
+            "context": 0,
+            "outcome": -1,
+            "first": 1,
+            "count": 7,
+            "call_id": 6,
+            "read_id": 5
+          }
+        },
+        "left_senders": [
+          1,
+          2
+        ],
+        "right_senders": [
+          0
+        ],
+        "earlier_decode_null_returns": [],
+        "nearby_events": [
+          {
+            "schema_version": 5,
+            "event": "message_received",
+            "node": "1",
+            "boot": 1,
+            "pid": 29769,
+            "receive_seq": 13,
+            "message": {
+              "from": "3",
+              "to": "1",
+              "data": "{ \"type\": \"append_entries_response\", \"term\": 1.0, \"success\": 0, \"current_idx\": 4.0, \"msg_id\": 19.0 }",
+              "type": "append_entries_response",
+              "id": "3_1_4"
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 1,
+            "pid": 29769,
+            "receive_seq": 14,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 7,
+              "term": 1,
+              "commit": 5,
+              "applied": 5,
+              "target": 0,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 7,
+              "call_id": 4,
+              "read_id": 4
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 1,
+            "pid": 29769,
+            "receive_seq": 15,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 7,
+              "term": 1,
+              "commit": 5,
+              "applied": 5,
+              "target": 0,
+              "context": 0,
+              "outcome": 0,
+              "first": 1,
+              "count": 7,
+              "call_id": 4,
+              "read_id": 4
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 1,
+            "pid": 29769,
+            "receive_seq": 16,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 7,
+              "term": 1,
+              "commit": 5,
+              "applied": 5,
+              "target": 1,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 7,
+              "call_id": 5,
+              "read_id": 5
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 1,
+            "pid": 29769,
+            "receive_seq": 17,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 7,
+              "term": 1,
+              "commit": 5,
+              "applied": 5,
+              "target": 1,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 7,
+              "call_id": 6,
+              "read_id": 5
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 1,
+            "pid": 29769,
+            "receive_seq": 18,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 7,
+              "term": 1,
+              "commit": 5,
+              "applied": 5,
+              "target": 1,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 7,
+              "call_id": 6,
+              "read_id": 5
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 1,
+            "pid": 29769,
+            "receive_seq": 19,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 7,
+              "term": 1,
+              "commit": 5,
+              "applied": 5,
+              "target": 1,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 7,
+              "call_id": 5,
+              "read_id": 5
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 1,
+            "pid": 29769,
+            "receive_seq": 20,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 7,
+              "term": 1,
+              "commit": 5,
+              "applied": 5,
+              "target": 2,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 7,
+              "call_id": 7,
+              "read_id": 7
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "1",
+            "boot": 1,
+            "pid": 29769,
+            "receive_seq": 21,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 7,
+              "term": 1,
+              "commit": 5,
+              "applied": 5,
+              "target": 2,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 7,
+              "call_id": 8,
+              "read_id": 7
+            }
+          }
+        ]
+      },
+      "diagnostic_stack_excerpts": [
+        {
+          "finding": {
+            "basis": "get_message_id accesses the source-marked non-thread-safe message_counter map",
+            "confidence": "supported",
+            "label": "model_fuzz_message_id_registry_concurrency_failure",
+            "role": "primary",
+            "stack_line": 46
+          },
+          "lines": [
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)[0x7f2d704f2a05]",
+            "",
+            "Backtrace:",
+            "/lib/x86_64-linux-gnu/libc.so.6(+0x42520)[0x7f2d7058b520]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)[0x7f2d704f2a05]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_remove+0x13)[0x7f2d704f2bd3]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_add+0x16)[0x7f2d704f2d26]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(get_message_id+0xa8)[0x7f2d704f2748]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_send_message+0x2b)[0x7f2d704f281b]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(testNetworkSendAppendEntries+0xc5)[0x7f2d704d0f15]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_send_appendentries+0x33b)[0x7f2d704e01db]"
+          ]
+        }
+      ],
+      "log_diagnostic_markers": [
+        {
+          "line": 37,
+          "text": "=== REDIS BUG REPORT START: Cut & paste starting from here ==="
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "run_0/iter_18889",
+      "primary_diagnosis": "redisraft_restore_log_entry_decode_failure",
+      "predicate": "\"Predicate(at least 1 RestoreResult -> AppendEntries where count eq entries_count)\" > 0",
+      "witness": {
+        "node": 2,
+        "boot": 2,
+        "left": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "3",
+          "boot": 2,
+          "pid": 13272,
+          "receive_seq": 44,
+          "local": {
+            "operation": 4,
+            "phase": 1,
+            "index": 6,
+            "term": 0,
+            "commit": 0,
+            "applied": 0,
+            "target": -1,
+            "context": 1,
+            "outcome": 0,
+            "first": 1,
+            "count": 6,
+            "call_id": 0,
+            "read_id": 0
+          }
+        },
+        "right": {
+          "schema_version": 5,
+          "event": "message_received",
+          "node": "3",
+          "boot": 2,
+          "pid": 13272,
+          "receive_seq": 66,
+          "message": {
+            "from": "1",
+            "to": "3",
+            "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 0.0, \"prev_log_term\": 0.0, \"leader_commit\": 5.0, \"msg_id\": 39.0, \"entries\": [ { \"term\": 1.0, \"id\": 0, \"session\": 0.0, \"type\": 4, \"data\": \"\", \"data_len\": 0 }, { \"term\": 1.0, \"id\": 1369706247, \"session\": 0.0, \"type\": 2, \"data\": \"AQAAAJMTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 281936512, \"session\": 0.0, \"type\": 1, \"data\": \"AgAAAJQTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 754391731, \"session\": 0.0, \"type\": 1, \"data\": \"AwAAAJUTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 1256150764, \"session\": 0.0, \"type\": 2, \"data\": \"AgAAAJQTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 771944464, \"session\": 8.0, \"type\": 0, \"data\": \"KjAKKjQKJDAKCioxCioyCiQ0CklOQ1IKJDcKY291bnRlcgo=\", \"data_len\": 35 } ] }",
+            "type": "append_entries_request",
+            "id": "1_3_13"
+          }
+        },
+        "left_senders": [
+          2
+        ],
+        "right_senders": [
+          0
+        ],
+        "earlier_decode_null_returns": [
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 13272,
+            "receive_seq": 16,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 6,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": -1,
+              "context": 0,
+              "outcome": 0,
+              "first": 1,
+              "count": 6,
+              "call_id": 7,
+              "read_id": 0
+            }
+          }
+        ],
+        "nearby_events": [
+          {
+            "schema_version": 5,
+            "event": "message_received",
+            "node": "3",
+            "boot": 2,
+            "pid": 13272,
+            "receive_seq": 62,
+            "message": {
+              "from": "1",
+              "to": "3",
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 6.0, \"prev_log_term\": 1.0, \"leader_commit\": 5.0, \"msg_id\": 42.0, \"entries\": [ ] }",
+              "type": "append_entries_request",
+              "id": "1_3_14"
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 13272,
+            "receive_seq": 63,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 6,
+              "term": 1,
+              "commit": 5,
+              "applied": 0,
+              "target": 6,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 6,
+              "call_id": 28,
+              "read_id": 27
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 13272,
+            "receive_seq": 64,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 6,
+              "term": 1,
+              "commit": 5,
+              "applied": 0,
+              "target": 6,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 6,
+              "call_id": 27,
+              "read_id": 27
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "message_received",
+            "node": "3",
+            "boot": 2,
+            "pid": 13272,
+            "receive_seq": 65,
+            "message": {
+              "from": "1",
+              "to": "3",
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 6.0, \"prev_log_term\": 1.0, \"leader_commit\": 5.0, \"msg_id\": 45.0, \"entries\": [ ] }",
+              "type": "append_entries_request",
+              "id": "1_3_15"
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "message_received",
+            "node": "3",
+            "boot": 2,
+            "pid": 13272,
+            "receive_seq": 66,
+            "message": {
+              "from": "1",
+              "to": "3",
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 0.0, \"prev_log_term\": 0.0, \"leader_commit\": 5.0, \"msg_id\": 39.0, \"entries\": [ { \"term\": 1.0, \"id\": 0, \"session\": 0.0, \"type\": 4, \"data\": \"\", \"data_len\": 0 }, { \"term\": 1.0, \"id\": 1369706247, \"session\": 0.0, \"type\": 2, \"data\": \"AQAAAJMTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 281936512, \"session\": 0.0, \"type\": 1, \"data\": \"AgAAAJQTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 754391731, \"session\": 0.0, \"type\": 1, \"data\": \"AwAAAJUTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 1256150764, \"session\": 0.0, \"type\": 2, \"data\": \"AgAAAJQTbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 771944464, \"session\": 8.0, \"type\": 0, \"data\": \"KjAKKjQKJDAKCioxCioyCiQ0CklOQ1IKJDcKY291bnRlcgo=\", \"data_len\": 35 } ] }",
+              "type": "append_entries_request",
+              "id": "1_3_13"
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 13272,
+            "receive_seq": 67,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 6,
+              "term": 1,
+              "commit": 5,
+              "applied": 0,
+              "target": 6,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 6,
+              "call_id": 29,
+              "read_id": 29
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 13272,
+            "receive_seq": 68,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 6,
+              "term": 1,
+              "commit": 5,
+              "applied": 0,
+              "target": 6,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 6,
+              "call_id": 30,
+              "read_id": 29
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 13272,
+            "receive_seq": 69,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 6,
+              "term": 1,
+              "commit": 5,
+              "applied": 0,
+              "target": 6,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 6,
+              "call_id": 30,
+              "read_id": 29
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 13272,
+            "receive_seq": 70,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 6,
+              "term": 1,
+              "commit": 5,
+              "applied": 0,
+              "target": 6,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 6,
+              "call_id": 29,
+              "read_id": 29
+            }
+          }
+        ]
+      },
+      "diagnostic_stack_excerpts": [
+        {
+          "finding": {
+            "basis": "Persisted log read inside raft_restore_log",
+            "confidence": "confirmed",
+            "label": "redisraft_restore_log_entry_decode_failure",
+            "role": "primary",
+            "stack_line": 65
+          },
+          "lines": [
+            "------ STACK TRACE ------",
+            "",
+            "Backtrace:",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2ff75)[0x7fc265b72f75]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogGet+0x17d)[0x7fc265b750fd]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x324de)[0x7fc265b754de]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xe2)[0x7fc265ba0f32]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x558)[0x7fc265b7f528]",
+            "13023:signal-handler (1789521739) Received SIGINT scheduling shutdown...",
+            "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5011(moduleTimerHandler+0x21c)[0x563e5363498c]",
+            "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5011(+0x81705)[0x563e5353e705]"
+          ]
+        }
+      ],
+      "log_diagnostic_markers": [
+        {
+          "line": 59,
+          "text": "=== REDIS BUG REPORT START: Cut & paste starting from here ==="
+        },
+        {
+          "line": 67,
+          "text": "/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogGet+0x17d)[0x7fc265b750fd]"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "run_0/iter_22019",
+      "primary_diagnosis": "model_fuzz_message_id_registry_concurrency_failure",
+      "predicate": "\"Predicate(at least 1 RestoreResult -> AppendEntries where count eq entries_count)\" > 0",
+      "witness": {
+        "node": 2,
+        "boot": 2,
+        "left": {
+          "schema_version": 5,
+          "event": "local_state",
+          "node": "3",
+          "boot": 2,
+          "pid": 32957,
+          "receive_seq": 30,
+          "local": {
+            "operation": 4,
+            "phase": 1,
+            "index": 4,
+            "term": 0,
+            "commit": 0,
+            "applied": 0,
+            "target": -1,
+            "context": 1,
+            "outcome": 0,
+            "first": 1,
+            "count": 4,
+            "call_id": 0,
+            "read_id": 0
+          }
+        },
+        "right": {
+          "schema_version": 5,
+          "event": "message_received",
+          "node": "3",
+          "boot": 2,
+          "pid": 32957,
+          "receive_seq": 32,
+          "message": {
+            "from": "1",
+            "to": "3",
+            "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 0.0, \"prev_log_term\": 0.0, \"leader_commit\": 4.0, \"msg_id\": 10.0, \"entries\": [ { \"term\": 1.0, \"id\": 0, \"session\": 0.0, \"type\": 4, \"data\": \"\", \"data_len\": 0 }, { \"term\": 1.0, \"id\": 849400605, \"session\": 0.0, \"type\": 2, \"data\": \"AQAAAJ0TbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 610970864, \"session\": 0.0, \"type\": 1, \"data\": \"AgAAAJ4TbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 1480872270, \"session\": 0.0, \"type\": 1, \"data\": \"AwAAAJ8TbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 } ] }",
+            "type": "append_entries_request",
+            "id": "1_3_2"
+          }
+        },
+        "left_senders": [
+          2
+        ],
+        "right_senders": [
+          0
+        ],
+        "earlier_decode_null_returns": [
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 32957,
+            "receive_seq": 10,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": -1,
+              "context": 0,
+              "outcome": 0,
+              "first": 1,
+              "count": 4,
+              "call_id": 5,
+              "read_id": 0
+            }
+          }
+        ],
+        "nearby_events": [
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 32957,
+            "receive_seq": 28,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 5,
+              "context": 1,
+              "outcome": -1,
+              "first": 1,
+              "count": 4,
+              "call_id": 14,
+              "read_id": 14
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 32957,
+            "receive_seq": 29,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": 5,
+              "context": 1,
+              "outcome": 0,
+              "first": 1,
+              "count": 4,
+              "call_id": 14,
+              "read_id": 14
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 32957,
+            "receive_seq": 30,
+            "local": {
+              "operation": 4,
+              "phase": 1,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0,
+              "target": -1,
+              "context": 1,
+              "outcome": 0,
+              "first": 1,
+              "count": 4,
+              "call_id": 0,
+              "read_id": 0
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 32957,
+            "receive_seq": 31,
+            "local": {
+              "operation": 2,
+              "phase": 1,
+              "index": 4,
+              "term": 0,
+              "commit": 0,
+              "applied": 0
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "message_received",
+            "node": "3",
+            "boot": 2,
+            "pid": 32957,
+            "receive_seq": 32,
+            "message": {
+              "from": "1",
+              "to": "3",
+              "data": "{ \"type\": \"append_entries_request\", \"leader_id\": 1, \"term\": 1.0, \"prev_log_idx\": 0.0, \"prev_log_term\": 0.0, \"leader_commit\": 4.0, \"msg_id\": 10.0, \"entries\": [ { \"term\": 1.0, \"id\": 0, \"session\": 0.0, \"type\": 4, \"data\": \"\", \"data_len\": 0 }, { \"term\": 1.0, \"id\": 849400605, \"session\": 0.0, \"type\": 2, \"data\": \"AQAAAJ0TbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 610970864, \"session\": 0.0, \"type\": 1, \"data\": \"AgAAAJ4TbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 }, { \"term\": 1.0, \"id\": 1480872270, \"session\": 0.0, \"type\": 1, \"data\": \"AwAAAJ8TbG9jYWxob3N0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"data_len\": 264 } ] }",
+              "type": "append_entries_request",
+              "id": "1_3_2"
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 32957,
+            "receive_seq": 33,
+            "local": {
+              "operation": 5,
+              "phase": 0,
+              "index": 4,
+              "term": 1,
+              "commit": 0,
+              "applied": 0,
+              "target": 1,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 4,
+              "call_id": 15,
+              "read_id": 15
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 32957,
+            "receive_seq": 34,
+            "local": {
+              "operation": 6,
+              "phase": 0,
+              "index": 4,
+              "term": 1,
+              "commit": 0,
+              "applied": 0,
+              "target": 1,
+              "context": 0,
+              "outcome": -1,
+              "first": 1,
+              "count": 4,
+              "call_id": 16,
+              "read_id": 15
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 32957,
+            "receive_seq": 35,
+            "local": {
+              "operation": 6,
+              "phase": 1,
+              "index": 4,
+              "term": 1,
+              "commit": 0,
+              "applied": 0,
+              "target": 1,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 4,
+              "call_id": 16,
+              "read_id": 15
+            }
+          },
+          {
+            "schema_version": 5,
+            "event": "local_state",
+            "node": "3",
+            "boot": 2,
+            "pid": 32957,
+            "receive_seq": 36,
+            "local": {
+              "operation": 5,
+              "phase": 1,
+              "index": 4,
+              "term": 1,
+              "commit": 0,
+              "applied": 0,
+              "target": 1,
+              "context": 0,
+              "outcome": 1,
+              "first": 1,
+              "count": 4,
+              "call_id": 15,
+              "read_id": 15
+            }
+          }
+        ]
+      },
+      "diagnostic_stack_excerpts": [
+        {
+          "finding": {
+            "basis": "get_message_id accesses the source-marked non-thread-safe message_counter map",
+            "confidence": "supported",
+            "label": "model_fuzz_message_id_registry_concurrency_failure",
+            "role": "primary",
+            "stack_line": 43
+          },
+          "lines": [
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)[0x7f7de5baea05]",
+            "",
+            "Backtrace:",
+            "/lib/x86_64-linux-gnu/libc.so.6(+0x42520)[0x7f7de645c520]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)[0x7f7de5baea05]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists+0xd)[0x7f7de5baea4d]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(get_message_id+0x62)[0x7f7de5bae702]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_send_message+0x2b)[0x7f7de5bae81b]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(testNetworkSendAppendEntries+0xc5)[0x7f7de5b8cf15]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_send_appendentries+0x33b)[0x7f7de5b9c1db]",
+            "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_appendentries_response+0x536)[0x7f7de5ba04e6]"
+          ]
+        }
+      ],
+      "log_diagnostic_markers": [
+        {
+          "line": 34,
+          "text": "=== REDIS BUG REPORT START: Cut & paste starting from here ==="
+        }
+      ]
+    }
+  ],
+  "temporal_limit": "A preceding decode NULL return is an observed local result, not on its own proof of a fatal crash. Log markers do not timestamp the local stream. Diagnostic callbacks can occur after a failure and inherit context; no global ordering or upstream causality is established here."
+}

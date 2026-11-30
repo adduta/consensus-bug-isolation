@@ -1,0 +1,105 @@
+{
+  "started_at": "2026-09-06T11:01:10.104034+00:00",
+  "git_commit": "32167ad5c1dfc2395ea7e26e5a9a3f6d46c59796",
+  "branch": "adduta/extend-to-more-consensus-protocols",
+  "git_dirty": true,
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "executable": "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "foobar",
+  "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "scope": "Fresh archive feature extraction; established 548-predicate grammar; no new fuzzing",
+  "seeds": [
+    20260905,
+    20260906,
+    20260907
+  ],
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_group_quality.py",
+        "tests/test_redisraft_protocol.py",
+        "tests/test_run_analysis_cli.py",
+        "tests/test_cache_protocol.py",
+        "tests/test_predicates_generic.py",
+        "-q"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.5325018000003183
+    },
+    {
+      "name": "features",
+      "command": [
+        "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.rq2_redisraft_features",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-isolation-2026-09-06-fresh\\data"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 396.7234610000014
+    },
+    {
+      "name": "compatibility",
+      "command": [
+        "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.rq2_compatibility",
+        "--data",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-isolation-2026-09-06-fresh\\data",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-isolation-2026-09-06-fresh\\compatibility.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 126.21304560000135
+    },
+    {
+      "name": "isolation",
+      "command": [
+        "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.rq2_evaluate",
+        "--data",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-isolation-2026-09-06-fresh\\data",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-isolation-2026-09-06-fresh\\groups"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 27.168237499994575
+    },
+    {
+      "name": "verification",
+      "command": [
+        "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.rq2_verify",
+        "--data",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-isolation-2026-09-06-fresh\\data",
+        "--results",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-isolation-2026-09-06-fresh\\groups"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 12.636240700012422
+    },
+    {
+      "name": "tables",
+      "command": [
+        "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.rq2_tables",
+        "--results",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-isolation-2026-09-06-fresh\\groups",
+        "--out",
+        "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-isolation-2026-09-06-fresh\\tables"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.1549754000006942
+    }
+  ],
+  "completed_at": "2026-09-06T11:10:34.740836+00:00",
+  "status": "completed"
+}

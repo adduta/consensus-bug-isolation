@@ -1,0 +1,111 @@
+{
+  "version": "redisraft-bug-ids-v2",
+  "definitions": {
+    "1": "Issue 52: lost visible writes, duplicate elements, or conflicting histories",
+    "2": "Issue 53: AE prev conflicts with committed entry assertion crash",
+    "3": "Crash restoring the persisted log through raft_restore_log",
+    "4": "Peer connection information read crashes during peer polling",
+    "5": "Crash setting the node addition committed flag",
+    "6": "Crash checking active Redis client connections",
+    "7": "Log deletion crashes while receiving AppendEntries",
+    "8": "Log read crashes while sending AppendEntries",
+    "9": "Follower transition crashes on a leader message",
+    "10": "Follower transition crashes on a higher-term message",
+    "11": "Higher-term AppendEntries does not update current term",
+    "12": "Higher-term RequestVote does not update current term",
+    "13": "Higher-term RequestVoteResponse does not update current term"
+  },
+  "python": "3.12.10",
+  "completed": "2026-09-06T18:29:25.728668+00:00",
+  "summary": {
+    "run_2": {
+      "scenarios": 100,
+      "labels": {
+        "Bug 1": 0,
+        "Bug 2": 0,
+        "Bug 3": 3,
+        "Bug 4": 0,
+        "Bug 5": 0,
+        "Bug 6": 0,
+        "Bug 7": 0,
+        "Bug 8": 0,
+        "Bug 9": 0,
+        "Bug 10": 0,
+        "Bug 11": 0,
+        "Bug 12": 0,
+        "Bug 13": 0
+      },
+      "statuses": {
+        "unresolved": 15,
+        "no_observed_failure": 82,
+        "matched": 3
+      },
+      "failure_kinds": {
+        "redisraft": 18,
+        "injected_kill_only": 82
+      },
+      "raw_log_hash_checks": 100,
+      "report_scenarios": 18,
+      "reports": 22,
+      "redis_bug_true": 1,
+      "client_history_available": 0,
+      "correlated_receiver_events": 0,
+      "missing_inputs": {
+        "client_history": 100,
+        "implementation_observations": 100
+      }
+    },
+    "run_5": {
+      "scenarios": 100,
+      "labels": {
+        "Bug 1": 0,
+        "Bug 2": 0,
+        "Bug 3": 4,
+        "Bug 4": 0,
+        "Bug 5": 0,
+        "Bug 6": 0,
+        "Bug 7": 0,
+        "Bug 8": 0,
+        "Bug 9": 0,
+        "Bug 10": 0,
+        "Bug 11": 0,
+        "Bug 12": 0,
+        "Bug 13": 0
+      },
+      "statuses": {
+        "no_observed_failure": 84,
+        "unresolved": 12,
+        "matched": 4
+      },
+      "failure_kinds": {
+        "injected_kill_only": 84,
+        "redisraft": 16
+      },
+      "raw_log_hash_checks": 100,
+      "report_scenarios": 16,
+      "reports": 24,
+      "redis_bug_true": 7,
+      "client_history_available": 0,
+      "correlated_receiver_events": 0,
+      "missing_inputs": {
+        "client_history": 100,
+        "implementation_observations": 100
+      }
+    }
+  },
+  "configuration": {
+    "dataset": "C:\\thesis\\consensus-bug-isolation\\redisraft\\runs_2_5",
+    "runs": [
+      "run_2",
+      "run_5"
+    ],
+    "limit": 100
+  },
+  "source_hashes": {
+    "C:\\thesis\\consensus-bug-isolation\\scripts\\label_redisraft_bugs.py": "2cabc88cc87cd31838bdb9f6b86e63df708cf1041d9f899c9573cdb0f3ad079c",
+    "src\\protocols\\redisraft_bugs.py": "215bdd645a845ec93c9bbb9552f4ea6ee06688ba68945d702ddddbc952e8ec9e",
+    "src\\protocols\\redisraft_scenario.py": "38a66f9f4d63aa5ec9bddcb5b092b4df3752e5f6bacf29b2643aabe5097e87f9",
+    "src\\protocols\\redisraft_evidence.py": "0e8b16301a6f68d154e54e73251dcd276b9d253991731756b92cac3ee6e3f91e"
+  },
+  "policy": "All logs scanned. Multi-label causal evidence. Known partial positives retained; unknown failures excluded from per-ID negatives. No isolation predicates used."
+}

@@ -1,0 +1,43 @@
+{
+  "created_at": "2026-09-14T18:25:33.215968+00:00",
+  "budget_seconds": 1200,
+  "container": "rr-decode-events-20260914-b",
+  "commit": "60e61eb9a91f7da77ca5acd765fbee0e3a8043b1",
+  "branch": "codex/redisraft-root-cause-labels-v22",
+  "dirty": true,
+  "comparison": "network+original restoration versus network+original restoration+restore results+disk read/decode",
+  "max_comparisons": 2,
+  "ranking_changed": false,
+  "labels_used_for_selection": false,
+  "features": {
+    "control": 15975,
+    "extended": 128400
+  },
+  "sources": {
+    "results\\redisraft-decode-events-20260914\\instrument.py": "e520200779eb875880b495f64b0e6e78a093360e81846965d9b221ce4dfca6c6",
+    "results\\redisraft-decode-events-20260914\\local_v5.py": "004759ffa329460b968857101dfd92c8247d30ce779ce877d93396220009bf9e",
+    "results\\redisraft-decode-events-20260914\\run_local_capture.py": "9ee1e8883b9635e6ee2669eb045565a0640234a88b8fdeb6e13e5a71c9a5ff7b",
+    "results\\redisraft-decode-events-20260914\\prepare_pilot.py": "6d696b6738079bb55322592e88985987ce2ff5f72f07367e8f6b271bf4e657e5",
+    "results\\redisraft-decode-events-20260914\\collect_timed.py": "bfd681c44d4fc9a685ed0a2c61fe4734ac5cfdf8d184bfe2ad7a18a43232fb24",
+    "src\\analysis\\fault_localization.py": "63ae1ec4bff48e2218c3ca843d5ede4ee7e1fd975acb0377e7fcdc57aae143c2",
+    "scripts\\label_redisraft.py": "def99830dbc9afc42fe9ce199c4cb92089ff287d348f41247a84fc4ceeffef46"
+  },
+  "verification": {
+    "reader_tests": 10,
+    "reader_tests_passed": true,
+    "mixed_collector_test_passed": true,
+    "concurrent_transport_sigkill_test_passed": true
+  },
+  "categorical_fields": {
+    "context": "op: 0 other, 1 restoration, 2 application",
+    "read_outcome": "op_second: -1 attempted, 0 returned NULL, 1 returned entry",
+    "restoration_outcome": "action: actual raft_restore_log return code; 0 normal completion"
+  },
+  "observation_limits": [
+    "Read events cover disk-backed LogGet, not cache hits.",
+    "Decode events wrap pageReadEntry for active main log pages; CRC validation outside this routine is not represented as decode success.",
+    "Logging requires initialized collector and Raft context; early startup before initialization is unobserved.",
+    "Call IDs are validation metadata and are excluded from predicate fields.",
+    "Return status is an observation, not proof of root cause; missing returns are not absence predicates."
+  ]
+}

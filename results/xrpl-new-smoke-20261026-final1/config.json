@@ -1,0 +1,28 @@
+{
+  "extraction_evidence": [
+    "xrpl_data/extraction-receipt.json",
+    "xrpl_data/case-count-verification.json",
+    "xrpl_data/part-00-members.csv",
+    "xrpl_data/part-01-members.csv",
+    "xrpl_data/README.md",
+    "xrpl_data/part-00/bug_isolation/scripts/README.md",
+    "xrpl_data/part-00/bug_isolation/scripts/ripple_pb2.py"
+  ],
+  "index": "xrpl_data/part-00/bug_isolation/index.csv",
+  "max_comparisons": 1,
+  "missing_identity_policy": "matching_values_and_presence_v1",
+  "policy": "recorded_unl_groups_v1",
+  "protocol": "xrpl_new",
+  "reference_check": true,
+  "roots": [
+    {
+      "part": "part-00",
+      "path": "xrpl_data/part-00/bug_isolation"
+    },
+    {
+      "part": "part-01",
+      "path": "xrpl_data/part-01/bug_isolation"
+    }
+  ],
+  "smoke": true
+}

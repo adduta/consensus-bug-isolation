@@ -1,0 +1,65 @@
+{
+  "R-N": {
+    "passed": true,
+    "production_log": "R-N-native-isolation.log",
+    "rounds": [
+      {
+        "assigned": [
+          "run_0/iter_03570"
+        ],
+        "eligible_candidates": 43,
+        "failure_false": 0,
+        "failure_true": 1,
+        "importance": 0,
+        "increase": 0.04166666666666666,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index)\" > 1",
+        "rank": 1,
+        "remaining_failures": 1,
+        "successful_false": 2,
+        "successful_true": 5
+      }
+    ]
+  },
+  "R-NR": {
+    "passed": true,
+    "production_log": "R-NR-native-isolation.log",
+    "rounds": [
+      {
+        "assigned": [
+          "run_0/iter_03570"
+        ],
+        "eligible_candidates": 84,
+        "failure_false": 0,
+        "failure_true": 1,
+        "importance": 0,
+        "increase": 0.04166666666666666,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index)\" > 1",
+        "rank": 1,
+        "remaining_failures": 1,
+        "successful_false": 2,
+        "successful_true": 5
+      }
+    ]
+  },
+  "R-NRD": {
+    "passed": true,
+    "production_log": "R-NRD-native-isolation.log",
+    "rounds": [
+      {
+        "assigned": [
+          "run_0/iter_03570"
+        ],
+        "eligible_candidates": 1313,
+        "failure_false": 0,
+        "failure_true": 1,
+        "importance": 0,
+        "increase": 0.04166666666666666,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index)\" > 1",
+        "rank": 1,
+        "remaining_failures": 1,
+        "successful_false": 2,
+        "successful_true": 5
+      }
+    ]
+  }
+}

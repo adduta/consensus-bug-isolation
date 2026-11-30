@@ -1,0 +1,171 @@
+--- v4/redis-instrumented/redisraft/deps/raft/src/raft_server.c
++++ v5/redis-instrumented/redisraft/deps/raft/src/raft_server.c
+@@ -22,6 +22,8 @@
+ /* Optional observer supplied by RedisRaft; standalone raft builds need none. */
+ extern void rr_observe_local(void*, int, int, long, long, long, long) __attribute__((weak));
+ extern int rr_observe_local_enabled(void*) __attribute__((weak));
++extern int rr_observe_context(int) __attribute__((weak));
++extern void rr_observe_detail(void*, int, int, long, long, unsigned long, unsigned long) __attribute__((weak));
+ static void observe_local_boundary(raft_server_t *me, int operation, int phase) {
+     if (rr_observe_local && rr_observe_local_enabled && rr_observe_local_enabled(me->udata))
+         rr_observe_local(me->udata, operation, phase,
+@@ -1241,9 +1243,11 @@
+ 
+ static int raft_apply_entry_observed_body(raft_server_t *me);
+ int raft_apply_entry(raft_server_t *me) {
++    int previous_context = rr_observe_context ? rr_observe_context(2) : 0;
+     observe_local_boundary(me, 3, 0);
+     int result = raft_apply_entry_observed_body(me);
+     observe_local_boundary(me, 3, 1);
++    if (rr_observe_context) rr_observe_context(previous_context);
+     return result;
+ }
+ static int raft_apply_entry_observed_body(raft_server_t *me)
+@@ -2306,9 +2310,12 @@
+ 
+ static int raft_restore_log_observed_body(raft_server_t *me);
+ int raft_restore_log(raft_server_t *me) {
++    int previous_context = rr_observe_context ? rr_observe_context(1) : 0;
+     observe_local_boundary(me, 2, 0);
+     int result = raft_restore_log_observed_body(me);
++    if (rr_observe_detail) rr_observe_detail(me->udata, 4, 1, -1, result, 0, 0);
+     observe_local_boundary(me, 2, 1);
++    if (rr_observe_context) rr_observe_context(previous_context);
+     return result;
+ }
+ static int raft_restore_log_observed_body(raft_server_t *me)
+--- v4/redis-instrumented/redisraft/deps/test_network/receipts.c
++++ v5/redis-instrumented/redisraft/deps/test_network/receipts.c
+@@ -17,7 +17,7 @@
+ #include <unistd.h>
+ 
+ #define RECEIPT_HEADER_SIZE 24
+-#define RECEIPT_SCHEMA_VERSION 4
++#define RECEIPT_SCHEMA_VERSION 5
+ #define RECEIPT_EVENT_PROCESS_START 0
+ #define RECEIPT_EVENT_MESSAGE_RECEIVED 1
+ 
+--- v4/redis-instrumented/redisraft/src/log.c
++++ v5/redis-instrumented/redisraft/src/log.c
+@@ -17,6 +17,16 @@
+ #include <string.h>
+ #include <strings.h>
+ #include <unistd.h>
++
++
++extern int rr_observe_local_enabled(void*);
++extern void rr_observe_detail(void*, int, int, long, long, unsigned long, unsigned long);
++static unsigned long rr_detail_counter;
++static __thread unsigned long rr_active_read;
++static __thread long rr_read_target = -1;
++static unsigned long rr_next_detail_id(void) {
++    return __atomic_add_fetch(&rr_detail_counter, 1, __ATOMIC_RELAXED);
++}
+ 
+ static const int ENTRY_CACHE_INIT_SIZE = 512;
+ static const int ENTRY_ELEM_COUNT = 7;
+@@ -199,7 +209,18 @@
+     return RR_ERROR;
+ }
+ 
+-static raft_entry_t *pageReadEntry(LogPage *p, long *read_crc)
++
++static raft_entry_t *pageReadEntryObservedBody(LogPage *p, long *read_crc);
++static raft_entry_t *pageReadEntry(LogPage *p, long *read_crc) {
++    int enabled = rr_observe_local_enabled(&redis_raft) &&
++        (p == redis_raft.log.pages[0] || p == redis_raft.log.pages[1]);
++    unsigned long id = enabled ? rr_next_detail_id() : 0;
++    if (enabled) rr_observe_detail(&redis_raft, 6, 0, rr_read_target, -1, id, rr_active_read);
++    raft_entry_t *entry = pageReadEntryObservedBody(p, read_crc);
++    if (enabled) rr_observe_detail(&redis_raft, 6, 1, rr_read_target, entry != NULL, id, rr_active_read);
++    return entry;
++}
++static raft_entry_t *pageReadEntryObservedBody(LogPage *p, long *read_crc)
+ {
+     char str[64] = {0};
+     int num_elements;
+@@ -753,7 +774,24 @@
+     return curr->file.fd;
+ }
+ 
+-raft_entry_t *LogGet(Log *log, raft_index_t idx)
++
++static raft_entry_t *LogGetObservedBody(Log *log, raft_index_t idx);
++raft_entry_t *LogGet(Log *log, raft_index_t idx) {
++    int enabled = log == &redis_raft.log && rr_observe_local_enabled(&redis_raft);
++    unsigned long saved_read = rr_active_read;
++    long saved_target = rr_read_target;
++    if (enabled) {
++        rr_active_read = rr_next_detail_id(); rr_read_target = idx;
++        rr_observe_detail(&redis_raft, 5, 0, idx, -1, rr_active_read, rr_active_read);
++    }
++    raft_entry_t *entry = LogGetObservedBody(log, idx);
++    if (enabled) {
++        rr_observe_detail(&redis_raft, 5, 1, idx, entry != NULL, rr_active_read, rr_active_read);
++        rr_active_read = saved_read; rr_read_target = saved_target;
++    }
++    return entry;
++}
++static raft_entry_t *LogGetObservedBody(Log *log, raft_index_t idx)
+ {
+     raft_entry_t *ety = NULL;
+ 
+--- v4/redis-instrumented/redisraft/src/test_network_wrapper.c
++++ v5/redis-instrumented/redisraft/src/test_network_wrapper.c
+@@ -499,3 +499,36 @@
+         _exit(125);
+     }
+ }
++
++/* Thread-local dynamic scope: 0 other, 1 restoration, 2 application.
++ * No bug IDs, crash checks, extra log reads, or PRED sites are introduced. */
++static __thread int rr_local_context;
++int rr_observe_context(int next) {
++    int previous = rr_local_context;
++    rr_local_context = next;
++    return previous;
++}
++int rr_observe_current_context(void) { return rr_local_context; }
++void rr_observe_detail(void *context, int operation, int phase, long target,
++                       long outcome, unsigned long call_id, unsigned long read_id) {
++    RedisRaftCtx *rr = context;
++    if (!rr_observe_local_enabled(context) || !rr->log.pages[0]) return;
++    LogPage *p0 = rr->log.pages[0], *p1 = rr->log.pages[1];
++    /* Scalar access only. In particular, never call the asserting first-entry accessor. */
++    long index = (long) (p1 ? p1->index : p0->index);
++    long first = (long) p0->prev_log_idx + 1;
++    long count = (long) p0->num_entries + (p1 ? (long) p1->num_entries : 0);
++    char body[640];
++    int length = snprintf(body, sizeof(body),
++        "{\"operation\":%d,\"phase\":%d,\"index\":%ld,\"term\":%ld,"
++        "\"commit\":%ld,\"applied\":%ld,\"target\":%ld,\"context\":%d,"
++        "\"outcome\":%ld,\"first\":%ld,\"count\":%ld,\"call_id\":%lu,\"read_id\":%lu}",
++        operation, phase, index, (long) raft_get_current_term(rr->raft),
++        (long) raft_get_commit_idx(rr->raft), (long) raft_get_last_applied_idx(rr->raft),
++        target, rr_local_context, outcome, first, count, call_id, read_id);
++    if (length < 0 || (size_t) length >= sizeof(body) ||
++        redis_test_record_local(rr->test_network_wrapper->client, body, (size_t) length) != 0) {
++        fprintf(stderr, "RR_RECEIPT_ERROR: detailed local event handoff failed\n");
++        _exit(125);
++    }
++}
+--- v4/redisraft-fuzzing/receipts.go
++++ v5/redisraft-fuzzing/receipts.go
+@@ -16,7 +16,7 @@
+ )
+ 
+ const (
+-	receiptSchemaVersion = 4
++	receiptSchemaVersion = 5
+ 	receiptHeaderSize    = 24
+ 	receiptMaxPacket     = 4 * 1024 * 1024
+ )
+@@ -196,7 +196,7 @@
+ 		"partial_dequeue_unchanged": true, "writer": "external-harness-collector",
+ 		"transport": "unix-seqpacket", "flush_policy": "collector-close-fsync",
+ 		"invariant": "inbox_visibility_implies_completed_receipt_handoff",
+-		"local_events": "append_restore_apply_boundaries",
++		"local_events": "append_restore_apply_read_decode_v1",
+ 		"sequence_lock": "shared_receipt_mutex",
+ 	}
+ 	f, err := os.OpenFile(filepath.Join(dir, "manifest.json"), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0644)

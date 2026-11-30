@@ -1,0 +1,49 @@
+{
+  "native": {
+    "data_dir": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\out copy",
+    "expected_failures": 420,
+    "expected_label_support": {
+      "Agreement Violation in Later View": 8,
+      "Operation Corruption": 45,
+      "Split Brain": 46,
+      "Timeout after View Change": 366,
+      "Unclassified Failure": 0
+    },
+    "expected_runs": 2800,
+    "labels": [
+      "Operation Corruption",
+      "Split Brain",
+      "Timeout after View Change",
+      "Agreement Violation in Later View",
+      "Unclassified Failure"
+    ],
+    "local_events": [
+      "ReplicaCommit"
+    ],
+    "max_comparisons": 3,
+    "protocol": "pbft",
+    "views": [
+      {
+        "events": [
+          "PrePrepare",
+          "Prepare",
+          "Commit",
+          "ViewChange",
+          "NewView",
+          "ReplicaCommit"
+        ],
+        "name": "P-NC"
+      }
+    ]
+  },
+  "smoke_limit": null,
+  "study": {
+    "baseline_run": "results/pbft-rq3-20261014-full/run",
+    "baseline_view": "P-NC",
+    "policies": [
+      "any_observer_v1",
+      "threshold_observers_v1"
+    ],
+    "workers": 4
+  }
+}

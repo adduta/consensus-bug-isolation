@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "started": "2026-09-06T19:20:44.819272+00:00",
+  "command": [
+    "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+    "-m",
+    "scripts.rerun_redisraft_gold_isolation",
+    "--out",
+    "results/redisraft-original-isolate-2026-09-06"
+  ],
+  "branch": "codex/redisraft-causal-gold-labels",
+  "commit": "a3e58aa7442692082b329f506ed74fc0e7ce2796",
+  "git_dirty": true,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "label_version": "redisraft-bug-ids-v2",
+  "scenarios": 49961,
+  "failures": 5579,
+  "limit": null,
+  "repetitions": 1,
+  "seed": null,
+  "algorithm": "src.analysis.fault_localization.isolate",
+  "policy": "Direct original isolate() call using its existing lightweight-report interface; native tie handling; saved observations reused; gold labels only evaluated afterwards.",
+  "hashes": {
+    "results\\redisraft-gold-v2-final-2026-09-06\\labels.jsonl": "63f93b92061093b3e8ddee47af95cf271568790960acb092c92bb9cc5ab1e8c7",
+    "results\\redisraft-dispatch-full-2026-09-06\\pooled\\dispatch\\cohort.json": "de5eae89a7422cc415bb6821d58ae3eea0461ced57a68b9d340408e1d573e0e8",
+    "results\\redisraft-dispatch-full-2026-09-06\\features.jsonl": "40ae1472d38883c514c9527f5a076628e13709bf29f4ef5ce26edf0277a3ae59",
+    "results\\redisraft-dispatch-full-2026-09-06\\grammar.json": "4ef77f5367a25220cd39aa541ceab0675600deac9c8138224320110901a2beac",
+    "C:\\thesis\\consensus-bug-isolation\\scripts\\rerun_redisraft_gold_isolation.py": "74c89fb339752945a492c0fc9de5b721c605bffcfa5f7e45365c703118a9fb42",
+    "scripts\\main.py": "6e64a874b97cddddae5c89ea628415fc27f53246d043b2f6448ba23a6a05366a",
+    "scripts\\rq2_evaluate.py": "21c301867376cf150d2ed8fe81669125776cad1a1b284a9a51ea79c250a871ac",
+    "src\\analysis\\group_quality.py": "7d9c132692d01976d130b0bf3a61033eece925fb27d4354080afd067ecc65d7d",
+    "src\\analysis\\fault_localization.py": "63ae1ec4bff48e2218c3ca843d5ede4ee7e1fd975acb0377e7fcdc57aae143c2",
+    "src\\protocols\\redisraft_bugs.py": "fb97e010ff04625ed1528e5937788570dffe9ddfc9e2950426a7a7530bb247e6"
+  },
+  "elapsed_seconds": 125.75,
+  "completed": "2026-09-06T19:22:44.927458+00:00"
+}

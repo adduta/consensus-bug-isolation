@@ -1,0 +1,56 @@
+{
+  "ternary": {
+    "all_cross_diagnosis_pairs": 3010759,
+    "cases": 3236,
+    "cases_in_mixed_buckets": 45,
+    "colliding_cross_diagnosis_pairs": 27,
+    "distinct_vectors": 3129,
+    "family_support": {
+      "model_fuzz_message_id_registry_concurrency_failure": 11,
+      "redisraft_appendentries_log_file_write_failure": 35,
+      "redisraft_appendentries_receive_log_entry_decode_failure": 17,
+      "redisraft_appendentries_send_log_entry_decode_failure": 11,
+      "redisraft_apply_log_entry_decode_failure": 41,
+      "redisraft_entry_cache_contiguity_invariant": 1,
+      "redisraft_flush_error_assertion": 79,
+      "redisraft_membership_reply_type_invariant": 1,
+      "redisraft_missing_membership_node_on_apply": 32,
+      "redisraft_peer_connection_state_failure": 6,
+      "redisraft_post_restore_empty_log_index_failure": 588,
+      "redisraft_requestvote_last_log_entry_decode_failure": 1993,
+      "redisraft_restore_log_entry_decode_failure": 339,
+      "redisraft_restore_membership_reconstruction_failure": 82
+    },
+    "minimum_deterministic_classification_errors": 18,
+    "minimum_error_fraction": 0.005562422744128554,
+    "mixed_diagnosis_buckets": 18,
+    "repeated_vector_buckets": 68
+  },
+  "truth": {
+    "all_cross_diagnosis_pairs": 3010759,
+    "cases": 3236,
+    "cases_in_mixed_buckets": 45,
+    "colliding_cross_diagnosis_pairs": 27,
+    "distinct_vectors": 3129,
+    "family_support": {
+      "model_fuzz_message_id_registry_concurrency_failure": 11,
+      "redisraft_appendentries_log_file_write_failure": 35,
+      "redisraft_appendentries_receive_log_entry_decode_failure": 17,
+      "redisraft_appendentries_send_log_entry_decode_failure": 11,
+      "redisraft_apply_log_entry_decode_failure": 41,
+      "redisraft_entry_cache_contiguity_invariant": 1,
+      "redisraft_flush_error_assertion": 79,
+      "redisraft_membership_reply_type_invariant": 1,
+      "redisraft_missing_membership_node_on_apply": 32,
+      "redisraft_peer_connection_state_failure": 6,
+      "redisraft_post_restore_empty_log_index_failure": 588,
+      "redisraft_requestvote_last_log_entry_decode_failure": 1993,
+      "redisraft_restore_log_entry_decode_failure": 339,
+      "redisraft_restore_membership_reconstruction_failure": 82
+    },
+    "minimum_deterministic_classification_errors": 18,
+    "minimum_error_fraction": 0.005562422744128554,
+    "mixed_diagnosis_buckets": 18,
+    "repeated_vector_buckets": 68
+  }
+}

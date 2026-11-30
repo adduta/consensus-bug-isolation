@@ -1,0 +1,89 @@
+{
+  "version": "2.3",
+  "script_sha256": "def99830dbc9afc42fe9ce199c4cb92089ff287d348f41247a84fc4ceeffef46",
+  "inputs": [
+    {
+      "run": 0,
+      "directory": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-decode-events-20260914\\smoke-20\\cohort",
+      "scenario_count": 20,
+      "scenario_ids": [
+        62,
+        69,
+        71,
+        74,
+        75,
+        76,
+        77,
+        79,
+        81,
+        83,
+        84,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        94,
+        95,
+        96
+      ]
+    }
+  ],
+  "counts": {
+    "no_recorded_failure": 19,
+    "total_scenarios": 20,
+    "bug_report_scenarios": 1,
+    "log_failure_marker_scenarios": 1,
+    "recorded_failure_scenarios": 1,
+    "status_failure_scenarios": 1,
+    "status_redis_bug_scenarios": 1,
+    "multi_label_scenarios": 0,
+    "multi_root_cause_scenarios": 1,
+    "specific_root_cause_scenarios": 1,
+    "fully_resolved_root_cause_scenarios": 1,
+    "scheduled_crash_choices": 200,
+    "sigint_notices": 203,
+    "instrumentation_path_scenarios": 1,
+    "diagnostic_callback_scenarios": 0,
+    "interleaved_stack_scenarios": 0,
+    "partial_paper_match": 1
+  },
+  "per_bug_scenarios": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0
+  },
+  "per_artifact_rule_scenarios": {
+    "ignore": 1,
+    "raft_restore_log": 1
+  },
+  "per_rule_scenarios": {
+    "B3_RESTORE_EMPTY_LOG_NOTICE": 1
+  },
+  "per_failure_label_scenarios": {
+    "instrumentation_path_crash": 1,
+    "paper_bug_3": 1
+  },
+  "per_root_cause_scenarios": {
+    "model_fuzz_http_handler_lifecycle_failure": 1,
+    "redisraft_post_restore_empty_log_index_failure": 1
+  },
+  "per_review_status_scenarios": {
+    "not_applicable": 19,
+    "supported": 1
+  },
+  "unresolved_root_cause_groups": [],
+  "failure_scope": "Union of crash/assertion text, status redis_bug=true, and status success=false; not a client-history oracle",
+  "unmatched_groups": 1
+}

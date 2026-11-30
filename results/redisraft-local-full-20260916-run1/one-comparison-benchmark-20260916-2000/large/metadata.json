@@ -1,0 +1,127 @@
+{
+  "algorithm": "src.analysis.fault_localization.isolate (unchanged)",
+  "baseline": false,
+  "command": [
+    "scripts/redisraft_isolation.py",
+    "--data-dir",
+    "C:/modelfuzz_artifact/results/local-events-integration-20260915/isolation_local_events_run_1/run",
+    "--labels",
+    "C:/thesis/consensus-bug-isolation/results/redisraft-local-full-20260916-run1/one-comparison-benchmark-20260916-2000/large-labels.jsonl",
+    "--out",
+    "C:/thesis/consensus-bug-isolation/results/redisraft-local-full-20260916-run1/one-comparison-benchmark-20260916-2000/large",
+    "--receiver",
+    "--receipt-validation",
+    "C:/thesis/consensus-bug-isolation/results/redisraft-local-full-20260916-run1/validation.json",
+    "--local-events",
+    "read-decode",
+    "--max-comparisons",
+    "1",
+    "--workers",
+    "6",
+    "--save-observations",
+    "--observations-gzip",
+    "--progress-every",
+    "16"
+  ],
+  "data_dir": "C:\\modelfuzz_artifact\\results\\local-events-integration-20260915\\isolation_local_events_run_1\\run",
+  "elapsed_seconds": 335.51500000001397,
+  "evaluation": "Per-group confusion matrices; incomplete absent IDs excluded as unknown; no group matching",
+  "git_branch": "codex/redisraft-root-cause-labels-v22",
+  "git_commit": "60e61eb9a91f7da77ca5acd765fbee0e3a8043b1",
+  "git_dirty": true,
+  "grammar_version": "v5-network-restoration-read-decode-v1",
+  "labels": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\one-comparison-benchmark-20260916-2000\\large-labels.jsonl",
+  "labels_sha256": "7257ab2bbfac1b12cf16756dcf1626cfab41ab656952dad052d90d15aca0a324",
+  "limit": null,
+  "local_event_projection": [
+    "LogRestore",
+    "RestoreResult",
+    "LogRead",
+    "LogDecode"
+  ],
+  "local_event_semantics": "Entry/return is not success; diagnostic callbacks may inherit context; IDs validate linkage only",
+  "local_events": "read-decode",
+  "machine": "foobar",
+  "max_comparisons": 1,
+  "message_identity": "Complete decoded request payload; response payload excludes msg_id; envelope routing/transport ID excluded; repeated occurrences preserved",
+  "observation_semantics": "Threshold-qualified ordered pair; process count strictly greater than tolerance",
+  "observations_file": "observations.jsonl.gz",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "process_tolerances": [
+    0,
+    1,
+    2
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "receipt_boundary_caveat": "Handoff is not proof of completed enqueue or handler execution",
+  "receipt_validation": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\validation.json",
+  "receipt_validation_sha256": "70c96a760ba10abdcc902228083d76b481144cba449920274378cd66734a4d5d",
+  "receiver": true,
+  "repetitions": 1,
+  "representation": "Schema-v5 network/local handoff histories; read-decode",
+  "restart_semantics": "Fresh evaluator per boot; existential truth across boots per physical node; tolerances count at most three nodes",
+  "seed": null,
+  "sender_thresholds": [
+    1,
+    2
+  ],
+  "sender_thresholds_by_left_type": {
+    "AppendEntries": [
+      1
+    ],
+    "AppendEntriesResp": [
+      1,
+      2
+    ],
+    "LogDecode": [
+      1
+    ],
+    "LogRead": [
+      1
+    ],
+    "LogRestore": [
+      1
+    ],
+    "RequestVote": [
+      1
+    ],
+    "RequestVoteResp": [
+      1,
+      2
+    ],
+    "RestoreResult": [
+      1
+    ]
+  },
+  "source_sha256": {
+    "scripts/label_redisraft.py": "def99830dbc9afc42fe9ce199c4cb92089ff287d348f41247a84fc4ceeffef46",
+    "scripts/main.py": "6e64a874b97cddddae5c89ea628415fc27f53246d043b2f6448ba23a6a05366a",
+    "scripts/redisraft_isolation.py": "68cc0a5a5c34783ecadecfa07fb2a187c2143694b161fbd11f5452d820db48b2",
+    "scripts/run_analysis.py": "1ae26f9029a86ed78ae5f602962ec6fd7206bd06636db0d61972d1ed126a9069",
+    "src/__init__.py": "875a117954124a360e786139b87a02f35969497567a19d8714707e82e71bb121",
+    "src/analysis/__init__.py": "b40c5787bbc65ca9c8e2348f32913df1d2f4b38a0e9235965ffae73cdc691253",
+    "src/analysis/cache.py": "8e8cb65fdf49e73b20662346b7d8768c35af7f1747ffe302b2cd0981941b69c6",
+    "src/analysis/fault_localization.py": "63ae1ec4bff48e2218c3ca843d5ede4ee7e1fd975acb0377e7fcdc57aae143c2",
+    "src/analysis/redisraft_grammar.py": "ddfcf4f174dfbf51d140e5d73b2f94df0d1f10cd7eac9e315c3dbd398545b94a",
+    "src/analysis/rq2_metrics.py": "87c087f26709bacbe871b4e1b382189cc9263722c776932d42548fc6e39fb499",
+    "src/models/__init__.py": "667a386f69f726f6cbe5add246c91884b6b5e4dde0f77e213b00d40666fa2308",
+    "src/models/messages.py": "a7289a3d3771853864d34f204838a6550f942bf63e1428ea6bda613f195384ec",
+    "src/models/predicates.py": "c79811f8fccd73f3decf0999cd1bb52b827878ea58e971c6cdf1a91956e89c7c",
+    "src/protocols/__init__.py": "3cdd7f1a001286f98163bb97ad8c06ce3ff5ec638427185cab6716745b2f1b5c",
+    "src/protocols/base.py": "0cf3dd43547b7cbf0d4ccfafff345a63b06fc634eaa0c79d1c9a02ff66443905",
+    "src/protocols/consensus_protocol.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/protocols/pbft.py": "16f546617daf201bb0346add673291084bd16d0313ead7d2efb1a647cb2d8f9e",
+    "src/protocols/redisraft.py": "34f3d08266c461bca9eca678d32229e2cb86568f40b727d25977da5a4fedafd7",
+    "src/protocols/redisraft_evidence.py": "d2e04ad4db1b249ad82d86ccc63695396ee9a89f01f25087ea847e42e03224d1",
+    "src/protocols/redisraft_labels.py": "c90c8ffde8f1ffdf63a85c3c6498dd88b20c5319af19c2f17f5e2eb4f81b77e4",
+    "src/protocols/redisraft_local_events.py": "5bcef33f41436b373d8910404034731184415d31024158ee7bba24667e0095e0",
+    "src/protocols/redisraft_local_v5.py": "b5b85978f91d1c36ad82d0873f9200ca2abf06da3401e692d6b05f67f382a1a9",
+    "src/protocols/redisraft_receipts.py": "0ccc80339da760c25e5e62fe1d664d0dd4e00aedf499b389601b22ced18be9f8",
+    "src/protocols/xrpl.py": "2162c5f7d4687f93f4f1f6d13d69d14e7377edff0f6c93d159d825d50eddbf63",
+    "src/utils/__init__.py": "e7bb5ad5d2149ca50357b830e24aa157ad99e29c4fe794bd9583f99b5367e65e",
+    "src/utils/config.py": "f6c63757025092d164fa8bb1299c164ab01ebea9a3351c6b47a693f81e6d80c5"
+  },
+  "started_at": "2026-09-16T18:01:34.180528+00:00",
+  "status": "complete",
+  "workers": 6
+}

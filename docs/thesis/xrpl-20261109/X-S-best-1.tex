@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{X-S best labels (1-4), percent}
+\label{tab:xrpl-X-S-best-1}
+\begin{tabular}{lp{.36\textwidth}rp{.20\textwidth}rrrr}
+\toprule
+ID & Predicate & Assigned & Best label & Prec. & Recall & F1 & F0.5 \\
+\midrule
+X-S1 & \textbf{at least 4 Validation$\rightarrow$Validation}\par $\mathrm{flags}_L \ne \mathrm{flags}_R$\par $\mathrm{ledger\_\allowbreak{}hash}_L \ne \mathrm{ledger\_\allowbreak{}hash}_R$\par $\mathrm{ledger\_\allowbreak{}sequence}_L > \mathrm{ledger\_\allowbreak{}sequence}_R$\par observers $>4$ & 187 & flip\_\allowbreak{}flags & 98.40 & 97.87 & 98.13 & 98.29 \\
+X-S2 & \textbf{at least 4 Validation$\rightarrow$Validation}\par $\mathrm{ledger\_\allowbreak{}hash}_L \ne \mathrm{ledger\_\allowbreak{}hash}_R$\par $\mathrm{ledger\_\allowbreak{}sequence}_L \ne \mathrm{ledger\_\allowbreak{}sequence}_R$\par $\mathrm{signing\_\allowbreak{}time}_L = \mathrm{signing\_\allowbreak{}time}_R$\par observers $>4$ & 103 & close\_\allowbreak{}time\_\allowbreak{}zero & 66.02 & 34.17 & 45.03 & 55.65 \\
+X-S3 & \textbf{at least 2 Proposal$\rightarrow$Validation}\par $\mathrm{peers}_L \subseteq \mathrm{peers}_R$\par $\mathrm{close\_\allowbreak{}time}_L = \mathrm{signing\_\allowbreak{}time}_R$\par observers $>5$ & 45 & close\_\allowbreak{}time\_\allowbreak{}zero & 53.33 & 12.06 & 19.67 & 31.66 \\
+X-S4 & \textbf{at least 4 Proposal$\rightarrow$Validation}\par $\mathrm{peers}_L \perp \mathrm{peers}_R$\par $\mathrm{close\_\allowbreak{}time}_L = \mathrm{signing\_\allowbreak{}time}_R$\par $\mathrm{previous\_\allowbreak{}ledger}_L = \mathrm{ledger\_\allowbreak{}hash}_R$\par observers $>6$ & 24 & byzzfuzz\_\allowbreak{}4424 & 79.17 & 9.64 & 17.19 & 32.42 \\
+\bottomrule
+\end{tabular}
+\end{table*}

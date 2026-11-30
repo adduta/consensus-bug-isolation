@@ -1,0 +1,55 @@
+{
+  "branch": "research-question-3-ablation-study",
+  "command": [
+    "scripts/run_redisraft_ablation_study.py",
+    "--config",
+    "configs/redisraft-rq3-ablation.json",
+    "--out",
+    "results/redisraft-rq3-20261017-smoke/run",
+    "--limit",
+    "28"
+  ],
+  "config_sha256": "111bff43eb828754d5a77a25b18817e59434ee363428ed35a085eb1204fab2a9",
+  "finished_at": "2026-10-17T17:22:58.029397+00:00",
+  "git_commit": "b3023e5a4b207f87a2e457f315e30528813ab774",
+  "git_status": " M HANDOFF.md\n M README.md\n M RESEARCH.md\n M src/analysis/pbft_paper.py\n M src/protocols/pbft.py\n M tests/test_pbft_effect_labels.py\n M tests/test_pbft_paper_baseline.py\n M tests/test_pbft_protocol.py\n",
+  "input_mode": "saved_predicate_observations",
+  "input_sha256": {
+    "cohort.jsonl": "3359ad7e6cb88feaa02d8be7dcf4c8a5181872dc8837786936130e8f1dedf3ae",
+    "labels.jsonl": "6293c9c4434769421344866a1654d48daa0e38a88c1c150f0a1ef0d4594f691e",
+    "metadata.json": "27e0dcf3aa1d98aff3578ae9163701a6a6a4b21b3213a5a70f7a76a440ec98ac",
+    "observations.jsonl.gz": "1b244901aa9471fcde6a9a7134fa7070ac64a79130607a04ac9baf84993ef865",
+    "predicates.json": "efade5eb3f3564ef601d2ab32a11f4ccebff256ccd6c23e4088b2e855b0211df"
+  },
+  "limitations": [
+    "- Raw recordings for this full cohort are unavailable locally; event observations are reused with explicit authorization.",
+    "- This rerun does not independently re-evaluate raw event pairs or validate event-level witnesses.",
+    "- Cached per-execution membership examples are not raw-event witnesses or evidence of causality.",
+    "- No new executions, labelling, observation extraction, or new observation caches were generated."
+  ],
+  "machine": "hp-inkjet-585",
+  "numpy": "2.2.6",
+  "original_source_snapshots_verified": 26,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "repetitions": 1,
+  "representation": "Only candidate eligibility changes. True/false/unobserved states come from the same frozen schema-5 recordings; native ISOLATION selection is recomputed.",
+  "seed": null,
+  "smoke": true,
+  "source_run": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\read-decode-one-comparison-20260916\\run",
+  "source_sha256": {
+    "scripts/report_ablation_study.py": "a4b706f16ece9024e94185d4d67cf974bf13e0c0acd3beba3c6723279a2a50bc",
+    "scripts/run_redisraft_ablation_study.py": "849ba61da229d818452180ef535ff9da3ac0f82533cc38ddd335d39477f01c58",
+    "src/analysis/ablation.py": "e7ef79babe6975752f1e671be1229d5efbd1383bab977161824603c62dff9830",
+    "src/analysis/ablation_redisraft.py": "90568758f1062fca9fd829bb2fe9b858447dab5235c1841d3cf40e4823d0764c",
+    "src/analysis/cache.py": "b076715833564890d84783903489a30a0dbe9a15cabc9fdb50f608b99c84d878",
+    "src/analysis/fault_localization.py": "63ae1ec4bff48e2218c3ca843d5ede4ee7e1fd975acb0377e7fcdc57aae143c2",
+    "src/models/predicates.py": "c79811f8fccd73f3decf0999cd1bb52b827878ea58e971c6cdf1a91956e89c7c",
+    "src/protocols/base.py": "55fdd2beb93be58fdc5cf9104429541417a54bac30f5a23a2529190f85b46c2a",
+    "src/protocols/redisraft.py": "34f3d08266c461bca9eca678d32229e2cb86568f40b727d25977da5a4fedafd7",
+    "src/protocols/redisraft_local_v5.py": "b5b85978f91d1c36ad82d0873f9200ca2abf06da3401e692d6b05f67f382a1a9",
+    "src/protocols/redisraft_receipts.py": "0ccc80339da760c25e5e62fe1d664d0dd4e00aedf499b389601b22ced18be9f8"
+  },
+  "started_at": "2026-10-17T17:22:01.737276+00:00",
+  "status": "complete"
+}

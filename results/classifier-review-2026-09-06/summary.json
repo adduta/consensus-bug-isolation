@@ -1,0 +1,95 @@
+{
+  "python": "3.12.10",
+  "git_commit": "32167ad5c1dfc2395ea7e26e5a9a3f6d46c59796",
+  "git_dirty": true,
+  "source_sha256": {
+    "src/protocols/pbft.py": "cc525b6aa4bf35bb61705f6a3184b3188b88b438322dd64a2ba5f87b6e265b9f",
+    "src/protocols/redisraft.py": "d3fde4d072d172feae91059bd224cea31fea15a4b3598b299c15fc0b390411af",
+    "src/protocols/redisraft_evidence.py": "0918194cb1033cc392ad8f846cb25e5d8fdf4e0e5507f768cd6414542a52d44e",
+    "C:\\thesis\\consensus-bug-isolation\\scripts\\review_classifiers.py": "d168fa562c6d20dac2d49f91b0621693e8f6ddc1ba6ec731d75b2caf73542723"
+  },
+  "pbft": {
+    "n": 2800,
+    "failures": 420,
+    "label_memberships": {
+      "Operation Corruption": 52,
+      "Non-PP Mutation": 9,
+      "Partition Timeout": 336,
+      "Split Brain": 5,
+      "View-Change Fault": 22
+    },
+    "safety_fallback": [
+      {
+        "path": "out copy/tests-D2-C2-as/out112.txt",
+        "sha256": "dc8d8805bbdc366af41ec360d974cfa47103675e79f32b5d0a498e257236bcf0",
+        "labels": [
+          "Partition Timeout"
+        ],
+        "successful": false,
+        "safety_marker": true,
+        "timeout": false,
+        "completed": true
+      },
+      {
+        "path": "out copy/tests-D2-C2-ss/out15.txt",
+        "sha256": "36669a9e0b49cc08fbedd669570037d9d2a4c87b7a3612e147be663374fd7f1d",
+        "labels": [
+          "Partition Timeout"
+        ],
+        "successful": false,
+        "safety_marker": true,
+        "timeout": false,
+        "completed": true
+      }
+    ],
+    "probes": {
+      "empty_log": {
+        "successful": true,
+        "labels": []
+      },
+      "timeout_without_faults": {
+        "successful": false,
+        "labels": [
+          "Partition Timeout"
+        ]
+      },
+      "low_view_agreement_completed": {
+        "successful": false,
+        "labels": [
+          "Partition Timeout"
+        ]
+      },
+      "identical_log_partition_path": {
+        "successful": false,
+        "labels": [
+          "Partition Timeout"
+        ]
+      },
+      "identical_log_neutral_path": {
+        "successful": false,
+        "labels": [
+          "Non-PP Mutation"
+        ]
+      },
+      "conflicting_commits_views_0_1": false,
+      "same_replica_conflicting_commits_views_0_2": true
+    }
+  },
+  "redisraft_synthetic_probes": {
+    "node_context_across_reports": [
+      {
+        "family": "unclassified",
+        "confidence": "unresolved",
+        "assertion_scope": "node_section"
+      },
+      {
+        "family": "first_log_index_assertion",
+        "confidence": "symptom_match",
+        "assertion_scope": "node_section"
+      }
+    ],
+    "instrumentation_first_target_second": "peer_connection",
+    "same_target_beyond_three_frames": "unclassified"
+  },
+  "limitation": "No protocol replay or independent defect attribution. RedisRaft full corpus not rescanned."
+}

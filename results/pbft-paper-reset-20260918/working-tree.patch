@@ -1,0 +1,587 @@
+diff --git a/RESEARCH.md b/RESEARCH.md
+index 7df11462..a64ebe8a 100644
+--- a/RESEARCH.md
++++ b/RESEARCH.md
+@@ -2994,3 +2994,294 @@ Collection-built instrumentation references:
+ PRED semantics: [PBFT parser](C:/thesis/consensus-bug-isolation/src/protocols/pbft.py); [legacy RedisRaft parser](C:/thesis/consensus-bug-isolation/src/protocols/redisraft.py); [site-observed replay](C:/thesis/consensus-bug-isolation/results/redisraft-rq2-fresh-20260913/analyze.py).
+ 
+ Synthesis generator: [build_synthesis.py](C:/thesis/consensus-bug-isolation/results/redisraft-local-full-20260916-run1/thesis-synthesis-20260916/build_synthesis.py). Machine-readable evidence: [summary.json](C:/thesis/consensus-bug-isolation/results/redisraft-local-full-20260916-run1/thesis-synthesis-20260916/evidence/summary.json). Rebuild with this script and `--out NEW_DIRECTORY`; omit `--append-research` to avoid changing the narrative record.
++
++## 2026-09-18: Thesis update presentation and completed-cohort inventory
++
++Created `output/presentations/thesis-update-20260918/index.html`: 24 main slides
++and seven backup slides, with the proposed slide order, speaker notes and source
++references embedded. Read all 24 pages of the April First Stage Review using
++text extraction and rendered pages. ReplicaCommit, PBFT results and their main
++observability caveats were already presented in April. The new deck distinguishes
++those earlier contributions from later correctness repairs and RedisRaft work.
++
++The completed collection manifests now contain two 25,000-scenario datasets,
++including retained top-up batches. This does not change the completed method
++comparison, which still uses 24,968 original retained run-1 scenarios, 2,618
++failures and 1,609 scored diagnoses. No ModelFuzz, Docker, predicate mining or
++PRED evaluation was started for this presentation. Raw data and previous results
++were not modified.
++
++A read-only inventory applies the unchanged labeller (SHA256
++`def99830dbc9afc42fe9ce199c4cb92089ff287d348f41247a84fc4ceeffef46`) to the completed
++cohorts. Existing classifications were reused for the 24,968 already labelled
++run-1 scenarios. The additional 32 run-1 cases and all 25,000 run-2 cases were
++classified from their logs/statuses. The extraction matched archived results on
++25 differential cases before scanning. Rules, binary outcome definitions and
++primary-diagnosis eligibility are unchanged. The read-only scan took about 569
++seconds and is complete, with no remaining process.
++
++| Completed cohort | Scenarios | Recorded failures | Status redis_bug=true | Failure marker despite success=true | Single-primary eligible |
++| --- | ---: | ---: | ---: | ---: | ---: |
++| Local-event run 1 | 25,000 | 2,621 | 728 | 1,893 | 1,610 |
++| Local-event run 2 | 25,000 | 2,807 | 799 | 2,008 | 1,750 |
++
++Run 1 required 25,061 total attempts with 61 exclusions. Run 2 required 25,187
++with 187 exclusions. Their completed-cohort hashes match collection verification:
++`41f17584c88e8cf3788915a458162d7540a8e553b5d7ecf8965041bcd8afbad4` and
++`e8794d1db0384f0292a229c4b42970b016996b25272357a83bb49d98ff0e0409`.
++These exclusion counts include top-up attempts and differ from the 32/171
++exclusions in the original collection batches.
++
++Overlapping diagnosis counts in completed run 1/run 2 include RequestVote
++decode 2,058/2,149, restoration decode 1,030/1,100, empty-log index 293/343,
++restoration membership 150/152, and application decode 49/35. Paper-signature
++counts are bug 3: 1,225/1,324, bug 4: 2/4, bug 5: 24/15, bug 8: 12/21.
++Other numbered signatures have zero matches. These are scenario diagnoses and
++matching signatures, not proof of distinct patched root causes.
++
++Inspected `C:/modelfuzz_artifact/redisraft-fuzzing/cluster.go` and `sync.go`:
++`Cluster.Destroy` still overwrites its error on each node termination and returns
++only the last result. Status success is then derived from that returned error.
++The slide presents this existing bug and the raw-log classification workaround.
++It does not claim a harness fix. Recorded status/log disagreements are not
++silently rewritten into corrected raw status files.
++
++PBFT caveat: commit `8deae2d7` repaired observation semantics. Its 56-run audit
++changed best-group macro F1 from 70.0% to 64.4%, with groups increasing from 3
++to 6. This is a correctness result, not demonstrated full-corpus improvement.
++The thesis currently repeats historical PBFT values that need revalidation.
++The presentation explicitly states this and avoids comparing PBFT macro or
++per-predicate scores directly to RedisRaft B-cubed metrics.
++
++Reproducibility artifacts:
++- `tmp/presentation-update-20260918/audit_completed.py`: read-only inventory
++  generator. It refuses to overwrite existing inventory JSONL files.
++- `tmp/presentation-update-20260918/completed-run-1-inventory.jsonl` and
++  `completed-run-2-inventory.jsonl`: per-scenario findings and source identity.
++- `tmp/presentation-update-20260918/dataset-inventory.json`: complete counts.
++- `tmp/presentation-update-20260918/build_deck.py`: rebuilds the HTML and JSON
++  content from the saved inventory and method results.
++- `tmp/presentation-update-20260918/check_deck.cjs`: headless Chrome rendering,
++  layout and interaction checks, using the bundled Playwright runtime.
++- `output/presentations/thesis-update-20260918/evidence.json`: portable counts,
++  sources and independent partition-metric recomputation.
++
++Run scripts with the bundled Python/Node executables recorded in the thesis
++toolchain. The deck builder recomputes precision, recall, F1, F0.5 and same-label
++pair fragmentation from group contingency counts with exact rational arithmetic.
++All four saved full-run variants match within 1e-10. All 31 rendered slides
++passed the final overlap/overflow checks, with no JavaScript errors. Navigation,
++speaker notes and outline selection were exercised. Source excerpts for scenarios
++18 and 371 were checked against raw node-local records. The inventory is new
++descriptive evidence only. Run 2 has not been used for a completed method
++comparison, and its now-inspected diagnosis distribution is not blinded.
++
++## 2026-09-18: Full PBFT repair comparison and authorization trace
++
++The user requested full-corpus validation of the PBFT correctness repairs and
++their provenance. The task "Validate predicate evaluation"
++(`01a07639-1087-7731-adae-10bcf3892bfd`) records explicit instructions on
++6 September 2026 to implement the proposed repairs at 12:58 Amsterdam time
++and commit them at 13:16. The resulting commit is `8deae2d7`.
++
++The archived 56-run experiment used before/after dirty-tree snapshots that also
++contained uncommitted parser and classifier changes. Those prerequisites were
++not committed with the repair. To isolate the actual committed corrections,
++the new full comparison uses parent `32167ad5` versus `8deae2d7`, with identical
++outcomes and labels confirmed on all 2,800 logs. There are 420 failures.
++The fixed vocabulary has 39,728 base predicates with up to three comparisons
++and 158,912 replica-tolerance variants. No production source, raw log or old
++cache is modified by this experiment.
++
++Run directory: `results/pbft-full-repair-20260918-r2/`.
++Runner: `scripts/compare_pbft_full.py`, using three workers.
++Independent analysis: `scripts/analyze_pbft_full.py`.
++Status at this entry: full observation replay is running. Read `progress.json`
++for current state. Do not start a duplicate run. A successful full replay writes
++`summary.json`. The independent analysis then writes `analysis/verification.json`
++and `analysis/REPORT.md`.
++
++The independent analysis is already queued as a separate process with
++`--wait`. It waits for this existing replay's `summary.json`, then verifies and
++reports the results. It does not launch another replay. Do not start another
++analysis while this continuation is active. The full replay uses exec session
++23407 and its analysis continuation uses session 56427. A separate read-only
++input audit completed in session 4838. It found old-identity collisions in
++1,311 logs, including 372 failures and 939 passing runs. All collisions involve
++ViewChange bodies. Client replies were mixed into replica 0 in all 2,800 logs,
++totalling 33,693 reply events. Counts and individual cases are preserved in
++`input-audit.json`. These are affected input counts, not changed-group counts.
++
++Verification before full replay reproduced the three archived audit groupings
++and native scores exactly. It also reproduced every observation mask in six
++raw-log checks, three per archived version. The existing 12 predicate-semantics
++regression tests passed. An initial setup attempt in the unsuffixed directory
++stopped on a Windows line-ending hash assertion before evaluating any run.
++That failed attempt and its error are preserved.
++
++The full comparison includes an intermediate repaired-evaluator/old-context
++variant without additional log evaluation. It distinguishes the observation
++context correction from the combined body, sender and observer corrections.
++It cannot attribute effects to each of those three corrections separately.
++Both the five implementation labels and the four-family thesis mapping are
++retained. Best-group macro scores and whole-partition B-cubed scores must remain
++separate. This committed-pair experiment is not a direct extension of the
++dirty-tree audit's 70.0% and 64.4% figures.
++
++## 2026-09-18: Exclude PBFT omissions from replica histories
++
++The user authorized recognizing both Dropped and Omitted delivery markers,
++while retaining existing matching unless the data disproved immediate adjacency.
++`src/protocols/pbft.py` now uses a separate undelivered-message expression for
++replica inbox construction. The network-drop expression used by diagnosis
++classification is unchanged. The cache version adds `omissions-v1`, preventing
++normal runs from silently loading old predicate or aggregate caches.
++
++The existing 24-line scan and next-send boundary are unchanged. The full corpus
++does contain non-adjacent loss markers. For example,
++`out copy/tests-D0-C1-as/out144.txt` has a COMMIT send at line 372 and its omission
++at line 377, separated by four PRED lines. All replica-message loss markers are
++within 24 lines. Fifteen client-reply omissions are 26 lines after their sends.
++Client streams are already excluded from replica predicate evaluation.
++
++Verification across all 2,800 logs removed exactly 407 omitted replica messages
++from 217 scenarios. Raw hashes, binary outcomes and diagnosis labels are
++unchanged. Every resulting replica stream matches the archived independent
++loss-aware parser. Detailed evidence and the reproducible check are in
++`results/pbft-full-omissions-20260918/input-verification.json` and
++`audit-inputs.py`. The corpus contains 13,281 Dropped replica-message markers
++and 407 Omitted replica-message markers, plus 82 client-reply omissions.
++Focused tests: 33 passed and 8 skipped due to unavailable legacy `out/` fixtures.
++The new tests cover sender thresholds, immediate/interleaved losses, the end of
++the existing window, separate send occurrences and unchanged drop classification.
++
++The original full repair replay continues with its immutable source snapshots.
++An omission-corrected continuation is already queued in
++`results/pbft-full-omissions-20260918/`, exec session 2796. It waits for the
++existing replay to finish, verifies identical cohorts, labels and vocabularies,
++then reuses only unchanged per-replica observation inputs. The 217 changed
++fixed-version streams are reevaluated. It does not start a duplicate full replay.
++Independent analysis is already queued in exec session 86721 and will write
++`analysis/REPORT.md`, `analysis/verification.json` and `analysis/omission-effect.json`.
++The last file isolates this omission fix relative to the preceding repaired
++version. Do not start another continuation or analysis while these are active.
++
++### Completion and verification clarification, 18 September
++
++Both full replays have completed. No PBFT replay or analysis process remains
++running. The initial independent report checks stopped because two groups have
++exactly equal best F1 for View-Change Fault, while floating-point rounding in
++the historical scorer selects the later group. This affected which precision
++and recall the independent checker expected, not the selected predicates,
++ISOLATION group assignments or B-cubed metrics.
++
++The checker now verifies that the reported group attains the exact maximum F1,
++checks its precision and recall directly and records the alternative tied group.
++No original result was overwritten. Completed independently verified reports
++are in `analysis-verified-v2/` inside both run directories. The original empty
++`analysis/` directories are preserved. `best-group-ties.json` documents the
++floating-point tie and the two precision/recall alternatives. All future links
++to these final reports should use `analysis-verified-v2/REPORT.md`.
++
++For 416 single-label failures under the four-family thesis mapping, B-cubed
++precision/recall/F1/F0.5 changes from 90.11/46.64/61.46/75.95 percent before the
++repairs to 90.92/22.63/36.24/56.70 percent with the repairs. Group count increases
++from 20 to 30. Same-label pair fragmentation rises from 57.27 to 77.32 percent.
++All 420 failures are assigned. Four overlapping-label failures are excluded
++only from these partition metrics. The omission correction leaves the final
++partition metrics unchanged. These measurements support a loss of grouping
++recall and increased fragmentation after the combined repairs on this corpus,
++despite a small increase in group precision.
++
++## 2026-09-18: Matched PBFT PRED comparison
++
++To answer whether corrected ISOLATION underperforms PRED, the existing PBFT
++PRED adapter was rerun on the exact frozen 2,800-run cohort with 420 failures.
++No collection or message-predicate evaluation was repeated. Native site-observed
++semantics and PropertyChecker exclusions were retained. All input hashes and
++binary outcomes match the corrected ISOLATION cohort. Diagnosis labels are
++reused only for evaluation. The 76 outcome features produce seven groups with
++no unassigned failure. Native baseline execution independently reproduced the
++complete sequence of seven group memberships from the reporting helper.
++
++On the identical 416 single-label failures, PRED B-cubed precision/recall/F1/F0.5
++are 80.97/58.32/67.80/75.14 percent, versus 90.92/22.63/36.24/56.70 percent for
++corrected ISOLATION. Same-label pair fragmentation is 39.06 versus 77.32 percent.
++PRED groups are less pure but preserve substantially more same-diagnosis
++membership. PRED also exceeds the reconstructed pre-repair ISOLATION's 61.46
++percent B-cubed F1. The result does not establish independent upstream root
++causes or out-of-sample generalization.
++
++Reproduction: `scripts/compare_pbft_pred.py --cohort-run
++results/pbft-full-omissions-20260918 --out results/pbft-pred-comparison-NEW`
++with the project Python interpreter. Completed artifacts, raw observation
++features, source snapshots, metrics and independent verification are in
++`results/pbft-pred-comparison-20260918/`. See `REPORT.md`, `summary.json` and
++`verification.json`. The run took 8.4 seconds. No experiment remains running.
++
++## 2026-09-18: Diagnose PBFT selection versus grammar limitations
++
++All 158,912 saved candidates were audited independently against the frozen
++diagnoses. Native scoring and greedy assignments for all 30 selected groups
++were independently reproduced. The diagnostic audit uses labels only after
++observation evaluation and does not change the selection algorithm.
++
++Useful Quorum Stall candidates exist but lose on native Importance. A NewView
++to PrePrepare candidate matches 207 of 345 Quorum Stall cases among 218 failing
++matches and 17 passing matches, giving diagnosis F1 73.53%. Its initial native
++rank is 327 and importance 0.7421, below the selected first candidate's 0.8300.
++The first three greedy selections reduce its remaining failing matches from
++218 to 75, then 58, then eight. A candidate with diagnosis F1 95.00% also exists,
++but it occurs in 994 passing executions and has native importance only 0.2201.
++This demonstrates the difference between failure association and diagnosis
++grouping, not a sorting or arithmetic error.
++
++Candidate quality also limits other diagnoses. Best initial positive-Increase
++Operation Corruption F1 is 44.44%, and best View-Change Fault F1 is 30.77%.
++Reply features are unavailable in replica-only mining, which removes the
++pre-repair Reply-to-Reply signal. Only 12,790 of 39,728 base predicates are ever
++observed. Higher sender thresholds for leader messages and local commit events
++are inactive in this corpus. These inactive features waste work but do not
++themselves alter ranking. No complete observation profile is identical across
++different exclusive diagnosis labels.
++
++Artifacts and interpretation: `results/pbft-selection-audit-20260918-r2/REPORT.md`.
++The code checks current-implementation consistency, not unique correctness of
++all observer and equality choices. A remaining paper-fidelity question concerns
++the paper's wording about removal of all matching runs versus the shared code's
++removal of failing matches only. This audit leaves that behavior unchanged.
++No production source, labels or raw data were modified. No analysis is running.
++
++
++### Full PBFT comparison completed
++
++The full replay and independent analysis in `results/pbft-full-repair-20260918-r2` completed on all 2800 runs and 420 failures. No raw runs were omitted. Four multi-label failures remain in selection but are excluded from the single-label partition metrics. Four-family B-cubed F1 changes from 61.46% to 36.24%. Best-group macro F1 changes from 47.58% to 37.72%. The full tables, native scores, methodology and limits are in `analysis-verified-v2/REPORT.md`. Independent metric checks and first-five-predicate raw witness replay passed in `analysis-verified-v2/verification.json`. These are heuristic-diagnosis results on the same corpus used for mining. They do not establish held-out generalization or verified upstream defect identities.
++
++
++### Full PBFT comparison completed
++
++The full replay and independent analysis in `results/pbft-full-omissions-20260918` completed on all 2800 runs and 420 failures. No raw runs were omitted. Four multi-label failures remain in selection but are excluded from the single-label partition metrics. Four-family B-cubed F1 changes from 61.46% to 36.24%. Best-group macro F1 changes from 47.58% to 37.72%. The full tables, native scores, methodology and limits are in `analysis-verified-v2/REPORT.md`. Independent metric checks and first-five-predicate raw witness replay passed in `analysis-verified-v2/verification.json`. These are heuristic-diagnosis results on the same corpus used for mining. They do not establish held-out generalization or verified upstream defect identities.
++
++## 2026-09-18: Retain independent PBFT client observations
++
++User instruction: do not discard client observations. Implemented client observer enumeration and separate client observation wrapping in `src/protocols/pbft.py`, with default replica-only hooks in `src/protocols/base.py` and observer-aware cache generation and report assembly in `scripts/main.py`.
++
++Each identified client is evaluated independently. A client predicate is true when at least one client observed it true within its own history. Client observations have a separate statistical context and never contribute to the four-replica tolerance counts. No predicates combine different clients or a client with a replica. Missing client identity fails explicitly. Client caches use hashed observer IDs for Windows-safe filenames and a new cache version.
++
++Client receipt reconstruction excludes dropped and omitted replies and applies delivered reply mutations. Some PBFT omission callbacks use a numeric destination (`-> 0`) for a REPLY even though the send says `-> Client`. Callbacks are inspected until the next send rather than a 24-line cutoff. Replica parsing is unchanged from the preceding omission repair.
++
++Completed full comparison: `results/pbft-client-observers-20260918-r2/REPORT.md`. Same 2,800 runs and 420 failures, with 416 single-label failures scored. Raw hashes, binary outcomes, labels and all replica histories were checked unchanged. Reused saved replica masks only after those checks. All 30 replica-only selections, assignments and native scores were reproduced exactly. Added 1,944 client candidates to the existing 158,912 variants. Three comparisons, ranking and greedy removal remain unchanged.
++
++| Method | Groups | B-cubed precision | Recall | F1 | F0.5 | Pair fragmentation |
++|---|---:|---:|---:|---:|---:|---:|
++| Replicas only | 30 | 90.92% | 22.63% | 36.24% | 56.70% | 77.32% |
++| Replicas and clients | 26 | 88.56% | 22.80% | 36.26% | 56.16% | 77.33% |
++| PRED | 7 | 80.97% | 58.32% | 67.80% | 75.14% | 39.06% |
++
++There are 33,611 retained client replies, excluding 82 omissions from 33,693 send records. Two client predicates are selected. Both compare replies for the same request with different results. The threshold-two version is selected at step 14 with native importance 0.359994 and assigns 18 failures, including 15 Operation Corruption diagnoses. The threshold-one version is selected at step 21 with importance 0.170233 and assigns 15 failures, including 11 Operation Corruption diagnoses. One diagnosis overlap means counts can sum above group size. Literal raw-history witnesses were verified for all 33 assigned failures and saved in `client-witnesses.json`.
++
++Interpretation: client information is now retained correctly, but this does not materially improve aggregate discrimination or close the PRED gap. Reply disagreement is an observed symptom, not proof of an upstream cause. Labels remain heuristic and evaluation is in-sample. Reply sequence comparisons retain the existing fallback to request timestamp. Receipt order remains reconstructed from send records and callbacks. The first attempt, `results/pbft-client-observers-20260918`, missed numeric client omission endpoints and is explicitly marked invalid. It is preserved, not overwritten.
++
++Validation: 45 focused tests passed, eight missing legacy PBFT fixture tests skipped. Thirteen additional shared tests passed. Two stale base-interface tests also fail against unchanged HEAD, and one XRPL analysis test needs an absent dataset. No production ranking, grammar fields, dataset or baseline was changed. No process remains running. Results were independently checked for partition metrics and complete disjoint assignment.
++
++Reproduce with `scripts/compare_pbft_clients.py --cohort-run results/pbft-full-omissions-20260918 --out <fresh-directory>`, then `scripts/report_pbft_clients.py --run <fresh-directory> --pred-run results/pbft-pred-comparison-20260918`, using the project virtual environment. Source snapshots and provenance are saved with results.
+diff --git a/scripts/main.py b/scripts/main.py
+index 1aa89b1b..6d7be06e 100644
+--- a/scripts/main.py
++++ b/scripts/main.py
+@@ -83,7 +83,8 @@ def process_run_to_report(args):
+         or None if cache files are missing
+     """
+     # Load cached predicates from all validator nodes
+-    results = list(map(load_predicate_cache, zip(it.repeat(path), range(protocol.get_num_nodes()))))
++    observers = protocol.get_observer_ids(path)
++    results = list(map(load_predicate_cache, zip(it.repeat(path), observers)))
+ 
+     # If any node is missing cache, skip this run
+     if None in results:
+@@ -92,12 +93,14 @@ def process_run_to_report(args):
+     # Aggregate predicate observations across nodes
+     # Key: predicate string, Value: set of node IDs where predicate was observed true
+     aggregated = {}
+-    for node_id, results_per_node in enumerate(results):
++    observed_at = {}
++    for node_id, results_per_node in zip(observers, results):
+         for result in results_per_node:
+             # Unobserved predicates must not enter statistical context.
+             if not result.observed:
+                 continue
+             aggregated.setdefault(str(result), set())
++            observed_at.setdefault(str(result), set()).add(node_id)
+             if result.observed_true:
+                 aggregated[str(result)].add(node_id)
+ 
+@@ -111,7 +114,8 @@ def process_run_to_report(args):
+         # nodes_high = len(observed_nodes.intersection(_SET_HIGH))
+ 
+         # Check each threshold: predicate observed in > i nodes in at least one partition
+-        partition_observations.update(protocol.wrap_observations(pred, observed_nodes))
++        partition_observations.update(protocol.wrap_observer_observations(
++            pred, observed_nodes, observed_at[pred]))
+ 
+     # Determine if this run succeeded or failed
+     successful = protocol.is_successful(path)
+@@ -194,9 +198,6 @@ def run_message_based_analysis(protocol: ConsensusProtocol = None, limit: int |
+     from src.analysis.cache import set_protocol
+     set_protocol(protocol)
+ 
+-    num_nodes = protocol.get_num_nodes()
+-
+-
+     # Discover all run paths via protocol (handles protocol-specific data directory)
+     paths = protocol.get_run_paths()
+     if limit is not None:
+@@ -234,7 +235,8 @@ def run_message_based_analysis(protocol: ConsensusProtocol = None, limit: int |
+         print("Phase 1: Generating predicate caches...")
+ 
+         # Prepare cache generation tasks: (path, node_id) for all nodes per run
+-        cache_tasks = [(path, node_id) for path in paths for node_id in range(num_nodes)]
++        cache_tasks = [(path, node_id) for path in paths
++                       for node_id in protocol.get_observer_ids(path)]
+ 
+         # Parallelize cache generation across all nodes and runs
+         list(tqdm(
+diff --git a/src/protocols/base.py b/src/protocols/base.py
+index bc50a7c2..b79305fc 100644
+--- a/src/protocols/base.py
++++ b/src/protocols/base.py
+@@ -38,6 +38,15 @@ class ConsensusProtocol(ABC):
+     @abstractmethod
+     def get_num_nodes(self) -> int:
+         """Return the number of nodes/replicas per run (7 for XRPL, 4 for PBFT)."""
++
++    def get_observer_ids(self, run_path: str) -> list[int | str]:
++        """Observers evaluated independently, including clients when supported."""
++        return list(range(self.get_num_nodes()))
++
++    def wrap_observer_observations(self, pred: str, true_observers: set,
++                                   observing_observers: set) -> dict[str, bool]:
++        """Wrap truth only for domains where the predicate was observed."""
++        return self.wrap_observations(pred, true_observers)
+     
+     @abstractmethod
+     def filter_messages(self, messages: list, node_id: int) -> list:
+@@ -153,4 +162,4 @@ class ConsensusProtocol(ABC):
+                 os.path.join(config_dir, r)
+                 for r in os.listdir(config_dir)
+             ])
+-            yield config, run_paths
+\ No newline at end of file
++            yield config, run_paths
+diff --git a/src/protocols/pbft.py b/src/protocols/pbft.py
+index 87189793..e6242e4c 100644
+--- a/src/protocols/pbft.py
++++ b/src/protocols/pbft.py
+@@ -1,6 +1,7 @@
+ import re
+ import json
+ import os
++import hashlib
+ from .base import ConsensusProtocol
+ 
+ # ---- Message types ----
+@@ -213,7 +214,14 @@ class ReplicaCommit:
+ 
+ _SENT_RE    = re.compile(r'^Sent:\s+(\d+)\s+->\s+(\d+)\s+(\{.+\})\s+##(\d+)')
+ _SENT_REPLY_RE = re.compile(r'^Sent reply:\s+(\d+)\s+->\s+Client\s+(\{.+\})\s+##(\d+)')
++_CLIENT_DELIVERY_RE = re.compile(
++    r'^\s+-\s+(Dropped|Omitted|Mutated):\s+(\d+)\s+->\s+(client|\d+)\s*(\{.*\})?(?:\s+#+(\d+))?',
++    re.IGNORECASE,
++)
+ _DROPPED_RE = re.compile(r'^\s+-\s+Dropped:\s+(\d+)\s+->\s+(\d+)\s*(\{.*\})?(?:\s+##(\d+))?')
++# Inbox delivery filtering also excludes process omissions. Keep _DROPPED_RE
++# separate because the diagnosis classifier uses network-drop evidence only.
++_UNDELIVERED_RE = re.compile(r'^\s+-\s+(?:Dropped|Omitted):\s+(\d+)\s+->\s+(\d+)\s*(\{.*\})?(?:\s+#+(\d+))?')
+ _MUTATED_RE = re.compile(r'^\s+-\s+Mutated:\s+(\d+)\s+->\s+(\d+|client)\s*(\{.+\})(?:\s+#(\d+))?')
+ _VIOLATION_RE = re.compile(r'Violation of (\w+) at Replica:\s*(\d+).*viewNo:\s*(\d+).*seqNo:\s*(\d+)')
+ _REPLICA_COMMIT_RE = re.compile(
+@@ -299,21 +307,21 @@ def _parse_inboxes_from_log(text: str) -> dict[int | str, list]:
+     """Parse a PBFT log into per-replica inboxes.
+ 
+     Returns a dict mapping replica_id -> list of messages that replica received.
+-    Dropped deliveries are excluded.  LOG-Replica-Commit entries are placed into
++    Dropped and omitted deliveries are excluded. LOG-Replica-Commit entries are placed into
+     the committing replica's inbox only.
+     """
+-    # Collect line indices of Dropped and Mutated deliveries
++    # Collect line indices of undelivered and mutated messages.
+     lines = text.splitlines()
+-    dropped_lines: set[int] = set()
++    undelivered_lines: set[int] = set()
+     mutated_lines: dict[int, re.Match] = {}
+     for i, line in enumerate(lines):
+-        if _DROPPED_RE.match(line):
+-            dropped_lines.add(i)
++        if _UNDELIVERED_RE.match(line):
++            undelivered_lines.add(i)
+         mm = _MUTATED_RE.match(line)
+         if mm:
+             mutated_lines[i] = mm
+ 
+-    # Parse Sent lines and assign to receiver inboxes (skipping dropped deliveries)
++    # Parse Sent lines and assign to receiver inboxes (skipping delivery losses).
+     inboxes: dict[int | str, list] = {}
+     for i, line in enumerate(lines):
+         m = _SENT_RE.match(line)
+@@ -326,8 +334,8 @@ def _parse_inboxes_from_log(text: str) -> dict[int | str, list]:
+             for j in range(i + 1, min(len(lines), i + 25)):
+                 if _SENT_RE.match(lines[j]) or _SENT_REPLY_RE.match(lines[j]):
+                     break
+-                if j in dropped_lines:
+-                    dm = _DROPPED_RE.match(lines[j])
++                if j in undelivered_lines:
++                    dm = _UNDELIVERED_RE.match(lines[j])
+                     if dm and int(dm.group(1)) == sender and int(dm.group(2)) == receiver:
+                         json_str = None
+                         break
+@@ -364,18 +372,44 @@ def _parse_inboxes_from_log(text: str) -> dict[int | str, list]:
+             )
+             continue
+ 
+-        # Client replies are global client-observed messages. Store them in a
+-        # separate client stream, never counted as a replica observer.
++        # Reconstruct each client's received stream, separate from all replicas.
+         m = _SENT_REPLY_RE.match(line)
+         if m:
+             sender = int(m.group(1))
++            json_str = m.group(2)
++            # Client callbacks can follow more than 24 PRED records. Inspect
++            # this send's entire block, stopping before the next send.
++            for j in range(i + 1, len(lines)):
++                following = lines[j]
++                if _SENT_RE.match(following) or _SENT_REPLY_RE.match(following):
++                    break
++                delivery = _CLIENT_DELIVERY_RE.match(following)
++                if not delivery or int(delivery.group(2)) != sender:
++                    continue
++                kind, _, endpoint, body, callback_round = delivery.groups()
++                if callback_round is not None and callback_round != m.group(3):
++                    continue
++                # ModelFuzz-style numeric destinations are not used here. These
++                # PBFT logs encode some client omissions as "-> 0". Require a
++                # REPLY body within this reply send's block before treating a
++                # numeric endpoint as a client delivery callback.
++                if endpoint.isdigit() and (body is None or json.loads(body).get('type') != 'REPLY'):
++                    continue
++                if kind.lower() in ('dropped', 'omitted'):
++                    json_str = None
++                    break
++                if body is None:
++                    raise ValueError('Client reply mutation has no message body')
++                json_str = body
++            if json_str is None:
++                continue
+             try:
+-                msg = json.loads(m.group(2))
++                msg = json.loads(json_str)
+             except json.JSONDecodeError:
+                 continue
+             client = msg.get('client-id', msg.get('client'))
+-            # The endpoint is only "Client" when identity is absent. Preserve this
+-            # limitation explicitly; client streams are excluded from replica mining.
++            # Missing identity is preserved here and rejected when mining clients,
++            # since distinct anonymous clients cannot safely be merged.
+             observer = 'client:' + (str(client) if client is not None else 'unknown')
+             inboxes.setdefault(observer, []).append(Reply(sender, msg))
+ 
+@@ -575,7 +609,7 @@ class PBFTProtocol(ConsensusProtocol):
+     """PBFT consensus protocol adapter (ByzzFuzz test format)."""
+ 
+     NUM_REPLICAS = 4
+-    CACHE_VERSION = 'body-observer-v2-outcomes-v2'
++    CACHE_VERSION = 'body-observer-v2-outcomes-v2-omissions-v1-clients-v2'
+ 
+     def __init__(self, scope: str | None = None, data_dir: str | None = None,
+                  filter_vc: bool = False):
+@@ -584,7 +618,7 @@ class PBFTProtocol(ConsensusProtocol):
+         self._data_dir = data_dir
+         self._filter_vc = filter_vc
+         self._cached_path: str | None = None
+-        self._cached_inboxes: dict[int, list] | None = None
++        self._cached_inboxes: dict[int | str, list] | None = None
+ 
+     def _config_matches_scope(self, config: str) -> bool:
+         if self.scope is None:
+@@ -663,8 +697,15 @@ class PBFTProtocol(ConsensusProtocol):
+     def get_num_nodes(self) -> int:
+         return self.NUM_REPLICAS
+ 
+-    def filter_messages(self, messages: list, node_id: int) -> list:
+-        """Return the inbox for a specific replica."""
++    def get_observer_ids(self, run_path: str) -> list[int | str]:
++        self.parse_log(run_path)
++        clients = sorted(key for key in self._cached_inboxes if isinstance(key, str))
++        if 'client:unknown' in clients:
++            raise ValueError(f'Cannot mine client replies without client identity: {run_path}')
++        return list(range(self.NUM_REPLICAS)) + clients
++
++    def filter_messages(self, messages: list, node_id: int | str) -> list:
++        """Return exactly one replica's or client's local history."""
+         if self._cached_inboxes is None:
+             return messages
+         return self._cached_inboxes.get(node_id, [])
+@@ -762,6 +803,24 @@ class PBFTProtocol(ConsensusProtocol):
+         n = len(observed_nodes)
+         return {f'"{pred}" > {i}': n > i for i in range(self.NUM_REPLICAS)}
+ 
++    def wrap_observer_observations(self, pred: str, true_observers: set,
++                                   observing_observers: set) -> dict[str, bool]:
++        if not true_observers <= observing_observers:
++            raise ValueError('True observers must have observed the predicate')
++        replicas = set(range(self.NUM_REPLICAS))
++        clients = {x for x in observing_observers
++                   if isinstance(x, str) and x.startswith('client:')}
++        if observing_observers - replicas - clients:
++            raise ValueError('Unknown PBFT observer')
++        result = {}
++        if observing_observers & replicas:
++            result.update(self.wrap_observations(pred, true_observers & replicas))
++        if clients:
++            # Evaluate separately per client, then OR the results. Never pair
++            # messages across clients or add clients to replica tolerances.
++            result[f'client "{pred}" > 0'] = bool(true_observers & clients)
++        return result
++
+     def filter_aggregation(self, aggregation: dict) -> dict:
+         if not self._filter_vc:
+             return aggregation
+@@ -792,7 +851,10 @@ class PBFTProtocol(ConsensusProtocol):
+ 
+     def get_cache_path(self, run_path: str, node_id: int) -> str:
+         stem = run_path[:-4]  # Strip .txt
+-        return f'{stem}-predicates-cache-{self.CACHE_VERSION}-{node_id}.txt.gz'
++        observer = node_id
++        if isinstance(node_id, str):
++            observer = 'client-' + hashlib.sha256(node_id.encode('utf-8')).hexdigest()
++        return f'{stem}-predicates-cache-{self.CACHE_VERSION}-{observer}.txt.gz'
+ 
+     def iter_run_configs(self):
+         for config in sorted(os.listdir(self.get_data_dir())):
+diff --git a/tests/test_predicate_semantics.py b/tests/test_predicate_semantics.py
+index fc50ce25..bca8d5fc 100644
+--- a/tests/test_predicate_semantics.py
++++ b/tests/test_predicate_semantics.py
+@@ -98,6 +98,7 @@ def test_report_excludes_unobserved_and_preserves_observed_false(monkeypatch):
+     from scripts import main
+     protocol = PBFTProtocol()
+     monkeypatch.setattr(protocol, 'is_successful', lambda _: True)
++    monkeypatch.setattr(protocol, 'get_observer_ids', lambda _: list(range(4)))
+     monkeypatch.setattr(main, 'load_predicate_cache', lambda _: [
+         CachedPredicate(False, False, 'absent'), CachedPredicate(True, False, 'false'),
+         CachedPredicate(True, True, 'true')])

@@ -1,0 +1,173 @@
+dataset,max_comparisons,rank,predicate,importance,assigned_failures,condition_true_failures,condition_true_successes,is_added_two_comparison_predicate,same_observation_single_predicates
+08,1,1,"""Predicate(at least 1 RequestVote -> AppendEntries where log_term gt log_term)"" > 0",0.22122687807889135,40,40,94,False,"[""\""Predicate(at least 1 RequestVote -> AppendEntries where log_term gt log_term)\"" > 0""]"
+08,1,2,"""Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where term gt term)"" > 0",0.18018711469046722,3,3,6,False,"[""\""Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where term gt term)\"" > 0""]"
+08,1,3,"""Predicate(at least 1 RequestVote -> RequestVote where peers eq peers)"" > 1",0.1278502933121468,144,153,706,False,"[""\""Predicate(at least 1 RequestVote -> RequestVote where peers eq peers)\"" > 1""]"
+08,1,4,"""Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where term gt term)"" > 0",0.08265361648488674,2,3,16,False,"[""\""Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where term gt term)\"" > 0""]"
+08,1,5,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where term eq request_term)"" > 1",0.07490774034283026,6,6,45,False,"[""\""Predicate(at least 1 AppendEntries -> RequestVoteResp where term eq request_term)\"" > 1""]"
+08,1,6,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where peers isdisjoint peers)"" > 0",0.061671138651956295,69,113,591,False,"[""\""Predicate(at least 1 AppendEntries -> RequestVoteResp where peers isdisjoint peers)\"" > 0""]"
+08,1,7,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where term gt term)"" > 0",0.057543077468721233,59,92,618,False,"[""\""Predicate(at least 1 AppendEntries -> RequestVoteResp where term gt term)\"" > 0""]"
+08,1,8,"""Predicate(at least 1 RequestVoteResp -> AppendEntries where term gt term)"" > 0",0.03931512701720796,4,4,57,False,"[""\""Predicate(at least 1 RequestVoteResp -> AppendEntries where term gt term)\"" > 0""]"
+08,1,9,"""Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where peers ne peers)"" > 0",0.03360982533655289,6,13,135,False,"[""\""Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where peers ne peers)\"" > 0""]"
+08,1,10,"""Predicate(at least 1 RequestVote -> AppendEntries where index lt index)"" > 0",0.03226437750180248,13,31,129,False,"[""\""Predicate(at least 1 RequestVote -> AppendEntries where index lt index)\"" > 0""]"
+08,1,11,"""Predicate(at least 1 RequestVote -> AppendEntries where index gt index)"" > 0",0.02286296136474009,56,156,658,False,"[""\""Predicate(at least 1 RequestVote -> AppendEntries where index gt index)\"" > 0""]"
+08,1,12,"""Predicate(at least 1 RequestVote -> AppendEntries where peers eq peers)"" > 0",0.034011074037437326,33,78,642,False,"[""\""Predicate(at least 1 RequestVote -> AppendEntries where peers eq peers)\"" > 0""]"
+08,1,13,"""Predicate(at least 1 AppendEntries -> RequestVote where commit eq index)"" > 0",0.02657625294002831,2,4,47,False,"[""\""Predicate(at least 1 AppendEntries -> RequestVote where commit eq index)\"" > 0""]"
+08,1,14,"""Predicate(at least 1 AppendEntries -> RequestVote where peers isdisjoint peers)"" > 0",0.016695122632325247,39,171,1144,False,"[""\""Predicate(at least 1 AppendEntries -> RequestVote where peers isdisjoint peers)\"" > 0""]"
+08,1,15,"""Predicate(at least 1 RequestVoteResp -> RequestVoteResp where term eq request_term)"" > 0",0.011435626817925204,20,28,503,False,"[""\""Predicate(at least 1 RequestVoteResp -> RequestVoteResp where term eq request_term)\"" > 0""]"
+08,1,16,"""Predicate(at least 1 RequestVoteResp -> RequestVoteResp where request_term gt term)"" > 0",0.01248692377729251,53,208,1702,False,"[""\""Predicate(at least 1 RequestVoteResp -> RequestVoteResp where request_term gt term)\"" > 0""]"
+08,1,17,"""Predicate(at least 1 AppendEntries -> RequestVote where peers eq peers)"" > 0",0.00868601442543038,13,107,1250,False,"[""\""Predicate(at least 1 AppendEntries -> RequestVote where peers eq peers)\"" > 0""]"
+08,1,18,"""Predicate(at least 1 RequestVoteResp -> RequestVote where peers isdisjoint peers)"" > 0",0.007526506336479214,2,21,216,False,"[""\""Predicate(at least 1 RequestVoteResp -> RequestVote where peers isdisjoint peers)\"" > 0""]"
+08,1,19,"""Predicate(at least 1 RequestVote -> AppendEntries where peers isdisjoint peers)"" > 0",0.005655468671575886,6,197,845,False,"[""\""Predicate(at least 1 RequestVote -> AppendEntries where peers isdisjoint peers)\"" > 0""]"
+08,1,20,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where peers eq peers)"" > 0",0.005155533342695778,89,320,3555,False,"[""\""Predicate(at least 1 AppendEntries -> RequestVoteResp where peers eq peers)\"" > 0""]"
+08,1,21,"""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers eq peers)"" > 0",0.0044812574620371306,782,1278,11337,False,"[""\""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers eq peers)\"" > 0""]"
+08,1,22,"""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers ne peers)"" > 0",0.0067525180153973794,70,725,7866,False,"[""\""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers ne peers)\"" > 0""]"
+08,1,23,"""Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where reject ne reject)"" > 0",0.004967305716564071,96,383,4606,False,"[""\""Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where reject ne reject)\"" > 0""]"
+08,1,24,"""Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where term gt term)"" > 0",0.007458270514467995,15,65,721,False,"[""\""Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where term gt term)\"" > 0""]"
+08,1,25,"""Predicate(at least 2 AppendEntriesResp -> RequestVote where index lt index)"" > 0",0.0016393648642732273,4,164,2269,False,"[""\""Predicate(at least 2 AppendEntriesResp -> RequestVote where index lt index)\"" > 0""]"
+08,1,26,"""Predicate(at least 1 RequestVote -> RequestVote where index eq index)"" > 0",0.00078902202957524,58,949,8363,False,"[""\""Predicate(at least 1 RequestVote -> RequestVote where index eq index)\"" > 0""]"
+08,1,27,"""Predicate(at least 1 RequestVote -> RequestVote where index lt index)"" > 0",0.001110231915930439,2,209,2577,False,"[""\""Predicate(at least 1 RequestVote -> RequestVote where index lt index)\"" > 0""]"
+08,1,28,"""Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where reject eq reject)"" > 0",0.0003956867441285988,36,634,7458,False,"[""\""Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where reject eq reject)\"" > 0""]"
+08,1,29,"""Predicate(at least 1 AppendEntries -> AppendEntries where term gt term)"" > 0",0.0009931366459492276,33,137,2551,False,"[""\""Predicate(at least 1 AppendEntries -> AppendEntries where term gt term)\"" > 0""]"
+08,1,30,"""Predicate(at least 1 AppendEntriesResp -> RequestVote where peers eq peers)"" > 0",3.3075078708702964e-05,58,1282,13105,False,"[""\""Predicate(at least 1 AppendEntriesResp -> RequestVote where peers eq peers)\"" > 0""]"
+08,1,31,"""Predicate(at least 1 AppendEntriesResp -> RequestVote where peers isdisjoint peers)"" > 0",0.000371988317970209,3,641,7442,False,"[""\""Predicate(at least 1 AppendEntriesResp -> RequestVote where peers isdisjoint peers)\"" > 0""]"
+08,1,32,"""Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where term eq term)"" > 0",8.937893456750865e-06,164,1929,20815,False,"[""\""Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where term eq term)\"" > 0""]"
+08,1,33,"""Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index)"" > 0",5.980140138316698e-06,25,1997,22712,False,"[""\""Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index)\"" > 0""]"
+08,2,1,"""Predicate(at least 1 AppendEntriesResp -> RequestVote where term eq term, index lt index)"" > 0",0.2372253240327655,9,9,22,True,[]
+08,2,2,"""Predicate(at least 1 RequestVote -> AppendEntries where index gt commit, log_term gt log_term)"" > 0",0.22125665160963262,40,40,94,True,"[""\""Predicate(at least 1 RequestVote -> AppendEntries where log_term gt log_term)\"" > 0""]"
+08,2,3,"""Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where peers isdisjoint peers, term gt term)"" > 0",0.18025480185877352,3,3,6,True,"[""\""Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where term gt term)\"" > 0""]"
+08,2,4,"""Predicate(at least 1 RequestVoteResp -> AppendEntries where term eq term, request_term eq term)"" > 1",0.14894306443214553,4,4,16,True,[]
+08,2,5,"""Predicate(at least 1 RequestVoteResp -> RequestVoteResp where peers isdisjoint peers, term gt term)"" > 0",0.14412468267050066,6,8,25,True,[]
+08,2,6,"""Predicate(at least 1 RequestVote -> RequestVote where peers isdisjoint peers, index lt index)"" > 1",0.13913922200793133,3,3,10,True,[]
+08,2,7,"""Predicate(at least 1 RequestVote -> RequestVote where peers eq peers, index eq index)"" > 1",0.1239202736938146,129,143,651,True,[]
+08,2,8,"""Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where term gt term)"" > 0",0.12811619800774618,3,3,16,False,"[""\""Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where term gt term)\"" > 0""]"
+08,2,9,"""Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where term gt term, index lt index)"" > 0",0.10166457202961555,7,15,43,True,[]
+08,2,10,"""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers isdisjoint peers, term lt term)"" > 0",0.09765366110866587,4,5,22,True,[]
+08,2,11,"""Predicate(at least 1 RequestVoteResp -> RequestVoteResp where term lt term, term eq request_term)"" > 0",0.09763560758121585,2,2,10,True,[]
+08,2,12,"""Predicate(at least 1 AppendEntries -> AppendEntries where index gt index, commit lt index)"" > 1",0.0976074077477141,55,64,379,True,[]
+08,2,13,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where term gt term, term lt request_term)"" > 0",0.07375417491909769,55,82,454,True,[]
+08,2,14,"""Predicate(at least 1 RequestVoteResp -> AppendEntries where term gt term, request_term gt term)"" > 0",0.08218555808517906,4,4,35,True,[]
+08,2,15,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where peers isdisjoint peers, term eq term)"" > 0",0.07185502433966072,57,99,550,True,[]
+08,2,16,"""Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where peers isdisjoint peers, reject eq reject)"" > 0",0.03599753253819108,5,7,99,True,[]
+08,2,17,"""Predicate(at least 1 RequestVote -> AppendEntries where peers isdisjoint peers, index gt index)"" > 0",0.024168932903916373,48,144,554,True,[]
+08,2,18,"""Predicate(at least 1 RequestVote -> AppendEntries where peers eq peers, index eq index)"" > 0",0.04605500057137543,38,73,582,True,[]
+08,2,19,"""Predicate(at least 1 AppendEntries -> RequestVote where peers isdisjoint peers, index eq index)"" > 0",0.032828868367823935,30,106,664,True,[]
+08,2,20,"""Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where index lt index, reject ne reject)"" > 0",0.02384516276156842,205,262,2807,True,[]
+08,2,21,"""Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where term lt term, index gt index)"" > 0",0.03152543918323094,6,17,77,True,[]
+08,2,22,"""Predicate(at least 1 RequestVote -> AppendEntries where index lt index, index gt commit)"" > 0",0.021276160790159145,2,27,100,True,[]
+08,2,23,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where term eq term, term eq request_term)"" > 0",0.020503568011179186,38,51,851,True,[]
+08,2,24,"""Predicate(at least 1 RequestVote -> AppendEntries where peers eq peers, index gt index)"" > 0",0.01923969674869255,2,13,116,True,[]
+08,2,25,"""Predicate(at least 1 RequestVote -> AppendEntries where peers isdisjoint peers, index eq index)"" > 0",0.015691443214750463,7,116,533,True,[]
+08,2,26,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where term eq term, term lt request_term)"" > 0",0.014897788276623017,86,298,2727,True,[]
+08,2,27,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where term gt term, term eq request_term)"" > 0",0.034349450479445265,5,17,238,True,[]
+08,2,28,"""Predicate(at least 1 AppendEntries -> AppendEntries where log_term gt log_term, entries_count eq entries_count)"" > 1",0.015265050415834418,8,9,135,True,[]
+08,2,29,"""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers eq peers, index gt index)"" > 0",0.010209299234988495,154,275,2382,True,[]
+08,2,30,"""Predicate(at least 1 AppendEntries -> RequestVote where peers isdisjoint peers, log_term lt log_term)"" > 0",0.008085188481955271,5,89,473,True,[]
+08,2,31,"""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers eq peers, index eq index)"" > 0",0.007922213554884348,515,1171,10115,True,[]
+08,2,32,"""Predicate(at least 1 AppendEntries -> AppendEntries where term gt term, entries_count lt entries_count)"" > 0",0.020590640953565536,14,28,441,True,[]
+08,2,33,"""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers isdisjoint peers, index eq index)"" > 0",0.010902717911003565,10,77,837,True,[]
+08,2,34,"""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers ne peers, term gt term)"" > 0",0.0034676700657804926,57,714,7813,True,[]
+08,2,35,"""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers eq peers, index lt index)"" > 0",0.0038425521084985235,14,414,4622,True,[]
+08,2,36,"""Predicate(at least 1 AppendEntries -> RequestVote where peers eq peers, commit lt index)"" > 0",0.002089455436659353,3,106,1238,True,[]
+08,2,37,"""Predicate(at least 1 RequestVote -> RequestVote where peers eq peers, index eq index)"" > 0",0.0012590242475513452,59,930,8101,True,[]
+08,2,38,"""Predicate(at least 1 RequestVote -> RequestVote where term eq term, index ne index)"" > 0",0.0009528962835632473,2,253,2871,True,[]
+08,2,39,"""Predicate(at least 1 AppendEntriesResp -> RequestVote where peers eq peers, index eq index)"" > 0",0.0004343130339388174,64,1180,11800,True,[]
+08,2,40,"""Predicate(at least 1 AppendEntries -> AppendEntries where index gt index, entries_count gt entries_count)"" > 1",0.0029145358956309147,4,31,324,True,[]
+08,2,41,"""Predicate(at least 1 AppendEntriesResp -> RequestVote where peers eq peers, index gt index)"" > 0",0.0010497250980811875,2,188,1808,True,[]
+08,2,42,"""Predicate(at least 1 AppendEntriesResp -> RequestVote where peers ne peers, index eq index)"" > 0",0.0008647359607422397,3,254,3458,True,[]
+08,2,43,"""Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where peers issuperset peers, reject eq reject)"" > 0",0.00013016641142306432,35,634,7458,True,"[""\""Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where reject eq reject)\"" > 0""]"
+08,2,44,"""Predicate(at least 1 AppendEntriesResp -> RequestVote where peers isdisjoint peers, index ne index)"" > 0",0.00011968303288637823,2,615,7227,True,[]
+08,2,45,"""Predicate(at least 1 AppendEntries -> AppendEntries where term gt term, index eq index)"" > 0",0.00019259181393839416,17,101,1905,True,[]
+08,2,46,"""Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where term eq term)"" > 0",8.669528668641361e-06,159,1929,20815,False,"[""\""Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where term eq term)\"" > 0""]"
+08,2,47,"""Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index, commit eq commit)"" > 0",1.1604031211974817e-05,25,1989,22654,True,[]
+10,1,1,"""Predicate(at least 1 RequestVote -> AppendEntries where log_term gt log_term)"" > 0",0.26447642454922204,43,43,87,False,"[""\""Predicate(at least 1 RequestVote -> AppendEntries where log_term gt log_term)\"" > 0""]"
+10,1,2,"""Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where term gt term)"" > 0",0.19598281739321227,4,4,9,False,"[""\""Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where term gt term)\"" > 0""]"
+10,1,3,"""Predicate(at least 1 RequestVoteResp -> AppendEntries where request_term eq term)"" > 1",0.1764980782538875,8,8,27,False,"[""\""Predicate(at least 1 RequestVoteResp -> AppendEntries where request_term eq term)\"" > 1""]"
+10,1,4,"""Predicate(at least 1 AppendEntries -> RequestVote where term eq term)"" > 0",0.13841203715293737,2,2,3,False,"[""\""Predicate(at least 1 AppendEntries -> RequestVote where term eq term)\"" > 0""]"
+10,1,5,"""Predicate(at least 1 RequestVoteResp -> RequestVoteResp where reject eq reject)"" > 2",0.12037029986127941,2,2,5,False,"[""\""Predicate(at least 1 RequestVoteResp -> RequestVoteResp where reject eq reject)\"" > 2""]"
+10,1,6,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where term gt term)"" > 0",0.11740225680940858,129,139,628,False,"[""\""Predicate(at least 1 AppendEntries -> RequestVoteResp where term gt term)\"" > 0""]"
+10,1,7,"""Predicate(at least 2 AppendEntriesResp -> RequestVoteResp where reject ne reject)"" > 0",0.09768943954755453,2,2,10,False,"[""\""Predicate(at least 2 AppendEntriesResp -> RequestVoteResp where reject ne reject)\"" > 0""]"
+10,1,8,"""Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where term ne term)"" > 0",0.08287867842965345,2,4,12,False,"[""\""Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where term ne term)\"" > 0""]"
+10,1,9,"""Predicate(at least 1 RequestVoteResp -> AppendEntries where peers ne peers)"" > 0",0.07944244587755717,44,63,319,False,"[""\""Predicate(at least 1 RequestVoteResp -> AppendEntries where peers ne peers)\"" > 0""]"
+10,1,10,"""Predicate(at least 1 RequestVoteResp -> AppendEntries where peers eq peers)"" > 1",0.04752891446471241,8,17,79,False,"[""\""Predicate(at least 1 RequestVoteResp -> AppendEntries where peers eq peers)\"" > 1""]"
+10,1,11,"""Predicate(at least 1 AppendEntries -> RequestVote where log_term lt log_term)"" > 0",0.0372323106082447,79,132,789,False,"[""\""Predicate(at least 1 AppendEntries -> RequestVote where log_term lt log_term)\"" > 0""]"
+10,1,12,"""Predicate(at least 1 RequestVote -> RequestVote where log_term gt log_term)"" > 0",0.03464266115615068,9,9,74,False,"[""\""Predicate(at least 1 RequestVote -> RequestVote where log_term gt log_term)\"" > 0""]"
+10,1,13,"""Predicate(at least 1 RequestVote -> AppendEntries where index gt index)"" > 0",0.03142451357370805,92,185,821,False,"[""\""Predicate(at least 1 RequestVote -> AppendEntries where index gt index)\"" > 0""]"
+10,1,14,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where term eq request_term)"" > 1",0.031240427356508633,3,11,38,False,"[""\""Predicate(at least 1 AppendEntries -> RequestVoteResp where term eq request_term)\"" > 1""]"
+10,1,15,"""Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where peers ne peers)"" > 0",0.020642250557858663,1336,1686,13020,False,"[""\""Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where peers ne peers)\"" > 0""]"
+10,1,16,"""Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where peers eq peers)"" > 0",0.013613629704561758,2,14,98,False,"[""\""Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where peers eq peers)\"" > 0""]"
+10,1,17,"""Predicate(at least 1 RequestVoteResp -> AppendEntries where request_term lt term)"" > 0",0.010553201740303468,4,16,218,False,"[""\""Predicate(at least 1 RequestVoteResp -> AppendEntries where request_term lt term)\"" > 0""]"
+10,1,18,"""Predicate(at least 1 RequestVote -> AppendEntries where peers eq peers)"" > 0",0.010333899642773429,7,77,699,False,"[""\""Predicate(at least 1 RequestVote -> AppendEntries where peers eq peers)\"" > 0""]"
+10,1,19,"""Predicate(at least 1 RequestVote -> RequestVoteResp where peers eq peers)"" > 0",0.006278154219084257,11,76,695,False,"[""\""Predicate(at least 1 RequestVote -> RequestVoteResp where peers eq peers)\"" > 0""]"
+10,1,20,"""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers eq peers)"" > 0",0.005267555092446017,334,1551,11667,False,"[""\""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers eq peers)\"" > 0""]"
+10,1,21,"""Predicate(at least 1 RequestVoteResp -> RequestVoteResp where term lt term)"" > 0",0.014530241201407224,2,39,232,False,"[""\""Predicate(at least 1 RequestVoteResp -> RequestVoteResp where term lt term)\"" > 0""]"
+10,1,22,"""Predicate(at least 1 AppendEntries -> AppendEntries where term lt term)"" > 0",0.0023836974341142447,47,301,4163,False,"[""\""Predicate(at least 1 AppendEntries -> AppendEntries where term lt term)\"" > 0""]"
+10,1,23,"""Predicate(at least 1 RequestVote -> AppendEntriesResp where index gt index)"" > 0",0.0008214101794345284,5,822,6333,False,"[""\""Predicate(at least 1 RequestVote -> AppendEntriesResp where index gt index)\"" > 0""]"
+10,1,24,"""Predicate(at least 1 RequestVote -> RequestVote where index eq index)"" > 0",0.0007077473095617414,32,1132,8915,False,"[""\""Predicate(at least 1 RequestVote -> RequestVote where index eq index)\"" > 0""]"
+10,1,25,"""Predicate(at least 1 AppendEntriesResp -> RequestVote where peers eq peers)"" > 0",0.00039970968005586193,47,1610,13402,False,"[""\""Predicate(at least 1 AppendEntriesResp -> RequestVote where peers eq peers)\"" > 0""]"
+10,1,26,"""Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index)"" > 0",2.4633948287496395e-05,92,2340,22078,False,"[""\""Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index)\"" > 0""]"
+10,2,1,"""Predicate(at least 1 RequestVote -> AppendEntries where peers isdisjoint peers, log_term gt log_term)"" > 0",0.26989938855404655,43,43,85,True,[]
+10,2,2,"""Predicate(at least 1 RequestVoteResp -> AppendEntries where term eq term, request_term eq term)"" > 1",0.23604197059520415,8,8,18,True,[]
+10,2,3,"""Predicate(at least 1 AppendEntriesResp -> RequestVoteResp where term gt term, reject eq reject)"" > 0",0.21612911599455276,4,4,7,True,[]
+10,2,4,"""Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where term gt term, index lt index)"" > 0",0.21062172480909463,21,21,66,True,[]
+10,2,5,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where peers isdisjoint peers, term gt term)"" > 0",0.17100010993624612,27,33,100,True,[]
+10,2,6,"""Predicate(at least 1 AppendEntries -> AppendEntries where index lt index, log_term gt log_term)"" > 0",0.16348282558761992,2,2,0,True,[]
+10,2,7,"""Predicate(at least 1 RequestVote -> RequestVote where peers eq peers, log_term gt log_term)"" > 0",0.14819430247633403,6,6,22,True,[]
+10,2,8,"""Predicate(at least 1 AppendEntries -> RequestVote where peers isdisjoint peers, term eq term)"" > 0",0.13895629351985403,2,2,3,True,"[""\""Predicate(at least 1 AppendEntries -> RequestVote where term eq term)\"" > 0""]"
+10,2,9,"""Predicate(at least 1 RequestVoteResp -> RequestVoteResp where term eq term, reject eq reject)"" > 2",0.1384675616633365,2,2,3,True,[]
+10,2,10,"""Predicate(at least 1 RequestVoteResp -> AppendEntries where term lt term, request_term gt term)"" > 0",0.13719864405242013,43,48,207,True,[]
+10,2,11,"""Predicate(at least 1 AppendEntries -> AppendEntries where index gt index, commit lt commit)"" > 1",0.12211060796075761,28,31,146,True,[]
+10,2,12,"""Predicate(at least 2 AppendEntriesResp -> RequestVoteResp where term eq term, reject ne reject)"" > 0",0.10968927472522597,2,2,8,True,[]
+10,2,13,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where peers eq peers, term lt term)"" > 1",0.10681866545955966,2,2,7,True,[]
+10,2,14,"""Predicate(at least 1 RequestVote -> RequestVoteResp where peers isdisjoint peers, term gt term)"" > 1",0.10426355474386714,2,2,7,True,[]
+10,2,15,"""Predicate(at least 1 AppendEntries -> AppendEntries where index gt commit, commit lt commit)"" > 0",0.102547140641948,26,30,151,True,[]
+10,2,16,"""Predicate(at least 1 RequestVoteResp -> AppendEntries where peers eq peers, request_term gt term)"" > 1",0.09678571121835644,7,7,44,True,[]
+10,2,17,"""Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where peers isdisjoint peers, term ne term)"" > 0",0.09518420893772922,2,3,10,True,[]
+10,2,18,"""Predicate(at least 1 RequestVoteResp -> AppendEntries where peers ne peers, term eq term)"" > 0",0.08856070452219697,42,57,296,True,[]
+10,2,19,"""Predicate(at least 1 RequestVoteResp -> RequestVoteResp where term eq request_term, reject ne reject)"" > 0",0.08566526134729824,3,5,19,True,[]
+10,2,20,"""Predicate(at least 1 RequestVoteResp -> RequestVoteResp where term lt term, reject ne reject)"" > 0",0.06530638103663569,9,17,72,True,[]
+10,2,21,"""Predicate(at least 1 AppendEntries -> AppendEntries where term gt term, entries_count lt entries_count)"" > 1",0.0628950592780745,2,4,13,True,[]
+10,2,22,"""Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index, commit gt commit)"" > 1",0.06266863654200779,5,5,36,True,[]
+10,2,23,"""Predicate(at least 1 RequestVoteResp -> AppendEntriesResp where peers eq peers, reject eq reject)"" > 0",0.05299819787261742,7,11,82,True,[]
+10,2,24,"""Predicate(at least 1 RequestVote -> AppendEntries where peers isdisjoint peers, index gt index)"" > 0",0.04569541937180325,100,172,714,True,[]
+10,2,25,"""Predicate(at least 1 AppendEntries -> RequestVote where peers eq peers, log_term lt log_term)"" > 0",0.06219453706299816,39,56,408,True,[]
+10,2,26,"""Predicate(at least 1 RequestVoteResp -> AppendEntries where term lt term, request_term eq term)"" > 0",0.052049585513411226,22,30,236,True,[]
+10,2,27,"""Predicate(at least 1 AppendEntries -> AppendEntries where index gt index, entries_count gt entries_count)"" > 1",0.03543032691947772,14,19,130,True,[]
+10,2,28,"""Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where term lt term, index gt index)"" > 0",0.032859689002217855,11,24,101,True,[]
+10,2,29,"""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers eq peers, index gt index)"" > 0",0.030088712719609105,295,381,2461,True,[]
+10,2,30,"""Predicate(at least 1 RequestVote -> AppendEntries where peers eq peers, index gt index)"" > 0",0.03851439588971025,7,18,121,True,[]
+10,2,31,"""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers isdisjoint peers, term lt term)"" > 0",0.03696128320267628,3,3,29,True,[]
+10,2,32,"""Predicate(at least 1 AppendEntries -> RequestVote where peers isdisjoint peers, index eq index)"" > 0",0.0277711489927191,39,112,820,True,[]
+10,2,33,"""Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where index lt index, reject ne reject)"" > 0",0.022885706004059665,214,336,2832,True,[]
+10,2,34,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where peers eq peers, term eq request_term)"" > 1",0.02405946770192515,2,11,38,True,"[""\""Predicate(at least 1 AppendEntries -> RequestVoteResp where term eq request_term)\"" > 1""]"
+10,2,35,"""Predicate(at least 1 RequestVote -> AppendEntries where index lt index, index gt commit)"" > 0",0.02086625957148339,6,19,199,True,[]
+10,2,36,"""Predicate(at least 1 RequestVote -> AppendEntries where peers eq peers, index eq index)"" > 0",0.021120535752905418,17,69,641,True,[]
+10,2,37,"""Predicate(at least 2 AppendEntriesResp -> RequestVote where term lt term, index gt index)"" > 0",0.021915395131574655,19,45,436,True,[]
+10,2,38,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where term gt term, term eq request_term)"" > 0",0.022021754428543056,9,25,191,True,[]
+10,2,39,"""Predicate(at least 1 RequestVote -> RequestVoteResp where peers eq peers, term gt term)"" > 1",0.016335763270627877,4,13,103,True,[]
+10,2,40,"""Predicate(at least 1 RequestVoteResp -> AppendEntries where peers eq peers, request_term gt term)"" > 0",0.015735668192801026,76,230,1972,True,[]
+10,2,41,"""Predicate(at least 1 RequestVoteResp -> AppendEntries where term eq term, request_term eq term)"" > 0",0.028302056253959467,15,51,720,True,[]
+10,2,42,"""Predicate(at least 1 RequestVoteResp -> AppendEntries where term eq term, request_term lt term)"" > 0",0.027937073316528824,2,5,114,True,[]
+10,2,43,"""Predicate(at least 1 RequestVoteResp -> RequestVoteResp where term lt term, request_term gt term)"" > 0",0.02800301329922135,4,34,141,True,[]
+10,2,44,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where term gt term, term lt request_term)"" > 0",0.01945959404420316,11,123,509,True,[]
+10,2,45,"""Predicate(at least 1 RequestVote -> AppendEntries where peers isdisjoint peers, index eq index)"" > 0",0.01072867629686455,7,134,726,True,[]
+10,2,46,"""Predicate(at least 1 RequestVote -> RequestVoteResp where peers eq peers, term gt term)"" > 0",0.007569493642914879,17,76,692,True,[]
+10,2,47,"""Predicate(at least 1 AppendEntries -> AppendEntries where index gt index, entries_count gt entries_count)"" > 0",0.00674824977995846,135,328,2493,True,[]
+10,2,48,"""Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index, commit gt commit)"" > 0",0.01089006335744089,14,35,278,True,[]
+10,2,49,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where term eq term, term eq request_term)"" > 0",0.007885854999293819,8,54,796,True,[]
+10,2,50,"""Predicate(at least 1 AppendEntries -> RequestVoteResp where peers isdisjoint peers, term eq term)"" > 0",0.008057659033134648,5,114,608,True,[]
+10,2,51,"""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers eq peers, index eq index)"" > 0",0.004553247037232603,487,1423,10532,True,[]
+10,2,52,"""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers isdisjoint peers, index eq index)"" > 0",0.011449415137545564,13,112,1010,True,[]
+10,2,53,"""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers isdisjoint peers, index gt index)"" > 0",0.004766850576939527,33,449,3930,True,[]
+10,2,54,"""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers ne peers, index eq index)"" > 0",0.0022962987441509258,21,422,4530,True,[]
+10,2,55,"""Predicate(at least 1 RequestVote -> AppendEntriesResp where peers eq peers, index lt index)"" > 0",0.0037742627192993016,18,491,4744,True,[]
+10,2,56,"""Predicate(at least 1 RequestVote -> RequestVote where peers eq peers, index eq index)"" > 0",0.0011613488803573129,68,1103,8537,True,[]
+10,2,57,"""Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where term gt term, index eq index)"" > 0",0.006228722825166857,5,27,296,True,[]
+10,2,58,"""Predicate(at least 1 RequestVote -> RequestVote where term eq term, index gt index)"" > 0",0.0029801736525674975,3,167,1492,True,[]
+10,2,59,"""Predicate(at least 1 AppendEntriesResp -> RequestVote where peers eq peers, index eq index)"" > 0",0.0014865369734780387,99,1447,12057,True,[]
+10,2,60,"""Predicate(at least 1 AppendEntries -> AppendEntries where log_term lt log_term, commit gt commit)"" > 0",0.001697021233327501,2,29,194,True,[]
+10,2,61,"""Predicate(at least 1 AppendEntriesResp -> RequestVote where peers ne peers, index eq index)"" > 0",0.001406588582575718,5,399,4172,True,[]
+10,2,62,"""Predicate(at least 1 AppendEntries -> AppendEntries where term gt term, entries_count lt entries_count)"" > 0",0.0006552401338479332,4,39,423,True,[]
+10,2,63,"""Predicate(at least 1 AppendEntriesResp -> RequestVote where term lt term, index gt index)"" > 0",0.00047742313389771284,2,631,5264,True,[]
+10,2,64,"""Predicate(at least 2 AppendEntriesResp -> AppendEntriesResp where term eq term, reject eq reject)"" > 0",0.0002909281952746441,24,863,7959,True,[]
+10,2,65,"""Predicate(at least 1 AppendEntries -> AppendEntries where term gt term, entries_count eq entries_count)"" > 0",0.0012499649656764783,10,82,1190,True,[]
+10,2,66,"""Predicate(at least 1 AppendEntries -> AppendEntries where term eq term, commit eq index)"" > 0",4.703573869677252e-05,162,2339,22072,True,[]

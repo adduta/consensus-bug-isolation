@@ -1,0 +1,49 @@
+{
+  "started_at": "2026-09-13T17:31:58.767520+00:00",
+  "labels": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-new-campaign-20260911\\labels-v2.2\\scenarios.jsonl",
+  "labels_sha256": "ac5dd741877d5bdc003bd0cedf08d35cf5064aac666ec190366c92d553fd0006",
+  "validation_sha256": "99ea595fdcc70b1ac047f7d42903e25a4a7fbf6912cfc82173a9dbf824ce8586",
+  "data_dir": "C:\\thesis\\consensus-bug-isolation\\redisraft\\full-25000-20260910\\run",
+  "command": [
+    "tmp/rq2-worktree/scripts/redisraft_restoration_check.py",
+    "--data-dir",
+    "redisraft/full-25000-20260910/run",
+    "--labels",
+    "results/redisraft-new-campaign-20260911/labels-v2.2/scenarios.jsonl",
+    "--validation",
+    "redisraft/full-25000-20260910/validation.json",
+    "--out",
+    "results/redisraft-restoration-check-20260913/smoke-10",
+    "--workers",
+    "2",
+    "--limit",
+    "200"
+  ],
+  "workers": 2,
+  "limit": 200,
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "predicates": {
+    "vote_then_append_reply_same_senders": "Predicate(at least 1 RequestVote -> AppendEntriesResp where left.peers == right.peers)",
+    "append_replies_same_term": "Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where left.term == right.term)",
+    "append_replies_different_senders": "Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where left.peers != right.peers)",
+    "append_then_vote_reply_lower_term": "Predicate(at least 1 AppendEntries -> RequestVoteResp where left.term > right.term)"
+  },
+  "reference": "v2.2 supported/confirmed primary Bug-3 restoration families per existing report classifier",
+  "boundaries": {
+    "prior_node": "Restoring node, all earlier boots; evaluator reset at each boot",
+    "previous_node": "Restoring node, immediately preceding boot",
+    "cluster_completed_boots": "Only boots with a later startup strictly before the target rebuild marker, on the same campaign host",
+    "current_node_all": "Whole restoring boot: includes during and after recovery; NOT an antecedent",
+    "pred_info_before_raft_rebuild": "Current stderr boot segment strictly before raft.c:1556 true; after any Redis RDB loading",
+    "limitation": "No exact cross-stream timestamp exists for current-boot receipts. Conservative earlier-boot prefixes omit recent traffic."
+  },
+  "source_sha256": {
+    "C:\\thesis\\consensus-bug-isolation\\tmp\\rq2-worktree\\scripts\\redisraft_restoration_check.py": "cf4c74221366ee2d1cd93680dedf2e0a8c8f292b0215fac650507a4b04cdcdb7",
+    "C:\\thesis\\consensus-bug-isolation\\tmp\\rq2-worktree\\src\\analysis\\redisraft_restoration.py": "48ecf9dd69d29e957224d2fe75a4dba2a6e33156b567a4511e35f46e0bfffe99",
+    "C:\\thesis\\consensus-bug-isolation\\tmp\\rq2-worktree\\scripts\\label_redisraft.py": "33f0475c0100f7282c36e73bcdca6c6c68f2e7bd14800b9d5216c855366ce62a"
+  },
+  "status": "complete",
+  "completed_at": "2026-09-13T17:32:11.230773+00:00",
+  "elapsed_seconds": 12.452999999994063
+}

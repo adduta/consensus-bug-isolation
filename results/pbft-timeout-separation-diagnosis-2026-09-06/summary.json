@@ -1,0 +1,158 @@
+{
+  "n": 2800,
+  "failures": 420,
+  "predicates": 158912,
+  "eligible_at_start": 33678,
+  "per_label": {
+    "Execution Timeout: Uncommitted Request": {
+      "support": 73,
+      "current_f1": 0.32131147540983607,
+      "best_catalog": {
+        "predicate": "\"Predicate(at least 1 ViewChange -> PrePrepare where last_seq_no lt seq_no, peers isdisjoint peers)\" > 1",
+        "tp": 51,
+        "failure_hits": 141,
+        "successful_hits": 87,
+        "precision": 0.3617021276595745,
+        "recall": 0.6986301369863014,
+        "f1": 0.4766355140186916,
+        "initial_importance": 0.5960557700446579,
+        "initial_rank": 4620,
+        "initial_increase": 0.46842105263157896,
+        "selected": false
+      },
+      "best_initially_eligible": {
+        "predicate": "\"Predicate(at least 1 ViewChange -> PrePrepare where last_seq_no lt seq_no, peers isdisjoint peers)\" > 1",
+        "tp": 51,
+        "failure_hits": 141,
+        "successful_hits": 87,
+        "precision": 0.3617021276595745,
+        "recall": 0.6986301369863014,
+        "f1": 0.4766355140186916,
+        "initial_importance": 0.5960557700446579,
+        "initial_rank": 4620,
+        "initial_increase": 0.46842105263157896,
+        "selected": false
+      },
+      "selected_predicates_without_removal_f1": 0.3505154639175258,
+      "best_target_hits_removed_by_first_group": 35
+    },
+    "Execution Timeout: Partial Replica Commitment": {
+      "support": 214,
+      "current_f1": 0.6367713004484304,
+      "best_catalog": {
+        "predicate": "\"Predicate(at least 1 Reply -> Reply where seq_no gt seq_no)\" > 0",
+        "tp": 209,
+        "failure_hits": 287,
+        "successful_hits": 459,
+        "precision": 0.7282229965156795,
+        "recall": 0.9766355140186916,
+        "f1": 0.8343313373253493,
+        "initial_importance": 0.3753962967403887,
+        "initial_rank": 14692,
+        "initial_increase": 0.2347184986595174,
+        "selected": false
+      },
+      "best_initially_eligible": {
+        "predicate": "\"Predicate(at least 1 Reply -> Reply where seq_no gt seq_no)\" > 0",
+        "tp": 209,
+        "failure_hits": 287,
+        "successful_hits": 459,
+        "precision": 0.7282229965156795,
+        "recall": 0.9766355140186916,
+        "f1": 0.8343313373253493,
+        "initial_importance": 0.3753962967403887,
+        "initial_rank": 14692,
+        "initial_increase": 0.2347184986595174,
+        "selected": false
+      },
+      "selected_predicates_without_removal_f1": 0.6367713004484304,
+      "best_target_hits_removed_by_first_group": 142
+    },
+    "Execution Timeout: Three-Replica Commitment": {
+      "support": 55,
+      "current_f1": 0.1881533101045296,
+      "best_catalog": {
+        "predicate": "\"Predicate(at least 3 Commit -> ReplicaCommit where view_no ne view_no, seq_no lt seq_no)\" > 2",
+        "tp": 47,
+        "failure_hits": 83,
+        "successful_hits": 828,
+        "precision": 0.5662650602409639,
+        "recall": 0.8545454545454545,
+        "f1": 0.6811594202898551,
+        "initial_importance": 0.0,
+        "initial_rank": null,
+        "initial_increase": -0.058891328210757404,
+        "selected": false
+      },
+      "best_initially_eligible": {
+        "predicate": "\"Predicate(at least 3 Prepare -> ReplicaCommit where seq_no lt seq_no)\" > 2",
+        "tp": 22,
+        "failure_hits": 36,
+        "successful_hits": 107,
+        "precision": 0.6111111111111112,
+        "recall": 0.4,
+        "f1": 0.4835164835164835,
+        "initial_importance": 0.17370544485541806,
+        "initial_rank": 28442,
+        "initial_increase": 0.10174825174825178,
+        "selected": false
+      },
+      "selected_predicates_without_removal_f1": 0.1881533101045296,
+      "best_target_hits_removed_by_first_group": 27
+    }
+  },
+  "without_view_change_predicates": {
+    "predicates": 100544,
+    "groups": 23,
+    "unassigned": 0,
+    "per_label": {
+      "Execution Timeout: Uncommitted Request": {
+        "support": 73,
+        "matched_group": 2,
+        "precision": 0.32857142857142857,
+        "recall": 0.3150684931506849,
+        "f1": 0.32167832167832167,
+        "tp": 23,
+        "fragmentation": 11,
+        "largest_fragment_recall": 0.3972602739726027,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "Execution Timeout: Partial Replica Commitment": {
+        "support": 214,
+        "matched_group": 0,
+        "precision": 0.64,
+        "recall": 0.4485981308411215,
+        "f1": 0.5274725274725275,
+        "tp": 96,
+        "fragmentation": 19,
+        "largest_fragment_recall": 0.4485981308411215,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "Execution Timeout: Three-Replica Commitment": {
+        "support": 55,
+        "matched_group": 0,
+        "precision": 0.13333333333333333,
+        "recall": 0.36363636363636365,
+        "f1": 0.1951219512195122,
+        "tp": 20,
+        "fragmentation": 14,
+        "largest_fragment_recall": 0.36363636363636365,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      }
+    },
+    "macro": {
+      "precision": 0.3673015873015873,
+      "recall": 0.37576766254272337,
+      "f1": 0.34809093345678715,
+      "execution_coverage": 1.0
+    }
+  },
+  "feature_signature_conflicts": {
+    "unique_signatures": 416,
+    "conflicting_signatures": 0,
+    "conflicting_runs": 0
+  }
+}

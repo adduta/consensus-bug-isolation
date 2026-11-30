@@ -1,0 +1,32 @@
+{
+  "command": [
+    "C:\\thesis\\consensus-bug-isolation\\.venv\\Scripts\\python.exe",
+    "-m",
+    "scripts.compare_redisraft_pred",
+    "--out",
+    "results/redisraft-runs-2-5-pred-smoke-2026-09-06",
+    "--limit-per-campaign",
+    "10"
+  ],
+  "started_at": "2026-09-06T12:44:48.588902+00:00",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "foobar",
+  "campaigns": [
+    "run_2",
+    "run_5"
+  ],
+  "commit": "a3e58aa7442692082b329f506ed74fc0e7ce2796",
+  "branch": "adduta/extend-to-more-consensus-protocols",
+  "repetitions": 1,
+  "seed": null,
+  "limit_per_campaign": 10,
+  "policy": "Reuse verified saved scheduler observations; freshly parse raw PRED logs; rerun identical ISOLATION grouping on matched cohorts.",
+  "status": "failed",
+  "hashes": {},
+  "steps": {},
+  "git_dirty": true,
+  "error": "ValueError('Feature source changed: src\\\\protocols\\\\redisraft_evidence.py')",
+  "seconds": 0.3120000000053551,
+  "finished_at": "2026-09-06T12:44:48.896063+00:00"
+}

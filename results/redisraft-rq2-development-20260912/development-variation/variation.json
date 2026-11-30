@@ -1,0 +1,97 @@
+{
+  "unit": "independent-run",
+  "sources": [
+    {
+      "path": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-rq2-development-20260912\\september-08-evaluation\\evaluation.json",
+      "sha256": "4b3a9189d7b2df56adb3fde228c9f8730de912fbedd6d154999201222d043a19"
+    },
+    {
+      "path": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-rq2-development-20260912\\september-10-evaluation\\evaluation.json",
+      "sha256": "a9ef308f09aa574f8feadd20c57ad85d739b79e97334b1fdf8f7dcf02f25316f"
+    }
+  ],
+  "rows": [
+    {
+      "method": "original-original",
+      "metric": "f1",
+      "n": 2,
+      "mean": 0.35737613536007384,
+      "stdev": 0.010447310025466588,
+      "minimum": 0.34998877159590824,
+      "maximum": 0.3647634991242395
+    },
+    {
+      "method": "original-original",
+      "metric": "precision",
+      "n": 2,
+      "mean": 0.863554157321141,
+      "stdev": 0.034332198693965324,
+      "minimum": 0.8392776268115942,
+      "maximum": 0.8878306878306879
+    },
+    {
+      "method": "original-original",
+      "metric": "recall",
+      "n": 2,
+      "mean": 0.22531358976671476,
+      "stdev": 0.005967754629129318,
+      "minimum": 0.22109375,
+      "maximum": 0.2295334295334295
+    },
+    {
+      "method": "v1.5-original",
+      "metric": "f1",
+      "n": 2,
+      "mean": 0.3825776441200256,
+      "stdev": 0.0251930054551215,
+      "minimum": 0.3647634991242395,
+      "maximum": 0.4003917891158117
+    },
+    {
+      "method": "v1.5-original",
+      "metric": "precision",
+      "n": 2,
+      "mean": 0.862382282321141,
+      "stdev": 0.03598948021237136,
+      "minimum": 0.8369338768115941,
+      "maximum": 0.8878306878306879
+    },
+    {
+      "method": "v1.5-original",
+      "metric": "recall",
+      "n": 2,
+      "mean": 0.24633631703944203,
+      "stdev": 0.023762871398032324,
+      "minimum": 0.2295334295334295,
+      "maximum": 0.26313920454545453
+    },
+    {
+      "method": "v1.5-supported",
+      "metric": "f1",
+      "n": 2,
+      "mean": 0.10312313489111995,
+      "stdev": 0.019192145297174792,
+      "minimum": 0.08955223880597014,
+      "maximum": 0.11669403097626975
+    },
+    {
+      "method": "v1.5-supported",
+      "metric": "precision",
+      "n": 2,
+      "mean": 0.9773242630385488,
+      "stdev": 0.032068334747689164,
+      "minimum": 0.9546485260770976,
+      "maximum": 1.0
+    },
+    {
+      "method": "v1.5-supported",
+      "metric": "recall",
+      "n": 2,
+      "mean": 0.05451013107263107,
+      "stdev": 0.010797705913411098,
+      "minimum": 0.046875,
+      "maximum": 0.06214526214526214
+    }
+  ],
+  "caveat": "Independence is a collection-design assumption; these are descriptive between-unit statistics."
+}

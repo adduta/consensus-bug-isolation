@@ -1,0 +1,159 @@
+% Thesis fragment: place the first subsection in Methodology and the second
+% in Results. Table numbering and the internal reference resolve in the thesis.
+% This file deliberately contains no standalone document preamble.
+
+\subsection{PBFT Local-Event Ablation}
+\label{sec:rq3-pbft-method}
+
+To assess the contribution of local events beyond network messages, we compare
+two PBFT configurations on the same 2,800 executions, including 420 failures
+and 2,380 successes. The network-only configuration, P-N, permits predicates
+over the five network-message types. P-NC additionally permits
+\texttt{ReplicaCommit}, which exposes the operation recorded as committed by a
+replica. The ablation changes only the event types eligible as predicate
+endpoints. Both configurations retain the complete event histories and the
+same execution outcomes and failure-category labels.
+
+Predicate generation retains the existing field schema, message equality,
+excluded event-type pairs, sender thresholds from one to four, and four
+observer tolerances. Both configurations permit at most three field
+comparisons. Observation handling, statistical ranking, and the selection
+tie rule remain unchanged. We run selection independently for each
+configuration and evaluate the resulting groups using the per-label measures
+defined above. For each category, the representative group is selected by its
+highest unrounded $F_1$, with exact ties resolved by earliest selection rank.
+Precision, recall, $F_1$, and $F_{0.5}$ all describe that same group. Failure
+labels are used only during evaluation, and overlapping labels are retained.
+
+To interpret the selected relationships, we inspect concrete event-pair
+witnesses for the representative groups. For groups containing at most five
+assigned failures, we inspect every member. For larger groups, we sample up to
+three label-positive and three known label-negative members using seed
+20261014. Where the predicate also holds in successful executions, we include
+its first successful match in dataset order. The resulting 41 review examples
+can overlap across categories. This review examines the compared values and
+their local recorded order; it does not establish their temporal position
+relative to the failure evidence.
+
+% Place the following subsection in Results.
+
+\subsection{RQ3: Contribution of Local Events in PBFT}
+\label{sec:rq3-pbft-results}
+
+We assess local events through the groups they produce and the execution
+effects described by their predicates. Adding \texttt{ReplicaCommit} enables
+selected predicates to relate network observations to the operation recorded
+as committed locally. These relationships bring substantially more Operation
+Corruption and Split Brain cases into a common group and provide a concrete
+hint to inspect operation contents at commitment. Table~\ref{tab:rq3-pbft-ablation}
+reports the coverage and precision of the resulting groups.
+
+The network-only configuration generates 14,184 base predicates and 56,736
+observer-tolerance variants, while P-NC generates 28,792 base predicates and
+115,168 variants. Selection produces 26 groups for P-N and 19 for P-NC. Both
+configurations assign all 420 failures, so assignment coverage alone does not
+distinguish their ability to separate the recorded categories. Of the 19 P-NC
+predicates, 17 involve only network messages, one relates a proposal to a
+local commit, and one relates a local commit to a later proposal. The two
+predicates involving local events assign 59 and two failures, respectively.
+
+\begin{table*}[t]
+    \centering
+    \small
+    \caption{PBFT event ablation: best assigned group for each supported
+    failure category. P-N uses network-message predicates; P-NC additionally
+    permits \texttt{ReplicaCommit}. Scores are percentages, and all four
+    measures use the group selected by highest $F_1$. TP counts assigned
+    failures carrying the category. OC denotes Operation Corruption, SB Split
+    Brain, TV Timeout after View Change, and AV Agreement Violation in Later
+    View. Category supports overlap. Unclassified Failure has zero support
+    and is not scored.}
+    \label{tab:rq3-pbft-ablation}
+    \begin{tabular}{lrlrrrrr}
+        \hline
+        Category & Support & View & TP / assigned & Precision & Recall & $F_1$ & $F_{0.5}$ \\
+        \hline
+        OC & 45  & P-N  & 19/19   & 100.00 & 42.22 & 59.38 & 78.51 \\
+        OC & 45  & P-NC & 44/59   & 74.58  & 97.78 & 84.62 & 78.29 \\
+        SB & 46  & P-N  & 16/19   & 84.21  & 34.78 & 49.23 & 65.57 \\
+        SB & 46  & P-NC & 42/59   & 71.19  & 91.30 & 80.00 & 74.47 \\
+        TV & 366 & P-N  & 150/150 & 100.00 & 40.98 & 58.14 & 77.64 \\
+        TV & 366 & P-NC & 150/150 & 100.00 & 40.98 & 58.14 & 77.64 \\
+        AV & 8   & P-N  & 3/5     & 60.00  & 37.50 & 46.15 & 53.57 \\
+        AV & 8   & P-NC & 2/2     & 100.00 & 25.00 & 40.00 & 62.50 \\
+        \hline
+    \end{tabular}
+\end{table*}
+
+\paragraph{Bringing content-related effects into a common diagnostic group.}
+The strongest network-only group for both Operation Corruption and Split
+Brain compares operand values across two proposals. It contains 19 failures,
+including 19 of the 45 Operation Corruption cases and 16 of the 46 Split Brain
+cases. With \texttt{ReplicaCommit}, the strongest group instead relates an
+earlier proposal to a later local commit at the same view and sequence number.
+The predicate requires the proposal's first operand to differ from the
+committed operation's second operand at at least one replica. Its 59 assigned
+failures include 44 Operation Corruption and 42 Split Brain cases.
+
+Operation Corruption recall consequently increases from 42.22\% to 97.78\%,
+while precision decreases from 100.00\% to 74.58\%. Its $F_1$ increases by
+25.24 percentage points, but $F_{0.5}$ decreases slightly, from 78.51\% to
+78.29\%. Split Brain exhibits a similar recall--precision trade-off: recall
+increases from 34.78\% to 91.30\%, while precision decreases from 84.21\% to
+71.19\%. Both $F_1$ and $F_{0.5}$ improve for this category. Thus, the local
+commit observation provides a group covering substantially more executions
+with these effects. Since category labels overlap, the shared group is useful
+for investigating related content effects, while it does not distinguish
+Operation Corruption from Split Brain within that group. Precision describes
+the specificity of this diagnostic focus; recall describes how much of each
+recorded effect it brings together.
+
+\paragraph{A hint to inspect the contents of committed operations.}
+The additional information concerns the recorded local outcome: observing a
+network \texttt{Commit} message does not itself establish that a replica
+committed the operation. However, the selected predicate compares different
+operand positions. It can hold when the proposal and local commit contain the
+same asymmetric operation, such as $(1,2)$. In that case, the comparison
+identifies operand asymmetry in the recorded committed operation. Against the
+workload's original equal-operand operations, this gives a concrete direction
+for inspecting the recorded content effect. The appropriate interpretation is
+therefore a hint about committed operation contents; the predicate need not
+describe a value change between proposal and commit. It leaves the request
+timestamp unconstrained and also matches three successful executions, so its
+match should be interpreted together with the group and recorded labels.
+
+\paragraph{Timeouts and later-view agreement.}
+The best timeout group is unchanged: the same network-only predicate assigns
+150 of the 366 Timeout after View Change cases with 100.00\% group precision.
+Network observations already provide the selected hint for this category;
+adding \texttt{ReplicaCommit} leaves its best-group scores unchanged.
+
+For Agreement Violation in Later View, the network-only best group contains
+three positives among five failures. The P-NC best group instead contains two
+positives and no other assigned failures. Precision increases from 60.00\%
+to 100.00\%, while recall decreases from 37.50\% to 25.00\%. Consequently,
+$F_1$ falls from 46.15\% to 40.00\%, whereas $F_{0.5}$ increases from 53.57\%
+to 62.50\%. All three positives in the network-only best group are assigned
+to P-NC's broader second group. This illustrates how the added candidates
+interact with iterative assignment when several recorded effects occur
+together.
+
+The selected local predicate for this category relates a commit to a later
+proposal with a different first operand at the same sequence number,
+observed at at least two replicas. Its pure assigned group contains only two
+executions from a category supported by eight. The relationship directs
+attention to the consistency of locally committed and subsequently proposed
+contents at the same sequence position. Across the complete corpus, it holds
+in 12 failures and six successes. The two-member assigned group therefore
+provides a focused example of the effect, with limited category coverage.
+
+\paragraph{Answer to RQ3 for PBFT.}
+Local commit observations improve the diagnostic usefulness of the selected
+groups by connecting communication with recorded execution effects. They
+substantially increase coverage of Operation Corruption and Split Brain and
+provide interpretable hints about committed operation contents and their
+relationship to later proposals. The precision--recall differences describe
+how broad or specific each hint is. The contribution is assessed as grouping
+recorded labels and identifying relevant effects to inspect; an individual
+predicate is not required to identify the underlying defect. These findings
+apply to the evaluated corpus and predicate grammar.

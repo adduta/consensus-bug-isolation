@@ -1,0 +1,41 @@
+{
+  "failures": 1,
+  "label_support": {
+    "model_fuzz_appendentries_deserialization_failure": 0,
+    "model_fuzz_http_handler_lifecycle_failure": 0,
+    "model_fuzz_http_poll_memory_failure": 0,
+    "model_fuzz_message_id_registry_concurrency_failure": 0,
+    "model_fuzz_message_queue_mutex_corruption": 0,
+    "process_heap_corruption_detected_by_allocator": 0,
+    "redis_crash_report_memory_test_failure": 0,
+    "redis_crash_report_thread_shutdown_failure": 0,
+    "redisraft_appendentries_log_file_write_failure": 0,
+    "redisraft_appendentries_receive_log_entry_decode_failure": 0,
+    "redisraft_appendentries_send_log_entry_decode_failure": 0,
+    "redisraft_apply_log_entry_decode_failure": 0,
+    "redisraft_flush_error_assertion": 0,
+    "redisraft_info_log_entry_decode_failure": 1,
+    "redisraft_membership_node_allocation_failure": 0,
+    "redisraft_missing_membership_node_on_apply": 0,
+    "redisraft_peer_connection_state_failure": 0,
+    "redisraft_persisted_log_entry_decode_failure_unknown_caller": 1,
+    "redisraft_post_restore_empty_log_index_failure": 0,
+    "redisraft_requestvote_last_log_entry_decode_failure": 1,
+    "redisraft_restore_log_entry_decode_failure": 1,
+    "redisraft_restore_membership_reconstruction_failure": 0
+  },
+  "policies": {
+    "any_observer_v1": {
+      "groups": 1,
+      "unassigned": 0,
+      "unique_successful_matches": 5
+    },
+    "threshold_observers_v1": {
+      "groups": 1,
+      "unassigned": 0,
+      "unique_successful_matches": 5
+    }
+  },
+  "runs": 8,
+  "smoke": true
+}

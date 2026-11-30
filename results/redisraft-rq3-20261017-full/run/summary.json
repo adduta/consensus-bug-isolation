@@ -1,0 +1,57 @@
+{
+  "configurations": {
+    "R-N": {
+      "assigned": 2616,
+      "base_predicates": 420,
+      "candidate_variants": 1260,
+      "groups": 38,
+      "unassigned": 2
+    },
+    "R-NR": {
+      "assigned": 2618,
+      "base_predicates": 633,
+      "candidate_variants": 1899,
+      "groups": 34,
+      "unassigned": 0
+    },
+    "R-NRD": {
+      "assigned": 2618,
+      "base_predicates": 2236,
+      "candidate_variants": 6708,
+      "groups": 5,
+      "unassigned": 0
+    }
+  },
+  "failures": 2618,
+  "input_and_source_hashes_verified": true,
+  "label_support": {
+    "model_fuzz_appendentries_deserialization_failure": 2,
+    "model_fuzz_http_handler_lifecycle_failure": 16,
+    "model_fuzz_http_poll_memory_failure": 22,
+    "model_fuzz_message_id_registry_concurrency_failure": 7,
+    "model_fuzz_message_queue_mutex_corruption": 3,
+    "process_heap_corruption_detected_by_allocator": 11,
+    "redis_crash_report_memory_test_failure": 7,
+    "redis_crash_report_thread_shutdown_failure": 1,
+    "redisraft_appendentries_log_file_write_failure": 14,
+    "redisraft_appendentries_receive_log_entry_decode_failure": 12,
+    "redisraft_appendentries_send_log_entry_decode_failure": 7,
+    "redisraft_apply_log_entry_decode_failure": 49,
+    "redisraft_flush_error_assertion": 8,
+    "redisraft_info_log_entry_decode_failure": 468,
+    "redisraft_membership_node_allocation_failure": 1,
+    "redisraft_missing_membership_node_on_apply": 24,
+    "redisraft_peer_connection_state_failure": 2,
+    "redisraft_persisted_log_entry_decode_failure_unknown_caller": 336,
+    "redisraft_post_restore_empty_log_index_failure": 293,
+    "redisraft_requestvote_last_log_entry_decode_failure": 2055,
+    "redisraft_restore_log_entry_decode_failure": 1028,
+    "redisraft_restore_membership_reconstruction_failure": 150
+  },
+  "observation_records_validated": 24968,
+  "protocol": "redisraft",
+  "runs": 24968,
+  "seconds": 80.98399999999674,
+  "successes": 22350,
+  "temporary_observation_caches_created": false
+}

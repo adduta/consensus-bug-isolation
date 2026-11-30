@@ -1,0 +1,4330 @@
+{
+  "evaluator": {
+    "fresh_traces": 341,
+    "predicates_per_trace": 96,
+    "comparisons": 32736,
+    "all_match_upstream_and_paper_reference": true,
+    "state_class_ast_identical": true,
+    "reused_objects_counterexample": {
+      "local": [
+        [
+          false,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "upstream": [
+        [
+          false,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ]
+    }
+  },
+  "scoring": {
+    "score_configurations": 400,
+    "greedy_cohorts": 40,
+    "all_scores_and_selections_match": true,
+    "passing_true_retained_by_both": true,
+    "greedy_example": [
+      [
+        [
+          "p",
+          0.6530612244897959,
+          [
+            "f0",
+            "f1"
+          ]
+        ]
+      ],
+      [
+        [
+          "passing_true",
+          "s0",
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6",
+          "s7"
+        ],
+        [
+          "passing_true",
+          "s0",
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6",
+          "s7"
+        ]
+      ]
+    ]
+  },
+  "context": {
+    "unobserved_run_becomes_false": {
+      "\"p\" > 0": false,
+      "\"p\" > 1": false,
+      "\"p\" > 2": false,
+      "\"p\" > 3": false
+    },
+    "illustrative_counts": {
+      "failing_true": 2,
+      "passing_observed_false": 2,
+      "passing_unobserved": 96
+    },
+    "paper_increase": 0.5,
+    "implemented_increase": 0.98
+  },
+  "corpus": {
+    "runs": 2800,
+    "counts": {
+      "network_sends": 535767,
+      "body_changing_mutations": 1269,
+      "mutation_ignored": 556,
+      "logged_omitted": 407,
+      "omitted_retained": 407,
+      "logged_dropped": 13281,
+      "dropped_retained": 3995
+    },
+    "affected_runs": {
+      "mutation_ignored": 417,
+      "omitted_retained": 217,
+      "dropped_retained": 1375
+    },
+    "examples": {
+      "mutation_ignored": [
+        {
+          "path": "out copy/tests-D0-C1-as/out102.txt",
+          "send_line": 493,
+          "callback_lines": [
+            501
+          ],
+          "original": {
+            "type": "COMMIT",
+            "view-number": 0,
+            "seq-number": 1,
+            "digest": "",
+            "replica-id": 1
+          },
+          "delivered": {
+            "type": "COMMIT",
+            "view-number": -445609560,
+            "seq-number": 1,
+            "digest": "",
+            "replica-id": 1
+          }
+        },
+        {
+          "path": "out copy/tests-D0-C1-as/out102.txt",
+          "send_line": 503,
+          "callback_lines": [
+            512
+          ],
+          "original": {
+            "type": "COMMIT",
+            "view-number": 0,
+            "seq-number": 1,
+            "digest": "",
+            "replica-id": 1
+          },
+          "delivered": {
+            "type": "COMMIT",
+            "view-number": -445609560,
+            "seq-number": 1,
+            "digest": "",
+            "replica-id": 1
+          }
+        },
+        {
+          "path": "out copy/tests-D0-C1-as/out103.txt",
+          "send_line": 44,
+          "callback_lines": [
+            52
+          ],
+          "original": {
+            "type": "PREPARE",
+            "view-number": 0,
+            "seq-number": 0,
+            "digest": "",
+            "replica-id": 1
+          },
+          "delivered": {
+            "type": "PREPARE",
+            "view-number": -547972152,
+            "seq-number": 0,
+            "digest": "",
+            "replica-id": 1
+          }
+        },
+        {
+          "path": "out copy/tests-D0-C1-as/out108.txt",
+          "send_line": 309,
+          "callback_lines": [
+            315
+          ],
+          "original": {
+            "type": "PRE-PREPARE",
+            "view-number": 0,
+            "seq-number": 1,
+            "digest": "",
+            "operation": {
+              "first": 2,
+              "second": 2
+            },
+            "timestamp": 1,
+            "client": "client-0"
+          },
+          "delivered": {
+            "type": "PRE-PREPARE",
+            "view-number": 0,
+            "seq-number": 1,
+            "digest": "",
+            "operation": {
+              "first": -2111666344,
+              "second": 2
+            },
+            "timestamp": 1,
+            "client": "client-0"
+          }
+        }
+      ],
+      "omitted_retained": [
+        {
+          "path": "out copy/tests-D0-C1-as/out11.txt",
+          "send_line": 99,
+          "callback_lines": [
+            100
+          ],
+          "lines": [
+            "Sent: 3 -> 1 {\"type\":\"COMMIT\",\"view-number\":0,\"seq-number\":0,\"digest\":\"\",\"replica-id\":3} ##3",
+            "     - Omitted: 3 -> 1{\"type\":\"COMMIT\",\"view-number\":0,\"seq-number\":0,\"digest\":\"\",\"replica-id\":3} #3"
+          ]
+        },
+        {
+          "path": "out copy/tests-D0-C1-as/out116.txt",
+          "send_line": 183,
+          "callback_lines": [
+            184
+          ],
+          "lines": [
+            "Sent: 2 -> 3 {\"type\":\"COMMIT\",\"view-number\":0,\"seq-number\":0,\"digest\":\"\",\"replica-id\":2} ##3",
+            "     - Omitted: 2 -> 3{\"type\":\"COMMIT\",\"view-number\":0,\"seq-number\":0,\"digest\":\"\",\"replica-id\":2} #3",
+            "PRED BRANCH PropertyChecker.java:87 R3 0",
+            "PRED BRANCH PropertyChecker.java:87 R1 0",
+            "PRED BRANCH PropertyChecker.java:89 R3 0",
+            "PRED BRANCH PropertyChecker.java:89 R1 0",
+            "PRED WHILE PropertyChecker.java:119 R3 1",
+            "PRED WHILE PropertyChecker.java:119 R1 1",
+            "PRED BRANCH PropertyChecker.java:120 R3 0",
+            "PRED BRANCH PropertyChecker.java:120 R1 0",
+            "PRED BRANCH PropertyChecker.java:123 R3 0",
+            "PRED BRANCH PropertyChecker.java:120 R3 0",
+            "PRED BRANCH PropertyChecker.java:123 R1 0",
+            "PRED BRANCH PropertyChecker.java:120 R1 0",
+            "PRED BRANCH PropertyChecker.java:123 R3 0",
+            "PRED BRANCH PropertyChecker.java:120 R3 1",
+            "PRED BRANCH PropertyChecker.java:120 R3 0",
+            "PRED BRANCH PropertyChecker.java:123 R3 0",
+            "PRED BRANCH PropertyChecker.java:123 R1 0",
+            "PRED BRANCH PropertyChecker.java:120 R1 1",
+            "PRED BRANCH PropertyChecker.java:120 R1 0",
+            "PRED BRANCH PropertyChecker.java:123 R1 0",
+            "PRED BRANCH PropertyChecker.java:91 R3 0",
+            "PRED BRANCH PropertyChecker.java:91 R1 0",
+            "LOG-Replica-Commit:1 \tviewNo: 0 \tseqNo: 0 \trequest: DRRequest{operation=AddOp{first=1, second=1}, timestamp=0, clientId='client-0'}",
+            "LOG-Replica-Commit:3 \tviewNo: 0 \tseqNo: 0 \trequest: DRRequest{operation=AddOp{first=1, second=1}, timestamp=0, clientId='client-0'}",
+            "PRED BRANCH PropertyChecker.java:59 R1 0",
+            "PRED BRANCH PropertyChecker.java:59 R3 0",
+            "PRED BRANCH DefaultReplica.java:526 R1 1",
+            "PRED BRANCH DefaultReplica.java:526 R3 1",
+            "PRED BRANCH DefaultReplica.java:471 R2 1",
+            "PRED BRANCH DefaultReplica.java:483 R2 0",
+            "PRED BRANCH DefaultReplica.java:276 R2 0",
+            "PRED BRANCH DefaultReplica.java:282 R2 0",
+            "PRED BRANCH DefaultReplica.java:384 R2 0",
+            "PRED BRANCH DefaultReplica.java:393 R2 0",
+            "PRED BRANCH DefaultReplica.java:407 R2 1",
+            "PRED BRANCH DefaultReplica.java:438 R2 0",
+            "PRED BRANCH DefaultReplica.java:471 R2 1",
+            "PRED BRANCH DefaultReplica.java:483 R2 0",
+            "PRED BRANCH DefaultReplica.java:276 R2 0",
+            "PRED BRANCH DefaultReplica.java:282 R2 0",
+            "PRED BRANCH DefaultReplica.java:384 R2 0",
+            "PRED BRANCH DefaultReplica.java:393 R2 0",
+            "PRED BRANCH DefaultReplica.java:425 R2 1",
+            "PRED BRANCH DefaultReplica.java:438 R2 0",
+            "PRED BRANCH DefaultReplica.java:471 R2 1",
+            "PRED BRANCH DefaultReplica.java:483 R2 0",
+            "PRED BRANCH DefaultReplica.java:276 R2 0",
+            "PRED BRANCH DefaultReplica.java:282 R2 0",
+            "PRED BRANCH DefaultReplica.java:384 R2 0",
+            "PRED BRANCH DefaultReplica.java:393 R2 0",
+            "PRED BRANCH DefaultReplica.java:425 R2 1",
+            "PRED BRANCH DefaultReplica.java:438 R2 0",
+            "PRED BRANCH DefaultReplica.java:471 R2 1",
+            "PRED BRANCH DefaultReplica.java:483 R2 1",
+            "PRED BRANCH DefaultReplica.java:485 R2 1"
+          ]
+        },
+        {
+          "path": "out copy/tests-D0-C1-as/out144.txt",
+          "send_line": 372,
+          "callback_lines": [
+            377
+          ],
+          "lines": [
+            "Sent: 2 -> 0 {\"type\":\"COMMIT\",\"view-number\":0,\"seq-number\":1,\"digest\":\"\",\"replica-id\":2} ##7",
+            "PRED BRANCH DefaultReplica.java:393 R1 0",
+            "PRED BRANCH DefaultReplica.java:407 R1 1",
+            "PRED BRANCH DefaultReplica.java:438 R1 1",
+            "PRED BRANCH DefaultReplica.java:448 R1 1",
+            "     - Omitted: 2 -> 0{\"type\":\"COMMIT\",\"view-number\":0,\"seq-number\":1,\"digest\":\"\",\"replica-id\":2} #7"
+          ]
+        },
+        {
+          "path": "out copy/tests-D0-C1-as/out144.txt",
+          "send_line": 378,
+          "callback_lines": [
+            379
+          ],
+          "lines": [
+            "Sent: 2 -> 1 {\"type\":\"COMMIT\",\"view-number\":0,\"seq-number\":1,\"digest\":\"\",\"replica-id\":2} ##7",
+            "     - Omitted: 2 -> 1{\"type\":\"COMMIT\",\"view-number\":0,\"seq-number\":1,\"digest\":\"\",\"replica-id\":2} #7"
+          ]
+        }
+      ],
+      "dropped_retained": [
+        {
+          "path": "out copy/tests-D1-C0/out1.txt",
+          "send_line": 305,
+          "callback_lines": [
+            311
+          ],
+          "lines": [
+            "Sent: 0 -> 3 {\"type\":\"PRE-PREPARE\",\"view-number\":0,\"seq-number\":1,\"digest\":\"\",\"operation\":{\"first\":2,\"second\":2},\"timestamp\":1,\"client\":\"client-0\"} ##5",
+            "PRED BRANCH DefaultReplica.java:276 R2 0",
+            "PRED BRANCH DefaultReplica.java:282 R2 0",
+            "PRED BRANCH DefaultReplica.java:292 R2 0",
+            "PRED BRANCH DefaultReplica.java:303 R2 0",
+            "PRED BRANCH DefaultReplica.java:319 R2 0",
+            "     - Dropped: 0 -> 3{\"type\":\"PRE-PREPARE\",\"view-number\":0,\"seq-number\":1,\"digest\":\"\",\"operation\":{\"first\":2,\"second\":2},\"timestamp\":1,\"client\":\"client-0\"} ##5"
+          ]
+        },
+        {
+          "path": "out copy/tests-D1-C0/out101.txt",
+          "send_line": 298,
+          "callback_lines": [
+            303
+          ],
+          "lines": [
+            "Sent: 0 -> 1 {\"type\":\"PRE-PREPARE\",\"view-number\":0,\"seq-number\":1,\"digest\":\"\",\"operation\":{\"first\":2,\"second\":2},\"timestamp\":1,\"client\":\"client-0\"} ##5",
+            "PRED BRANCH DefaultReplica.java:425 R1 1",
+            "PRED BRANCH DefaultReplica.java:438 R1 1",
+            "PRED BRANCH DefaultReplica.java:448 R1 0",
+            "PRED BRANCH DefaultReplica.java:471 R1 0",
+            "     - Dropped: 0 -> 1{\"type\":\"PRE-PREPARE\",\"view-number\":0,\"seq-number\":1,\"digest\":\"\",\"operation\":{\"first\":2,\"second\":2},\"timestamp\":1,\"client\":\"client-0\"} ##5"
+          ]
+        },
+        {
+          "path": "out copy/tests-D1-C0/out102.txt",
+          "send_line": 372,
+          "callback_lines": [
+            377
+          ],
+          "lines": [
+            "Sent: 2 -> 0 {\"type\":\"COMMIT\",\"view-number\":0,\"seq-number\":1,\"digest\":\"\",\"replica-id\":2} ##7",
+            "PRED BRANCH DefaultReplica.java:393 R1 0",
+            "PRED BRANCH DefaultReplica.java:407 R1 1",
+            "PRED BRANCH DefaultReplica.java:438 R1 1",
+            "PRED BRANCH DefaultReplica.java:448 R1 1",
+            "     - Dropped: 2 -> 0{\"type\":\"COMMIT\",\"view-number\":0,\"seq-number\":1,\"digest\":\"\",\"replica-id\":2} ##7"
+          ]
+        },
+        {
+          "path": "out copy/tests-D1-C0/out102.txt",
+          "send_line": 383,
+          "callback_lines": [
+            385
+          ],
+          "lines": [
+            "Sent: 3 -> 0 {\"type\":\"COMMIT\",\"view-number\":0,\"seq-number\":1,\"digest\":\"\",\"replica-id\":3} ##7",
+            "PRED BRANCH DefaultReplica.java:276 R2 0",
+            "     - Dropped: 3 -> 0{\"type\":\"COMMIT\",\"view-number\":0,\"seq-number\":1,\"digest\":\"\",\"replica-id\":3} ##7",
+            "PRED BRANCH DefaultReplica.java:282 R2 0"
+          ]
+        }
+      ]
+    },
+    "viewchange_identity": {
+      "historical_top_predicate_failing_matches": 233,
+      "full_record_identity_failing_matches": 128,
+      "lost": [
+        "out copy/tests-D0-C2-ss/out191.txt",
+        "out copy/tests-D1-C0/out116.txt",
+        "out copy/tests-D1-C0/out133.txt",
+        "out copy/tests-D1-C0/out136.txt",
+        "out copy/tests-D1-C0/out141.txt",
+        "out copy/tests-D1-C1-as/out123.txt",
+        "out copy/tests-D1-C1-as/out157.txt",
+        "out copy/tests-D1-C1-as/out174.txt",
+        "out copy/tests-D1-C1-as/out44.txt",
+        "out copy/tests-D1-C1-as/out57.txt",
+        "out copy/tests-D1-C1-as/out90.txt",
+        "out copy/tests-D1-C1-ss/out119.txt",
+        "out copy/tests-D1-C1-ss/out170.txt",
+        "out copy/tests-D1-C1-ss/out178.txt",
+        "out copy/tests-D1-C1-ss/out27.txt",
+        "out copy/tests-D1-C1-ss/out37.txt",
+        "out copy/tests-D1-C1-ss/out49.txt",
+        "out copy/tests-D1-C1-ss/out7.txt",
+        "out copy/tests-D1-C1-ss/out79.txt",
+        "out copy/tests-D1-C1-ss/out85.txt",
+        "out copy/tests-D1-C1-ss/out93.txt",
+        "out copy/tests-D1-C2-as/out11.txt",
+        "out copy/tests-D1-C2-as/out133.txt",
+        "out copy/tests-D1-C2-as/out136.txt",
+        "out copy/tests-D1-C2-as/out145.txt",
+        "out copy/tests-D1-C2-as/out149.txt",
+        "out copy/tests-D1-C2-as/out190.txt",
+        "out copy/tests-D1-C2-as/out196.txt",
+        "out copy/tests-D1-C2-as/out36.txt",
+        "out copy/tests-D1-C2-as/out93.txt",
+        "out copy/tests-D1-C2-ss/out19.txt",
+        "out copy/tests-D1-C2-ss/out36.txt",
+        "out copy/tests-D1-C2-ss/out66.txt",
+        "out copy/tests-D1-C2-ss/out94.txt",
+        "out copy/tests-D2-C0/out115.txt",
+        "out copy/tests-D2-C0/out137.txt",
+        "out copy/tests-D2-C0/out151.txt",
+        "out copy/tests-D2-C0/out185.txt",
+        "out copy/tests-D2-C0/out187.txt",
+        "out copy/tests-D2-C0/out199.txt",
+        "out copy/tests-D2-C0/out37.txt",
+        "out copy/tests-D2-C0/out40.txt",
+        "out copy/tests-D2-C0/out51.txt",
+        "out copy/tests-D2-C0/out56.txt",
+        "out copy/tests-D2-C0/out6.txt",
+        "out copy/tests-D2-C0/out82.txt",
+        "out copy/tests-D2-C0/out90.txt",
+        "out copy/tests-D2-C1-as/out114.txt",
+        "out copy/tests-D2-C1-as/out136.txt",
+        "out copy/tests-D2-C1-as/out14.txt",
+        "out copy/tests-D2-C1-as/out157.txt",
+        "out copy/tests-D2-C1-as/out16.txt",
+        "out copy/tests-D2-C1-as/out187.txt",
+        "out copy/tests-D2-C1-as/out19.txt",
+        "out copy/tests-D2-C1-as/out191.txt",
+        "out copy/tests-D2-C1-as/out192.txt",
+        "out copy/tests-D2-C1-as/out197.txt",
+        "out copy/tests-D2-C1-as/out41.txt",
+        "out copy/tests-D2-C1-as/out50.txt",
+        "out copy/tests-D2-C1-as/out52.txt",
+        "out copy/tests-D2-C1-as/out87.txt",
+        "out copy/tests-D2-C1-as/out95.txt",
+        "out copy/tests-D2-C1-as/out96.txt",
+        "out copy/tests-D2-C1-ss/out11.txt",
+        "out copy/tests-D2-C1-ss/out12.txt",
+        "out copy/tests-D2-C1-ss/out137.txt",
+        "out copy/tests-D2-C1-ss/out151.txt",
+        "out copy/tests-D2-C1-ss/out162.txt",
+        "out copy/tests-D2-C1-ss/out175.txt",
+        "out copy/tests-D2-C1-ss/out19.txt",
+        "out copy/tests-D2-C1-ss/out191.txt",
+        "out copy/tests-D2-C1-ss/out6.txt",
+        "out copy/tests-D2-C2-as/out104.txt",
+        "out copy/tests-D2-C2-as/out114.txt",
+        "out copy/tests-D2-C2-as/out116.txt",
+        "out copy/tests-D2-C2-as/out135.txt",
+        "out copy/tests-D2-C2-as/out140.txt",
+        "out copy/tests-D2-C2-as/out141.txt",
+        "out copy/tests-D2-C2-as/out159.txt",
+        "out copy/tests-D2-C2-as/out178.txt",
+        "out copy/tests-D2-C2-as/out186.txt",
+        "out copy/tests-D2-C2-as/out191.txt",
+        "out copy/tests-D2-C2-as/out192.txt",
+        "out copy/tests-D2-C2-as/out20.txt",
+        "out copy/tests-D2-C2-as/out41.txt",
+        "out copy/tests-D2-C2-as/out52.txt",
+        "out copy/tests-D2-C2-as/out59.txt",
+        "out copy/tests-D2-C2-as/out6.txt",
+        "out copy/tests-D2-C2-as/out73.txt",
+        "out copy/tests-D2-C2-as/out79.txt",
+        "out copy/tests-D2-C2-ss/out119.txt",
+        "out copy/tests-D2-C2-ss/out129.txt",
+        "out copy/tests-D2-C2-ss/out132.txt",
+        "out copy/tests-D2-C2-ss/out151.txt",
+        "out copy/tests-D2-C2-ss/out178.txt",
+        "out copy/tests-D2-C2-ss/out20.txt",
+        "out copy/tests-D2-C2-ss/out3.txt",
+        "out copy/tests-D2-C2-ss/out45.txt",
+        "out copy/tests-D2-C2-ss/out53.txt",
+        "out copy/tests-D2-C2-ss/out57.txt",
+        "out copy/tests-D2-C2-ss/out58.txt",
+        "out copy/tests-D2-C2-ss/out7.txt",
+        "out copy/tests-D2-C2-ss/out79.txt",
+        "out copy/tests-D2-C2-ss/out89.txt",
+        "out copy/tests-D2-C2-ss/out96.txt"
+      ],
+      "witnesses": [
+        {
+          "path": "out copy/tests-D0-C2-ss/out191.txt",
+          "newview_line": 3389,
+          "receiver": 0,
+          "newview_body": {
+            "type": "NEW-VIEW",
+            "new-view-number": 3,
+            "view-change-proofs": [
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 3,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 2,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 0
+              },
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 3,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 1
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 1
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 4,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 2,
+                        "seq-number": 4,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 4,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 4,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 5,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 2,
+                        "seq-number": 5,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 5,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 5,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 6,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 2,
+                        "seq-number": 6,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 6,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 6,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 7,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 2,
+                        "seq-number": 7,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 7,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 7,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 1
+              },
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 3,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 2,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 0
+              },
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 3,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 1
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 1
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 4,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 2,
+                        "seq-number": 4,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 4,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 4,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 5,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 2,
+                        "seq-number": 5,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 5,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 5,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 6,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 2,
+                        "seq-number": 6,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 6,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 6,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 7,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 2,
+                        "seq-number": 7,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 7,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 7,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 1
+              },
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 3,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 3,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 2
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 3,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 2
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 2,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 3,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 2
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 3,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 2
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 3,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 2
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 3,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 2
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 4,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 3,
+                        "seq-number": 4,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 3,
+                        "seq-number": 4,
+                        "digest": "",
+                        "replica-id": 2
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 3,
+                        "seq-number": 4,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 3
+              }
+            ],
+            "prepared-proofs": [
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 3,
+                "seq-number": 0,
+                "digest": "",
+                "operation": null,
+                "timestamp": 0,
+                "client": ""
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 0,
+                "seq-number": 1,
+                "digest": "",
+                "operation": {
+                  "first": 2,
+                  "second": 2
+                },
+                "timestamp": 1,
+                "client": "client-0"
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 1,
+                "seq-number": 2,
+                "digest": "",
+                "operation": {
+                  "first": 1,
+                  "second": 1
+                },
+                "timestamp": 0,
+                "client": "client-0"
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 1,
+                "seq-number": 3,
+                "digest": "",
+                "operation": {
+                  "first": 1,
+                  "second": 1
+                },
+                "timestamp": 0,
+                "client": "client-0"
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 2,
+                "seq-number": 4,
+                "digest": "",
+                "operation": {
+                  "first": 1,
+                  "second": 1
+                },
+                "timestamp": 0,
+                "client": "client-0"
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 2,
+                "seq-number": 5,
+                "digest": "",
+                "operation": {
+                  "first": 1,
+                  "second": 1
+                },
+                "timestamp": 0,
+                "client": "client-0"
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 2,
+                "seq-number": 6,
+                "digest": "",
+                "operation": {
+                  "first": 1,
+                  "second": 1
+                },
+                "timestamp": 0,
+                "client": "client-0"
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 2,
+                "seq-number": 7,
+                "digest": "",
+                "operation": {
+                  "first": 1,
+                  "second": 1
+                },
+                "timestamp": 0,
+                "client": "client-0"
+              }
+            ]
+          },
+          "prior_viewchange_bodies": [
+            {
+              "view": 4,
+              "last_seq": 0,
+              "body": {
+                "checkpoint-proofs": [],
+                "last-seq-number": 0,
+                "new-view-number": 4,
+                "prepared-proofs": [
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "seq-number": 1,
+                        "timestamp": 1,
+                        "type": "PRE-PREPARE",
+                        "view-number": 0
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      }
+                    ],
+                    "seq-number": 1
+                  },
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "seq-number": 2,
+                        "timestamp": 0,
+                        "type": "PRE-PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 2,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 2,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      }
+                    ],
+                    "seq-number": 2
+                  },
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "seq-number": 3,
+                        "timestamp": 0,
+                        "type": "PRE-PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 3,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 3,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      }
+                    ],
+                    "seq-number": 3
+                  }
+                ],
+                "type": "VIEW-CHANGE"
+              },
+              "senders": [
+                3
+              ]
+            },
+            {
+              "view": 4,
+              "last_seq": 0,
+              "body": {
+                "checkpoint-proofs": [],
+                "last-seq-number": 0,
+                "new-view-number": 4,
+                "prepared-proofs": [
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "seq-number": 1,
+                        "timestamp": 1,
+                        "type": "PRE-PREPARE",
+                        "view-number": 0
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      }
+                    ],
+                    "seq-number": 1
+                  }
+                ],
+                "type": "VIEW-CHANGE"
+              },
+              "senders": [
+                2
+              ]
+            },
+            {
+              "view": 4,
+              "last_seq": 0,
+              "body": {
+                "checkpoint-proofs": [],
+                "last-seq-number": 0,
+                "new-view-number": 4,
+                "prepared-proofs": [
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "seq-number": 1,
+                        "timestamp": 1,
+                        "type": "PRE-PREPARE",
+                        "view-number": 0
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      }
+                    ],
+                    "seq-number": 1
+                  },
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "seq-number": 2,
+                        "timestamp": 0,
+                        "type": "PRE-PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 2,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 2,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      }
+                    ],
+                    "seq-number": 2
+                  },
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "seq-number": 3,
+                        "timestamp": 0,
+                        "type": "PRE-PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 3,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 3,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      }
+                    ],
+                    "seq-number": 3
+                  },
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "seq-number": 4,
+                        "timestamp": 0,
+                        "type": "PRE-PREPARE",
+                        "view-number": 3
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 4,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 0,
+                        "seq-number": 4,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      }
+                    ],
+                    "seq-number": 4
+                  }
+                ],
+                "type": "VIEW-CHANGE"
+              },
+              "senders": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "path": "out copy/tests-D0-C2-ss/out191.txt",
+          "newview_line": 3390,
+          "receiver": 1,
+          "newview_body": {
+            "type": "NEW-VIEW",
+            "new-view-number": 3,
+            "view-change-proofs": [
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 3,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 2,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 0
+              },
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 3,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 1
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 1
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 4,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 2,
+                        "seq-number": 4,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 4,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 4,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 5,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 2,
+                        "seq-number": 5,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 5,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 5,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 6,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 2,
+                        "seq-number": 6,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 6,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 6,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 7,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 2,
+                        "seq-number": 7,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 7,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 7,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 1
+              },
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 3,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 2,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 0
+              },
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 3,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 1
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 1
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 4,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 2,
+                        "seq-number": 4,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 4,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 4,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 5,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 2,
+                        "seq-number": 5,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 5,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 5,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 6,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 2,
+                        "seq-number": 6,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 6,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 6,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 7,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 2,
+                        "seq-number": 7,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 7,
+                        "digest": "",
+                        "replica-id": 1
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 2,
+                        "seq-number": 7,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 1
+              },
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 3,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 3,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 2
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 3,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 2
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 2,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 3,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 2
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 3,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 2
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 3,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 2
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 3,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 2
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 4,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 3,
+                        "seq-number": 4,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 3,
+                        "seq-number": 4,
+                        "digest": "",
+                        "replica-id": 2
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 3,
+                        "seq-number": 4,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 3
+              }
+            ],
+            "prepared-proofs": [
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 3,
+                "seq-number": 0,
+                "digest": "",
+                "operation": null,
+                "timestamp": 0,
+                "client": ""
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 0,
+                "seq-number": 1,
+                "digest": "",
+                "operation": {
+                  "first": 2,
+                  "second": 2
+                },
+                "timestamp": 1,
+                "client": "client-0"
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 1,
+                "seq-number": 2,
+                "digest": "",
+                "operation": {
+                  "first": 1,
+                  "second": 1
+                },
+                "timestamp": 0,
+                "client": "client-0"
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 1,
+                "seq-number": 3,
+                "digest": "",
+                "operation": {
+                  "first": 1,
+                  "second": 1
+                },
+                "timestamp": 0,
+                "client": "client-0"
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 2,
+                "seq-number": 4,
+                "digest": "",
+                "operation": {
+                  "first": 1,
+                  "second": 1
+                },
+                "timestamp": 0,
+                "client": "client-0"
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 2,
+                "seq-number": 5,
+                "digest": "",
+                "operation": {
+                  "first": 1,
+                  "second": 1
+                },
+                "timestamp": 0,
+                "client": "client-0"
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 2,
+                "seq-number": 6,
+                "digest": "",
+                "operation": {
+                  "first": 1,
+                  "second": 1
+                },
+                "timestamp": 0,
+                "client": "client-0"
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 2,
+                "seq-number": 7,
+                "digest": "",
+                "operation": {
+                  "first": 1,
+                  "second": 1
+                },
+                "timestamp": 0,
+                "client": "client-0"
+              }
+            ]
+          },
+          "prior_viewchange_bodies": [
+            {
+              "view": 4,
+              "last_seq": 0,
+              "body": {
+                "checkpoint-proofs": [],
+                "last-seq-number": 0,
+                "new-view-number": 4,
+                "prepared-proofs": [
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "seq-number": 1,
+                        "timestamp": 1,
+                        "type": "PRE-PREPARE",
+                        "view-number": 0
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      }
+                    ],
+                    "seq-number": 1
+                  },
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "seq-number": 2,
+                        "timestamp": 0,
+                        "type": "PRE-PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 2,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 2,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      }
+                    ],
+                    "seq-number": 2
+                  },
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "seq-number": 3,
+                        "timestamp": 0,
+                        "type": "PRE-PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 3,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 3,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      }
+                    ],
+                    "seq-number": 3
+                  }
+                ],
+                "type": "VIEW-CHANGE"
+              },
+              "senders": [
+                3
+              ]
+            },
+            {
+              "view": 4,
+              "last_seq": 0,
+              "body": {
+                "checkpoint-proofs": [],
+                "last-seq-number": 0,
+                "new-view-number": 4,
+                "prepared-proofs": [
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "seq-number": 1,
+                        "timestamp": 1,
+                        "type": "PRE-PREPARE",
+                        "view-number": 0
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      }
+                    ],
+                    "seq-number": 1
+                  }
+                ],
+                "type": "VIEW-CHANGE"
+              },
+              "senders": [
+                2
+              ]
+            },
+            {
+              "view": 4,
+              "last_seq": 0,
+              "body": {
+                "checkpoint-proofs": [],
+                "last-seq-number": 0,
+                "new-view-number": 4,
+                "prepared-proofs": [
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "seq-number": 1,
+                        "timestamp": 1,
+                        "type": "PRE-PREPARE",
+                        "view-number": 0
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      }
+                    ],
+                    "seq-number": 1
+                  },
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "seq-number": 2,
+                        "timestamp": 0,
+                        "type": "PRE-PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 2,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 2,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      }
+                    ],
+                    "seq-number": 2
+                  },
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "seq-number": 3,
+                        "timestamp": 0,
+                        "type": "PRE-PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 3,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 3,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      }
+                    ],
+                    "seq-number": 3
+                  },
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "seq-number": 4,
+                        "timestamp": 0,
+                        "type": "PRE-PREPARE",
+                        "view-number": 3
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 2,
+                        "seq-number": 4,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 0,
+                        "seq-number": 4,
+                        "type": "PREPARE",
+                        "view-number": 3
+                      }
+                    ],
+                    "seq-number": 4
+                  }
+                ],
+                "type": "VIEW-CHANGE"
+              },
+              "senders": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "path": "out copy/tests-D1-C0/out115.txt",
+          "newview_line": 1867,
+          "receiver": 0,
+          "newview_body": {
+            "type": "NEW-VIEW",
+            "new-view-number": 2,
+            "view-change-proofs": [
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 2,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 2,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 0
+              },
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 2,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 2
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 2
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 2
+              },
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 2,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 3
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 2,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 3
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 3
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 3
+              },
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 2,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 2,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 0
+              },
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 2,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 2
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 2
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 2
+              },
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 2,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 3
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 2,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 3
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 3
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 3
+              }
+            ],
+            "prepared-proofs": [
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 2,
+                "seq-number": 0,
+                "digest": "",
+                "operation": null,
+                "timestamp": 0,
+                "client": ""
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 0,
+                "seq-number": 1,
+                "digest": "",
+                "operation": {
+                  "first": 2,
+                  "second": 2
+                },
+                "timestamp": 1,
+                "client": "client-0"
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 1,
+                "seq-number": 2,
+                "digest": "",
+                "operation": {
+                  "first": 1,
+                  "second": 1
+                },
+                "timestamp": 0,
+                "client": "client-0"
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 1,
+                "seq-number": 3,
+                "digest": "",
+                "operation": {
+                  "first": 1,
+                  "second": 1
+                },
+                "timestamp": 0,
+                "client": "client-0"
+              }
+            ]
+          },
+          "prior_viewchange_bodies": [
+            {
+              "view": 3,
+              "last_seq": 0,
+              "body": {
+                "checkpoint-proofs": [],
+                "last-seq-number": 0,
+                "new-view-number": 3,
+                "prepared-proofs": [
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "seq-number": 1,
+                        "timestamp": 1,
+                        "type": "PRE-PREPARE",
+                        "view-number": 0
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 3,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 0,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      }
+                    ],
+                    "seq-number": 1
+                  }
+                ],
+                "type": "VIEW-CHANGE"
+              },
+              "senders": [
+                1
+              ]
+            },
+            {
+              "view": 3,
+              "last_seq": 0,
+              "body": {
+                "checkpoint-proofs": [],
+                "last-seq-number": 0,
+                "new-view-number": 3,
+                "prepared-proofs": [
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "seq-number": 1,
+                        "timestamp": 1,
+                        "type": "PRE-PREPARE",
+                        "view-number": 0
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 3,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 0,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      }
+                    ],
+                    "seq-number": 1
+                  },
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "seq-number": 2,
+                        "timestamp": 0,
+                        "type": "PRE-PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 3,
+                        "seq-number": 2,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 0,
+                        "seq-number": 2,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      }
+                    ],
+                    "seq-number": 2
+                  },
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "seq-number": 3,
+                        "timestamp": 0,
+                        "type": "PRE-PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 3,
+                        "seq-number": 3,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 0,
+                        "seq-number": 3,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      }
+                    ],
+                    "seq-number": 3
+                  }
+                ],
+                "type": "VIEW-CHANGE"
+              },
+              "senders": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "path": "out copy/tests-D1-C0/out115.txt",
+          "newview_line": 1868,
+          "receiver": 1,
+          "newview_body": {
+            "type": "NEW-VIEW",
+            "new-view-number": 2,
+            "view-change-proofs": [
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 2,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 2,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 0
+              },
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 2,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 2
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 2
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 2
+              },
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 2,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 3
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 2,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 3
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 3
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 3
+              },
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 2,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 2,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 0
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 0
+              },
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 2,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 2
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 2
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 3
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 2
+              },
+              {
+                "type": "VIEW-CHANGE",
+                "new-view-number": 2,
+                "last-seq-number": 0,
+                "checkpoint-proofs": [],
+                "prepared-proofs": [
+                  {
+                    "seq-number": 1,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 0,
+                        "seq-number": 1,
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "timestamp": 1,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 3
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 1,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 2,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 3
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 2,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seq-number": 3,
+                    "messages": [
+                      {
+                        "type": "PRE-PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "timestamp": 0,
+                        "client": "client-0"
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 3
+                      },
+                      {
+                        "type": "PREPARE",
+                        "view-number": 1,
+                        "seq-number": 3,
+                        "digest": "",
+                        "replica-id": 0
+                      }
+                    ]
+                  }
+                ],
+                "replica-id": 3
+              }
+            ],
+            "prepared-proofs": [
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 2,
+                "seq-number": 0,
+                "digest": "",
+                "operation": null,
+                "timestamp": 0,
+                "client": ""
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 0,
+                "seq-number": 1,
+                "digest": "",
+                "operation": {
+                  "first": 2,
+                  "second": 2
+                },
+                "timestamp": 1,
+                "client": "client-0"
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 1,
+                "seq-number": 2,
+                "digest": "",
+                "operation": {
+                  "first": 1,
+                  "second": 1
+                },
+                "timestamp": 0,
+                "client": "client-0"
+              },
+              {
+                "type": "PRE-PREPARE",
+                "view-number": 1,
+                "seq-number": 3,
+                "digest": "",
+                "operation": {
+                  "first": 1,
+                  "second": 1
+                },
+                "timestamp": 0,
+                "client": "client-0"
+              }
+            ]
+          },
+          "prior_viewchange_bodies": [
+            {
+              "view": 3,
+              "last_seq": 0,
+              "body": {
+                "checkpoint-proofs": [],
+                "last-seq-number": 0,
+                "new-view-number": 3,
+                "prepared-proofs": [
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "seq-number": 1,
+                        "timestamp": 1,
+                        "type": "PRE-PREPARE",
+                        "view-number": 0
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 3,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 0,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      }
+                    ],
+                    "seq-number": 1
+                  },
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "seq-number": 2,
+                        "timestamp": 0,
+                        "type": "PRE-PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 3,
+                        "seq-number": 2,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 0,
+                        "seq-number": 2,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      }
+                    ],
+                    "seq-number": 2
+                  },
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "seq-number": 3,
+                        "timestamp": 0,
+                        "type": "PRE-PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 3,
+                        "seq-number": 3,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 0,
+                        "seq-number": 3,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      }
+                    ],
+                    "seq-number": 3
+                  }
+                ],
+                "type": "VIEW-CHANGE"
+              },
+              "senders": [
+                3
+              ]
+            },
+            {
+              "view": 3,
+              "last_seq": 0,
+              "body": {
+                "checkpoint-proofs": [],
+                "last-seq-number": 0,
+                "new-view-number": 3,
+                "prepared-proofs": [
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 2,
+                          "second": 2
+                        },
+                        "seq-number": 1,
+                        "timestamp": 1,
+                        "type": "PRE-PREPARE",
+                        "view-number": 0
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 0,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 3,
+                        "seq-number": 1,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      }
+                    ],
+                    "seq-number": 1
+                  },
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "seq-number": 2,
+                        "timestamp": 0,
+                        "type": "PRE-PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 0,
+                        "seq-number": 2,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 3,
+                        "seq-number": 2,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      }
+                    ],
+                    "seq-number": 2
+                  },
+                  {
+                    "messages": [
+                      {
+                        "client": "client-0",
+                        "digest": "",
+                        "operation": {
+                          "first": 1,
+                          "second": 1
+                        },
+                        "seq-number": 3,
+                        "timestamp": 0,
+                        "type": "PRE-PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 0,
+                        "seq-number": 3,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      },
+                      {
+                        "digest": "",
+                        "replica-id": 3,
+                        "seq-number": 3,
+                        "type": "PREPARE",
+                        "view-number": 1
+                      }
+                    ],
+                    "seq-number": 3
+                  }
+                ],
+                "type": "VIEW-CHANGE"
+              },
+              "senders": [
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "qualification": "Single-predicate sensitivity with unchanged historical delivery reconstruction. Not full ranking or a uniquely mandated identity policy."
+    }
+  },
+  "production_sources_unchanged": true
+}

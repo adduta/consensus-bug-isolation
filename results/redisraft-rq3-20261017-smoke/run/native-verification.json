@@ -1,0 +1,99 @@
+{
+  "R-N": {
+    "passed": true,
+    "production_log": "R-N-native-isolation.log",
+    "rounds": [
+      {
+        "assigned": [
+          "run_0/iter_04627",
+          "run_0/iter_21297"
+        ],
+        "eligible_candidates": 57,
+        "failure_false": 0,
+        "failure_true": 2,
+        "importance": 0.1935178768051112,
+        "increase": 0.11428571428571432,
+        "predicate": "\"Predicate(at least 2 AppendEntriesResp -> RequestVote where index lt index)\" > 0",
+        "rank": 1,
+        "remaining_failures": 3,
+        "successful_false": 2,
+        "successful_true": 3
+      },
+      {
+        "assigned": [
+          "run_0/iter_14807"
+        ],
+        "eligible_candidates": 35,
+        "failure_false": 0,
+        "failure_true": 1,
+        "importance": 0,
+        "increase": 0.0050167224080267525,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where )\" > 1",
+        "rank": 2,
+        "remaining_failures": 1,
+        "successful_false": 3,
+        "successful_true": 22
+      }
+    ]
+  },
+  "R-NR": {
+    "passed": true,
+    "production_log": "R-NR-native-isolation.log",
+    "rounds": [
+      {
+        "assigned": [
+          "run_0/iter_04627",
+          "run_0/iter_21297"
+        ],
+        "eligible_candidates": 88,
+        "failure_false": 0,
+        "failure_true": 2,
+        "importance": 0.292613163538056,
+        "increase": 0.19047619047619047,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> LogRestore where commit lt index)\" > 0",
+        "rank": 1,
+        "remaining_failures": 3,
+        "successful_false": 8,
+        "successful_true": 4
+      },
+      {
+        "assigned": [
+          "run_0/iter_14807"
+        ],
+        "eligible_candidates": 73,
+        "failure_false": 0,
+        "failure_true": 1,
+        "importance": 0,
+        "increase": 0.0050167224080267525,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where )\" > 1",
+        "rank": 2,
+        "remaining_failures": 1,
+        "successful_false": 3,
+        "successful_true": 22
+      }
+    ]
+  },
+  "R-NRD": {
+    "passed": true,
+    "production_log": "R-NRD-native-isolation.log",
+    "rounds": [
+      {
+        "assigned": [
+          "run_0/iter_04627",
+          "run_0/iter_14807",
+          "run_0/iter_21297"
+        ],
+        "eligible_candidates": 826,
+        "failure_false": 0,
+        "failure_true": 3,
+        "importance": 0.9433962264150942,
+        "increase": 0.8928571428571429,
+        "predicate": "\"Predicate(at least 1 LogRestore -> LogRead where applied eq target)\" > 0",
+        "rank": 1,
+        "remaining_failures": 3,
+        "successful_false": 25,
+        "successful_true": 0
+      }
+    ]
+  }
+}

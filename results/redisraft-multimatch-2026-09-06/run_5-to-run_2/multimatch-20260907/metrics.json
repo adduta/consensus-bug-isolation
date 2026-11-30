@@ -1,0 +1,55 @@
+{
+  "assessed": 2729,
+  "excluded": 46,
+  "excluded_multilabel": 46,
+  "excluded_unknown": 0,
+  "assigned_coverage": 1.0,
+  "bcubed": {
+    "precision": 0.6637621074462264,
+    "recall": 0.2057596799230115,
+    "f1": 0.31413929071604285
+  },
+  "pairwise": {
+    "precision": 0.7530241709580986,
+    "recall": 0.1948835725677831,
+    "f1": 0.30963359391989265,
+    "same_family_same_group": 336028,
+    "different_family_same_group": 110210,
+    "same_family_different_group": 1388222
+  },
+  "ari": 0.1472033154047767,
+  "groups": 32,
+  "unassigned": 0,
+  "frequent_best_group": {
+    "precision": 0.824091671842986,
+    "recall": 0.36237201553466614,
+    "f1": 0.471500088124839,
+    "execution_coverage": 1.0
+  },
+  "per_family": {
+    "first_log_index_assertion": {
+      "support": 1245,
+      "matched_group": 0,
+      "precision": 0.903822441430333,
+      "recall": 0.5887550200803213,
+      "f1": 0.7130350194552529,
+      "tp": 733,
+      "fragmentation": 21,
+      "largest_fragment_recall": 0.5887550200803213,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "log_entry_read": {
+      "support": 1456,
+      "matched_group": 21,
+      "precision": 0.7443609022556391,
+      "recall": 0.13598901098901098,
+      "f1": 0.22996515679442509,
+      "tp": 198,
+      "fragmentation": 32,
+      "largest_fragment_recall": 0.13598901098901098,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    }
+  }
+}

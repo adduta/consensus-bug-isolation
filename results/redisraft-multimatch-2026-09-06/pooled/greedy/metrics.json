@@ -1,0 +1,57 @@
+{
+  "assessed": 5491,
+  "excluded": 88,
+  "excluded_multilabel": 88,
+  "excluded_unknown": 0,
+  "assigned_coverage": 0.9998178838098707,
+  "bcubed": {
+    "precision": 0.6103510235992627,
+    "recall": 0.1487897479360696,
+    "f1": 0.23925463723991186
+  },
+  "pairwise": {
+    "precision": 0.5265758400296352,
+    "recall": 0.14148105655349466,
+    "f1": 0.2230364107727351,
+    "same_family_same_group": 992200,
+    "different_family_same_group": 892049,
+    "same_family_different_group": 6020753
+  },
+  "ari": 0.032338772701523744,
+  "groups": 34,
+  "unassigned": 1,
+  "frequent_best_group": {
+    "precision": 0.49171636845593114,
+    "recall": 0.2807212166183473,
+    "f1": 0.35678507842840146,
+    "execution_coverage": 0.9998309097057829
+  },
+  "per_family": {
+    "first_log_index_assertion": {
+      "support": 2472,
+      "matched_group": 10,
+      "precision": 0.5950960901259112,
+      "recall": 0.36326860841423947,
+      "f1": 0.45114292891233354,
+      "tp": 898,
+      "fragmentation": 19,
+      "largest_fragment_recall": 0.36326860841423947,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "log_entry_read": {
+      "support": 2957,
+      "matched_group": 10,
+      "precision": 0.388336646785951,
+      "recall": 0.19817382482245519,
+      "f1": 0.2624272279444693,
+      "tp": 586,
+      "fragmentation": 33,
+      "largest_fragment_recall": 0.19817382482245519,
+      "execution_coverage": 0.9996618194115657,
+      "unidentified": [
+        "run_5/15123"
+      ]
+    }
+  }
+}

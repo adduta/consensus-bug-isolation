@@ -1,0 +1,25 @@
+[
+  {
+    "assigned": 1,
+    "f0_5": 1.0,
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "known": 1,
+    "label": "redisraft_info_log_entry_decode_failure",
+    "precision": 1.0,
+    "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index)\" > 1",
+    "rank": 1,
+    "recall": 1.0,
+    "support": 1,
+    "tied_best_labels": [
+      "redisraft_info_log_entry_decode_failure",
+      "redisraft_persisted_log_entry_decode_failure_unknown_caller",
+      "redisraft_requestvote_last_log_entry_decode_failure",
+      "redisraft_restore_log_entry_decode_failure"
+    ],
+    "tn": 0,
+    "tp": 1,
+    "unknown": 0
+  }
+]

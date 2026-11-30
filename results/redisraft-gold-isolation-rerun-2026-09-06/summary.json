@@ -1,0 +1,572 @@
+{
+  "dispatch": {
+    "n": 49961,
+    "failures": 5579,
+    "reference_coverage": {
+      "total_failures": 5579,
+      "assessed_failures": 952,
+      "excluded_failures": 4627,
+      "fraction": 0.17063989962358847,
+      "statuses": {
+        "unresolved": 4564,
+        "matched": 952,
+        "partial": 63
+      }
+    },
+    "label_version": "redisraft-bug-ids-v2",
+    "groups": 38,
+    "unassigned": 1,
+    "macro": {
+      "precision": 0.6218270034059508,
+      "recall": 0.2609329312865497,
+      "f1": 0.31984253813593383,
+      "execution_coverage": 1.0
+    },
+    "frequent_macro": {
+      "precision": 0.6218270034059508,
+      "recall": 0.2609329312865497,
+      "f1": 0.31984253813593383,
+      "execution_coverage": 1.0
+    },
+    "merging_groups": 14,
+    "per_label": {
+      "Bug 1": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 2": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 3": {
+        "support": 960,
+        "matched_group": 13,
+        "precision": 0.9415204678362573,
+        "recall": 0.16770833333333332,
+        "f1": 0.28470380194518125,
+        "tp": 161,
+        "fragmentation": 34,
+        "largest_fragment_recall": 0.16770833333333332,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "Bug 4": {
+        "support": 10,
+        "matched_group": 37,
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615384615384615,
+        "tp": 3,
+        "fragmentation": 7,
+        "largest_fragment_recall": 0.3,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "Bug 5": {
+        "support": 38,
+        "matched_group": 6,
+        "precision": 0.23809523809523808,
+        "recall": 0.13157894736842105,
+        "f1": 0.1694915254237288,
+        "tp": 5,
+        "fragmentation": 10,
+        "largest_fragment_recall": 0.21052631578947367,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "Bug 6": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 7": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 8": {
+        "support": 9,
+        "matched_group": 18,
+        "precision": 0.3076923076923077,
+        "recall": 0.4444444444444444,
+        "f1": 0.3636363636363637,
+        "tp": 4,
+        "fragmentation": 5,
+        "largest_fragment_recall": 0.4444444444444444,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "Bug 9": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 10": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 11": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 12": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 13": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      }
+    },
+    "identical_to_previous_groups": true
+  },
+  "scheduler": {
+    "n": 49961,
+    "failures": 5579,
+    "reference_coverage": {
+      "total_failures": 5579,
+      "assessed_failures": 952,
+      "excluded_failures": 4627,
+      "fraction": 0.17063989962358847,
+      "statuses": {
+        "unresolved": 4564,
+        "matched": 952,
+        "partial": 63
+      }
+    },
+    "label_version": "redisraft-bug-ids-v2",
+    "groups": 34,
+    "unassigned": 1,
+    "macro": {
+      "precision": 0.6699039264828739,
+      "recall": 0.15537737573099414,
+      "f1": 0.23592645421984987,
+      "execution_coverage": 1.0
+    },
+    "frequent_macro": {
+      "precision": 0.6699039264828739,
+      "recall": 0.15537737573099414,
+      "f1": 0.23592645421984987,
+      "execution_coverage": 1.0
+    },
+    "merging_groups": 14,
+    "per_label": {
+      "Bug 1": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 2": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 3": {
+        "support": 960,
+        "matched_group": 10,
+        "precision": 0.9415204678362573,
+        "recall": 0.16770833333333332,
+        "f1": 0.28470380194518125,
+        "tp": 161,
+        "fragmentation": 29,
+        "largest_fragment_recall": 0.16770833333333332,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "Bug 4": {
+        "support": 10,
+        "matched_group": 32,
+        "precision": 1.0,
+        "recall": 0.1,
+        "f1": 0.18181818181818182,
+        "tp": 1,
+        "fragmentation": 8,
+        "largest_fragment_recall": 0.2,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "Bug 5": {
+        "support": 38,
+        "matched_group": 6,
+        "precision": 0.23809523809523808,
+        "recall": 0.13157894736842105,
+        "f1": 0.1694915254237288,
+        "tp": 5,
+        "fragmentation": 9,
+        "largest_fragment_recall": 0.21052631578947367,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "Bug 6": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 7": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 8": {
+        "support": 9,
+        "matched_group": 1,
+        "precision": 0.5,
+        "recall": 0.2222222222222222,
+        "f1": 0.30769230769230765,
+        "tp": 2,
+        "fragmentation": 6,
+        "largest_fragment_recall": 0.2222222222222222,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "Bug 9": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 10": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 11": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 12": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 13": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      }
+    },
+    "identical_to_previous_groups": true
+  },
+  "pred": {
+    "n": 49961,
+    "failures": 5579,
+    "reference_coverage": {
+      "total_failures": 5579,
+      "assessed_failures": 952,
+      "excluded_failures": 4627,
+      "fraction": 0.17063989962358847,
+      "statuses": {
+        "unresolved": 4564,
+        "matched": 952,
+        "partial": 63
+      }
+    },
+    "label_version": "redisraft-bug-ids-v2",
+    "groups": 2,
+    "unassigned": 0,
+    "macro": {
+      "precision": 0.2520948877398148,
+      "recall": 0.993421052631579,
+      "f1": 0.27209873943156915,
+      "execution_coverage": 1.0
+    },
+    "frequent_macro": {
+      "precision": 0.2520948877398148,
+      "recall": 0.993421052631579,
+      "f1": 0.27209873943156915,
+      "execution_coverage": 1.0
+    },
+    "merging_groups": 1,
+    "per_label": {
+      "Bug 1": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0.0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 2": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0.0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 3": {
+        "support": 960,
+        "matched_group": 0,
+        "precision": 0.9495548961424333,
+        "recall": 1.0,
+        "f1": 0.9741248097412482,
+        "tp": 960,
+        "fragmentation": 1,
+        "largest_fragment_recall": 1.0,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "Bug 4": {
+        "support": 10,
+        "matched_group": 0,
+        "precision": 0.010515247108307046,
+        "recall": 1.0,
+        "f1": 0.020811654526534863,
+        "tp": 10,
+        "fragmentation": 1,
+        "largest_fragment_recall": 1.0,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "Bug 5": {
+        "support": 38,
+        "matched_group": 0,
+        "precision": 0.038865546218487396,
+        "recall": 0.9736842105263158,
+        "f1": 0.07474747474747476,
+        "tp": 37,
+        "fragmentation": 2,
+        "largest_fragment_recall": 0.9736842105263158,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "Bug 6": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0.0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 7": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0.0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 8": {
+        "support": 9,
+        "matched_group": 0,
+        "precision": 0.00944386149003148,
+        "recall": 1.0,
+        "f1": 0.018711018711018716,
+        "tp": 9,
+        "fragmentation": 1,
+        "largest_fragment_recall": 1.0,
+        "execution_coverage": 1.0,
+        "unidentified": []
+      },
+      "Bug 9": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0.0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 10": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0.0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 11": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0.0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 12": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0.0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      },
+      "Bug 13": {
+        "support": 0,
+        "matched_group": null,
+        "precision": 0.0,
+        "recall": 0,
+        "f1": 0,
+        "tp": 0,
+        "fragmentation": 0,
+        "largest_fragment_recall": null,
+        "execution_coverage": null,
+        "unidentified": []
+      }
+    },
+    "identical_to_previous_groups": true
+  }
+}

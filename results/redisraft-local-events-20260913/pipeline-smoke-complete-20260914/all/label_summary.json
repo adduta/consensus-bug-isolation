@@ -1,0 +1,78 @@
+{
+  "version": "2.3",
+  "script_sha256": "def99830dbc9afc42fe9ce199c4cb92089ff287d348f41247a84fc4ceeffef46",
+  "inputs": [
+    {
+      "run": 0,
+      "directory": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-local-events-20260913\\pipeline-smoke-complete-20260914\\cohort",
+      "scenario_count": 14,
+      "scenario_ids": [
+        20,
+        29,
+        34,
+        60,
+        67,
+        70,
+        71,
+        72,
+        74,
+        75,
+        76,
+        80,
+        81,
+        82
+      ]
+    }
+  ],
+  "counts": {
+    "no_recorded_failure": 13,
+    "total_scenarios": 14,
+    "bug_report_scenarios": 1,
+    "log_failure_marker_scenarios": 1,
+    "recorded_failure_scenarios": 1,
+    "status_failure_scenarios": 0,
+    "status_redis_bug_scenarios": 0,
+    "multi_label_scenarios": 0,
+    "multi_root_cause_scenarios": 0,
+    "specific_root_cause_scenarios": 1,
+    "fully_resolved_root_cause_scenarios": 1,
+    "scheduled_crash_choices": 140,
+    "sigint_notices": 113,
+    "instrumentation_path_scenarios": 0,
+    "diagnostic_callback_scenarios": 0,
+    "interleaved_stack_scenarios": 0,
+    "unmatched_failure": 1
+  },
+  "per_bug_scenarios": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0
+  },
+  "per_artifact_rule_scenarios": {
+    "raft_get_entry_from_idx": 1
+  },
+  "per_rule_scenarios": {},
+  "per_failure_label_scenarios": {
+    "requestvote_log_read": 1
+  },
+  "per_root_cause_scenarios": {
+    "redisraft_requestvote_last_log_entry_decode_failure": 1
+  },
+  "per_review_status_scenarios": {
+    "confirmed": 1,
+    "not_applicable": 13
+  },
+  "unresolved_root_cause_groups": [],
+  "failure_scope": "Union of crash/assertion text, status redis_bug=true, and status success=false; not a client-history oracle",
+  "unmatched_groups": 1
+}

@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-09-09T20:30:28.256526+00:00",
+  "command": [
+    "scripts/label_redisraft_directory.py",
+    "--input",
+    "redisraft/receiver-logging-run-20260908/full-25000/run",
+    "--out",
+    "results/redisraft-receiver-labels-v1.2-20260909",
+    "--expected-count",
+    "24808",
+    "--run-id",
+    "0",
+    "--labeller",
+    "C:/modelfuzz_artifact/scripts/label_redisraft.py"
+  ],
+  "python": "3.12.14",
+  "input": "C:\\thesis\\consensus-bug-isolation\\redisraft\\receiver-logging-run-20260908\\full-25000\\run",
+  "run_id": 0,
+  "run_id_scope": "Local to this campaign output; not historical run_0",
+  "expected_count": 24808,
+  "wrapper_sha256": "c92f6a4a85874553d8eb69015d8f4fcf5cdf25a2d6c1828088509e8fd7d096f0",
+  "labeller_sha256": "6ee3902c20080cbcbb9e3c45fc460626e7ca8a57c3a158c18e895346e8537ecb",
+  "status": "completed",
+  "classification_rules_changed": false,
+  "attribution_incomplete": true,
+  "completed_at": "2026-09-09T20:55:57.494894+00:00"
+}

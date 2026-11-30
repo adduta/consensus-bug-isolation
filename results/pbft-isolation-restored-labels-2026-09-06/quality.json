@@ -1,0 +1,372 @@
+{
+  "per_label": {
+    "Operation Corruption": {
+      "support": 52,
+      "matched_group": 1,
+      "precision": 1.0,
+      "recall": 0.8653846153846154,
+      "f1": 0.9278350515463918,
+      "tp": 45,
+      "fragmentation": 4,
+      "largest_fragment_recall": 0.8653846153846154,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "View-Change Fault": {
+      "support": 22,
+      "matched_group": 3,
+      "precision": 0.14285714285714285,
+      "recall": 0.13636363636363635,
+      "f1": 0.1395348837209302,
+      "tp": 3,
+      "fragmentation": 5,
+      "largest_fragment_recall": 0.5909090909090909,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "Execution Timeout": {
+      "support": 342,
+      "matched_group": 0,
+      "precision": 0.9396551724137931,
+      "recall": 0.6374269005847953,
+      "f1": 0.7595818815331011,
+      "tp": 218,
+      "fragmentation": 17,
+      "largest_fragment_recall": 0.6374269005847953,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "Agreement Violation": {
+      "support": 41,
+      "matched_group": 1,
+      "precision": 0.6888888888888889,
+      "recall": 0.7560975609756098,
+      "f1": 0.7209302325581395,
+      "tp": 31,
+      "fragmentation": 5,
+      "largest_fragment_recall": 0.7560975609756098,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "Unclassified Error": {
+      "support": 1,
+      "matched_group": 3,
+      "precision": 0.047619047619047616,
+      "recall": 1.0,
+      "f1": 0.0909090909090909,
+      "tp": 1,
+      "fragmentation": 1,
+      "largest_fragment_recall": 1.0,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    }
+  },
+  "macro": {
+    "precision": 0.5638040503557745,
+    "recall": 0.6790545426617314,
+    "f1": 0.5277582280535307,
+    "execution_coverage": 1.0
+  },
+  "groups": [
+    {
+      "n": 232,
+      "label_counts": {
+        "Execution Timeout": 218,
+        "View-Change Fault": 13,
+        "Operation Corruption": 1
+      },
+      "membership_purity": 0.9396551724137931,
+      "exclusive_labels_present": 3,
+      "merges_distinct_exclusive_labels": true,
+      "exclusive_counts": {
+        "Execution Timeout": 218,
+        "View-Change Fault": 13,
+        "Operation Corruption": 1
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 45,
+      "label_counts": {
+        "Operation Corruption": 45,
+        "Agreement Violation": 31
+      },
+      "membership_purity": 1.0,
+      "exclusive_labels_present": 1,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {
+        "Operation Corruption": 14
+      },
+      "multilabel": 31,
+      "unknown": 0
+    },
+    {
+      "n": 50,
+      "label_counts": {
+        "Execution Timeout": 45,
+        "View-Change Fault": 4,
+        "Agreement Violation": 1
+      },
+      "membership_purity": 0.9,
+      "exclusive_labels_present": 3,
+      "merges_distinct_exclusive_labels": true,
+      "exclusive_counts": {
+        "Execution Timeout": 45,
+        "View-Change Fault": 4,
+        "Agreement Violation": 1
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 21,
+      "label_counts": {
+        "Execution Timeout": 17,
+        "Unclassified Error": 1,
+        "View-Change Fault": 3,
+        "Agreement Violation": 1
+      },
+      "membership_purity": 0.8095238095238095,
+      "exclusive_labels_present": 3,
+      "merges_distinct_exclusive_labels": true,
+      "exclusive_counts": {
+        "Execution Timeout": 17,
+        "Unclassified Error": 1,
+        "View-Change Fault": 2
+      },
+      "multilabel": 1,
+      "unknown": 0
+    },
+    {
+      "n": 9,
+      "label_counts": {
+        "Execution Timeout": 9
+      },
+      "membership_purity": 1.0,
+      "exclusive_labels_present": 1,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {
+        "Execution Timeout": 9
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 7,
+      "label_counts": {
+        "Execution Timeout": 7
+      },
+      "membership_purity": 1.0,
+      "exclusive_labels_present": 1,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {
+        "Execution Timeout": 7
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 5,
+      "label_counts": {
+        "Operation Corruption": 5,
+        "Agreement Violation": 5
+      },
+      "membership_purity": 1.0,
+      "exclusive_labels_present": 0,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {},
+      "multilabel": 5,
+      "unknown": 0
+    },
+    {
+      "n": 10,
+      "label_counts": {
+        "Execution Timeout": 10
+      },
+      "membership_purity": 1.0,
+      "exclusive_labels_present": 1,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {
+        "Execution Timeout": 10
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 4,
+      "label_counts": {
+        "Execution Timeout": 3,
+        "View-Change Fault": 1
+      },
+      "membership_purity": 0.75,
+      "exclusive_labels_present": 2,
+      "merges_distinct_exclusive_labels": true,
+      "exclusive_counts": {
+        "Execution Timeout": 3,
+        "View-Change Fault": 1
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 3,
+      "label_counts": {
+        "Execution Timeout": 3
+      },
+      "membership_purity": 1.0,
+      "exclusive_labels_present": 1,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {
+        "Execution Timeout": 3
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 4,
+      "label_counts": {
+        "Execution Timeout": 4
+      },
+      "membership_purity": 1.0,
+      "exclusive_labels_present": 1,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {
+        "Execution Timeout": 4
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 3,
+      "label_counts": {
+        "Agreement Violation": 3,
+        "Operation Corruption": 1
+      },
+      "membership_purity": 1.0,
+      "exclusive_labels_present": 1,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {
+        "Agreement Violation": 2
+      },
+      "multilabel": 1,
+      "unknown": 0
+    },
+    {
+      "n": 3,
+      "label_counts": {
+        "Execution Timeout": 3
+      },
+      "membership_purity": 1.0,
+      "exclusive_labels_present": 1,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {
+        "Execution Timeout": 3
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 2,
+      "label_counts": {
+        "Execution Timeout": 2
+      },
+      "membership_purity": 1.0,
+      "exclusive_labels_present": 1,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {
+        "Execution Timeout": 2
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 4,
+      "label_counts": {
+        "Execution Timeout": 4
+      },
+      "membership_purity": 1.0,
+      "exclusive_labels_present": 1,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {
+        "Execution Timeout": 4
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 4,
+      "label_counts": {
+        "Execution Timeout": 4
+      },
+      "membership_purity": 1.0,
+      "exclusive_labels_present": 1,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {
+        "Execution Timeout": 4
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 2,
+      "label_counts": {
+        "View-Change Fault": 1,
+        "Execution Timeout": 1
+      },
+      "membership_purity": 0.5,
+      "exclusive_labels_present": 2,
+      "merges_distinct_exclusive_labels": true,
+      "exclusive_counts": {
+        "View-Change Fault": 1,
+        "Execution Timeout": 1
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 3,
+      "label_counts": {
+        "Execution Timeout": 3
+      },
+      "membership_purity": 1.0,
+      "exclusive_labels_present": 1,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {
+        "Execution Timeout": 3
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 2,
+      "label_counts": {
+        "Execution Timeout": 2
+      },
+      "membership_purity": 1.0,
+      "exclusive_labels_present": 1,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {
+        "Execution Timeout": 2
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 7,
+      "label_counts": {
+        "Execution Timeout": 7
+      },
+      "membership_purity": 1.0,
+      "exclusive_labels_present": 1,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {
+        "Execution Timeout": 7
+      },
+      "multilabel": 0,
+      "unknown": 0
+    }
+  ],
+  "matching": "Independent maximum F1 per reference label; ties use earliest group; many-to-one allowed.",
+  "merging_groups": 5
+}

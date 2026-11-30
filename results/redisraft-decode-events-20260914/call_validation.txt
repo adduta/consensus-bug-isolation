@@ -1,0 +1,24 @@
+
+
+def validate_calls(streams):
+    """Check call linkage; an unfinished call is allowed when a node is killed."""
+    for stream in streams.values():
+        started = {}
+        finished = set()
+        for event in stream:
+            if not isinstance(event, (LogRead, LogDecode)):
+                continue
+            key = event.call_id
+            signature = (type(event), event.target, event.context, event.read_id)
+            if event.phase == 0:
+                if key in started:
+                    raise ValueError('Reused local call identity')
+                if isinstance(event, LogDecode) and event.read_id:
+                    parent = started.get(event.read_id)
+                    if parent != (LogRead, event.target, event.context, event.read_id) or event.read_id in finished:
+                        raise ValueError('Decode has no active matching read')
+                started[key] = signature
+            else:
+                if started.get(key) != signature or key in finished:
+                    raise ValueError('Return has no matching unique attempt')
+                finished.add(key)

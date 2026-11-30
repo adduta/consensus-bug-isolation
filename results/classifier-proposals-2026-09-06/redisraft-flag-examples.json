@@ -1,0 +1,514 @@
+{
+  "truncated": [
+    {
+      "id": "run_0/00011",
+      "eligible": true,
+      "family": "node_addition_flag",
+      "node": 1,
+      "report": 0,
+      "header": "1730:M 25 May 2026 15:43:05.105 # Redis 255.255.255 crashed by signal: 11, si_code: 1\n1730:M 25 May 2026 15:43:05.105 # Accessing address: 0x30\n1730:M 25 May 2026 15:43:05.105 # Crashed running the instruction at: 0x7f8174bb4bd4\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x4)[0x7f8174bb4bd4]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x4)[0x7f8174bb4bd4]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_apply_cfg_change+0xb5)[0x7f8174bb0035]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_apply_entry+0x136)[0x7f8174bb1226]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_apply_all+0x46)[0x7f8174bb1306]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_exec_operations+0x50)[0x7f8174bb3550]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_flush+0x4b)[0x7f8174bb35eb]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x41)[0x7f8174ba1701]"
+      ]
+    },
+    {
+      "id": "run_0/00022",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 2,
+      "report": 0,
+      "header": "3688:M 25 May 2026 15:43:16.336 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n3688:M 25 May 2026 15:43:16.336 # Crashed running the instruction at: 0x7f56600da9fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)[0x7f565f7b070e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)[0x7f565f79fedb]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(moduleTimerHandler+0x21c)[0x5580da51798c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(+0x81705)[0x5580da421705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(aeMain+0x1c8)[0x5580da42bcb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(main+0x3cd)[0x5580da420e2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(_start+0x2a)[0x5580da4215aa]"
+      ]
+    },
+    {
+      "id": "run_0/00023",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 2,
+      "report": 0,
+      "header": "3700:M 25 May 2026 15:43:16.382 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n3700:M 25 May 2026 15:43:16.382 # Crashed running the instruction at: 0x7f95982c79fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)[0x7f95979b070e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)[0x7f959799fedb]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(moduleTimerHandler+0x21c)[0x56175231d98c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(+0x81705)[0x561752227705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(aeMain+0x1c8)[0x561752231cb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(main+0x3cd)[0x561752226e2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(_start+0x2a)[0x5617522275aa]"
+      ]
+    },
+    {
+      "id": "run_0/00046",
+      "eligible": true,
+      "family": "node_addition_flag",
+      "node": 1,
+      "report": 0,
+      "header": "6832:M 25 May 2026 15:43:37.136 # Redis 255.255.255 crashed by signal: 11, si_code: 1\n6832:M 25 May 2026 15:43:37.136 # Accessing address: 0x30\n6832:M 25 May 2026 15:43:37.136 # Crashed running the instruction at: 0x7fe730e92bd4\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x4)[0x7fe730e92bd4]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x4)[0x7fe730e92bd4]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_apply_cfg_change+0xb5)[0x7fe730e8e035]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_apply_entry+0x136)[0x7fe730e8f226]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_apply_all+0x46)[0x7fe730e8f306]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_exec_operations+0x50)[0x7fe730e91550]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_flush+0x4b)[0x7fe730e915eb]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x41)[0x7fe730e7f701]"
+      ]
+    },
+    {
+      "id": "run_0/00049",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 3,
+      "report": 1,
+      "header": "7274:M 25 May 2026 15:43:40.185 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n7274:M 25 May 2026 15:43:40.185 # Crashed running the instruction at: 0x7fa1825aa9fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)[0x7fa1824bf70e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)[0x7fa1824aeedb]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(moduleTimerHandler+0x21c)[0x55d774c7e98c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(+0x81705)[0x55d774b88705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(aeMain+0x1c8)[0x55d774b92cb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(main+0x3cd)[0x55d774b87e2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(_start+0x2a)[0x55d774b885aa]"
+      ]
+    },
+    {
+      "id": "run_0/00084",
+      "eligible": true,
+      "family": "log_entry_read",
+      "node": 1,
+      "report": 0,
+      "header": "12795:M 25 May 2026 15:44:10.879 # === ASSERTION FAILED ===\n12795:M 25 May 2026 15:44:10.879 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true\n12795:M 25 May 2026 15:44:10.879 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n12795:M 25 May 2026 15:44:10.879 # Crashed running the instruction at: 0x7fd4fbee79fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)[0x7fd4fb598312]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29850)[0x7fd4fb599850]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29997)[0x7fd4fb599997]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_entry_from_idx+0x1e)[0x7fd4fb5aef9e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0x3a)[0x7fd4fb5b534a]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_requestvote+0x253)[0x7fd4fb5afd73]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleTestNetworkMessage+0x217)[0x7fd4fb5a8807]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(poll_redis_test_messages+0x89)[0x7fd4fb5a88c9]"
+      ]
+    }
+  ],
+  "first_index_node_context_only": [
+    {
+      "id": "run_0/00022",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 2,
+      "report": 0,
+      "header": "3688:M 25 May 2026 15:43:16.336 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n3688:M 25 May 2026 15:43:16.336 # Crashed running the instruction at: 0x7f56600da9fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)[0x7f565f7b070e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)[0x7f565f79fedb]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(moduleTimerHandler+0x21c)[0x5580da51798c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(+0x81705)[0x5580da421705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(aeMain+0x1c8)[0x5580da42bcb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(main+0x3cd)[0x5580da420e2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(_start+0x2a)[0x5580da4215aa]"
+      ]
+    },
+    {
+      "id": "run_0/00023",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 2,
+      "report": 0,
+      "header": "3700:M 25 May 2026 15:43:16.382 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n3700:M 25 May 2026 15:43:16.382 # Crashed running the instruction at: 0x7f95982c79fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)[0x7f95979b070e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)[0x7f959799fedb]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(moduleTimerHandler+0x21c)[0x56175231d98c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(+0x81705)[0x561752227705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(aeMain+0x1c8)[0x561752231cb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(main+0x3cd)[0x561752226e2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(_start+0x2a)[0x5617522275aa]"
+      ]
+    },
+    {
+      "id": "run_0/00049",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 3,
+      "report": 0,
+      "header": "7077:M 25 May 2026 15:43:39.234 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n7077:M 25 May 2026 15:43:39.234 # Crashed running the instruction at: 0x7f14b49ee9fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)[0x7f14b490370e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)[0x7f14b48f2edb]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(moduleTimerHandler+0x21c)[0x55fe93b3198c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(+0x81705)[0x55fe93a3b705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(aeMain+0x1c8)[0x55fe93a45cb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(main+0x3cd)[0x55fe93a3ae2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(_start+0x2a)[0x55fe93a3b5aa]"
+      ]
+    },
+    {
+      "id": "run_0/00049",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 3,
+      "report": 1,
+      "header": "7274:M 25 May 2026 15:43:40.185 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n7274:M 25 May 2026 15:43:40.185 # Crashed running the instruction at: 0x7fa1825aa9fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)[0x7fa1824bf70e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)[0x7fa1824aeedb]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(moduleTimerHandler+0x21c)[0x55d774c7e98c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(+0x81705)[0x55d774b88705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(aeMain+0x1c8)[0x55d774b92cb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(main+0x3cd)[0x55d774b87e2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(_start+0x2a)[0x55d774b885aa]"
+      ]
+    },
+    {
+      "id": "run_0/00051",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 3,
+      "report": 0,
+      "header": "7132:M 25 May 2026 15:43:39.603 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n7132:M 25 May 2026 15:43:39.603 # Crashed running the instruction at: 0x7ffa003be9fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)[0x7ffa002d370e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)[0x7ffa002c2edb]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(moduleTimerHandler+0x21c)[0x5653f39e598c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(+0x81705)[0x5653f38ef705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(aeMain+0x1c8)[0x5653f38f9cb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(main+0x3cd)[0x5653f38eee2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(_start+0x2a)[0x5653f38ef5aa]"
+      ]
+    },
+    {
+      "id": "run_0/00053",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 3,
+      "report": 0,
+      "header": "7648:M 25 May 2026 15:43:42.626 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n7648:M 25 May 2026 15:43:42.626 # Crashed running the instruction at: 0x7fe6361d19fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)[0x7fe6360e670e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)[0x7fe6360d5edb]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(moduleTimerHandler+0x21c)[0x555ab612798c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(+0x81705)[0x555ab6031705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(aeMain+0x1c8)[0x555ab603bcb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(main+0x3cd)[0x555ab6030e2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(_start+0x2a)[0x555ab60315aa]"
+      ]
+    }
+  ],
+  "interleaved": [
+    {
+      "id": "run_0/00039",
+      "eligible": true,
+      "family": "log_entry_read",
+      "node": 1,
+      "report": 0,
+      "header": "5690:M 25 May 2026 15:43:30.448 # === ASSERTION FAILED ===\n5690:M 25 May 2026 15:43:30.448 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true\n5690:M 25 May 2026 15:43:30.448 # === ASSERTION FAILED ===\n5690:M 25 May 2026 15:43:30.448 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)[0x7f7358a29312]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29850)[0x7f7358a2a850]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)[0x7f7358a29312]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29997)[0x7f7358a2a997]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0x54)[0x7f7358a45734]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29850)[0x7f7358a2a850]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x159)[0x7f7358a30b79]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5001(moduleTimerHandler+0x21c)[0x55e27e4ae98c]"
+      ]
+    },
+    {
+      "id": "run_0/00050",
+      "eligible": true,
+      "family": "log_entry_read",
+      "node": 1,
+      "report": 0,
+      "header": "7359:M 25 May 2026 15:43:40.499 # === ASSERTION FAILED ===\n7359:M 25 May 2026 15:43:40.499 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true\n7359:M 25 May 2026 15:43:40.499 # === ASSERTION FAILED ===\n7359:M 25 May 2026 15:43:40.499 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)[0x7fe1ee8dd312]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29850)[0x7fe1ee8de850]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29997)[0x7fe1ee8de997]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_entry_from_idx+0x1e)[0x7fe1ee8f3f9e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0x3a)[0x7fe1ee8fa34a]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)[0x7fe1ee8dd312]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29850)[0x7fe1ee8de850]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29997)[0x7fe1ee8de997]"
+      ]
+    },
+    {
+      "id": "run_0/00201",
+      "eligible": true,
+      "family": "log_entry_read",
+      "node": 1,
+      "report": 0,
+      "header": "30091:M 25 May 2026 15:45:49.991 # === ASSERTION FAILED ===\n30091:M 25 May 2026 15:45:49.991 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true\n30091:M 25 May 2026 15:45:49.991 # === ASSERTION FAILED ===\n30091:M 25 May 2026 15:45:49.991 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)[0x7f7ca1744312]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29850)[0x7f7ca1745850]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)[0x7f7ca1744312]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29997)[0x7f7ca1745997]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29850)[0x7f7ca1745850]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29997)[0x7f7ca1745997]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0x54)[0x7f7ca1760734]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_entry_from_idx+0x1e)[0x7f7ca175af9e]"
+      ]
+    },
+    {
+      "id": "run_0/00229",
+      "eligible": true,
+      "family": "log_entry_read",
+      "node": 1,
+      "report": 0,
+      "header": "34382:M 25 May 2026 15:46:13.913 # === ASSERTION FAILED ===\n34382:M 25 May 2026 15:46:13.913 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true\n34382:M 25 May 2026 15:46:13.913 # === ASSERTION FAILED ===\n34382:M 25 May 2026 15:46:13.913 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)[0x7fcb986ef312]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29850)[0x7fcb986f0850]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29997)[0x7fcb986f0997]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0x54)[0x7fcb9870b734]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x159)[0x7fcb986f6b79]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5021(moduleTimerHandler+0x21c)[0x564a844f398c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5021(+0x81705)[0x564a843fd705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5021(aeMain+0x1c8)[0x564a84407cb8]"
+      ]
+    },
+    {
+      "id": "run_0/00507",
+      "eligible": true,
+      "family": "log_entry_read",
+      "node": 1,
+      "report": 0,
+      "header": "78878:M 25 May 2026 15:50:09.189 # === ASSERTION FAILED ===\n78878:M 25 May 2026 15:50:09.189 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true\n78878:M 25 May 2026 15:50:09.189 # === ASSERTION FAILED ===\n78878:M 25 May 2026 15:50:09.189 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)[0x7f1ea0395312]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29850)[0x7f1ea0396850]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29997)[0x7f1ea0396997]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_entry_from_idx+0x1e)[0x7f1ea03abf9e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)[0x7f1ea0395312]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29850)[0x7f1ea0396850]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29997)[0x7f1ea0396997]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_last_log_term+0x3a)[0x7f1ea03b234a]"
+      ]
+    },
+    {
+      "id": "run_0/00581",
+      "eligible": true,
+      "family": "log_entry_read",
+      "node": 2,
+      "report": 0,
+      "header": "90843:M 25 May 2026 15:51:14.647 # === ASSERTION FAILED ===\n90843:M 25 May 2026 15:51:14.647 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true\n90843:M 25 May 2026 15:51:14.647 # === ASSERTION FAILED ===\n90843:M 25 May 2026 15:51:14.647 # ==> /Fuzzing/redis-instrumented/redisraft/src/log.c:509 'ety != NULL' is not true\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)[0x7fe7a029c312]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29850)[0x7fe7a029d850]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29997)[0x7fe7a029d997]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0x54)[0x7fe7a02b8734]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x159)[0x7fe7a02a3b79]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(moduleTimerHandler+0x21c)[0x55d7006ff98c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(+0x81705)[0x55d700609705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(aeMain+0x1c8)[0x55d700613cb8]"
+      ]
+    }
+  ],
+  "first_index_multiple_reports_in_node_section": [
+    {
+      "id": "run_0/00049",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 3,
+      "report": 0,
+      "header": "7077:M 25 May 2026 15:43:39.234 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n7077:M 25 May 2026 15:43:39.234 # Crashed running the instruction at: 0x7f14b49ee9fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)[0x7f14b490370e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)[0x7f14b48f2edb]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(moduleTimerHandler+0x21c)[0x55fe93b3198c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(+0x81705)[0x55fe93a3b705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(aeMain+0x1c8)[0x55fe93a45cb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(main+0x3cd)[0x55fe93a3ae2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(_start+0x2a)[0x55fe93a3b5aa]"
+      ]
+    },
+    {
+      "id": "run_0/00049",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 3,
+      "report": 1,
+      "header": "7274:M 25 May 2026 15:43:40.185 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n7274:M 25 May 2026 15:43:40.185 # Crashed running the instruction at: 0x7fa1825aa9fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)[0x7fa1824bf70e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)[0x7fa1824aeedb]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(moduleTimerHandler+0x21c)[0x55d774c7e98c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(+0x81705)[0x55d774b88705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(aeMain+0x1c8)[0x55d774b92cb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(main+0x3cd)[0x55d774b87e2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(_start+0x2a)[0x55d774b885aa]"
+      ]
+    },
+    {
+      "id": "run_0/00099",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 3,
+      "report": 0,
+      "header": "14308:M 25 May 2026 15:44:20.251 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n14308:M 25 May 2026 15:44:20.251 # Crashed running the instruction at: 0x7efe208d09fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)[0x7efe1ffb070e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)[0x7efe1ff9fedb]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(moduleTimerHandler+0x21c)[0x556b0990898c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(+0x81705)[0x556b09812705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(aeMain+0x1c8)[0x556b0981ccb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(main+0x3cd)[0x556b09811e2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(_start+0x2a)[0x556b098125aa]"
+      ]
+    },
+    {
+      "id": "run_0/00099",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 3,
+      "report": 1,
+      "header": "14424:M 25 May 2026 15:44:20.930 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n14424:M 25 May 2026 15:44:20.930 # Crashed running the instruction at: 0x7fa8df0b49fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)[0x7fa8de7b070e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)[0x7fa8de79fedb]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(moduleTimerHandler+0x21c)[0x560d3132f98c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(+0x81705)[0x560d31239705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(aeMain+0x1c8)[0x560d31243cb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(main+0x3cd)[0x560d31238e2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(_start+0x2a)[0x560d312395aa]"
+      ]
+    },
+    {
+      "id": "run_0/00146",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 3,
+      "report": 0,
+      "header": "21514:M 25 May 2026 15:45:01.917 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n21514:M 25 May 2026 15:45:01.917 # Crashed running the instruction at: 0x7fcdd05219fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)[0x7fcdcfbb070e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)[0x7fcdcfb9fedb]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(moduleTimerHandler+0x21c)[0x563f07dcf98c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(+0x81705)[0x563f07cd9705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(aeMain+0x1c8)[0x563f07ce3cb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(main+0x3cd)[0x563f07cd8e2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(_start+0x2a)[0x563f07cd95aa]"
+      ]
+    },
+    {
+      "id": "run_0/00146",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 3,
+      "report": 1,
+      "header": "21650:M 25 May 2026 15:45:02.257 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n21650:M 25 May 2026 15:45:02.257 # Crashed running the instruction at: 0x7fe40dddb9fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)[0x7fe40dcf070e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)[0x7fe40dcdfedb]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(moduleTimerHandler+0x21c)[0x5621a773398c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(+0x81705)[0x5621a763d705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(aeMain+0x1c8)[0x5621a7647cb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(main+0x3cd)[0x5621a763ce2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(_start+0x2a)[0x5621a763d5aa]"
+      ]
+    }
+  ],
+  "first_index_mixed_family_node_section": [
+    {
+      "id": "run_1/19748",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 2,
+      "report": 0,
+      "header": "41433:M 26 May 2026 06:20:14.035 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n41433:M 26 May 2026 06:20:14.035 # Crashed running the instruction at: 0x7fe7f5e419fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)[0x7fe7f5d5670e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)[0x7fe7f5d45edb]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(moduleTimerHandler+0x21c)[0x5595a0adb98c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(+0x81705)[0x5595a09e5705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(aeMain+0x1c8)[0x5595a09efcb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(main+0x3cd)[0x5595a09e4e2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(_start+0x2a)[0x5595a09e55aa]"
+      ]
+    },
+    {
+      "id": "run_1/19748",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 2,
+      "report": 2,
+      "header": "41664:M 26 May 2026 06:20:15.199 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n41664:M 26 May 2026 06:20:15.199 # Crashed running the instruction at: 0x7f3e382339fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)[0x7f3e3814870e]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)[0x7f3e38137edb]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(moduleTimerHandler+0x21c)[0x562e416b198c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(+0x81705)[0x562e415bb705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(aeMain+0x1c8)[0x562e415c5cb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(main+0x3cd)[0x562e415bae2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(_start+0x2a)[0x562e415bb5aa]"
+      ]
+    },
+    {
+      "id": "run_2/01138",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 1,
+      "report": 1,
+      "header": "82738:M 15 Jun 2026 10:56:31.211 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n82738:M 15 Jun 2026 10:56:31.211 # Crashed running the instruction at: 0x7f7b32b839fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)[0x7f7b32a82ede]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)[0x7f7b32a68ca7]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5011(moduleTimerHandler+0x21c)[0x5610345ff98c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5011(+0x81705)[0x561034509705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5011(aeMain+0x1c8)[0x561034513cb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5011(main+0x3cd)[0x561034508e2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5011(_start+0x2a)[0x5610345095aa]"
+      ]
+    },
+    {
+      "id": "run_2/16705",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 3,
+      "report": 0,
+      "header": "14518:M 15 Jun 2026 14:38:36.604 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n14518:M 15 Jun 2026 14:38:36.604 # Crashed running the instruction at: 0x7f80c33e39fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)[0x7f80c32e2ede]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)[0x7f80c32c8ca7]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(moduleTimerHandler+0x21c)[0x562dca8d498c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(+0x81705)[0x562dca7de705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(aeMain+0x1c8)[0x562dca7e8cb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(main+0x3cd)[0x562dca7dde2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(_start+0x2a)[0x562dca7de5aa]"
+      ]
+    },
+    {
+      "id": "run_2/16705",
+      "eligible": true,
+      "family": "first_log_index_assertion",
+      "node": 3,
+      "report": 1,
+      "header": "14875:M 15 Jun 2026 14:38:38.259 # Redis 255.255.255 crashed by signal: 6, si_code: -6\n14875:M 15 Jun 2026 14:38:38.259 # Crashed running the instruction at: 0x7f8fc7a089fc\n\n",
+      "frames": [
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)[0x7f8fc7907ede]",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)[0x7f8fc78edca7]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(moduleTimerHandler+0x21c)[0x55d936ed698c]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(+0x81705)[0x55d936de0705]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(aeMain+0x1c8)[0x55d936deacb8]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(main+0x3cd)[0x55d936ddfe2d]",
+        "/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(_start+0x2a)[0x55d936de05aa]"
+      ]
+    }
+  ]
+}

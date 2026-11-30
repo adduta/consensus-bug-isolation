@@ -1,0 +1,489 @@
+{
+  "per_label": {
+    "Bug 1": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    },
+    "Bug 2": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    },
+    "Bug 3": {
+      "support": 960,
+      "matched_group": 3,
+      "precision": 0.950965824665676,
+      "recall": 0.6666666666666666,
+      "f1": 0.7838334353949785,
+      "tp": 640,
+      "fragmentation": 5,
+      "largest_fragment_recall": 0.6666666666666666,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "Bug 4": {
+      "support": 10,
+      "matched_group": 2,
+      "precision": 0.015625,
+      "recall": 0.2,
+      "f1": 0.028985507246376812,
+      "tp": 2,
+      "fragmentation": 3,
+      "largest_fragment_recall": 0.7,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "Bug 5": {
+      "support": 38,
+      "matched_group": 4,
+      "precision": 0.05,
+      "recall": 0.23684210526315788,
+      "f1": 0.08256880733944955,
+      "tp": 9,
+      "fragmentation": 3,
+      "largest_fragment_recall": 0.631578947368421,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "Bug 6": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    },
+    "Bug 7": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    },
+    "Bug 8": {
+      "support": 9,
+      "matched_group": 4,
+      "precision": 0.011111111111111112,
+      "recall": 0.2222222222222222,
+      "f1": 0.021164021164021166,
+      "tp": 2,
+      "fragmentation": 3,
+      "largest_fragment_recall": 0.6666666666666666,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "Bug 9": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    },
+    "Bug 10": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    },
+    "Bug 11": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    },
+    "Bug 12": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    },
+    "Bug 13": {
+      "support": 0,
+      "matched_group": null,
+      "precision": 0.0,
+      "recall": 0,
+      "f1": 0,
+      "tp": 0,
+      "fragmentation": 0,
+      "largest_fragment_recall": null,
+      "execution_coverage": null,
+      "unidentified": []
+    }
+  },
+  "macro": {
+    "precision": 0.2569254839441968,
+    "recall": 0.3314327485380117,
+    "f1": 0.2291379427862065,
+    "execution_coverage": 1.0
+  },
+  "groups": [
+    {
+      "n": 1,
+      "label_counts": {
+        "Bug 3": 1
+      },
+      "membership_purity": 1.0,
+      "exclusive_labels_present": 1,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {
+        "Bug 3": 1
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 10,
+      "label_counts": {
+        "Bug 3": 10
+      },
+      "membership_purity": 1.0,
+      "exclusive_labels_present": 1,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {
+        "Bug 3": 10
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 128,
+      "label_counts": {
+        "Bug 3": 120,
+        "Bug 4": 2,
+        "Bug 8": 1,
+        "Bug 5": 5
+      },
+      "membership_purity": 0.9375,
+      "exclusive_labels_present": 4,
+      "merges_distinct_exclusive_labels": true,
+      "exclusive_counts": {
+        "Bug 3": 120,
+        "Bug 4": 2,
+        "Bug 8": 1,
+        "Bug 5": 5
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 633,
+      "label_counts": {
+        "Bug 5": 23,
+        "Bug 3": 600,
+        "Bug 8": 4,
+        "Bug 4": 7
+      },
+      "membership_purity": 0.9478672985781991,
+      "exclusive_labels_present": 4,
+      "merges_distinct_exclusive_labels": true,
+      "exclusive_counts": {
+        "Bug 5": 22,
+        "Bug 3": 599,
+        "Bug 8": 4,
+        "Bug 4": 7
+      },
+      "multilabel": 1,
+      "unknown": 0
+    },
+    {
+      "n": 180,
+      "label_counts": {
+        "Bug 3": 169,
+        "Bug 5": 9,
+        "Bug 8": 2,
+        "Bug 4": 1
+      },
+      "membership_purity": 0.9388888888888889,
+      "exclusive_labels_present": 4,
+      "merges_distinct_exclusive_labels": true,
+      "exclusive_counts": {
+        "Bug 3": 168,
+        "Bug 5": 8,
+        "Bug 8": 2,
+        "Bug 4": 1
+      },
+      "multilabel": 1,
+      "unknown": 0
+    },
+    {
+      "n": 0,
+      "label_counts": {},
+      "membership_purity": null,
+      "exclusive_labels_present": 0,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {},
+      "multilabel": 0,
+      "unknown": 0
+    }
+  ],
+  "matching": "Independent maximum F1 per reference label; ties use earliest group; many-to-one allowed.",
+  "merging_groups": 3,
+  "per_bug_reference_coverage": {
+    "Bug 1": {
+      "total": 5579,
+      "assessed": 952,
+      "excluded": 4627,
+      "positives": 0,
+      "group_assessed": [
+        1,
+        10,
+        128,
+        633,
+        180,
+        0
+      ]
+    },
+    "Bug 2": {
+      "total": 5579,
+      "assessed": 952,
+      "excluded": 4627,
+      "positives": 0,
+      "group_assessed": [
+        1,
+        10,
+        128,
+        633,
+        180,
+        0
+      ]
+    },
+    "Bug 3": {
+      "total": 5579,
+      "assessed": 1012,
+      "excluded": 4567,
+      "positives": 960,
+      "group_assessed": [
+        1,
+        11,
+        137,
+        673,
+        190,
+        0
+      ]
+    },
+    "Bug 4": {
+      "total": 5579,
+      "assessed": 952,
+      "excluded": 4627,
+      "positives": 10,
+      "group_assessed": [
+        1,
+        10,
+        128,
+        633,
+        180,
+        0
+      ]
+    },
+    "Bug 5": {
+      "total": 5579,
+      "assessed": 953,
+      "excluded": 4626,
+      "positives": 38,
+      "group_assessed": [
+        1,
+        10,
+        128,
+        634,
+        180,
+        0
+      ]
+    },
+    "Bug 6": {
+      "total": 5579,
+      "assessed": 952,
+      "excluded": 4627,
+      "positives": 0,
+      "group_assessed": [
+        1,
+        10,
+        128,
+        633,
+        180,
+        0
+      ]
+    },
+    "Bug 7": {
+      "total": 5579,
+      "assessed": 952,
+      "excluded": 4627,
+      "positives": 0,
+      "group_assessed": [
+        1,
+        10,
+        128,
+        633,
+        180,
+        0
+      ]
+    },
+    "Bug 8": {
+      "total": 5579,
+      "assessed": 954,
+      "excluded": 4625,
+      "positives": 9,
+      "group_assessed": [
+        1,
+        10,
+        128,
+        635,
+        180,
+        0
+      ]
+    },
+    "Bug 9": {
+      "total": 5579,
+      "assessed": 952,
+      "excluded": 4627,
+      "positives": 0,
+      "group_assessed": [
+        1,
+        10,
+        128,
+        633,
+        180,
+        0
+      ]
+    },
+    "Bug 10": {
+      "total": 5579,
+      "assessed": 952,
+      "excluded": 4627,
+      "positives": 0,
+      "group_assessed": [
+        1,
+        10,
+        128,
+        633,
+        180,
+        0
+      ]
+    },
+    "Bug 11": {
+      "total": 5579,
+      "assessed": 952,
+      "excluded": 4627,
+      "positives": 0,
+      "group_assessed": [
+        1,
+        10,
+        128,
+        633,
+        180,
+        0
+      ]
+    },
+    "Bug 12": {
+      "total": 5579,
+      "assessed": 952,
+      "excluded": 4627,
+      "positives": 0,
+      "group_assessed": [
+        1,
+        10,
+        128,
+        633,
+        180,
+        0
+      ]
+    },
+    "Bug 13": {
+      "total": 5579,
+      "assessed": 952,
+      "excluded": 4627,
+      "positives": 0,
+      "group_assessed": [
+        1,
+        10,
+        128,
+        633,
+        180,
+        0
+      ]
+    }
+  },
+  "group_details_population": "Fully assessed scenarios only; per-label scores use their own populations.",
+  "label_version": "redisraft-bug-ids-v2",
+  "reference_coverage": {
+    "total_failures": 5579,
+    "assessed_failures": 952,
+    "fully_matched_failures": 952,
+    "known_positive_failures": 1015,
+    "excluded_failures": 4627,
+    "fraction": 0.17063989962358847
+  },
+  "group_reference_coverage": [
+    {
+      "total": 4,
+      "assessed": 1
+    },
+    {
+      "total": 71,
+      "assessed": 10
+    },
+    {
+      "total": 804,
+      "assessed": 128
+    },
+    {
+      "total": 3711,
+      "assessed": 633
+    },
+    {
+      "total": 988,
+      "assessed": 180
+    },
+    {
+      "total": 1,
+      "assessed": 0
+    }
+  ],
+  "interpretation": "Per-ID populations: retain known positives, exclude unmatched failures from negatives. Groups unchanged."
+}

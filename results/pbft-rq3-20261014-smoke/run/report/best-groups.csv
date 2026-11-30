@@ -1,0 +1,11 @@
+view,label,support,rank,predicate,assigned,tp,known,unknown,precision,recall,f1,f0_5
+P-N,Agreement Violation in Later View,0,,,0,0,0,0,,,,
+P-N,Operation Corruption,0,,,0,0,0,0,,,,
+P-N,Split Brain,0,,,0,0,0,0,,,,
+P-N,Timeout after View Change,5,1,"""Predicate(at least 1 PrePrepare -> Commit where seq_no gt seq_no, peers eq peers)"" > 3",4,4,4,0,1.0,0.8,0.8888888888888888,0.9523809523809523
+P-N,Unclassified Failure,0,,,0,0,0,0,,,,
+P-NC,Agreement Violation in Later View,0,,,0,0,0,0,,,,
+P-NC,Operation Corruption,0,,,0,0,0,0,,,,
+P-NC,Split Brain,0,,,0,0,0,0,,,,
+P-NC,Timeout after View Change,5,1,"""Predicate(at least 1 PrePrepare -> Commit where seq_no gt seq_no, peers eq peers)"" > 3",4,4,4,0,1.0,0.8,0.8888888888888888,0.9523809523809523
+P-NC,Unclassified Failure,0,,,0,0,0,0,,,,

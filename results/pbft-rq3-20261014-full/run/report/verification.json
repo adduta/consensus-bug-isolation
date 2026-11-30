@@ -1,0 +1,23 @@
+{
+  "independent_counts_and_best_groups_verified": true,
+  "reporter_sha256": "80d41eef0a8fa6acdf525edbcd46a7b53f6c833972e73c3ddb4befcffd03dad9",
+  "command": [
+    "scripts/report_ablation_study.py",
+    "--run",
+    "results/pbft-rq3-20261014-full/run",
+    "--figures"
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "input_sha256": {
+    "metadata.json": "bdaaf119bd086a86ed633d2bdce991014420e36cdeb995162c4a47bb15ae58a6",
+    "config.json": "91828d30e4663cef84ca9d2c2dfc52c8ab2617a37fea613a31faf8196e22850e",
+    "summary.json": "7c129dca31e5bb46536662f8940347c1e4f5c486c2255f328083a557959f3360",
+    "cohort.json": "b90c1a3754bd8c532059d5c0fdae0117a4682f04f07e39eb43393ca84af364bb",
+    "P-N.json": "54d06b5a7860dc04ea1c2f910d3980fbc094dd44a067d8acef7ec0d7260464b5",
+    "P-NC.json": "2f61acad99863341838da85454317ad2a8342b94ea34517ea9c0abc2205cbeab"
+  },
+  "plotting": {
+    "engine": "reportlab.graphics.charts.HorizontalBarChart",
+    "version": "4.4.9"
+  }
+}

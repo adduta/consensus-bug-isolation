@@ -1,0 +1,21 @@
+{
+  "cohort_run": "results\\pbft-full-omissions-20260918",
+  "command": [
+    "scripts/compare_pbft_pred.py",
+    "--cohort-run",
+    "results/pbft-full-omissions-20260918",
+    "--out",
+    "results/pbft-pred-comparison-20260918"
+  ],
+  "oracle_exclusion": "PropertyChecker PRED sites excluded, as in the current PBFT baseline.",
+  "policy": "Site observed. Both outcome features are absent unless their source location executed.",
+  "quality_source_sha256": "f0fd9ec83c42b2cb3b40761fde4435b8e81756281722ee70542973c375586c66",
+  "selection": "Shared native Increase and Importance, greedy failure removal, deterministic lexical predicate ties.",
+  "sources": {
+    "scripts/compare_pbft_pred.py": "3b9674de3a36faee005f928f7d2a98de8f4f21d5bbdb73d4e3b6127c2ba5b2ad",
+    "src/analysis/fault_localization.py": "63ae1ec4bff48e2218c3ca843d5ede4ee7e1fd975acb0377e7fcdc57aae143c2",
+    "src/analysis/rq2_metrics.py": "87c087f26709bacbe871b4e1b382189cc9263722c776932d42548fc6e39fb499",
+    "src/protocols/pbft.py": "547a4133ffc0fd9ad4b52c9bca9a06f9e32740888fe63c9cbc2fbef1d45a585e"
+  },
+  "started": "2026-09-18T12:42:48.690429+00:00"
+}

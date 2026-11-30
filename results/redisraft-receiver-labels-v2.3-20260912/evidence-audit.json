@@ -1,0 +1,340 @@
+{
+  "input": "C:\\thesis\\consensus-bug-isolation\\results\\redisraft-receiver-labels-v2.3-20260912\\failures.jsonl",
+  "scenario_counts": {
+    "appendentries_log_delete": 1,
+    "appendentries_log_read": 11,
+    "assigned_paper_bug_3": 912,
+    "assigned_paper_bug_4": 4,
+    "assigned_paper_bug_5": 16,
+    "assigned_paper_bug_7": 1,
+    "assigned_paper_bug_8": 50,
+    "emitted_appendentries_log_delete": 1,
+    "emitted_appendentries_log_read": 11,
+    "emitted_configuration_append_assertion": 101,
+    "emitted_diagnostic_callback_crash": 165,
+    "emitted_entry_cache_append": 1,
+    "emitted_first_index_assertion_needs_context": 11,
+    "emitted_flush_return_assertion": 42,
+    "emitted_instrumentation_path_crash": 38,
+    "emitted_interleaved_stack_requires_review": 408,
+    "emitted_log_file_write": 17,
+    "emitted_log_read_needs_caller": 110,
+    "emitted_node_addition_apply": 16,
+    "emitted_paper_bug_3": 912,
+    "emitted_paper_bug_4": 4,
+    "emitted_paper_bug_5": 16,
+    "emitted_paper_bug_7": 1,
+    "emitted_paper_bug_8": 50,
+    "emitted_peer_connection_poll": 4,
+    "emitted_requestvote_log_read": 1324,
+    "emitted_restore_configuration": 98,
+    "emitted_restore_log_read": 545,
+    "emitted_unmapped_crash": 63,
+    "finding_B3_RESTORE_CONFIGURATION_interleaved": 12,
+    "finding_B3_RESTORE_CONFIGURATION_single_stack": 82,
+    "finding_B3_RESTORE_EMPTY_LOG_NOTICE_single_stack": 365,
+    "finding_B3_RESTORE_READ_interleaved": 281,
+    "finding_B3_RESTORE_READ_single_stack": 177,
+    "finding_B4_PEER_POLL_single_stack": 4,
+    "finding_B5_APPLY_NODE_ADDITION_single_stack": 16,
+    "finding_B7_DELETE_AE_CONFLICT_single_stack": 1,
+    "finding_B8_FLUSH_RETURN_ASSERTION_single_stack": 42,
+    "finding_B8_SEND_AE_LOG_READ_interleaved": 2,
+    "finding_B8_SEND_AE_LOG_READ_single_stack": 6,
+    "flush_return_assertion": 42,
+    "node_addition": 16,
+    "peer_connection": 4,
+    "requestvote_log_read": 1324,
+    "restore_log": 629
+  },
+  "example_iterations": {
+    "appendentries_log_delete": [
+      21689
+    ],
+    "appendentries_log_read": [
+      119,
+      952,
+      6201,
+      8517,
+      9054
+    ],
+    "assigned_paper_bug_3": [
+      31,
+      39,
+      48,
+      81,
+      84
+    ],
+    "assigned_paper_bug_4": [
+      8903,
+      21084,
+      21791,
+      22178
+    ],
+    "assigned_paper_bug_5": [
+      298,
+      393,
+      470,
+      609,
+      1133
+    ],
+    "assigned_paper_bug_7": [
+      21689
+    ],
+    "assigned_paper_bug_8": [
+      952,
+      1061,
+      4515,
+      4614,
+      5893
+    ],
+    "emitted_appendentries_log_delete": [
+      21689
+    ],
+    "emitted_appendentries_log_read": [
+      119,
+      952,
+      6201,
+      8517,
+      9054
+    ],
+    "emitted_configuration_append_assertion": [
+      31,
+      81,
+      88,
+      94,
+      381
+    ],
+    "emitted_diagnostic_callback_crash": [
+      32,
+      33,
+      39,
+      46,
+      102
+    ],
+    "emitted_entry_cache_append": [
+      14516
+    ],
+    "emitted_first_index_assertion_needs_context": [
+      4559,
+      7205,
+      16391,
+      16626,
+      17041
+    ],
+    "emitted_flush_return_assertion": [
+      1061,
+      4515,
+      4614,
+      5893,
+      6302
+    ],
+    "emitted_instrumentation_path_crash": [
+      1059,
+      1231,
+      1787,
+      2445,
+      3197
+    ],
+    "emitted_interleaved_stack_requires_review": [
+      31,
+      32,
+      33,
+      39,
+      46
+    ],
+    "emitted_log_file_write": [
+      669,
+      2306,
+      3846,
+      8535,
+      9029
+    ],
+    "emitted_log_read_needs_caller": [
+      31,
+      119,
+      194,
+      381,
+      412
+    ],
+    "emitted_node_addition_apply": [
+      298,
+      393,
+      470,
+      609,
+      1133
+    ],
+    "emitted_paper_bug_3": [
+      31,
+      39,
+      48,
+      81,
+      84
+    ],
+    "emitted_paper_bug_4": [
+      8903,
+      21084,
+      21791,
+      22178
+    ],
+    "emitted_paper_bug_5": [
+      298,
+      393,
+      470,
+      609,
+      1133
+    ],
+    "emitted_paper_bug_7": [
+      21689
+    ],
+    "emitted_paper_bug_8": [
+      952,
+      1061,
+      4515,
+      4614,
+      5893
+    ],
+    "emitted_peer_connection_poll": [
+      8903,
+      21084,
+      21791,
+      22178
+    ],
+    "emitted_requestvote_log_read": [
+      5,
+      22,
+      24,
+      27,
+      28
+    ],
+    "emitted_restore_configuration": [
+      31,
+      81,
+      88,
+      94,
+      381
+    ],
+    "emitted_restore_log_read": [
+      31,
+      32,
+      33,
+      39,
+      46
+    ],
+    "emitted_unmapped_crash": [
+      48,
+      119,
+      194,
+      481,
+      2229
+    ],
+    "finding_B3_RESTORE_CONFIGURATION_interleaved": [
+      31,
+      1046,
+      4815,
+      6785,
+      8025
+    ],
+    "finding_B3_RESTORE_CONFIGURATION_single_stack": [
+      81,
+      88,
+      94,
+      760,
+      767
+    ],
+    "finding_B3_RESTORE_EMPTY_LOG_NOTICE_single_stack": [
+      48,
+      340,
+      410,
+      608,
+      813
+    ],
+    "finding_B3_RESTORE_READ_interleaved": [
+      39,
+      129,
+      240,
+      412,
+      450
+    ],
+    "finding_B3_RESTORE_READ_single_stack": [
+      84,
+      585,
+      718,
+      757,
+      896
+    ],
+    "finding_B4_PEER_POLL_single_stack": [
+      8903,
+      21084,
+      21791,
+      22178
+    ],
+    "finding_B5_APPLY_NODE_ADDITION_single_stack": [
+      298,
+      393,
+      470,
+      609,
+      1133
+    ],
+    "finding_B7_DELETE_AE_CONFLICT_single_stack": [
+      21689
+    ],
+    "finding_B8_FLUSH_RETURN_ASSERTION_single_stack": [
+      1061,
+      4515,
+      4614,
+      5893,
+      6302
+    ],
+    "finding_B8_SEND_AE_LOG_READ_interleaved": [
+      6201,
+      21828
+    ],
+    "finding_B8_SEND_AE_LOG_READ_single_stack": [
+      952,
+      13004,
+      18610,
+      21662,
+      24489
+    ],
+    "flush_return_assertion": [
+      1061,
+      4515,
+      4614,
+      5893,
+      6302
+    ],
+    "node_addition": [
+      298,
+      393,
+      470,
+      609,
+      1133
+    ],
+    "peer_connection": [
+      8903,
+      21084,
+      21791,
+      22178
+    ],
+    "requestvote_log_read": [
+      5,
+      22,
+      24,
+      27,
+      28
+    ],
+    "restore_log": [
+      31,
+      32,
+      33,
+      39,
+      46
+    ]
+  },
+  "interpretation": {
+    "requestvote_log_read": "A reproducible observed crash signature, but not one of the paper's Bug 1-13 definitions; retain as an evidence label.",
+    "follower_transition_needs_message_state": "Stack evidence alone cannot distinguish paper Bugs 9 and 10.",
+    "term_update_needs_before_after_state": "Stack evidence alone cannot establish paper Bugs 11-13."
+  }
+}

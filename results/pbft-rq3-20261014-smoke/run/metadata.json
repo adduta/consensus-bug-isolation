@@ -1,0 +1,42 @@
+{
+  "branch": "research-question-3-ablation-study",
+  "command": [
+    "scripts/run_ablation_study.py",
+    "--config",
+    "configs/pbft-rq3-ablation.json",
+    "--out",
+    "results/pbft-rq3-20261014-smoke/run",
+    "--workers",
+    "2",
+    "--limit",
+    "28"
+  ],
+  "config_sha256": "9e6e419a68feff35c6d91ba116aaef1bb102bb5c5a8382f05a4e43ad2569c063",
+  "cpu_count": 16,
+  "finished_at": "2026-10-14T18:58:07.088592+00:00",
+  "git_commit": "b3023e5a4b207f87a2e457f315e30528813ab774",
+  "git_status": "M HANDOFF.md\n M README.md\n M RESEARCH.md\n M src/analysis/pbft_paper.py\n M src/protocols/pbft.py\n M tests/test_pbft_effect_labels.py\n M tests/test_pbft_paper_baseline.py\n M tests/test_pbft_protocol.py",
+  "machine": "hp-inkjet-585",
+  "note": "Deterministic retrospective analysis; no new collection or labels.",
+  "numpy": "2.2.6",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "repetitions": 1,
+  "seed": null,
+  "smoke": true,
+  "source_sha256": {
+    "scripts/run_ablation_study.py": "f85c434914cab1ef7dac72c905dc2494dc740cfe68266272a7bb24d0c9ef57b1",
+    "src/analysis/ablation.py": "e7ef79babe6975752f1e671be1229d5efbd1383bab977161824603c62dff9830",
+    "src/analysis/ablation_pbft.py": "50d0a4f53586f4bd916e54466553f2c34ef1023f8690a454f059c2a1aaafa11f",
+    "src/analysis/cache.py": "b076715833564890d84783903489a30a0dbe9a15cabc9fdb50f608b99c84d878",
+    "src/analysis/fault_localization.py": "63ae1ec4bff48e2218c3ca843d5ede4ee7e1fd975acb0377e7fcdc57aae143c2",
+    "src/analysis/pbft_paper.py": "d791a00d5cb966f662daa64e3c41dfe9c422433facfc615c8ef6b8153557855e",
+    "src/models/predicates.py": "c79811f8fccd73f3decf0999cd1bb52b827878ea58e971c6cdf1a91956e89c7c",
+    "src/protocols/base.py": "55fdd2beb93be58fdc5cf9104429541417a54bac30f5a23a2529190f85b46c2a",
+    "src/protocols/pbft.py": "d370cf862e1f03d7a71b60119f640ad0872fd57affe4dba40a89f79a92ad5e35",
+    "src/protocols/pbft_identity.py": "46cc9e1ac63677a89279f7e23ebd5b25e42efba74c4eab84a677de0d6566cc4a"
+  },
+  "started_at": "2026-10-14T18:57:46.261681+00:00",
+  "status": "complete",
+  "workers": 2
+}

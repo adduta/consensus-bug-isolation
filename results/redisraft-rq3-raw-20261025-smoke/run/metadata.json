@@ -1,0 +1,58 @@
+{
+  "branch": "research-question-3-ablation-study",
+  "command": [
+    "scripts/run_redisraft_raw_ablation.py",
+    "--config",
+    "configs/redisraft-rq3-raw-ablation.json",
+    "--out",
+    "results/redisraft-rq3-raw-20261025-smoke/run",
+    "--workers",
+    "2",
+    "--limit",
+    "8"
+  ],
+  "config_sha256": "77ec3c671378b2a7e1ca7bc35b3a6f532ea568c326dacf6f3e62f3ff079b4c71",
+  "finished_at": "2026-10-25T15:18:52.103829+00:00",
+  "git_commit": "dfbf0e8532edabd578815ed9478aa30a8395a9bc",
+  "git_status": " M .gitignore\n M HANDOFF.md\n M docs/rq3-reproduction.md\n M research-question-3-ablation-study.md\n",
+  "input_mode": "raw_schema5_recordings",
+  "input_sha256": {
+    "archive": "dd315101f9b348bf0dc25f05e847a97087d40129a06dbf1cfd9592ee042477fd",
+    "labels": "6293c9c4434769421344866a1654d48daa0e38a88c1c150f0a1ef0d4594f691e",
+    "receipt_validation": "70c96a760ba10abdcc902228083d76b481144cba449920274378cd66734a4d5d"
+  },
+  "limitations": [
+    "Handoff order does not prove completed enqueue or handler execution.",
+    "Labels describe overlapping recorded effects; selected predicates are diagnostic hints, not proof of a root cause."
+  ],
+  "machine": "hp-inkjet-585",
+  "numpy": "2.2.6",
+  "observations_file": "observations-from-raw.jsonl.gz",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "raw_data_dir": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run",
+  "repetitions": 1,
+  "representation": "Raw schema-5 boot-local handoff streams. Evaluate full catalog once; restrict candidate eligibility for each view without filtering its history.",
+  "seed": null,
+  "smoke": true,
+  "source_sha256": {
+    "scripts/redisraft_isolation.py": "68cc0a5a5c34783ecadecfa07fb2a187c2143694b161fbd11f5452d820db48b2",
+    "scripts/report_ablation_study.py": "1157c604cf360a6980e3c55bd205e2a7b39968f0112a8a690bde0271603e9e38",
+    "scripts/run_redisraft_ablation_study.py": "849ba61da229d818452180ef535ff9da3ac0f82533cc38ddd335d39477f01c58",
+    "scripts/run_redisraft_raw_ablation.py": "bcb8c4e633d0b61e9ab1c2cd5bff77a85d208e5b05c3cf59324813ca02d2ec36",
+    "src/analysis/ablation.py": "0a8eed9491e287d22b3b7c009d6c00e8af1010027996a8804cb442915e1bdbdd",
+    "src/analysis/ablation_redisraft.py": "90568758f1062fca9fd829bb2fe9b858447dab5235c1841d3cf40e4823d0764c",
+    "src/analysis/cache.py": "b076715833564890d84783903489a30a0dbe9a15cabc9fdb50f608b99c84d878",
+    "src/analysis/fault_localization.py": "63ae1ec4bff48e2218c3ca843d5ede4ee7e1fd975acb0377e7fcdc57aae143c2",
+    "src/analysis/redisraft_grammar.py": "ddfcf4f174dfbf51d140e5d73b2f94df0d1f10cd7eac9e315c3dbd398545b94a",
+    "src/models/predicates.py": "c79811f8fccd73f3decf0999cd1bb52b827878ea58e971c6cdf1a91956e89c7c",
+    "src/protocols/base.py": "55fdd2beb93be58fdc5cf9104429541417a54bac30f5a23a2529190f85b46c2a",
+    "src/protocols/redisraft.py": "34f3d08266c461bca9eca678d32229e2cb86568f40b727d25977da5a4fedafd7",
+    "src/protocols/redisraft_labels.py": "c90c8ffde8f1ffdf63a85c3c6498dd88b20c5319af19c2f17f5e2eb4f81b77e4",
+    "src/protocols/redisraft_local_v5.py": "b5b85978f91d1c36ad82d0873f9200ca2abf06da3401e692d6b05f67f382a1a9",
+    "src/protocols/redisraft_receipts.py": "0ccc80339da760c25e5e62fe1d664d0dd4e00aedf499b389601b22ced18be9f8"
+  },
+  "started_at": "2026-10-25T15:18:47.943000+00:00",
+  "status": "complete",
+  "workers": 2
+}

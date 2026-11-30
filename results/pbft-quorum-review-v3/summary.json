@@ -1,0 +1,113 @@
+{
+  "n": 2800,
+  "failure_markers": 420,
+  "all_exposure": {
+    "none": 313,
+    "omissions": 94,
+    "mutations": 619,
+    "omissions+mutations": 74,
+    "drops": 1011,
+    "drops+omissions": 106,
+    "drops+mutations": 562,
+    "drops+omissions+mutations": 21
+  },
+  "historical_subcategories": {
+    "Partition Timeout": {
+      "n": 267,
+      "exposure": {
+        "drops": 227,
+        "drops+omissions": 21,
+        "drops+mutations": 17,
+        "omissions": 2
+      },
+      "current_labels": {
+        "Partition Timeout": 267
+      },
+      "mutation_types": {
+        "REPLY": 10,
+        "PRE-PREPARE": 14
+      },
+      "changed_fields": {
+        "result": 7
+      },
+      "omission_types": {
+        "COMMIT": 15,
+        "PRE-PREPARE": 10,
+        "VIEW-CHANGE": 12,
+        "PREPARE": 8,
+        "REPLY": 5
+      },
+      "executions_with_omissions": 23,
+      "mutation_events_same_logged_body": 17,
+      "mutation_executions_no_visible_field_change": 10,
+      "timeout": 266,
+      "completed": 1,
+      "completion_after_timeout": 0,
+      "any_commits": 267,
+      "safety_violations": [
+        "out copy/tests-D2-C2-ss/out15.txt"
+      ],
+      "mutation_only_ids": []
+    },
+    "Non-PP Mutation": {
+      "n": 77,
+      "exposure": {
+        "omissions+mutations": 1,
+        "drops+mutations": 75,
+        "drops+omissions+mutations": 1
+      },
+      "current_labels": {
+        "Non-PP Mutation": 9,
+        "Partition Timeout": 68
+      },
+      "mutation_types": {
+        "COMMIT": 69,
+        "PREPARE": 69,
+        "REPLY": 5
+      },
+      "changed_fields": {
+        "view-number": 57,
+        "seq-number": 41,
+        "result": 2
+      },
+      "omission_types": {
+        "PRE-PREPARE": 3,
+        "PREPARE": 2
+      },
+      "executions_with_omissions": 2,
+      "mutation_events_same_logged_body": 43,
+      "mutation_executions_no_visible_field_change": 22,
+      "timeout": 76,
+      "completed": 0,
+      "completion_after_timeout": 0,
+      "any_commits": 77,
+      "safety_violations": [],
+      "mutation_only_ids": []
+    }
+  },
+  "fault_event_counts": {
+    "omitted": 489,
+    "mutated": 2533,
+    "dropped": 13281
+  },
+  "scenario_controls": {
+    "matches": 76,
+    "all_controls_fail": 27,
+    "any_control_passes": 49
+  },
+  "parse_errors": 0,
+  "unmatched_mutations": 0,
+  "provenance": {
+    "python": "3.12.10",
+    "command": [
+      "C:\\thesis\\consensus-bug-isolation\\scripts\\review_pbft_quorum.py",
+      "--out",
+      "results/pbft-quorum-review-v3"
+    ],
+    "git_commit": "32167ad5c1dfc2395ea7e26e5a9a3f6d46c59796",
+    "script_sha256": "1c239594fd0f8b9c7505bace7a9058070ab455499870067aabbb8123bf4e7f10",
+    "historical_classifier_sha256": "78e3a86d6280bc89b305054b3f5043e6ca92f24f2b0178994517e778f14ab276",
+    "current_classifier_sha256": "993f2830f53edcb16fe3d157b6d0c151966cec38d5c02150d11d3295e8b5fd9a"
+  },
+  "limitation": "Faults and outcome markers only; no predicate output read. Label presence, log order and matching endpoints do not establish causality."
+}

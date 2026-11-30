@@ -1,0 +1,77 @@
+{
+  "counts": {
+    "sampled_scenarios": 200,
+    "matching_network_sequences_on_checked_fields": 200,
+    "repeated_deliver_id_occurrences": 2550,
+    "scenarios_with_repeated_deliver_ids": 197,
+    "repeated_identical_deliver_envelope_and_payload_occurrences": 1975,
+    "append_entries_deliveries": 4529,
+    "append_entries_deliveries_with_dropped_entries": 737,
+    "dropped_entry_occurrences": 737
+  },
+  "directions": {
+    "send": 11640,
+    "deliver": 7481
+  },
+  "event_names": {
+    "MembershipChange": 3657,
+    "Timeout": 204,
+    "BecomeLeader": 324,
+    "ClientRequest": 673,
+    "SendMessage": 11640,
+    "Remove": 2000,
+    "DeliverMessage": 7481,
+    "Add": 1137,
+    "": 200
+  },
+  "fields": {
+    "append_entries_request": [
+      "entries",
+      "leader_commit",
+      "leader_id",
+      "msg_id",
+      "prev_log_idx",
+      "prev_log_term",
+      "term",
+      "type"
+    ],
+    "append_entries_response": [
+      "current_idx",
+      "msg_id",
+      "success",
+      "term",
+      "type"
+    ],
+    "request_vote_request": [
+      "candidate_id",
+      "last_log_idx",
+      "last_log_term",
+      "prevote",
+      "term",
+      "type"
+    ],
+    "request_vote_response": [
+      "prevote",
+      "request_term",
+      "term",
+      "type",
+      "vote_granted"
+    ]
+  },
+  "values": {
+    "success": {
+      "0": 1519,
+      "1": 4452
+    },
+    "prevote": {
+      "1": 1816,
+      "0": 7
+    },
+    "vote_granted": {
+      "0": 330,
+      "1": 137
+    }
+  },
+  "mismatches": [],
+  "caveat": "Checks projected scalar fields and entry terms/order, not normalized entry Data IDs or receipt order."
+}

@@ -1,0 +1,316 @@
+{
+  "groups": [
+    {
+      "predicate": "AppendEntries->AppendEntries:index gt commit AND log_term gt log_term",
+      "importance": 0.33180858229170523,
+      "increase": 0.855,
+      "failure": 1.0,
+      "context": 0.145,
+      "failure_true": 2,
+      "failure_false": 27,
+      "successful_true": 0,
+      "successful_false": 171,
+      "assigned": [
+        "run_2/00127",
+        "run_2/00131"
+      ],
+      "all_failure_hits": [
+        "run_2/00127",
+        "run_2/00131"
+      ],
+      "previously_assigned_hits": []
+    },
+    {
+      "predicate": "RequestVote->AppendEntries:from_ ne from_ AND log_term gt log_term",
+      "importance": 0.26976991626208224,
+      "increase": 0.1748251748251748,
+      "failure": 0.6363636363636364,
+      "context": 0.46153846153846156,
+      "failure_true": 7,
+      "failure_false": 5,
+      "successful_true": 4,
+      "successful_false": 10,
+      "assigned": [
+        "run_2/00044",
+        "run_2/00046",
+        "run_2/00052",
+        "run_2/00059",
+        "run_2/00061",
+        "run_2/00063",
+        "run_2/00074"
+      ],
+      "all_failure_hits": [
+        "run_2/00044",
+        "run_2/00046",
+        "run_2/00052",
+        "run_2/00059",
+        "run_2/00061",
+        "run_2/00063",
+        "run_2/00074"
+      ],
+      "previously_assigned_hits": []
+    },
+    {
+      "predicate": "RequestVote->AppendEntries:from_ ne from_ AND index lt index",
+      "importance": 0.29410947408297516,
+      "increase": 0.40350877192982454,
+      "failure": 0.6666666666666666,
+      "context": 0.2631578947368421,
+      "failure_true": 2,
+      "failure_false": 3,
+      "successful_true": 1,
+      "successful_false": 13,
+      "assigned": [
+        "run_2/00081",
+        "run_2/00083"
+      ],
+      "all_failure_hits": [
+        "run_2/00081",
+        "run_2/00083"
+      ],
+      "previously_assigned_hits": []
+    },
+    {
+      "predicate": "RequestVote->AppendEntries:from_ ne from_ AND index eq index",
+      "importance": 0.18645988280166345,
+      "increase": 0.12352941176470586,
+      "failure": 0.3,
+      "context": 0.17647058823529413,
+      "failure_true": 3,
+      "failure_false": 0,
+      "successful_true": 7,
+      "successful_false": 7,
+      "assigned": [
+        "run_2/00048",
+        "run_2/00084",
+        "run_2/00092"
+      ],
+      "all_failure_hits": [
+        "run_2/00048",
+        "run_2/00074",
+        "run_2/00081",
+        "run_2/00083",
+        "run_2/00084",
+        "run_2/00092"
+      ],
+      "previously_assigned_hits": [
+        "run_2/00074",
+        "run_2/00081",
+        "run_2/00083"
+      ]
+    },
+    {
+      "predicate": "AppendEntries->RequestVote:from_ eq from_ AND index eq index",
+      "importance": 0.1488070444788683,
+      "increase": 0.1048951048951049,
+      "failure": 0.18181818181818182,
+      "context": 0.07692307692307693,
+      "failure_true": 2,
+      "failure_false": 1,
+      "successful_true": 9,
+      "successful_false": 27,
+      "assigned": [
+        "run_2/00118",
+        "run_2/00126"
+      ],
+      "all_failure_hits": [
+        "run_2/00118",
+        "run_2/00126",
+        "run_2/00127"
+      ],
+      "previously_assigned_hits": [
+        "run_2/00127"
+      ]
+    },
+    {
+      "predicate": "RequestVote->RequestVote:from_ ne from_ AND index lt index",
+      "importance": 0.080395835952641,
+      "increase": 0.04722222222222222,
+      "failure": 0.125,
+      "context": 0.07777777777777778,
+      "failure_true": 2,
+      "failure_false": 5,
+      "successful_true": 14,
+      "successful_false": 69,
+      "assigned": [
+        "run_2/00075",
+        "run_2/00196"
+      ],
+      "all_failure_hits": [
+        "run_2/00046",
+        "run_2/00074",
+        "run_2/00075",
+        "run_2/00084",
+        "run_2/00092",
+        "run_2/00196"
+      ],
+      "previously_assigned_hits": [
+        "run_2/00046",
+        "run_2/00074",
+        "run_2/00084",
+        "run_2/00092"
+      ]
+    },
+    {
+      "predicate": "ClientRequest->ClientRequest:leader eq leader AND request eq request",
+      "importance": 0.05242857011730293,
+      "increase": 0.02727973780605359,
+      "failure": 0.08771929824561403,
+      "context": 0.06043956043956044,
+      "failure_true": 5,
+      "failure_false": 6,
+      "successful_true": 52,
+      "successful_false": 119,
+      "assigned": [
+        "run_2/00030",
+        "run_2/00139",
+        "run_2/00144",
+        "run_2/00149",
+        "run_2/00161"
+      ],
+      "all_failure_hits": [
+        "run_2/00030",
+        "run_2/00075",
+        "run_2/00139",
+        "run_2/00144",
+        "run_2/00149",
+        "run_2/00161"
+      ],
+      "previously_assigned_hits": [
+        "run_2/00075"
+      ]
+    },
+    {
+      "predicate": "BecomeLeader->AppendEntriesResp:node eq to AND term gt term",
+      "importance": 0.055043403442629264,
+      "increase": 0.02962962962962963,
+      "failure": 0.06666666666666667,
+      "context": 0.037037037037037035,
+      "failure_true": 2,
+      "failure_false": 4,
+      "successful_true": 28,
+      "successful_false": 128,
+      "assigned": [
+        "run_2/00000",
+        "run_2/00143"
+      ],
+      "all_failure_hits": [
+        "run_2/00000",
+        "run_2/00143"
+      ],
+      "previously_assigned_hits": []
+    },
+    {
+      "predicate": "RequestVote->AppendEntriesResp:from_ ne from_ AND index eq index",
+      "importance": 0.04999445840854196,
+      "increase": 0.025811397904421156,
+      "failure": 0.06976744186046512,
+      "context": 0.04395604395604396,
+      "failure_true": 3,
+      "failure_false": 1,
+      "successful_true": 40,
+      "successful_false": 47,
+      "assigned": [
+        "run_2/00045",
+        "run_2/00050",
+        "run_2/00191"
+      ],
+      "all_failure_hits": [
+        "run_2/00045",
+        "run_2/00050",
+        "run_2/00074",
+        "run_2/00075",
+        "run_2/00081",
+        "run_2/00083",
+        "run_2/00084",
+        "run_2/00092",
+        "run_2/00191"
+      ],
+      "previously_assigned_hits": [
+        "run_2/00074",
+        "run_2/00075",
+        "run_2/00081",
+        "run_2/00083",
+        "run_2/00084",
+        "run_2/00092"
+      ]
+    },
+    {
+      "predicate": "AppendEntries->AppendEntries:commit eq index AND entries_count eq entries_count",
+      "importance": 0,
+      "increase": 3.399972800217574e-05,
+      "failure": 0.005847953216374269,
+      "context": 0.005813953488372093,
+      "failure_true": 1,
+      "failure_false": 0,
+      "successful_true": 170,
+      "successful_false": 1,
+      "assigned": [
+        "run_2/00057"
+      ],
+      "all_failure_hits": [
+        "run_2/00000",
+        "run_2/00030",
+        "run_2/00044",
+        "run_2/00045",
+        "run_2/00046",
+        "run_2/00048",
+        "run_2/00050",
+        "run_2/00052",
+        "run_2/00057",
+        "run_2/00059",
+        "run_2/00061",
+        "run_2/00063",
+        "run_2/00074",
+        "run_2/00075",
+        "run_2/00081",
+        "run_2/00083",
+        "run_2/00084",
+        "run_2/00092",
+        "run_2/00118",
+        "run_2/00126",
+        "run_2/00127",
+        "run_2/00131",
+        "run_2/00139",
+        "run_2/00143",
+        "run_2/00144",
+        "run_2/00149",
+        "run_2/00161",
+        "run_2/00191",
+        "run_2/00196"
+      ],
+      "previously_assigned_hits": [
+        "run_2/00000",
+        "run_2/00030",
+        "run_2/00044",
+        "run_2/00045",
+        "run_2/00046",
+        "run_2/00048",
+        "run_2/00050",
+        "run_2/00052",
+        "run_2/00059",
+        "run_2/00061",
+        "run_2/00063",
+        "run_2/00074",
+        "run_2/00075",
+        "run_2/00081",
+        "run_2/00083",
+        "run_2/00084",
+        "run_2/00092",
+        "run_2/00118",
+        "run_2/00126",
+        "run_2/00127",
+        "run_2/00131",
+        "run_2/00139",
+        "run_2/00143",
+        "run_2/00144",
+        "run_2/00149",
+        "run_2/00161",
+        "run_2/00191",
+        "run_2/00196"
+      ]
+    }
+  ],
+  "unassigned": [],
+  "failures": 29
+}

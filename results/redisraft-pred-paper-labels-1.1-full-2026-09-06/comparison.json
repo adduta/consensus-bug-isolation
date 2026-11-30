@@ -1,0 +1,36 @@
+{
+  "scheduler_directory": "results/redisraft-paper-labels-1.1-full-parallel-2026-09-06",
+  "pred_directory": "results/redisraft-pred-paper-labels-1.1-full-2026-09-06",
+  "cohort_files_byte_identical": true,
+  "cohort_sha256": "bc575445bb629e09c480f68ae8126273c89065bf4947427fe09c8423bfc35cb1",
+  "included_scenarios": 49983,
+  "failed_scenarios": 5601,
+  "excluded_scenarios": 17,
+  "labelled_failures": 3580,
+  "scheduler": {
+    "group_count": 24,
+    "unassigned": 1,
+    "largest_group_number": 8,
+    "largest_group_size": 1656,
+    "largest_group_bug3_conditional_f1": 0.5040169133192389,
+    "groups_per_bug": {"3": 24, "4": 6, "5": 10, "8": 4, "10": 1}
+  },
+  "pred": {
+    "group_count": 3,
+    "unassigned": 0,
+    "largest_group_number": 1,
+    "largest_group_size": 5594,
+    "largest_group_bug3_conditional_f1": 0.993101506405744,
+    "groups_per_bug": {"3": 1, "4": 1, "5": 2, "8": 1, "10": 1},
+    "winning_site": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+    "manifest_condition": "rr->raft",
+    "inspected_source_function": "handleInfo"
+  },
+  "all_failures_single_group_control": {
+    "size": 5601,
+    "bug3_conditional_precision": 0.9860218059826671,
+    "bug3_conditional_recall": 1.0,
+    "bug3_conditional_f1": 0.9929617117117117
+  },
+  "interpretation": "Per-group conditional F1 is not an overall isolation score. PRED merges nearly every recorded failure into one INFO-reporting group; the all-failures single-group control achieves almost the same Bug-3 F1. Scheduler groups fragment Bug 3 across all 24 groups."
+}

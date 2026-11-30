@@ -1,0 +1,335 @@
+{
+  "raw": "C:\\modelfuzz_artifact\\results\\local-events-integration-20260915\\isolation_local_events_run_1",
+  "audit_sha256": "d9477bd33c74c08f81d6ae2839ff27f95002c85185d512e994a713ccd01354d6",
+  "attempted": 25000,
+  "retained": 24968,
+  "excluded": 32,
+  "excluded_ids_with_valid_receipt_hashes": [
+    "15815",
+    "17668",
+    "24204"
+  ],
+  "preparation_note": "Initial assertion requiring hashes only for retained tests failed before writing outputs; collection hash inventory also includes three excluded tests. Filtered explicitly by audit retention flag; no data modified.",
+  "exclusions": [
+    {
+      "iteration": 3,
+      "reasons": [
+        "missing_tlc_3.messages.json",
+        "missing_tlc_3.json",
+        "invalid boot inventory"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 15,
+      "reasons": [
+        "missing_tlc_15.messages.json",
+        "missing_tlc_15.json",
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 282,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 1298,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 5241,
+      "reasons": [
+        "receipt_error_in_log",
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 5479,
+      "reasons": [
+        "missing_tlc_5479.messages.json",
+        "missing_tlc_5479.json",
+        "invalid boot inventory"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 6530,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 7542,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 7543,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 7560,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 7562,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 11254,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 14887,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 15357,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 15461,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 15815,
+      "reasons": [
+        "missing_tlc_15815.messages.json",
+        "missing_tlc_15815.json"
+      ],
+      "sha256": {
+        "node_3_boot_1.jsonl": "5c8da1c35d3f876811a5c3c12d25e68beb85a9d08f31a40a4327f0885c0f0e18",
+        "node_1_boot_1.jsonl": "67b136f0cb5af5693bc9b7975788903f53bd2d0ac6f7ad5a62323cb91af25183",
+        "node_2_boot_1.jsonl": "5c26df0f2f4e8e9bb2e97794c496390ef5c9c336adfe5fd2f8a431f9bfc2d282",
+        "manifest.json": "754098fa8b29198d86c98d6f9e9ff69dcb19334b185459cb6335e3941c295fa8"
+      },
+      "event_counts": {
+        "LogRead:0": 1,
+        "LogRead:1": 1
+      },
+      "outcomes": {
+        "LogRead:0:-1": 1,
+        "LogRead:1:0": 1
+      },
+      "contexts": {
+        "LogRead:0": 2
+      },
+      "incomplete_operations": [],
+      "uninitialized_or_missing_lifetimes": [],
+      "retained": false
+    },
+    {
+      "iteration": 15940,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 15942,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 16034,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 16263,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 16838,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 16979,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 16980,
+      "reasons": [
+        "missing_tlc_16980.messages.json",
+        "missing_tlc_16980.json",
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 17668,
+      "reasons": [
+        "missing_tlc_17668.messages.json",
+        "missing_tlc_17668.json"
+      ],
+      "sha256": {
+        "node_3_boot_1.jsonl": "940efce59245ebb2a05574600af43936da51c4b9abeaa82039b92a0f7170da9a",
+        "node_1_boot_1.jsonl": "d84bde3623df81099f3d1bf30fbbed6f2a99cb5a395db597a3ab0d9be18f0337",
+        "node_2_boot_1.jsonl": "1c7719a592ff76a439fa6cf20b57d2c967cb12744bf51876c852ed91960238d4",
+        "manifest.json": "fa97dc5d66a9667bb5767a7b877006265ea0d63698ac14d30ccb446df353da8f"
+      },
+      "event_counts": {
+        "LogRead:0": 1,
+        "LogRead:1": 1
+      },
+      "outcomes": {
+        "LogRead:0:-1": 1,
+        "LogRead:1:0": 1
+      },
+      "contexts": {
+        "LogRead:0": 2
+      },
+      "incomplete_operations": [],
+      "uninitialized_or_missing_lifetimes": [],
+      "retained": false
+    },
+    {
+      "iteration": 18017,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 18028,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 18070,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 18906,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 20640,
+      "reasons": [
+        "receipt_error_marker",
+        "local/receipt logger error marker"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 22419,
+      "reasons": [
+        "invalid operation context/identity"
+      ],
+      "retained": false
+    },
+    {
+      "iteration": 24204,
+      "reasons": [
+        "missing_tlc_24204.messages.json",
+        "missing_tlc_24204.json"
+      ],
+      "sha256": {
+        "node_3_boot_1.jsonl": "97171e06c7f168772acce2863fcf7280924daa26408af2e85bf48ab0e8f9feb0",
+        "node_1_boot_1.jsonl": "ce7719b2af3e7c61d8fde6e3bd6afc72bf014cc25f03e0e11d885955758844d5",
+        "node_2_boot_1.jsonl": "d6b95cdefdd700fecdd2f3ae87db57b1cd479996614c309b05231de2ad4dabb3",
+        "manifest.json": "dda1cb62af31effd4d02836716f3f9dd4f51c3e2b6536bdab356095ff6b7fc24"
+      },
+      "event_counts": {
+        "LogRead:0": 1,
+        "LogRead:1": 1
+      },
+      "outcomes": {
+        "LogRead:0:-1": 1,
+        "LogRead:1:0": 1
+      },
+      "contexts": {
+        "LogRead:0": 2
+      },
+      "incomplete_operations": [],
+      "uninitialized_or_missing_lifetimes": [],
+      "retained": false
+    },
+    {
+      "iteration": 24205,
+      "reasons": [
+        "missing_tlc_24205.messages.json",
+        "missing_tlc_24205.json",
+        "invalid boot inventory"
+      ],
+      "retained": false
+    }
+  ]
+}

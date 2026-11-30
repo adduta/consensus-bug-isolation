@@ -1,0 +1,26 @@
+[
+  {
+    "signature": {
+      "artifact_rule_class": "raft_get_entry_from_idx",
+      "category": "requestvote_log_read",
+      "frames": [
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 29,
+        "node": 1,
+        "pid": 3693,
+        "line": 93
+      }
+    ]
+  }
+]

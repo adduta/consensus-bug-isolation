@@ -1,0 +1,30 @@
+{
+  "command": [
+    "C:\\thesis\\consensus-bug-isolation\\scripts\\rerun_pbft_isolation.py",
+    "--features",
+    "results/pbft-timeout-groups-2026-09-06",
+    "--out",
+    "results/pbft-isolation-restored-labels-2026-09-06"
+  ],
+  "python": "3.12.10",
+  "numpy": "2.2.6",
+  "hashes": {
+    "results\\pbft-timeout-groups-2026-09-06\\features.npz": "8890be57ee19a57af5e40bebe9bd455caf47f60318efbcfdb838a713c6c7c09c",
+    "results\\pbft-timeout-groups-2026-09-06\\grammar.json": "5da5053326599f02408cffc6bfe8fd3f1b4917bdf0fbecf7f385d0d5d8b4e7c2",
+    "results\\pbft-timeout-groups-2026-09-06\\labels.jsonl": "1fd17e505cbfacf57be3e03ca9a7ad8d74794b33ba430f7d2c471f2df22568d0",
+    "results\\pbft-timeout-groups-2026-09-06\\metadata.json": "244613ebb7007bd4892f07c5996bfe5d1a78fd34a003e0d1546262f54519a22d",
+    "C:\\thesis\\consensus-bug-isolation\\scripts\\rerun_pbft_isolation.py": "5e17217e7302e48e9f61591e0a161847a4d6dfe5a09c3d275574af5cbbaa887a",
+    "src\\protocols\\pbft.py": "c3c365c822f2eadfd9094848d1665f89286fa4376fa5dbbfa5214fa58b2e3532",
+    "src\\analysis\\cache.py": "ff15e5a2d0b61d91a50149e6b9cd6260b4d721c7ff892771335651e89b8b206e",
+    "src\\analysis\\fault_localization.py": "63ae1ec4bff48e2218c3ca843d5ede4ee7e1fd975acb0377e7fcdc57aae143c2",
+    "src\\analysis\\group_quality.py": "f0fd9ec83c42b2cb3b40761fde4435b8e81756281722ee70542973c375586c66"
+  },
+  "verified_raw_runs": 2800,
+  "native_feature_checks": [
+    "out copy/tests-D0-C1-as/out1.txt",
+    "out copy/tests-D0-C2-ss/out191.txt",
+    "out copy/tests-D2-C2-as/out91.txt"
+  ],
+  "feature_policy": "Reuse saved message observations; current grammar and three full runs independently checked.",
+  "grouping_policy": "Native importance/increase with iterative removal and lexical ties; no labels supplied."
+}

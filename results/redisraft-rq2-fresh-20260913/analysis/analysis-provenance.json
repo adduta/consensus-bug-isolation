@@ -1,0 +1,16 @@
+{
+  "best_group_policy": "Post-hoc descriptive maximum F1 only; not algorithm selection or held-out performance",
+  "files": {
+    "all-scores.csv": "aaf0a59b0e51852f48c37951da2a98064ae1363e0b62eba1c23ce42ea5153e0e",
+    "best-groups-descriptive.csv": "e6e1dbaf6ba4d3aca58eab35c224ee647e867a80f98b5f6d165120b297f5208d",
+    "frozen-top-predicate-transfer.csv": "68b6d82f75ef05e486d87e3d240f279f80d290fac11e7578c7ccc8ca19ec1d39",
+    "overview.json": "d241f3e68a9acb2fc53fd7e2c4481f00241d1b09f2f781292f792a48f29d3c50",
+    "partition-metrics.json": "9852bf5f426752b20d2d00820d68d9bf2a2bbf6e979a90b7c3c2d454659effd2",
+    "selected-predicates.csv": "5ff440aa7a4588fb412634dc7e3f9b39f1fe096f779ebadfe3146de0dfab6b4f",
+    "verification.json": "68e1af1c7a0ec3066d1160be1ac914f98eb9d5a3339d382f6c3a3dc8f471c327"
+  },
+  "partition_policy": "Complete failures with exactly one supported/confirmed primary diagnosis; secondary findings do not define cluster truth",
+  "score_policy": "Missing diagnosis is unknown in partial/unresolved scenarios; recorded positives always count. Complete confirmed/supported diagnoses provide negatives. Paper-ID negatives use the native runner policy.",
+  "script_sha256": "a5c64e260170ccdc3e596f623be27add37976dc58157648b9914e22229ab0587",
+  "transfer_policy": "Selection/order frozen on source day; no re-ranking or target diagnosis use"
+}

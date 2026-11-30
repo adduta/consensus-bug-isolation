@@ -1,0 +1,46 @@
+{
+  "groups": [
+    {
+      "predicate": "BecomeLeader->AppendEntriesResp:node eq to AND term gt term",
+      "importance": 0.7783458533325018,
+      "increase": 0.7647058823529411,
+      "failure": 1.0,
+      "context": 0.23529411764705882,
+      "failure_true": 3,
+      "failure_false": 1,
+      "successful_true": 0,
+      "successful_false": 13,
+      "assigned": [
+        "run_2/00000",
+        "run_5/00001",
+        "run_5/00003"
+      ],
+      "all_failure_hits": [
+        "run_2/00000",
+        "run_5/00001",
+        "run_5/00003"
+      ],
+      "previously_assigned_hits": []
+    },
+    {
+      "predicate": "AppendEntries->AppendEntries:commit eq commit AND entries_count lt entries_count",
+      "importance": 0,
+      "increase": 0.01260504201680672,
+      "failure": 0.07142857142857142,
+      "context": 0.058823529411764705,
+      "failure_true": 1,
+      "failure_false": 0,
+      "successful_true": 13,
+      "successful_false": 3,
+      "assigned": [
+        "run_5/00009"
+      ],
+      "all_failure_hits": [
+        "run_5/00009"
+      ],
+      "previously_assigned_hits": []
+    }
+  ],
+  "unassigned": [],
+  "failures": 4
+}

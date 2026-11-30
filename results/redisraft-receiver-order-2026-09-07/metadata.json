@@ -1,0 +1,51 @@
+{
+  "experiment": "receiver-order instrumented schedule replay",
+  "date": "2026-09-07",
+  "git_commit": "a3e58aa7442692082b329f506ed74fc0e7ce2796",
+  "branch": "codex/redisraft-causal-gold-labels",
+  "git_dirty": true,
+  "container": "rr-order-audit-20260907",
+  "image": "sha256:73e69205a06a741f77d82ddfe14a27dec1a2cce303c4e1c5ee1f2761a9eefcf7",
+  "cpu_limit": 4,
+  "memory_limit_gib": 8,
+  "go": "1.24.4 linux/amd64",
+  "gcc": "Ubuntu 11.4.0-1ubuntu1~22.04",
+  "kernel": "5.15.153.1-microsoft-standard-WSL2 x86_64",
+  "python": "3.12.10",
+  "nodes": 3,
+  "workers": 1,
+  "horizon": 100,
+  "repetitions_per_schedule": 3,
+  "schedule_source": "Archived trace.Choices via FuzzerWorker.mimic; no TLC guidance or mutation; asynchronous transport retained",
+  "seed": null,
+  "seed_note": "Archived choices fixed; runtime thread scheduling is not deterministic",
+  "input_sha256": {
+    "run_2/tlc_traces/tlc_0.json": "4392c5976dfc9cf7f5a85d5b1410a500a59602b77bbbac1cfdc4aec1e34fbdee",
+    "run_2/tlc_traces/tlc_250.json": "7e198db4f154c1a2cfcdf934e8c7531885f1aa931445fea730a396acf0723a8d",
+    "run_5/tlc_traces/tlc_0.json": "696725657b792575b4060d2cded7576bfa0e2c08d9fcdec3466be606d813fe91",
+    "run_5/tlc_traces/tlc_250.json": "63d8c630216eae4804b54f1ff94b1d749299067518bba0a5fbea4dd6bd322e1b"
+  },
+  "binary_sha256": {
+    "redisraft.so": "6916fa5569937089addcf8a0e61e033655fff05beafba4b0e68db173cefff659",
+    "test_network.so": "52e2e6990848655dc4147b64ab000ab58055a91a6b0834fce195ad470d2f0427",
+    "redis-server": "082682f16f5a2920f3a00ed21abef1d04696e736624ace258f81fd9f1446ea06"
+  },
+  "build_command": "cmake --build /tmp/rr-audit-build --target redisraft -j4",
+  "run_command_in_container": "cd /Fuzzing/redisraft-fuzzing && RR_AUDIT_OUT=/audit/measured go test -run TestReceiverAudit -count=1 -v -timeout 5m",
+  "analysis_command": ".venv/Scripts/python.exe results/redisraft-receiver-order-2026-09-07/analyze.py --input results/redisraft-receiver-order-2026-09-07/measured --out results/redisraft-receiver-order-2026-09-07/measurement-recheck.json",
+  "output_policy": "Use fresh output paths; existing outputs are not overwritten",
+  "final_cases_completed": 12,
+  "final_cases_failed": 0,
+  "go_test_seconds": 41.197,
+  "final_data": "measured/",
+  "excluded_pilots": ["smoke/", "live/"],
+  "limitations": [
+    "New instrumented replays do not reconstruct historical receiver order",
+    "Logging under queue lock perturbs timing; observed rates are not archive-wide prevalence estimates",
+    "Four schedules only, repeated three times",
+    "Enqueued messages without handler entry are censored by crash or teardown",
+    "Transport envelope IDs augmented per attempt; protocol payload unchanged",
+    "Successful test completion does not establish reproduction of archived bugs",
+    "Host source and original archive mounts were read-only; isolation implementation unchanged"
+  ]
+}

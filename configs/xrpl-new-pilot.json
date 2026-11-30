@@ -1,0 +1,29 @@
+{
+  "protocol": "xrpl_new",
+  "observation_policy": "any_observer_v1",
+  "roots": [
+    {
+      "part": "part-00",
+      "path": "xrpl_data/part-00/bug_isolation"
+    },
+    {
+      "part": "part-01",
+      "path": "xrpl_data/part-01/bug_isolation"
+    }
+  ],
+  "index": "xrpl_data/part-00/bug_isolation/index.csv",
+  "max_comparisons": 3,
+  "missing_identity_policy": "matching_values_and_presence_v1",
+  "smoke": true,
+  "reference_check": false,
+  "extraction_evidence": [
+    "xrpl_data/extraction-receipt.json",
+    "xrpl_data/case-count-verification.json",
+    "xrpl_data/part-00-members.csv",
+    "xrpl_data/part-01-members.csv",
+    "xrpl_data/README.md",
+    "xrpl_data/part-00/bug_isolation/scripts/README.md",
+    "xrpl_data/part-00/bug_isolation/scripts/ripple_pb2.py"
+  ],
+  "policy": "recorded_unl_groups_v1"
+}

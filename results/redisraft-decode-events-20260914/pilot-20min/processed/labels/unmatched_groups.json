@@ -1,0 +1,2861 @@
+[
+  {
+    "signature": {
+      "artifact_rule_class": "raft_get_entry_from_idx",
+      "category": "requestvote_log_read",
+      "frames": [
+        "LogGet",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone"
+      ]
+    },
+    "scenario_count": 64,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 400,
+        "node": 1,
+        "pid": 35965,
+        "line": 62
+      },
+      {
+        "run": 0,
+        "iteration": 430,
+        "node": 2,
+        "pid": 38035,
+        "line": 1800
+      },
+      {
+        "run": 0,
+        "iteration": 470,
+        "node": 1,
+        "pid": 42107,
+        "line": 1506
+      },
+      {
+        "run": 0,
+        "iteration": 482,
+        "node": 1,
+        "pid": 43161,
+        "line": 65
+      },
+      {
+        "run": 0,
+        "iteration": 500,
+        "node": 1,
+        "pid": 45696,
+        "line": 1722
+      },
+      {
+        "run": 0,
+        "iteration": 543,
+        "node": 1,
+        "pid": 49619,
+        "line": 102
+      },
+      {
+        "run": 0,
+        "iteration": 546,
+        "node": 1,
+        "pid": 50015,
+        "line": 88
+      },
+      {
+        "run": 0,
+        "iteration": 565,
+        "node": 1,
+        "pid": 52854,
+        "line": 95
+      },
+      {
+        "run": 0,
+        "iteration": 581,
+        "node": 1,
+        "pid": 53964,
+        "line": 763
+      },
+      {
+        "run": 0,
+        "iteration": 586,
+        "node": 1,
+        "pid": 54637,
+        "line": 3316
+      },
+      {
+        "run": 0,
+        "iteration": 589,
+        "node": 1,
+        "pid": 55286,
+        "line": 1240
+      },
+      {
+        "run": 0,
+        "iteration": 610,
+        "node": 1,
+        "pid": 57203,
+        "line": 90
+      },
+      {
+        "run": 0,
+        "iteration": 621,
+        "node": 1,
+        "pid": 58055,
+        "line": 96
+      },
+      {
+        "run": 0,
+        "iteration": 659,
+        "node": 1,
+        "pid": 62857,
+        "line": 117
+      },
+      {
+        "run": 0,
+        "iteration": 662,
+        "node": 1,
+        "pid": 63249,
+        "line": 90
+      },
+      {
+        "run": 0,
+        "iteration": 675,
+        "node": 1,
+        "pid": 65354,
+        "line": 119
+      },
+      {
+        "run": 0,
+        "iteration": 693,
+        "node": 1,
+        "pid": 67963,
+        "line": 119
+      },
+      {
+        "run": 0,
+        "iteration": 735,
+        "node": 1,
+        "pid": 73941,
+        "line": 65
+      },
+      {
+        "run": 0,
+        "iteration": 786,
+        "node": 1,
+        "pid": 81770,
+        "line": 114
+      },
+      {
+        "run": 0,
+        "iteration": 819,
+        "node": 2,
+        "pid": 86758,
+        "line": 1513
+      },
+      {
+        "run": 0,
+        "iteration": 840,
+        "node": 1,
+        "pid": 89439,
+        "line": 1843
+      },
+      {
+        "run": 0,
+        "iteration": 877,
+        "node": 1,
+        "pid": 95413,
+        "line": 89
+      },
+      {
+        "run": 0,
+        "iteration": 941,
+        "node": 1,
+        "pid": 5569,
+        "line": 1809
+      },
+      {
+        "run": 0,
+        "iteration": 949,
+        "node": 1,
+        "pid": 6637,
+        "line": 63
+      },
+      {
+        "run": 0,
+        "iteration": 965,
+        "node": 1,
+        "pid": 9209,
+        "line": 87
+      },
+      {
+        "run": 0,
+        "iteration": 970,
+        "node": 1,
+        "pid": 10006,
+        "line": 90
+      },
+      {
+        "run": 0,
+        "iteration": 972,
+        "node": 1,
+        "pid": 10226,
+        "line": 1315
+      },
+      {
+        "run": 0,
+        "iteration": 978,
+        "node": 1,
+        "pid": 11282,
+        "line": 79
+      },
+      {
+        "run": 0,
+        "iteration": 997,
+        "node": 1,
+        "pid": 14105,
+        "line": 66
+      },
+      {
+        "run": 0,
+        "iteration": 1004,
+        "node": 2,
+        "pid": 15506,
+        "line": 116
+      },
+      {
+        "run": 0,
+        "iteration": 1006,
+        "node": 1,
+        "pid": 15568,
+        "line": 765
+      },
+      {
+        "run": 0,
+        "iteration": 1028,
+        "node": 1,
+        "pid": 19104,
+        "line": 1873
+      },
+      {
+        "run": 0,
+        "iteration": 1059,
+        "node": 1,
+        "pid": 24174,
+        "line": 88
+      },
+      {
+        "run": 0,
+        "iteration": 1108,
+        "node": 1,
+        "pid": 31835,
+        "line": 78
+      },
+      {
+        "run": 0,
+        "iteration": 1109,
+        "node": 1,
+        "pid": 31881,
+        "line": 1228
+      },
+      {
+        "run": 0,
+        "iteration": 1129,
+        "node": 1,
+        "pid": 35233,
+        "line": 1252
+      },
+      {
+        "run": 0,
+        "iteration": 1131,
+        "node": 1,
+        "pid": 35593,
+        "line": 90
+      },
+      {
+        "run": 0,
+        "iteration": 1133,
+        "node": 1,
+        "pid": 35754,
+        "line": 2512
+      },
+      {
+        "run": 0,
+        "iteration": 1226,
+        "node": 1,
+        "pid": 49958,
+        "line": 60
+      },
+      {
+        "run": 0,
+        "iteration": 1254,
+        "node": 1,
+        "pid": 53916,
+        "line": 1388
+      },
+      {
+        "run": 0,
+        "iteration": 1257,
+        "node": 1,
+        "pid": 54447,
+        "line": 89
+      },
+      {
+        "run": 0,
+        "iteration": 1270,
+        "node": 1,
+        "pid": 56056,
+        "line": 2237
+      },
+      {
+        "run": 0,
+        "iteration": 1318,
+        "node": 1,
+        "pid": 63360,
+        "line": 60
+      },
+      {
+        "run": 0,
+        "iteration": 1340,
+        "node": 1,
+        "pid": 66905,
+        "line": 3132
+      },
+      {
+        "run": 0,
+        "iteration": 1369,
+        "node": 1,
+        "pid": 71716,
+        "line": 68
+      },
+      {
+        "run": 0,
+        "iteration": 1371,
+        "node": 1,
+        "pid": 72051,
+        "line": 2708
+      },
+      {
+        "run": 0,
+        "iteration": 1373,
+        "node": 1,
+        "pid": 72352,
+        "line": 3061
+      },
+      {
+        "run": 0,
+        "iteration": 1391,
+        "node": 1,
+        "pid": 75287,
+        "line": 3349
+      },
+      {
+        "run": 0,
+        "iteration": 1420,
+        "node": 1,
+        "pid": 79716,
+        "line": 72
+      },
+      {
+        "run": 0,
+        "iteration": 1427,
+        "node": 1,
+        "pid": 81027,
+        "line": 66
+      },
+      {
+        "run": 0,
+        "iteration": 1440,
+        "node": 1,
+        "pid": 82707,
+        "line": 2714
+      },
+      {
+        "run": 0,
+        "iteration": 1447,
+        "node": 1,
+        "pid": 84367,
+        "line": 76
+      },
+      {
+        "run": 0,
+        "iteration": 1464,
+        "node": 2,
+        "pid": 87097,
+        "line": 2722
+      },
+      {
+        "run": 0,
+        "iteration": 1465,
+        "node": 1,
+        "pid": 87477,
+        "line": 1306
+      },
+      {
+        "run": 0,
+        "iteration": 1472,
+        "node": 1,
+        "pid": 88568,
+        "line": 75
+      },
+      {
+        "run": 0,
+        "iteration": 1484,
+        "node": 1,
+        "pid": 90722,
+        "line": 3263
+      },
+      {
+        "run": 0,
+        "iteration": 1485,
+        "node": 1,
+        "pid": 91009,
+        "line": 74
+      },
+      {
+        "run": 0,
+        "iteration": 1491,
+        "node": 1,
+        "pid": 92066,
+        "line": 3273
+      },
+      {
+        "run": 0,
+        "iteration": 1497,
+        "node": 1,
+        "pid": 93228,
+        "line": 67
+      },
+      {
+        "run": 0,
+        "iteration": 1504,
+        "node": 1,
+        "pid": 94313,
+        "line": 68
+      },
+      {
+        "run": 0,
+        "iteration": 1506,
+        "node": 1,
+        "pid": 94635,
+        "line": 64
+      },
+      {
+        "run": 0,
+        "iteration": 1509,
+        "node": 1,
+        "pid": 95280,
+        "line": 69
+      },
+      {
+        "run": 0,
+        "iteration": 1514,
+        "node": 1,
+        "pid": 95910,
+        "line": 2468
+      },
+      {
+        "run": 0,
+        "iteration": 1528,
+        "node": 1,
+        "pid": 98450,
+        "line": 87
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "unclassified",
+      "category": "log_read_needs_caller",
+      "frames": [
+        "LogGet"
+      ]
+    },
+    "scenario_count": 7,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 448,
+        "node": 1,
+        "pid": 40440,
+        "line": 1776
+      },
+      {
+        "run": 0,
+        "iteration": 448,
+        "node": 1,
+        "pid": 40440,
+        "line": 2934
+      },
+      {
+        "run": 0,
+        "iteration": 448,
+        "node": 1,
+        "pid": 40440,
+        "line": 3492
+      },
+      {
+        "run": 0,
+        "iteration": 669,
+        "node": 1,
+        "pid": 64457,
+        "line": 834
+      },
+      {
+        "run": 0,
+        "iteration": 669,
+        "node": 1,
+        "pid": 64457,
+        "line": 4951
+      },
+      {
+        "run": 0,
+        "iteration": 669,
+        "node": 1,
+        "pid": 64457,
+        "line": 6787
+      },
+      {
+        "run": 0,
+        "iteration": 785,
+        "node": 1,
+        "pid": 81676,
+        "line": 582
+      },
+      {
+        "run": 0,
+        "iteration": 785,
+        "node": 1,
+        "pid": 81676,
+        "line": 8072
+      },
+      {
+        "run": 0,
+        "iteration": 785,
+        "node": 1,
+        "pid": 81676,
+        "line": 24714
+      },
+      {
+        "run": 0,
+        "iteration": 862,
+        "node": 1,
+        "pid": 93047,
+        "line": 95
+      },
+      {
+        "run": 0,
+        "iteration": 1059,
+        "node": 1,
+        "pid": 24174,
+        "line": 340
+      },
+      {
+        "run": 0,
+        "iteration": 1365,
+        "node": 1,
+        "pid": 71043,
+        "line": 548
+      },
+      {
+        "run": 0,
+        "iteration": 1365,
+        "node": 1,
+        "pid": 71043,
+        "line": 3717
+      },
+      {
+        "run": 0,
+        "iteration": 1365,
+        "node": 1,
+        "pid": 71043,
+        "line": 10264
+      },
+      {
+        "run": 0,
+        "iteration": 1482,
+        "node": 1,
+        "pid": 90326,
+        "line": 2524
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "unclassified",
+      "category": "log_read_needs_caller",
+      "frames": []
+    },
+    "scenario_count": 5,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 448,
+        "node": 1,
+        "pid": 40440,
+        "line": 555
+      },
+      {
+        "run": 0,
+        "iteration": 664,
+        "node": 1,
+        "pid": 63735,
+        "line": 90
+      },
+      {
+        "run": 0,
+        "iteration": 971,
+        "node": 1,
+        "pid": 10135,
+        "line": 2600
+      },
+      {
+        "run": 0,
+        "iteration": 1365,
+        "node": 1,
+        "pid": 71043,
+        "line": 1046
+      },
+      {
+        "run": 0,
+        "iteration": 1391,
+        "node": 1,
+        "pid": 75287,
+        "line": 3594
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "ignore",
+      "category": "instrumentation_path_crash",
+      "frames": [
+        "invalidFunctionWasCalled",
+        "mg_call",
+        "mg_mgr_poll",
+        "redis_test_http_listen",
+        "clone"
+      ]
+    },
+    "scenario_count": 2,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 69,
+        "node": 3,
+        "pid": 3728,
+        "line": 2282
+      },
+      {
+        "run": 0,
+        "iteration": 111,
+        "node": 3,
+        "pid": 9203,
+        "line": 2964
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "ignore",
+      "category": "instrumentation_path_crash",
+      "frames": [
+        "pthread_create",
+        "start_handler_thread",
+        "connection_handler",
+        "mg_call",
+        "mg_mgr_poll",
+        "redis_test_http_listen",
+        "clone"
+      ]
+    },
+    "scenario_count": 2,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 668,
+        "node": 3,
+        "pid": 64381,
+        "line": 1692
+      },
+      {
+        "run": 0,
+        "iteration": 966,
+        "node": 1,
+        "pid": 9397,
+        "line": 5378
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_get_entry_from_idx",
+      "category": "log_read_needs_caller",
+      "frames": [
+        "LogGet",
+        "raft_get_entry_from_idx",
+        "raft_recv_appendentries",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone"
+      ]
+    },
+    "scenario_count": 2,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 757,
+        "node": 2,
+        "pid": 77033,
+        "line": 1447
+      },
+      {
+        "run": 0,
+        "iteration": 1017,
+        "node": 3,
+        "pid": 17284,
+        "line": 65
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "modulesCollectInfo",
+        "printCrashReport",
+        "_serverAssert",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 2,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 669,
+        "node": 1,
+        "pid": 64457,
+        "line": 7427
+      },
+      {
+        "run": 0,
+        "iteration": 1278,
+        "node": 1,
+        "pid": 57516,
+        "line": 560
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "modulesCollectInfo",
+        "printCrashReport",
+        "_serverAssert",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone"
+      ]
+    },
+    "scenario_count": 2,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 448,
+        "node": 1,
+        "pid": 40440,
+        "line": 7120
+      },
+      {
+        "run": 0,
+        "iteration": 669,
+        "node": 1,
+        "pid": 64457,
+        "line": 6211
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "modulesCollectInfo",
+        "printCrashReport",
+        "aeMain",
+        "_serverAssert",
+        "main",
+        "__libc_start_main",
+        "raft_get_entry_from_idx",
+        "_start",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone"
+      ]
+    },
+    "scenario_count": 2,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1391,
+        "node": 1,
+        "pid": 75287,
+        "line": 3600
+      },
+      {
+        "run": 0,
+        "iteration": 1482,
+        "node": 1,
+        "pid": 90326,
+        "line": 2097
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_restore_log",
+        "raft_get_entry_from_idx",
+        "callRaftPeriodic",
+        "raft_get_last_log_term",
+        "moduleTimerHandler",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "aeMain",
+        "main",
+        "clone",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 2,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 277,
+        "node": 2,
+        "pid": 27195,
+        "line": 64
+      },
+      {
+        "run": 0,
+        "iteration": 1051,
+        "node": 1,
+        "pid": 22870,
+        "line": 1185
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "printCrashReport",
+        "_serverAssert",
+        "LogGet",
+        "modulesCollectInfo",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone"
+      ]
+    },
+    "scenario_count": 2,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 448,
+        "node": 1,
+        "pid": 40440,
+        "line": 5252
+      },
+      {
+        "run": 0,
+        "iteration": 1482,
+        "node": 1,
+        "pid": 90326,
+        "line": 5573
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "ignore",
+      "category": "instrumentation_path_crash",
+      "frames": [
+        "je_calloc",
+        "RM_Calloc",
+        "deserializeAEReq",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 763,
+        "node": 3,
+        "pid": 78031,
+        "line": 4195
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "ignore",
+      "category": "instrumentation_path_crash",
+      "frames": [
+        "pthread_mutex_lock",
+        "redis_test_cdeque_size",
+        "handler_thread",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 700,
+        "node": 3,
+        "pid": 69057,
+        "line": 4430
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "ignore",
+      "category": "instrumentation_path_crash",
+      "frames": [
+        "redis_test_map_exists_index",
+        "redis_test_map_remove",
+        "redis_test_map_add",
+        "get_message_id",
+        "redis_test_send_message",
+        "testNetworkSendAppendEntries",
+        "raft_send_appendentries",
+        "raft_recv_appendentries_response",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 98,
+        "node": 1,
+        "pid": 6887,
+        "line": 43
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "ignore",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "modulesCollectInfo",
+        "printCrashReport",
+        "_serverAssert"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 448,
+        "node": 1,
+        "pid": 40440,
+        "line": 12701
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "ignore",
+      "category": "log_read_needs_caller",
+      "frames": [
+        "pthread_kill"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 827,
+        "node": 1,
+        "pid": 87333,
+        "line": 67
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "ignore",
+      "category": "unmapped_crash",
+      "frames": []
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1457,
+        "node": 1,
+        "pid": 85495,
+        "line": 37
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_get_entry_from_idx",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "aeMain",
+        "modulesCollectInfo",
+        "main",
+        "printCrashReport",
+        "_serverAssert",
+        "__libc_start_main",
+        "_start",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 669,
+        "node": 1,
+        "pid": 64457,
+        "line": 348
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_get_entry_from_idx",
+      "category": "log_read_needs_caller",
+      "frames": [
+        "LogGet",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1479,
+        "node": 1,
+        "pid": 89965,
+        "line": 1608
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "modulesCollectInfo",
+        "printCrashReport",
+        "_serverAssert",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "main"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 693,
+        "node": 1,
+        "pid": 67963,
+        "line": 372
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "modulesCollectInfo",
+        "printCrashReport",
+        "_serverAssert",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "handleTestNetworkMessage",
+        "moduleTimerHandler",
+        "poll_redis_test_messages",
+        "aeMain",
+        "clone",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1382,
+        "node": 1,
+        "pid": 73856,
+        "line": 1851
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "modulesCollectInfo",
+        "printCrashReport",
+        "_serverAssert",
+        "raft_get_entry_from_idx",
+        "raft_restore_log",
+        "raft_get_last_log_term",
+        "callRaftPeriodic",
+        "raft_recv_requestvote",
+        "moduleTimerHandler",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "aeMain",
+        "main",
+        "clone",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1336,
+        "node": 2,
+        "pid": 66146,
+        "line": 1810
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "modulesCollectInfo",
+        "printCrashReport",
+        "_serverAssert",
+        "raft_get_entry_from_idx",
+        "raft_restore_log",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "callRaftPeriodic",
+        "handleTestNetworkMessage",
+        "moduleTimerHandler",
+        "poll_redis_test_messages",
+        "aeMain",
+        "clone",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1365,
+        "node": 1,
+        "pid": 71043,
+        "line": 1054
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "modulesCollectInfo",
+        "printCrashReport",
+        "_serverAssert",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 448,
+        "node": 1,
+        "pid": 40440,
+        "line": 826
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "modulesCollectInfo",
+        "printCrashReport",
+        "_serverAssert",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "aeMain",
+        "raft_recv_requestvote",
+        "main",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "__libc_start_main",
+        "_start",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1336,
+        "node": 2,
+        "pid": 66146,
+        "line": 6734
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "modulesCollectInfo",
+        "printCrashReport",
+        "_serverAssert",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "moduleTimerHandler",
+        "raft_recv_requestvote",
+        "aeMain",
+        "handleTestNetworkMessage",
+        "main",
+        "poll_redis_test_messages",
+        "__libc_start_main",
+        "_start",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1051,
+        "node": 1,
+        "pid": 22870,
+        "line": 1669
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "modulesCollectInfo",
+        "printCrashReport",
+        "_serverAssert",
+        "raft_restore_log",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "callRaftPeriodic",
+        "handleTestNetworkMessage",
+        "moduleTimerHandler",
+        "poll_redis_test_messages",
+        "clone",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1000,
+        "node": 3,
+        "pid": 14864,
+        "line": 1792
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "modulesCollectInfo",
+        "printCrashReport",
+        "raft_get_entry_from_idx",
+        "_serverAssert",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "clone",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1486,
+        "node": 1,
+        "pid": 91043,
+        "line": 3884
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1483,
+        "node": 1,
+        "pid": 90670,
+        "line": 1598
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 669,
+        "node": 1,
+        "pid": 64457,
+        "line": 93
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1365,
+        "node": 1,
+        "pid": 71043,
+        "line": 64
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "raft_restore_log",
+        "clone",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1087,
+        "node": 1,
+        "pid": 28354,
+        "line": 67
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "poll_redis_test_messages",
+        "moduleTimerHandler",
+        "aeMain",
+        "clone",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1559,
+        "node": 1,
+        "pid": 4512,
+        "line": 69
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "raft_restore_log",
+        "poll_redis_test_messages",
+        "callRaftPeriodic",
+        "clone",
+        "moduleTimerHandler",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1296,
+        "node": 1,
+        "pid": 60693,
+        "line": 1386
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "handleTestNetworkMessage",
+        "main",
+        "poll_redis_test_messages",
+        "clone",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 114,
+        "node": 1,
+        "pid": 9758,
+        "line": 63
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "raft_restore_log",
+        "handleTestNetworkMessage",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start",
+        "poll_redis_test_messages",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 785,
+        "node": 1,
+        "pid": 81676,
+        "line": 94
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "raft_restore_log",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "main",
+        "clone",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 582,
+        "node": 1,
+        "pid": 54003,
+        "line": 72
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "aeMain",
+        "clone",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1382,
+        "node": 1,
+        "pid": 73856,
+        "line": 1359
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "moduleTimerHandler",
+        "clone",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1278,
+        "node": 1,
+        "pid": 57516,
+        "line": 70
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_restore_log",
+        "raft_recv_requestvote",
+        "callRaftPeriodic",
+        "handleTestNetworkMessage",
+        "moduleTimerHandler",
+        "poll_redis_test_messages",
+        "aeMain",
+        "main",
+        "clone",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 971,
+        "node": 1,
+        "pid": 10135,
+        "line": 2605
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_restore_log",
+        "raft_recv_requestvote",
+        "callRaftPeriodic",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "moduleTimerHandler",
+        "clone",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 966,
+        "node": 1,
+        "pid": 9241,
+        "line": 1226
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_get_entry_from_idx",
+        "raft_restore_log",
+        "raft_get_last_log_term",
+        "callRaftPeriodic",
+        "raft_recv_requestvote",
+        "moduleTimerHandler",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "aeMain",
+        "clone",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 975,
+        "node": 1,
+        "pid": 10637,
+        "line": 66
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "main",
+        "raft_get_entry_from_idx",
+        "__libc_start_main",
+        "raft_get_last_log_term",
+        "_start",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 996,
+        "node": 1,
+        "pid": 13961,
+        "line": 68
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "main",
+        "clone",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 448,
+        "node": 1,
+        "pid": 40440,
+        "line": 67
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "modulesCollectInfo",
+        "aeMain",
+        "main",
+        "printCrashReport",
+        "_serverAssert",
+        "__libc_start_main",
+        "raft_get_entry_from_idx",
+        "_start",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1514,
+        "node": 1,
+        "pid": 95910,
+        "line": 2716
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "modulesCollectInfo",
+        "printCrashReport",
+        "_serverAssert",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "_start",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1420,
+        "node": 1,
+        "pid": 79716,
+        "line": 318
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "raft_get_entry_from_idx",
+        "aeMain",
+        "raft_get_last_log_term",
+        "main",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "__libc_start_main",
+        "_start",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 664,
+        "node": 1,
+        "pid": 63735,
+        "line": 97
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "aeMain",
+        "clone",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1000,
+        "node": 3,
+        "pid": 14864,
+        "line": 1302
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "raft_get_entry_from_idx",
+        "moduleTimerHandler",
+        "aeMain",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "main",
+        "__libc_start_main",
+        "_start",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1381,
+        "node": 1,
+        "pid": 73780,
+        "line": 3154
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "raft_get_entry_from_idx",
+        "moduleTimerHandler",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "aeMain",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "main",
+        "__libc_start_main",
+        "_start",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 401,
+        "node": 1,
+        "pid": 36309,
+        "line": 3078
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "raft_get_entry_from_idx",
+        "moduleTimerHandler",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "aeMain",
+        "poll_redis_test_messages",
+        "main",
+        "__libc_start_main",
+        "_start",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1482,
+        "node": 1,
+        "pid": 90326,
+        "line": 1599
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "LogGet",
+        "raft_restore_log",
+        "raft_get_entry_from_idx",
+        "callRaftPeriodic",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "moduleTimerHandler",
+        "poll_redis_test_messages",
+        "aeMain",
+        "clone",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1336,
+        "node": 2,
+        "pid": 66146,
+        "line": 1326
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "_serverAssert",
+        "LogGet",
+        "modulesCollectInfo",
+        "printCrashReport",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "main",
+        "raft_recv_requestvote",
+        "__libc_start_main",
+        "_start",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1482,
+        "node": 1,
+        "pid": 90326,
+        "line": 4450
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "modulesCollectInfo",
+        "LogGet",
+        "printCrashReport",
+        "_serverAssert",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "aeMain",
+        "poll_redis_test_messages",
+        "main",
+        "__libc_start_main",
+        "clone",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 669,
+        "node": 1,
+        "pid": 64457,
+        "line": 4396
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "modulesCollectInfo",
+        "printCrashReport",
+        "LogGet",
+        "_serverAssert",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 448,
+        "node": 1,
+        "pid": 40440,
+        "line": 2943
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "modulesCollectInfo",
+        "printCrashReport",
+        "LogGet",
+        "_serverAssert",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "moduleTimerHandler",
+        "clone",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1336,
+        "node": 2,
+        "pid": 66146,
+        "line": 2315
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "modulesCollectInfo",
+        "printCrashReport",
+        "LogGet",
+        "_serverAssert",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "raft_get_entry_from_idx",
+        "main",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "__libc_start_main",
+        "_start",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1365,
+        "node": 1,
+        "pid": 71043,
+        "line": 557
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "modulesCollectInfo",
+        "printCrashReport",
+        "LogGet",
+        "_serverAssert",
+        "raft_restore_log",
+        "raft_get_entry_from_idx",
+        "callRaftPeriodic",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "moduleTimerHandler",
+        "clone",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1059,
+        "node": 1,
+        "pid": 24174,
+        "line": 349
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "modulesCollectInfo",
+        "printCrashReport",
+        "_serverAssert",
+        "LogGet",
+        "raft_get_entry_from_idx",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "raft_get_last_log_term",
+        "moduleTimerHandler",
+        "raft_recv_requestvote",
+        "aeMain",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "main",
+        "clone",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1365,
+        "node": 1,
+        "pid": 71043,
+        "line": 3178
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "modulesCollectInfo",
+        "printCrashReport",
+        "_serverAssert",
+        "LogGet",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 448,
+        "node": 1,
+        "pid": 40440,
+        "line": 1333
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "poll_redis_test_messages",
+        "pthread_kill",
+        "clone",
+        "raise",
+        "abort",
+        "raft_handle_append_cfg_change",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1479,
+        "node": 1,
+        "pid": 89965,
+        "line": 1624
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "printCrashReport",
+        "_serverAssert",
+        "LogGet",
+        "modulesCollectInfo",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "main",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 785,
+        "node": 1,
+        "pid": 81676,
+        "line": 7450
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "printCrashReport",
+        "_serverAssert",
+        "LogGet",
+        "modulesCollectInfo",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "main",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "__libc_start_main",
+        "_start",
+        "poll_redis_test_messages",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 669,
+        "node": 1,
+        "pid": 64457,
+        "line": 844
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "printCrashReport",
+        "_serverAssert",
+        "LogGet",
+        "modulesCollectInfo",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "clone",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 448,
+        "node": 1,
+        "pid": 40440,
+        "line": 1850
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "printCrashReport",
+        "_serverAssert",
+        "LogGet",
+        "modulesCollectInfo",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "aeMain",
+        "poll_redis_test_messages",
+        "main",
+        "__libc_start_main",
+        "_start",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 669,
+        "node": 1,
+        "pid": 64457,
+        "line": 6797
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "pthread_kill",
+        "raise",
+        "LogGet",
+        "abort",
+        "raft_get_entry_from_idx",
+        "raft_handle_append_cfg_change",
+        "raft_get_last_log_term",
+        "raft_restore_log",
+        "callRaftPeriodic",
+        "raft_recv_requestvote",
+        "moduleTimerHandler",
+        "handleTestNetworkMessage",
+        "aeMain",
+        "poll_redis_test_messages",
+        "main",
+        "__libc_start_main",
+        "clone",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 827,
+        "node": 1,
+        "pid": 87333,
+        "line": 70
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "interleaved_stack_requires_review",
+      "frames": [
+        "raft_get_entry_from_idx",
+        "LogGet",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "raft_restore_log",
+        "clone",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 862,
+        "node": 1,
+        "pid": 93047,
+        "line": 99
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "log_read_needs_caller",
+      "frames": [
+        "FileGets",
+        "multibulkReadLen",
+        "multibulkReadStr",
+        "multibulkReadInt",
+        "LogLoadEntries",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 653,
+        "node": 1,
+        "pid": 62045,
+        "line": 2332
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "unmapped_crash",
+      "frames": [
+        "LogGet",
+        "raft_get_entry_from_idx",
+        "raft_get_last_log_term",
+        "raft_restore_log",
+        "raft_recv_requestvote",
+        "callRaftPeriodic",
+        "handleTestNetworkMessage",
+        "moduleTimerHandler",
+        "poll_redis_test_messages",
+        "aeMain",
+        "main",
+        "clone",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 971,
+        "node": 1,
+        "pid": 10135,
+        "line": 2605
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "raft_restore_log",
+      "category": "unmapped_crash",
+      "frames": [
+        "raft_get_entry_from_idx",
+        "LogGet",
+        "raft_get_last_log_term",
+        "raft_recv_requestvote",
+        "handleTestNetworkMessage",
+        "poll_redis_test_messages",
+        "raft_restore_log",
+        "clone",
+        "callRaftPeriodic",
+        "moduleTimerHandler",
+        "aeMain",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 862,
+        "node": 1,
+        "pid": 93047,
+        "line": 99
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "unclassified",
+      "category": "first_index_assertion_needs_context",
+      "frames": [
+        "LogGet"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1336,
+        "node": 2,
+        "pid": 66146,
+        "line": 2245
+      },
+      {
+        "run": 0,
+        "iteration": 1336,
+        "node": 2,
+        "pid": 66146,
+        "line": 2816
+      },
+      {
+        "run": 0,
+        "iteration": 1336,
+        "node": 2,
+        "pid": 66146,
+        "line": 10864
+      }
+    ]
+  },
+  {
+    "signature": {
+      "artifact_rule_class": "unclassified",
+      "category": "log_read_needs_caller",
+      "frames": [
+        "FileRead",
+        "multibulkReadStr"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 1559,
+        "node": 1,
+        "pid": 4512,
+        "line": 554
+      }
+    ]
+  }
+]

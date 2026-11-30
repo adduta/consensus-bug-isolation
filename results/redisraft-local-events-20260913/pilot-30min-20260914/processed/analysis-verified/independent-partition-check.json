@@ -1,0 +1,102 @@
+{
+  "network": {
+    "single_diagnosis_support": {
+      "redisraft_requestvote_last_log_entry_decode_failure": 18,
+      "redisraft_apply_log_entry_decode_failure": 1,
+      "redisraft_post_restore_empty_log_index_failure": 3,
+      "redisraft_flush_error_assertion": 2,
+      "redisraft_restore_log_entry_decode_failure": 2,
+      "redisraft_peer_connection_state_failure": 1
+    },
+    "excluded": {
+      "zero_or_multiple_primary_diagnoses": 8,
+      "incomplete_diagnosis": 4
+    },
+    "same_diagnosis_pairs": 158,
+    "first_selected": {
+      "rank": 1,
+      "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where term lt request_term)\" > 1",
+      "importance": 0.26974828875816725,
+      "assigned_failures": 3,
+      "remaining_false_failures": 6,
+      "successful_true": 7,
+      "successful_false": 148,
+      "increase": 0.2451219512195122
+    }
+  },
+  "restoration": {
+    "single_diagnosis_support": {
+      "redisraft_requestvote_last_log_entry_decode_failure": 18,
+      "redisraft_apply_log_entry_decode_failure": 1,
+      "redisraft_post_restore_empty_log_index_failure": 3,
+      "redisraft_flush_error_assertion": 2,
+      "redisraft_restore_log_entry_decode_failure": 2,
+      "redisraft_peer_connection_state_failure": 1
+    },
+    "excluded": {
+      "zero_or_multiple_primary_diagnoses": 8,
+      "incomplete_diagnosis": 4
+    },
+    "same_diagnosis_pairs": 158,
+    "first_selected": {
+      "rank": 1,
+      "predicate": "\"Predicate(at least 1 LogRestore -> LogRestore where applied eq index)\" > 0",
+      "importance": 0.45609617114931333,
+      "assigned_failures": 3,
+      "remaining_false_failures": 36,
+      "successful_true": 0,
+      "successful_false": 775,
+      "increase": 0.952088452088452
+    }
+  },
+  "application": {
+    "single_diagnosis_support": {
+      "redisraft_requestvote_last_log_entry_decode_failure": 18,
+      "redisraft_apply_log_entry_decode_failure": 1,
+      "redisraft_post_restore_empty_log_index_failure": 3,
+      "redisraft_flush_error_assertion": 2,
+      "redisraft_restore_log_entry_decode_failure": 2,
+      "redisraft_peer_connection_state_failure": 1
+    },
+    "excluded": {
+      "zero_or_multiple_primary_diagnoses": 8,
+      "incomplete_diagnosis": 4
+    },
+    "same_diagnosis_pairs": 158,
+    "first_selected": {
+      "rank": 1,
+      "predicate": "\"Predicate(at least 1 AppendEntries -> RequestVoteResp where term lt request_term)\" > 1",
+      "importance": 0.26974828875816725,
+      "assigned_failures": 3,
+      "remaining_false_failures": 6,
+      "successful_true": 7,
+      "successful_false": 148,
+      "increase": 0.2451219512195122
+    }
+  },
+  "restoration-application": {
+    "single_diagnosis_support": {
+      "redisraft_requestvote_last_log_entry_decode_failure": 18,
+      "redisraft_apply_log_entry_decode_failure": 1,
+      "redisraft_post_restore_empty_log_index_failure": 3,
+      "redisraft_flush_error_assertion": 2,
+      "redisraft_restore_log_entry_decode_failure": 2,
+      "redisraft_peer_connection_state_failure": 1
+    },
+    "excluded": {
+      "zero_or_multiple_primary_diagnoses": 8,
+      "incomplete_diagnosis": 4
+    },
+    "same_diagnosis_pairs": 158,
+    "first_selected": {
+      "rank": 1,
+      "predicate": "\"Predicate(at least 1 LogRestore -> LogRestore where applied eq index)\" > 0",
+      "importance": 0.45609617114931333,
+      "assigned_failures": 3,
+      "remaining_false_failures": 36,
+      "successful_true": 0,
+      "successful_false": 775,
+      "increase": 0.952088452088452
+    }
+  }
+}

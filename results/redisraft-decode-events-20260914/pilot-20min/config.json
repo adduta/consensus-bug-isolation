@@ -1,0 +1,138 @@
+{
+  "status": "collected_pending_validation",
+  "seconds": 1200,
+  "heap": "6g",
+  "schema": 5,
+  "workers": 4,
+  "nodes": 3,
+  "requests": 5,
+  "horizon": 100,
+  "seed": null,
+  "repetitions": 1,
+  "started_at": "2026-09-14T18:24:21.701836+00:00",
+  "platform": "Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "script_sha256": "bfd681c44d4fc9a685ed0a2c61fe4734ac5cfdf8d184bfe2ad7a18a43232fb24",
+  "server_command": [
+    "java",
+    "-Xms512m",
+    "-Xmx6g",
+    "-jar",
+    "dist/tla2tools_server.jar",
+    "../tlc-controlled-with-benchmarks/tla-benchmarks/Raft/model/RAFT_5_3.tla",
+    "-config",
+    "../tlc-controlled-with-benchmarks/tla-benchmarks/Raft/model/RAFT_5_3.cfg",
+    "-mapperparams",
+    "name=raft;abstract"
+  ],
+  "fuzzer_command": [
+    "/Fuzzing/redisraft-fuzzing/redisraft-fuzzing",
+    "compare",
+    "--bench",
+    "tlc",
+    "-e",
+    "1000000",
+    "--runs",
+    "1",
+    "-w",
+    "4",
+    "-n",
+    "3",
+    "-r",
+    "5",
+    "--horizon",
+    "100",
+    "-s",
+    "/output/pilot-20min/run",
+    "--work-path",
+    "/tmp/local-events-pilot-20min"
+  ],
+  "stop_policy": "SIGINT at budget; 45s cleanup grace; terminate owned process group if needed",
+  "build": {
+    "status": "complete",
+    "commands": [
+      {
+        "name": "go-test",
+        "args": [
+          "go",
+          "test",
+          "./..."
+        ],
+        "cwd": "/Fuzzing/redisraft-fuzzing"
+      },
+      {
+        "name": "go-build",
+        "args": [
+          "go",
+          "build",
+          "-o",
+          "redisraft-fuzzing",
+          "."
+        ],
+        "cwd": "/Fuzzing/redisraft-fuzzing"
+      },
+      {
+        "name": "transport-build",
+        "args": [
+          "gcc",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-discarded-qualifiers",
+          "-I/Fuzzing/redis-instrumented/redisraft/deps/test_network",
+          "-I/usr/local/include",
+          "/output/transport_test.c",
+          "/Fuzzing/redis-instrumented/redisraft/deps/test_network/receipts.c",
+          "-pthread",
+          "-o",
+          "/tmp/local-transport-test"
+        ],
+        "cwd": "/Fuzzing/redis-instrumented/redisraft/deps/test_network"
+      },
+      {
+        "name": "transport-test",
+        "args": [
+          "python3",
+          "/output/transport_test.py"
+        ],
+        "cwd": "/output"
+      },
+      {
+        "name": "cmake",
+        "args": [
+          "cmake",
+          "-S",
+          "/Fuzzing/redis-instrumented/redisraft",
+          "-B",
+          "/Fuzzing/redis-instrumented/redisraft/build",
+          "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+        ],
+        "cwd": "/Fuzzing/redis-instrumented/redisraft"
+      },
+      {
+        "name": "module-build",
+        "args": [
+          "cmake",
+          "--build",
+          "/Fuzzing/redis-instrumented/redisraft/build",
+          "--target",
+          "redisraft",
+          "-j4"
+        ],
+        "cwd": "/Fuzzing/redis-instrumented/redisraft"
+      }
+    ],
+    "binary_sha256": {
+      "/Fuzzing/redisraft-fuzzing/redisraft-fuzzing": "7abbf094e88a698b5414633f704c0623098da0c8f6816faa2d1184124e4a40ad",
+      "/Fuzzing/redis-instrumented/redisraft/redisraft.so": "05e34fc4fbfc321bf3ce6def11a1efcc468556c31f7dbdb10edc424d2d07f0a6",
+      "/Fuzzing/redis-instrumented/bin/redis-server": "082682f16f5a2920f3a00ed21abef1d04696e736624ace258f81fd9f1446ea06"
+    }
+  },
+  "fuzzing_started_at": "2026-09-14T18:25:30.260688+00:00",
+  "elapsed_seconds": 1141.9458979179908,
+  "finalized_manifests": 1601,
+  "stop_elapsed_seconds": 1200.001709247008,
+  "stop_requested_at": "2026-09-14T18:45:30.136352+00:00",
+  "graceful_exit": true,
+  "fuzzer_exit_code": 0,
+  "finished_at": "2026-09-14T18:45:31.442689+00:00"
+}

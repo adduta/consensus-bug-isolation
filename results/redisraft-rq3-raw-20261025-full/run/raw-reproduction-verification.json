@@ -1,0 +1,50 @@
+{
+  "all_group_category_score_rows": 1694,
+  "best_group_rows": 66,
+  "command": [
+    "scripts/finalize_redisraft_raw_ablation.py",
+    "--run",
+    "results/redisraft-rq3-raw-20261025-full/run",
+    "--observation-reference",
+    "results/redisraft-local-full-20260916-run1/read-decode-one-comparison-20260916/run/observations.jsonl.gz"
+  ],
+  "completed_at": "2026-10-25T15:46:21.984080+00:00",
+  "failure_assignment_rows": 7854,
+  "finalizer_sha256": "c707340b61ec863845f3e07bcd0800055309d14aedde75428eb8000578b8c431",
+  "historical_results": {
+    "cohort_identical": true,
+    "configurations": {
+      "R-N": {
+        "all_group_label_score_rows": 836,
+        "all_result_fields_identical": true,
+        "fresh_sha256": "0d9d915a3fd387bd4ce0af67751ac56708c63cf2907193a0ab16c26dbeae1093",
+        "reference_sha256": "0d9d915a3fd387bd4ce0af67751ac56708c63cf2907193a0ab16c26dbeae1093",
+        "selected_rounds": 38
+      },
+      "R-NR": {
+        "all_group_label_score_rows": 748,
+        "all_result_fields_identical": true,
+        "fresh_sha256": "be1e4f8075c98d4996cb18ff8eac050752d1d9bc2aa556320933e88ade056c99",
+        "reference_sha256": "be1e4f8075c98d4996cb18ff8eac050752d1d9bc2aa556320933e88ade056c99",
+        "selected_rounds": 34
+      },
+      "R-NRD": {
+        "all_group_label_score_rows": 110,
+        "all_result_fields_identical": true,
+        "fresh_sha256": "f5dc339bba741af26dc2922fdf9f986fdcc59ec39b3e62577f1036dbbcfcd039",
+        "reference_sha256": "f5dc339bba741af26dc2922fdf9f986fdcc59ec39b3e62577f1036dbbcfcd039",
+        "selected_rounds": 5
+      }
+    },
+    "passed": true,
+    "reference_run": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\results\\redisraft-rq3-20261017-full\\run"
+  },
+  "input_mode": "raw_schema5_recordings",
+  "observations_reference_used_only_after_selection": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\results\\redisraft-local-full-20260916-run1\\read-decode-one-comparison-20260916\\run\\observations.jsonl.gz",
+  "raw_round_witnesses_covered": 77,
+  "raw_witness_roles_independently_verified": 152,
+  "selected_rounds": 77,
+  "status": "passed",
+  "uncompressed_observations_identical": true,
+  "uncompressed_sha256": "51031ec1101b9c76ef76694dac40a81ee6ab82d40f1aa267d4cc095fc9b52e7e"
+}

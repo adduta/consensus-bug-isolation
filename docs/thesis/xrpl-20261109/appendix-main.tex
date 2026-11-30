@@ -1,0 +1,14 @@
+\section{Complete XRPL Main Results}
+
+These tables report every selected predicate and every category score, including zero scores. L and R denote earlier and later interceptor observations for the same destination and iteration. The peers field contains distinct eligible decoded authors, not transport forwarders. The inner threshold counts authors supporting the earlier body; observers > t requires at least t+1 nodes within one eligible group. Assigned counts newly grouped failures; All F counts all failure matches; S counts successful matches; FF and SF are observed-false counts at selection. Successful matches can overlap across rows. Increase and Importance are selection-time scores, after earlier failure assignments have been removed. All category statuses are known. Precision, recall, F1 and F0.5 are percentages. Category precision is not standalone failure-detector precision.
+
+\input{xrpl/X-I-selection}
+\input{xrpl/X-I-best-1}
+\input{xrpl/X-I-full-1}
+\input{xrpl/X-I-best-5}
+\input{xrpl/X-I-full-5}
+\input{xrpl/X-I-best-9}
+\input{xrpl/X-I-full-9}
+\input{xrpl/X-I-best-13}
+\input{xrpl/X-I-full-13}
+\input{xrpl/label-provenance}

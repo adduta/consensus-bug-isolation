@@ -1,0 +1,242 @@
+{
+  "status": "verified",
+  "created_at": "2026-10-25T13:40:18.238117+00:00",
+  "source_parent": "C:\\modelfuzz_artifact\\results\\local-events-integration-20260915",
+  "run": "isolation_local_events_run_2",
+  "included_roots": [
+    "isolation_local_events_run_2",
+    "ile_r2_topup_001",
+    "ile_r2_topup_002"
+  ],
+  "completed_cohort_size": 25000,
+  "completed_cohort_source_counts": {
+    "isolation_local_events_run_2": 24829,
+    "ile_r2_topup_001": 155,
+    "ile_r2_topup_002": 16
+  },
+  "cohort_sha256": "e8794d1db0384f0292a229c4b42970b016996b25272357a83bb49d98ff0e0409",
+  "python": "3.12.10",
+  "script_sha256": "93dc8eec2ba71e3f85020f88c890ecb4250ff7ba8022cd923e42e0d22a541627",
+  "compression_level": 1,
+  "original_config": {
+    "status": "complete_with_exclusions",
+    "requested_tests": 25000,
+    "schema": 5,
+    "seed": null,
+    "workers": 4,
+    "nodes": 3,
+    "requests": 5,
+    "horizon": 100,
+    "repetitions": 1,
+    "timeout_seconds": null,
+    "started_at": "2026-09-16T03:33:25.869195+00:00",
+    "build": {
+      "status": "complete",
+      "commands": [
+        {
+          "name": "versions",
+          "args": [
+            "sh",
+            "-c",
+            "go version; gcc --version; cmake --version; python3 --version; java -version"
+          ],
+          "cwd": "/Fuzzing"
+        },
+        {
+          "name": "redisraft-fuzzing-test",
+          "args": [
+            "go",
+            "test",
+            "-count=1",
+            "-v",
+            "./..."
+          ],
+          "cwd": "/Fuzzing/redisraft-fuzzing"
+        },
+        {
+          "name": "redisraft-fuzzing-build",
+          "args": [
+            "go",
+            "build",
+            "-o",
+            "redisraft-fuzzing",
+            "."
+          ],
+          "cwd": "/Fuzzing/redisraft-fuzzing"
+        },
+        {
+          "name": "modelfuzz-test",
+          "args": [
+            "go",
+            "test",
+            "-count=1",
+            "-v",
+            "./..."
+          ],
+          "cwd": "/Fuzzing/modelfuzz"
+        },
+        {
+          "name": "modelfuzz-build",
+          "args": [
+            "go",
+            "build",
+            "./..."
+          ],
+          "cwd": "/Fuzzing/modelfuzz"
+        },
+        {
+          "name": "schema-test",
+          "args": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "/Fuzzing/tools/local_events",
+            "-p",
+            "test_*.py",
+            "-v"
+          ],
+          "cwd": "/Fuzzing"
+        },
+        {
+          "name": "transport-build",
+          "args": [
+            "gcc",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-Wno-discarded-qualifiers",
+            "-I/Fuzzing/redis-instrumented/redisraft/deps/test_network",
+            "-I/usr/local/include",
+            "/Fuzzing/tools/local_events/transport_test.c",
+            "/Fuzzing/redis-instrumented/redisraft/deps/test_network/receipts.c",
+            "-pthread",
+            "-o",
+            "/tmp/local-transport-test"
+          ],
+          "cwd": "/Fuzzing/redis-instrumented/redisraft/deps/test_network"
+        },
+        {
+          "name": "transport-test",
+          "args": [
+            "python3",
+            "-B",
+            "/Fuzzing/tools/local_events/transport_test.py"
+          ],
+          "cwd": "/Fuzzing/tools/local_events"
+        },
+        {
+          "name": "cmake",
+          "args": [
+            "cmake",
+            "-S",
+            "/Fuzzing/redis-instrumented/redisraft",
+            "-B",
+            "/Fuzzing/redis-instrumented/redisraft/build",
+            "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+          ],
+          "cwd": "/Fuzzing/redis-instrumented/redisraft"
+        },
+        {
+          "name": "module-build",
+          "args": [
+            "cmake",
+            "--build",
+            "/Fuzzing/redis-instrumented/redisraft/build",
+            "--target",
+            "redisraft",
+            "-j4"
+          ],
+          "cwd": "/Fuzzing/redis-instrumented/redisraft"
+        }
+      ],
+      "binary_sha256": {
+        "/Fuzzing/redisraft-fuzzing/redisraft-fuzzing": "25d35ecfaecb196034ff9faeaf4da16192f35afce421aa82221e7ae812d36aec",
+        "/Fuzzing/redis-instrumented/redisraft/redisraft.so": "37590377ced8fea77901a21f3edfd6a3fb28b16cbd1306763a637be673fba631",
+        "/Fuzzing/redis-instrumented/bin/redis-server": "082682f16f5a2920f3a00ed21abef1d04696e736624ace258f81fd9f1446ea06",
+        "/Fuzzing/tlc-controlled/dist/tla2tools_server.jar": "7784d0f83ad05dc3378f5603781653da6c324c2764022b00ab2362fc9d8819ab"
+      }
+    },
+    "server_command": [
+      "java",
+      "-Xms512m",
+      "-Xmx6g",
+      "-jar",
+      "dist/tla2tools_server.jar",
+      "../tlc-controlled-with-benchmarks/tla-benchmarks/Raft/model/RAFT_5_3.tla",
+      "-config",
+      "../tlc-controlled-with-benchmarks/tla-benchmarks/Raft/model/RAFT_5_3.cfg",
+      "-mapperparams",
+      "name=raft;abstract"
+    ],
+    "fuzzer_command": [
+      "/Fuzzing/redisraft-fuzzing/redisraft-fuzzing",
+      "compare",
+      "--bench",
+      "tlc",
+      "-e",
+      "25000",
+      "--runs",
+      "1",
+      "-w",
+      "4",
+      "-n",
+      "3",
+      "-r",
+      "5",
+      "--horizon",
+      "100",
+      "-s",
+      "/output/isolation_local_events_run_2/run",
+      "--work-path",
+      "/tmp/isolation_local_events_run_2"
+    ],
+    "receipt_logging": true,
+    "partial_dequeue_unchanged": true,
+    "original_data_preserved": true,
+    "runner_source_sha256": {
+      "run_datasets.py": "38df62a823361817167bb37150a896fd85473bfd5c27a14f80cbfe482bc15a8b",
+      "collect.py": "390d281b918fc710ee0ed1c1a6aa3a26fb68090921eb7008c6e2f4a6a597ade2",
+      "validate_local_events.py": "5a01688d565e24a1ff46e2901373c4eeca88b009ff79904b4a6218265e167d93",
+      "validate_receipts.py": "f65fac7fc1cd653e2fbaa4d4435c3e4bda114734e8d325a1fe9dda09796e0fe0"
+    },
+    "fuzzing_started_at": "2026-09-16T03:34:00.093310+00:00",
+    "fuzzer_pid": 11881,
+    "tlc_pid": 11851,
+    "completed_status_files": 24972,
+    "elapsed_fuzz_seconds": 21780.79113479302,
+    "progress_updated_at": "2026-09-16T09:36:35.627450+00:00",
+    "estimated_remaining_seconds": 24.393971719522188,
+    "fuzzer_exit_code": 0,
+    "collection_finished_at": "2026-09-16T09:36:59.645626+00:00",
+    "attempted": 25000,
+    "retained": 24829,
+    "excluded": 171,
+    "event_counts": {
+      "LogRead:0": 1273802,
+      "LogRead:1": 1252382,
+      "message_received": 870130,
+      "LogDecode:0": 1459562,
+      "LogDecode:1": 1459338,
+      "LogRestore:0": 91825,
+      "RestoreResult:1": 89991,
+      "LogRestore:1": 89988
+    },
+    "finished_at": "2026-09-16T10:40:40.633463+00:00"
+  },
+  "source_files": 338233,
+  "source_bytes": 10293220197,
+  "archive_bytes": 949270976,
+  "archive": "isolation_local_events_run_2.tar.gz",
+  "archive_sha256": "a928ac599682c7b6039e7071e3699995b34d304ccaacec945fc13151784b5e0f",
+  "manifest": "isolation_local_events_run_2.files.jsonl.gz",
+  "manifest_sha256": "9bcb7d122e531856dcc899eadc21be0d3ebe57b1099091ebd9f2108766928b4e",
+  "verification": {
+    "files": 338233,
+    "uncompressed_file_bytes": 10293220197
+  },
+  "elapsed_seconds": 803.203,
+  "finished_at": "2026-10-25T13:53:40.537671+00:00"
+}

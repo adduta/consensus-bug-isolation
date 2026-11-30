@@ -1,0 +1,25 @@
+[
+  {
+    "signature": {
+      "artifact_rule_class": "ignore",
+      "category": "instrumentation_path_crash",
+      "frames": [
+        "invalidFunctionWasCalled",
+        "mg_call",
+        "mg_mgr_poll",
+        "redis_test_http_listen",
+        "clone"
+      ]
+    },
+    "scenario_count": 1,
+    "occurrences": [
+      {
+        "run": 0,
+        "iteration": 69,
+        "node": 3,
+        "pid": 3728,
+        "line": 2282
+      }
+    ]
+  }
+]

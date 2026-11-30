@@ -1,0 +1,1448 @@
+{
+  "[\"run_0\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29850)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29997)\"]]": {
+    "reports": 478,
+    "eligible_reports": 477,
+    "examples": [
+      "run_0/00007",
+      "run_0/00009"
+    ]
+  },
+  "[\"run_0\", \"node_addition_flag\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x4)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x4)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_apply_cfg_change+0xb5)\"]]": {
+    "reports": 75,
+    "eligible_reports": 75,
+    "examples": [
+      "run_0/00011",
+      "run_0/00046"
+    ]
+  },
+  "[\"run_0\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 155,
+    "eligible_reports": 155,
+    "examples": [
+      "run_0/00022",
+      "run_0/00207"
+    ]
+  },
+  "[\"run_0\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 199,
+    "eligible_reports": 199,
+    "examples": [
+      "run_0/00023",
+      "run_0/00530"
+    ]
+  },
+  "[\"run_0\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29850)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)\"]]": {
+    "reports": 113,
+    "eligible_reports": 113,
+    "examples": [
+      "run_0/00039",
+      "run_0/00201"
+    ]
+  },
+  "[\"run_0\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 277,
+    "eligible_reports": 277,
+    "examples": [
+      "run_0/00049",
+      "run_0/00053"
+    ]
+  },
+  "[\"run_0\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 299,
+    "eligible_reports": 299,
+    "examples": [
+      "run_0/00051",
+      "run_0/00099"
+    ]
+  },
+  "[\"run_0\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 273,
+    "eligible_reports": 273,
+    "examples": [
+      "run_0/00054",
+      "run_0/00146"
+    ]
+  },
+  "[\"run_0\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 166,
+    "eligible_reports": 166,
+    "examples": [
+      "run_0/00085",
+      "run_0/00324"
+    ]
+  },
+  "[\"run_0\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5023(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 262,
+    "eligible_reports": 262,
+    "examples": [
+      "run_0/00189",
+      "run_0/00451"
+    ]
+  },
+  "[\"run_0\", \"configuration_change_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_append_cfg_change+0x2c2)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xb2)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x159)\"]]": {
+    "reports": 6,
+    "eligible_reports": 6,
+    "examples": [
+      "run_0/00356",
+      "run_0/00853"
+    ]
+  },
+  "[\"run_0\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xd4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(beforeSleep+0x416)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_0/00373"
+    ]
+  },
+  "[\"run_0\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5022(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 173,
+    "eligible_reports": 173,
+    "examples": [
+      "run_0/00715",
+      "run_0/00755"
+    ]
+  },
+  "[\"run_0\", \"node_addition_flag\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x4)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x4)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_apply_cfg_change+0x105)\"]]": {
+    "reports": 10,
+    "eligible_reports": 10,
+    "examples": [
+      "run_0/01233",
+      "run_0/04200"
+    ]
+  },
+  "[\"run_0\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileGets+0x50)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLen+0x47)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2816b)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_0/01348"
+    ]
+  },
+  "[\"run_0\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0xfd)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x76)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x280d7)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_0/01619",
+      "run_0/02345"
+    ]
+  },
+  "[\"run_0\", \"unclassified\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_get_id+0x11)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_get_id+0x11)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_node+0x56)\"]]": {
+    "reports": 1,
+    "eligible_reports": 0,
+    "examples": [
+      "run_0/01729"
+    ]
+  },
+  "[\"run_0\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29850)\"]]": {
+    "reports": 30,
+    "eligible_reports": 30,
+    "examples": [
+      "run_0/01756",
+      "run_0/02507"
+    ]
+  },
+  "[\"run_0\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileGets+0x50)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLen+0x47)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x34)\"]]": {
+    "reports": 8,
+    "eligible_reports": 8,
+    "examples": [
+      "run_0/01783",
+      "run_0/02099"
+    ]
+  },
+  "[\"run_0\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileGets+0x50)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLen+0x47)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x280ba)\"]]": {
+    "reports": 12,
+    "eligible_reports": 12,
+    "examples": [
+      "run_0/02127",
+      "run_0/02128"
+    ]
+  },
+  "[\"run_0\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0xfd)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x94)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x280d7)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_0/02192",
+      "run_0/24087"
+    ]
+  },
+  "[\"run_0\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0xfd)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x281af)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogGet+0x2e)\"]]": {
+    "reports": 5,
+    "eligible_reports": 5,
+    "examples": [
+      "run_0/02238",
+      "run_0/04444"
+    ]
+  },
+  "[\"run_0\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0xfd)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x76)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLong+0x45)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_0/02356"
+    ]
+  },
+  "[\"run_0\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xd4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(beforeSleep+0x416)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_0/02406"
+    ]
+  },
+  "[\"run_0\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xd4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5031(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5031(beforeSleep+0x416)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_0/02421"
+    ]
+  },
+  "[\"run_0\", \"peer_connection\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(ConnIsConnected+0xe)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(ConnIsConnected+0xe)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(HandleNodeStates+0x6b)\"]]": {
+    "reports": 5,
+    "eligible_reports": 5,
+    "examples": [
+      "run_0/02650",
+      "run_0/09451"
+    ]
+  },
+  "[\"run_0\", \"configuration_change_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_append_cfg_change+0x2e9)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xb2)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x159)\"]]": {
+    "reports": 6,
+    "eligible_reports": 6,
+    "examples": [
+      "run_0/03079",
+      "run_0/05782"
+    ]
+  },
+  "[\"run_0\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xd4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(beforeSleep+0x416)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_0/03504"
+    ]
+  },
+  "[\"run_0\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_deque_insert+0xcb)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_deque_insert+0xcb)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(get_message_id+0xa8)\"]]": {
+    "reports": 2,
+    "eligible_reports": 0,
+    "examples": [
+      "run_0/04129",
+      "run_0/19228"
+    ]
+  },
+  "[\"run_0\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xd4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5022(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5022(beforeSleep+0x416)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_0/04354"
+    ]
+  },
+  "[\"run_0\", \"appendentries_response_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_appendentries_response+0x501)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleTestNetworkMessage+0x135)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(poll_redis_test_messages+0x89)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_0/04504"
+    ]
+  },
+  "[\"run_0\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists+0xd)\"]]": {
+    "reports": 2,
+    "eligible_reports": 0,
+    "examples": [
+      "run_0/04543",
+      "run_0/21585"
+    ]
+  },
+  "[\"run_0\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_remove+0x13)\"]]": {
+    "reports": 3,
+    "eligible_reports": 0,
+    "examples": [
+      "run_0/05821",
+      "run_0/13942"
+    ]
+  },
+  "[\"run_0\", \"unclassified\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2d30a)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_become_precandidate+0xd4)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_election_start+0x88)\"]]": {
+    "reports": 1,
+    "eligible_reports": 0,
+    "examples": [
+      "run_0/06602"
+    ]
+  },
+  "[\"run_0\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xd4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5021(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5021(beforeSleep+0x416)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_0/08611",
+      "run_0/22656"
+    ]
+  },
+  "[\"run_0\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0xfd)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x282c6)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogGet+0x4f)\"]]": {
+    "reports": 3,
+    "eligible_reports": 3,
+    "examples": [
+      "run_0/09017",
+      "run_0/09570"
+    ]
+  },
+  "[\"run_0\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xd4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(beforeSleep+0x416)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_0/11905",
+      "run_0/12394"
+    ]
+  },
+  "[\"run_0\", \"appendentries_response_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_appendentries_response+0x535)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleTestNetworkMessage+0x135)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(poll_redis_test_messages+0x89)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_0/12273"
+    ]
+  },
+  "[\"run_0\", \"log_entry_read\", []]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_0/13259"
+    ]
+  },
+  "[\"run_0\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(get_message_id+0x81)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(get_message_id+0x81)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_send_message+0x2b)\"]]": {
+    "reports": 1,
+    "eligible_reports": 0,
+    "examples": [
+      "run_0/14110"
+    ]
+  },
+  "[\"run_0\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xd4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5001(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5001(beforeSleep+0x416)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_0/16050"
+    ]
+  },
+  "[\"run_0\", \"log_file_write\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileWrite+0x178)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28c54)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogAppend+0x16)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_0/21055",
+      "run_0/21114"
+    ]
+  },
+  "[\"run_0\", \"entry_cache\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(EntryCacheAppend+0x101)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29600)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_append_entry+0x30)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_0/21462"
+    ]
+  },
+  "[\"run_0\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0xfd)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28190)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogGet+0x2e)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_0/23795"
+    ]
+  },
+  "[\"run_0\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_deque_insert+0xcb)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_deque_insert+0xcb)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(get_message_id+0x142)\"]]": {
+    "reports": 1,
+    "eligible_reports": 0,
+    "examples": [
+      "run_0/24198"
+    ]
+  },
+  "[\"run_1\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5022(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 176,
+    "eligible_reports": 160,
+    "examples": [
+      "run_1/00027",
+      "run_1/00486"
+    ]
+  },
+  "[\"run_1\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5023(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 295,
+    "eligible_reports": 253,
+    "examples": [
+      "run_1/00027",
+      "run_1/00094"
+    ]
+  },
+  "[\"run_1\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 283,
+    "eligible_reports": 233,
+    "examples": [
+      "run_1/00042",
+      "run_1/00123"
+    ]
+  },
+  "[\"run_1\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29850)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29997)\"]]": {
+    "reports": 471,
+    "eligible_reports": 429,
+    "examples": [
+      "run_1/00050",
+      "run_1/00054"
+    ]
+  },
+  "[\"run_1\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xd4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(beforeSleep+0x416)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_1/00054"
+    ]
+  },
+  "[\"run_1\", \"node_addition_flag\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x4)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x4)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_apply_cfg_change+0x105)\"]]": {
+    "reports": 9,
+    "eligible_reports": 7,
+    "examples": [
+      "run_1/00153",
+      "run_1/00325"
+    ]
+  },
+  "[\"run_1\", \"node_addition_flag\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x4)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x4)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_apply_cfg_change+0xb5)\"]]": {
+    "reports": 95,
+    "eligible_reports": 83,
+    "examples": [
+      "run_1/00182",
+      "run_1/00423"
+    ]
+  },
+  "[\"run_1\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29850)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)\"]]": {
+    "reports": 96,
+    "eligible_reports": 83,
+    "examples": [
+      "run_1/00199",
+      "run_1/00239"
+    ]
+  },
+  "[\"run_1\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29850)\"]]": {
+    "reports": 29,
+    "eligible_reports": 27,
+    "examples": [
+      "run_1/00236",
+      "run_1/00561"
+    ]
+  },
+  "[\"run_1\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 175,
+    "eligible_reports": 154,
+    "examples": [
+      "run_1/00281",
+      "run_1/00567"
+    ]
+  },
+  "[\"run_1\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 188,
+    "eligible_reports": 160,
+    "examples": [
+      "run_1/00312",
+      "run_1/00677"
+    ]
+  },
+  "[\"run_1\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 270,
+    "eligible_reports": 232,
+    "examples": [
+      "run_1/00396",
+      "run_1/00601"
+    ]
+  },
+  "[\"run_1\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileGets+0x50)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLen+0x47)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x34)\"]]": {
+    "reports": 10,
+    "eligible_reports": 8,
+    "examples": [
+      "run_1/00565",
+      "run_1/01977"
+    ]
+  },
+  "[\"run_1\", \"appendentries_response_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_appendentries_response+0x535)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleTestNetworkMessage+0x135)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(poll_redis_test_messages+0x89)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_1/00681"
+    ]
+  },
+  "[\"run_1\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 313,
+    "eligible_reports": 282,
+    "examples": [
+      "run_1/00903",
+      "run_1/01359"
+    ]
+  },
+  "[\"run_1\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0xfd)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x94)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadInt+0x45)\"]]": {
+    "reports": 3,
+    "eligible_reports": 3,
+    "examples": [
+      "run_1/01055",
+      "run_1/05472"
+    ]
+  },
+  "[\"run_1\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x4070e)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x4bb)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 151,
+    "eligible_reports": 134,
+    "examples": [
+      "run_1/01332",
+      "run_1/01788"
+    ]
+  },
+  "[\"run_1\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xd4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5011(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5011(beforeSleep+0x416)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_1/01355",
+      "run_1/21548"
+    ]
+  },
+  "[\"run_1\", \"configuration_change_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_append_cfg_change+0x2e9)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xb2)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x159)\"]]": {
+    "reports": 6,
+    "eligible_reports": 6,
+    "examples": [
+      "run_1/01473",
+      "run_1/05414"
+    ]
+  },
+  "[\"run_1\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileGets+0x50)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLen+0x47)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x280ba)\"]]": {
+    "reports": 14,
+    "eligible_reports": 9,
+    "examples": [
+      "run_1/01985",
+      "run_1/05032"
+    ]
+  },
+  "[\"run_1\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xd4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5022(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5022(beforeSleep+0x416)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_1/02329"
+    ]
+  },
+  "[\"run_1\", \"configuration_change_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_append_cfg_change+0x2c2)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xb2)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x159)\"]]": {
+    "reports": 7,
+    "eligible_reports": 6,
+    "examples": [
+      "run_1/02352",
+      "run_1/06605"
+    ]
+  },
+  "[\"run_1\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0xfd)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x281af)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogGet+0x2e)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_1/02654",
+      "run_1/07835"
+    ]
+  },
+  "[\"run_1\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28312)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x29850)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x1c373)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_1/03104"
+    ]
+  },
+  "[\"run_1\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0xfd)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x94)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x280d7)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_1/04531",
+      "run_1/15628"
+    ]
+  },
+  "[\"run_1\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0xfd)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x76)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadUInt64+0x45)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_1/04655"
+    ]
+  },
+  "[\"run_1\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xd4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(beforeSleep+0x416)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_1/05038",
+      "run_1/15053"
+    ]
+  },
+  "[\"run_1\", \"log_file_write\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileWrite+0x178)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28c54)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogAppend+0x16)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_1/05126"
+    ]
+  },
+  "[\"run_1\", \"peer_connection\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(ConnIsConnected+0xe)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(ConnIsConnected+0xe)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(HandleNodeStates+0x6b)\"]]": {
+    "reports": 4,
+    "eligible_reports": 3,
+    "examples": [
+      "run_1/06272",
+      "run_1/07102"
+    ]
+  },
+  "[\"run_1\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xd4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5021(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5021(beforeSleep+0x416)\"]]": {
+    "reports": 3,
+    "eligible_reports": 3,
+    "examples": [
+      "run_1/07044",
+      "run_1/08747"
+    ]
+  },
+  "[\"run_1\", \"unclassified\", []]": {
+    "reports": 2,
+    "eligible_reports": 1,
+    "examples": [
+      "run_1/07055",
+      "run_1/19748"
+    ]
+  },
+  "[\"run_1\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_deque_remove+0x2b)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_deque_remove+0x2b)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_remove+0x22)\"]]": {
+    "reports": 1,
+    "eligible_reports": 0,
+    "examples": [
+      "run_1/07498"
+    ]
+  },
+  "[\"run_1\", \"configuration_change_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_append_cfg_change+0x2c2)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_append_entry+0xa6)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_appendentries+0x261)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_1/07736"
+    ]
+  },
+  "[\"run_1\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0xfd)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x28190)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogGet+0x2e)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_1/11102"
+    ]
+  },
+  "[\"run_1\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileGets+0x50)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLen+0x47)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2816b)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_1/11225"
+    ]
+  },
+  "[\"run_1\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0xfd)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x76)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLong+0x45)\"]]": {
+    "reports": 3,
+    "eligible_reports": 3,
+    "examples": [
+      "run_1/11693",
+      "run_1/17547"
+    ]
+  },
+  "[\"run_1\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists+0xd)\"]]": {
+    "reports": 2,
+    "eligible_reports": 0,
+    "examples": [
+      "run_1/15140",
+      "run_1/19361"
+    ]
+  },
+  "[\"run_1\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0xfd)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x76)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadInt+0x45)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_1/21987"
+    ]
+  },
+  "[\"run_1\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xd4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5001(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5001(beforeSleep+0x416)\"]]": {
+    "reports": 1,
+    "eligible_reports": 0,
+    "examples": [
+      "run_1/23493"
+    ]
+  },
+  "[\"run_1\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0xd4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5023(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5023(beforeSleep+0x416)\"]]": {
+    "reports": 1,
+    "eligible_reports": 0,
+    "examples": [
+      "run_1/23712"
+    ]
+  },
+  "[\"run_2\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 204,
+    "eligible_reports": 204,
+    "examples": [
+      "run_2/00000",
+      "run_2/00149"
+    ]
+  },
+  "[\"run_2\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2fe05)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x321fe)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_entry_from_idx+0x1e)\"]]": {
+    "reports": 1059,
+    "eligible_reports": 1058,
+    "examples": [
+      "run_2/00030",
+      "run_2/00045"
+    ]
+  },
+  "[\"run_2\", \"log_file_write\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileWrite+0x2c4)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x307e7)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogAppend+0x1c)\"]]": {
+    "reports": 22,
+    "eligible_reports": 22,
+    "examples": [
+      "run_2/00044",
+      "run_2/00059"
+    ]
+  },
+  "[\"run_2\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2fe05)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x321fe)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)\"]]": {
+    "reports": 210,
+    "eligible_reports": 210,
+    "examples": [
+      "run_2/00052",
+      "run_2/00075"
+    ]
+  },
+  "[\"run_2\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 356,
+    "eligible_reports": 356,
+    "examples": [
+      "run_2/00126",
+      "run_2/00523"
+    ]
+  },
+  "[\"run_2\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 376,
+    "eligible_reports": 376,
+    "examples": [
+      "run_2/00127",
+      "run_2/00131"
+    ]
+  },
+  "[\"run_2\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 195,
+    "eligible_reports": 195,
+    "examples": [
+      "run_2/00143",
+      "run_2/00319"
+    ]
+  },
+  "[\"run_2\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5023(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 288,
+    "eligible_reports": 288,
+    "examples": [
+      "run_2/00144",
+      "run_2/00206"
+    ]
+  },
+  "[\"run_2\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 149,
+    "eligible_reports": 149,
+    "examples": [
+      "run_2/00245",
+      "run_2/00547"
+    ]
+  },
+  "[\"run_2\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2fe05)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2fe05)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x321fe)\"]]": {
+    "reports": 46,
+    "eligible_reports": 46,
+    "examples": [
+      "run_2/00329",
+      "run_2/00436"
+    ]
+  },
+  "[\"run_2\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2fe05)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x321fe)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2fe05)\"]]": {
+    "reports": 150,
+    "eligible_reports": 150,
+    "examples": [
+      "run_2/00429",
+      "run_2/00445"
+    ]
+  },
+  "[\"run_2\", \"configuration_change_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_append_cfg_change+0x482)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0x190)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x558)\"]]": {
+    "reports": 30,
+    "eligible_reports": 30,
+    "examples": [
+      "run_2/00440",
+      "run_2/01109"
+    ]
+  },
+  "[\"run_2\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 316,
+    "eligible_reports": 316,
+    "examples": [
+      "run_2/00442",
+      "run_2/00613"
+    ]
+  },
+  "[\"run_2\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists+0xd)\"]]": {
+    "reports": 1,
+    "eligible_reports": 0,
+    "examples": [
+      "run_2/00479"
+    ]
+  },
+  "[\"run_2\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5011(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5011(beforeSleep+0x416)\"]]": {
+    "reports": 8,
+    "eligible_reports": 8,
+    "examples": [
+      "run_2/00529",
+      "run_2/06565"
+    ]
+  },
+  "[\"run_2\", \"entry_cache\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(EntryCacheAppend+0x19f)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x31a93)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_append_entry+0x40)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_2/00655",
+      "run_2/07831"
+    ]
+  },
+  "[\"run_2\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0x223)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2f93a)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2fdcd)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_2/00668",
+      "run_2/12978"
+    ]
+  },
+  "[\"run_2\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileGets+0x127)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLen+0x4a)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x38)\"]]": {
+    "reports": 7,
+    "eligible_reports": 7,
+    "examples": [
+      "run_2/00698",
+      "run_2/02307"
+    ]
+  },
+  "[\"run_2\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5022(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 181,
+    "eligible_reports": 181,
+    "examples": [
+      "run_2/00796",
+      "run_2/00852"
+    ]
+  },
+  "[\"run_2\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileGets+0xd0)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLen+0x4a)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x38)\"]]": {
+    "reports": 8,
+    "eligible_reports": 8,
+    "examples": [
+      "run_2/00817",
+      "run_2/08339"
+    ]
+  },
+  "[\"run_2\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5011(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_2/01138"
+    ]
+  },
+  "[\"run_2\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0x223)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0xd6)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadInt+0x48)\"]]": {
+    "reports": 4,
+    "eligible_reports": 4,
+    "examples": [
+      "run_2/02052",
+      "run_2/03187"
+    ]
+  },
+  "[\"run_2\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileGets+0x127)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLen+0x4a)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2f8a5)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_2/03226"
+    ]
+  },
+  "[\"run_2\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileGets+0xd0)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLen+0x4a)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2f71e)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_2/03337",
+      "run_2/07675"
+    ]
+  },
+  "[\"run_2\", \"node_addition_flag\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x47)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x47)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_apply_cfg_change+0x145)\"]]": {
+    "reports": 8,
+    "eligible_reports": 8,
+    "examples": [
+      "run_2/03801",
+      "run_2/07465"
+    ]
+  },
+  "[\"run_2\", \"peer_connection\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(ConnIsConnected+0xe)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(ConnIsConnected+0xe)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(HandleNodeStates+0x98)\"]]": {
+    "reports": 6,
+    "eligible_reports": 6,
+    "examples": [
+      "run_2/03806",
+      "run_2/11757"
+    ]
+  },
+  "[\"run_2\", \"configuration_change_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_append_cfg_change+0x4a9)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0x190)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x558)\"]]": {
+    "reports": 7,
+    "eligible_reports": 7,
+    "examples": [
+      "run_2/04252",
+      "run_2/05503"
+    ]
+  },
+  "[\"run_2\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5001(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5001(beforeSleep+0x416)\"]]": {
+    "reports": 6,
+    "eligible_reports": 6,
+    "examples": [
+      "run_2/04724",
+      "run_2/14998"
+    ]
+  },
+  "[\"run_2\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(beforeSleep+0x416)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_2/05320",
+      "run_2/10964"
+    ]
+  },
+  "[\"run_2\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(beforeSleep+0x416)\"]]": {
+    "reports": 6,
+    "eligible_reports": 6,
+    "examples": [
+      "run_2/05653",
+      "run_2/06081"
+    ]
+  },
+  "[\"run_2\", \"node_addition_flag\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x47)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x47)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_apply_cfg_change+0x1a5)\"]]": {
+    "reports": 7,
+    "eligible_reports": 7,
+    "examples": [
+      "run_2/06024",
+      "run_2/12479"
+    ]
+  },
+  "[\"run_2\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0x223)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2f8e4)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2fdcd)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_2/06867"
+    ]
+  },
+  "[\"run_2\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileGets+0x127)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLen+0x4a)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2f71e)\"]]": {
+    "reports": 5,
+    "eligible_reports": 5,
+    "examples": [
+      "run_2/06948",
+      "run_2/06954"
+    ]
+  },
+  "[\"run_2\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(beforeSleep+0x416)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_2/07101",
+      "run_2/18639"
+    ]
+  },
+  "[\"run_2\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_get+0xd)\"]]": {
+    "reports": 1,
+    "eligible_reports": 0,
+    "examples": [
+      "run_2/09205"
+    ]
+  },
+  "[\"run_2\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_deque_insert+0xcb)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_deque_insert+0xcb)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(get_message_id+0xa8)\"]]": {
+    "reports": 1,
+    "eligible_reports": 0,
+    "examples": [
+      "run_2/09580"
+    ]
+  },
+  "[\"run_2\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(beforeSleep+0x416)\"]]": {
+    "reports": 4,
+    "eligible_reports": 4,
+    "examples": [
+      "run_2/09752",
+      "run_2/22214"
+    ]
+  },
+  "[\"run_2\", \"unclassified\", []]": {
+    "reports": 4,
+    "eligible_reports": 1,
+    "examples": [
+      "run_2/09977",
+      "run_2/11047"
+    ]
+  },
+  "[\"run_2\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0x223)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0xd6)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2f78d)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_2/09997"
+    ]
+  },
+  "[\"run_2\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0x223)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x122)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLong+0x48)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_2/10079",
+      "run_2/18942"
+    ]
+  },
+  "[\"run_2\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0x223)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0xd6)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadUInt64+0x48)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_2/10937"
+    ]
+  },
+  "[\"run_2\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(get_message_id+0x81)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(get_message_id+0x81)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_send_message+0x2b)\"]]": {
+    "reports": 1,
+    "eligible_reports": 0,
+    "examples": [
+      "run_2/12650"
+    ]
+  },
+  "[\"run_2\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5031(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5031(beforeSleep+0x416)\"]]": {
+    "reports": 4,
+    "eligible_reports": 4,
+    "examples": [
+      "run_2/13515",
+      "run_2/14555"
+    ]
+  },
+  "[\"run_2\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0x223)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x122)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadInt+0x48)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_2/14719",
+      "run_2/16305"
+    ]
+  },
+  "[\"run_2\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(beforeSleep+0x416)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_2/16187"
+    ]
+  },
+  "[\"run_2\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_deque_get+0x23)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_deque_get+0x23)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_get+0x1c)\"]]": {
+    "reports": 1,
+    "eligible_reports": 0,
+    "examples": [
+      "run_2/17329"
+    ]
+  },
+  "[\"run_2\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(beforeSleep+0x416)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_2/20333"
+    ]
+  },
+  "[\"run_2\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_remove+0x13)\"]]": {
+    "reports": 1,
+    "eligible_reports": 0,
+    "examples": [
+      "run_2/20505"
+    ]
+  },
+  "[\"run_2\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5021(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5021(beforeSleep+0x416)\"]]": {
+    "reports": 5,
+    "eligible_reports": 5,
+    "examples": [
+      "run_2/21745",
+      "run_2/22221"
+    ]
+  },
+  "[\"run_2\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileGets+0xd0)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLen+0x4a)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2f8a5)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_2/23790"
+    ]
+  },
+  "[\"run_5\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 280,
+    "eligible_reports": 280,
+    "examples": [
+      "run_5/00001",
+      "run_5/00057"
+    ]
+  },
+  "[\"run_5\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5023(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 273,
+    "eligible_reports": 273,
+    "examples": [
+      "run_5/00003",
+      "run_5/00140"
+    ]
+  },
+  "[\"run_5\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2fe05)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x321fe)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_get_entry_from_idx+0x1e)\"]]": {
+    "reports": 1122,
+    "eligible_reports": 1121,
+    "examples": [
+      "run_5/00009",
+      "run_5/00051"
+    ]
+  },
+  "[\"run_5\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2fe05)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x321fe)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2fe05)\"]]": {
+    "reports": 161,
+    "eligible_reports": 161,
+    "examples": [
+      "run_5/00052",
+      "run_5/00155"
+    ]
+  },
+  "[\"run_5\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileGets+0xd0)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLen+0x4a)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2f71e)\"]]": {
+    "reports": 6,
+    "eligible_reports": 6,
+    "examples": [
+      "run_5/00053",
+      "run_5/05242"
+    ]
+  },
+  "[\"run_5\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 287,
+    "eligible_reports": 287,
+    "examples": [
+      "run_5/00070",
+      "run_5/00167"
+    ]
+  },
+  "[\"run_5\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 327,
+    "eligible_reports": 325,
+    "examples": [
+      "run_5/00075",
+      "run_5/00101"
+    ]
+  },
+  "[\"run_5\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2fe05)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x321fe)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0xa2)\"]]": {
+    "reports": 187,
+    "eligible_reports": 187,
+    "examples": [
+      "run_5/00077",
+      "run_5/00158"
+    ]
+  },
+  "[\"run_5\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2fe05)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2fe05)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x321fe)\"]]": {
+    "reports": 39,
+    "eligible_reports": 39,
+    "examples": [
+      "run_5/00083",
+      "run_5/00168"
+    ]
+  },
+  "[\"run_5\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5022(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 200,
+    "eligible_reports": 200,
+    "examples": [
+      "run_5/00088",
+      "run_5/00386"
+    ]
+  },
+  "[\"run_5\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5002(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 210,
+    "eligible_reports": 210,
+    "examples": [
+      "run_5/00138",
+      "run_5/00240"
+    ]
+  },
+  "[\"run_5\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 190,
+    "eligible_reports": 189,
+    "examples": [
+      "run_5/00159",
+      "run_5/00314"
+    ]
+  },
+  "[\"run_5\", \"node_addition_flag\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x47)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x47)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_apply_cfg_change+0x145)\"]]": {
+    "reports": 15,
+    "eligible_reports": 15,
+    "examples": [
+      "run_5/00168",
+      "run_5/01106"
+    ]
+  },
+  "[\"run_5\", \"configuration_change_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_append_cfg_change+0x482)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0x190)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x558)\"]]": {
+    "reports": 45,
+    "eligible_reports": 45,
+    "examples": [
+      "run_5/00280",
+      "run_5/01022"
+    ]
+  },
+  "[\"run_5\", \"first_log_index_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x56ede)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0xfb7)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(moduleTimerHandler+0x21c)\"]]": {
+    "reports": 203,
+    "eligible_reports": 203,
+    "examples": [
+      "run_5/00313",
+      "run_5/00321"
+    ]
+  },
+  "[\"run_5\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0x223)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0xd6)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadInt+0x48)\"]]": {
+    "reports": 5,
+    "eligible_reports": 5,
+    "examples": [
+      "run_5/00365",
+      "run_5/01513"
+    ]
+  },
+  "[\"run_5\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_deque_insert+0xcb)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_deque_insert+0xcb)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(get_message_id+0xa8)\"]]": {
+    "reports": 2,
+    "eligible_reports": 0,
+    "examples": [
+      "run_5/00375",
+      "run_5/00871"
+    ]
+  },
+  "[\"run_5\", \"configuration_change_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_append_cfg_change+0x482)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_append_entry+0x161)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_recv_appendentries+0x6f8)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_5/01022",
+      "run_5/06297"
+    ]
+  },
+  "[\"run_5\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0x223)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x122)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadUInt64+0x48)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_5/01114"
+    ]
+  },
+  "[\"run_5\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileGets+0x127)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLen+0x4a)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2f71e)\"]]": {
+    "reports": 3,
+    "eligible_reports": 3,
+    "examples": [
+      "run_5/01459",
+      "run_5/01937"
+    ]
+  },
+  "[\"run_5\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0x223)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x122)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2f78d)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_5/01599"
+    ]
+  },
+  "[\"run_5\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5031(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5031(beforeSleep+0x416)\"]]": {
+    "reports": 9,
+    "eligible_reports": 9,
+    "examples": [
+      "run_5/01654",
+      "run_5/02161"
+    ]
+  },
+  "[\"run_5\", \"entry_cache\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(EntryCacheAppend+0x19f)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x31a93)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_append_entry+0x40)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_5/01679"
+    ]
+  },
+  "[\"run_5\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5001(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5001(beforeSleep+0x416)\"]]": {
+    "reports": 5,
+    "eligible_reports": 5,
+    "examples": [
+      "run_5/01683",
+      "run_5/07665"
+    ]
+  },
+  "[\"run_5\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileGets+0xd0)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLen+0x4a)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x38)\"]]": {
+    "reports": 7,
+    "eligible_reports": 7,
+    "examples": [
+      "run_5/02068",
+      "run_5/05094"
+    ]
+  },
+  "[\"run_5\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileGets+0x127)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLen+0x4a)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x38)\"]]": {
+    "reports": 7,
+    "eligible_reports": 7,
+    "examples": [
+      "run_5/02266",
+      "run_5/02423"
+    ]
+  },
+  "[\"run_5\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2fe05)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x321fe)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x31ca6)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_5/02680"
+    ]
+  },
+  "[\"run_5\", \"log_file_write\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileWrite+0x2c4)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x307e7)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(LogAppend+0x1c)\"]]": {
+    "reports": 6,
+    "eligible_reports": 6,
+    "examples": [
+      "run_5/02856",
+      "run_5/07427"
+    ]
+  },
+  "[\"run_5\", \"node_addition_flag\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x47)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_node_set_addition_committed+0x47)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_apply_cfg_change+0x1a5)\"]]": {
+    "reports": 8,
+    "eligible_reports": 8,
+    "examples": [
+      "run_5/03247",
+      "run_5/14021"
+    ]
+  },
+  "[\"run_5\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5012(beforeSleep+0x416)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_5/03272",
+      "run_5/10984"
+    ]
+  },
+  "[\"run_5\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_remove+0x13)\"]]": {
+    "reports": 2,
+    "eligible_reports": 0,
+    "examples": [
+      "run_5/03277",
+      "run_5/12430"
+    ]
+  },
+  "[\"run_5\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5022(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5022(beforeSleep+0x416)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_5/03894",
+      "run_5/11914"
+    ]
+  },
+  "[\"run_5\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0x223)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0xd6)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLong+0x48)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_5/04811"
+    ]
+  },
+  "[\"run_5\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5021(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5021(beforeSleep+0x416)\"]]": {
+    "reports": 6,
+    "eligible_reports": 6,
+    "examples": [
+      "run_5/05005",
+      "run_5/08986"
+    ]
+  },
+  "[\"run_5\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0x223)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x122)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadInt+0x48)\"]]": {
+    "reports": 6,
+    "eligible_reports": 6,
+    "examples": [
+      "run_5/05224",
+      "run_5/11770"
+    ]
+  },
+  "[\"run_5\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(get_message_id+0x81)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(get_message_id+0x81)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_send_message+0x2b)\"]]": {
+    "reports": 2,
+    "eligible_reports": 0,
+    "examples": [
+      "run_5/05576",
+      "run_5/07389"
+    ]
+  },
+  "[\"run_5\", \"configuration_change_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_handle_append_cfg_change+0x4a9)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(raft_restore_log+0x190)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(callRaftPeriodic+0x558)\"]]": {
+    "reports": 3,
+    "eligible_reports": 3,
+    "examples": [
+      "run_5/07544",
+      "run_5/09638"
+    ]
+  },
+  "[\"run_5\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists+0xd)\"]]": {
+    "reports": 2,
+    "eligible_reports": 0,
+    "examples": [
+      "run_5/07993",
+      "run_5/20264"
+    ]
+  },
+  "[\"run_5\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5011(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5011(beforeSleep+0x416)\"]]": {
+    "reports": 5,
+    "eligible_reports": 5,
+    "examples": [
+      "run_5/08741",
+      "run_5/09033"
+    ]
+  },
+  "[\"run_5\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileGets+0xd0)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLen+0x4a)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2f8a5)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_5/09665"
+    ]
+  },
+  "[\"run_5\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5013(beforeSleep+0x416)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_5/11639",
+      "run_5/11859"
+    ]
+  },
+  "[\"run_5\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5033(beforeSleep+0x416)\"]]": {
+    "reports": 4,
+    "eligible_reports": 4,
+    "examples": [
+      "run_5/11676",
+      "run_5/12620"
+    ]
+  },
+  "[\"run_5\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5023(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5023(beforeSleep+0x416)\"]]": {
+    "reports": 2,
+    "eligible_reports": 2,
+    "examples": [
+      "run_5/11682",
+      "run_5/20112"
+    ]
+  },
+  "[\"run_5\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5003(beforeSleep+0x416)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_5/12542"
+    ]
+  },
+  "[\"run_5\", \"unclassified\", []]": {
+    "reports": 2,
+    "eligible_reports": 0,
+    "examples": [
+      "run_5/12557",
+      "run_5/12790"
+    ]
+  },
+  "[\"run_5\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_exists_index+0x35)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_get+0xd)\"]]": {
+    "reports": 1,
+    "eligible_reports": 0,
+    "examples": [
+      "run_5/12837"
+    ]
+  },
+  "[\"run_5\", \"before_sleep_assertion\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(handleBeforeSleep+0x1c4)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(moduleFireServerEvent+0x1f5)\", \"/Fuzzing/redis-instrumented/bin/redis-server 0.0.0.0:5032(beforeSleep+0x416)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_5/13577"
+    ]
+  },
+  "[\"run_5\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_deque_remove+0x41)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_deque_remove+0x41)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_map_remove+0x22)\"]]": {
+    "reports": 1,
+    "eligible_reports": 0,
+    "examples": [
+      "run_5/14416"
+    ]
+  },
+  "[\"run_5\", \"peer_connection\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(ConnIsConnected+0xe)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(ConnIsConnected+0xe)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(HandleNodeStates+0x98)\"]]": {
+    "reports": 4,
+    "eligible_reports": 4,
+    "examples": [
+      "run_5/15704",
+      "run_5/17871"
+    ]
+  },
+  "[\"run_5\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0x223)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0x122)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLong+0x48)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_5/15816"
+    ]
+  },
+  "[\"run_5\", \"test_network_instrumentation\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_deque_insert+0xcb)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(redis_test_deque_insert+0xcb)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(get_message_id+0x142)\"]]": {
+    "reports": 1,
+    "eligible_reports": 0,
+    "examples": [
+      "run_5/17821"
+    ]
+  },
+  "[\"run_5\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileRead+0x223)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadStr+0xd6)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2f78d)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_5/23697"
+    ]
+  },
+  "[\"run_5\", \"log_entry_read\", [\"/Fuzzing/redis-instrumented/redisraft/redisraft.so(FileGets+0x127)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(multibulkReadLen+0x4a)\", \"/Fuzzing/redis-instrumented/redisraft/redisraft.so(+0x2f8a5)\"]]": {
+    "reports": 1,
+    "eligible_reports": 1,
+    "examples": [
+      "run_5/24527"
+    ]
+  }
+}

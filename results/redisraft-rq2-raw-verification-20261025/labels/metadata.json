@@ -1,0 +1,28 @@
+{
+  "started_at": "2026-10-25T14:16:15.466778+00:00",
+  "command": [
+    "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\scripts\\label_redisraft_directory.py",
+    "--input",
+    "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run",
+    "--out",
+    "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\results\\redisraft-rq2-raw-verification-20261025\\labels",
+    "--expected-count",
+    "24968",
+    "--run-id",
+    "0",
+    "--iterations-file",
+    "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\results\\redisraft-rq2-raw-verification-20261025\\historical-iterations.json"
+  ],
+  "python": "3.12.14",
+  "input": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\data\\redisraft-local-events-restored-20261025\\isolation_local_events_run_1\\run",
+  "run_id": 0,
+  "run_id_scope": "Local to this campaign output; not historical run_0",
+  "expected_count": 24968,
+  "wrapper_sha256": "a25cde96e46af9e512c4b890bbf5c40f9d4a7a9256355b21e6935ee11af59a93",
+  "labeller_sha256": "def99830dbc9afc42fe9ce199c4cb92089ff287d348f41247a84fc4ceeffef46",
+  "status": "stopped_incomplete",
+  "classification_rules_changed": false,
+  "iterations_file": "C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\results\\redisraft-rq2-raw-verification-20261025\\historical-iterations.json",
+  "iterations_sha256": "8dec103144284c18241bb1a9afa4ec41cfa7da20314283bf2fc37987338474ff",
+  "reason": "Original broader controller was stopped before its PRED stage after scope narrowed to ISOLATION. A fresh full label replay is running in ../labels-replayed."
+}

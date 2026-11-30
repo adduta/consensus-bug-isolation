@@ -1,0 +1,206 @@
+[
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00028",
+      "run_0/iter_00470"
+    ],
+    "group": 1,
+    "importance": 0.11546058781933798,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntries where left.last_log_idx > right.prev_log_idx)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 2
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00022",
+      "run_0/iter_00024",
+      "run_0/iter_00027"
+    ],
+    "group": 2,
+    "importance": 0.07831787625208836,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 RequestVote -> RequestVote where left.peers != right.peers)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 8
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00094",
+      "run_0/iter_00194",
+      "run_0/iter_00275"
+    ],
+    "group": 3,
+    "importance": 0.0373100859427138,
+    "method": "receiver-original",
+    "predicate": "\"IntraPredicate(at least 1 AppendEntries where message.leader_commit < message.prev_log_idx)\" > 1",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 5
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00032",
+      "run_0/iter_00034",
+      "run_0/iter_00048"
+    ],
+    "group": 4,
+    "importance": 0.01974643098277193,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 RequestVote -> AppendEntriesResp where left.last_log_idx == right.current_idx)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 16
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00005",
+      "run_0/iter_00081",
+      "run_0/iter_00084"
+    ],
+    "group": 5,
+    "importance": 9.757208137511814e-05,
+    "method": "receiver-original",
+    "predicate": "\"Predicate(at least 1 AppendEntriesResp -> AppendEntriesResp where left.peers == right.peers)\" > 0",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 9
+  },
+  {
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00005",
+      "run_0/iter_00022",
+      "run_0/iter_00024"
+    ],
+    "group": 1,
+    "importance": 0.9583333333333334,
+    "method": "pred-original",
+    "predicate": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+    "protocol_explanation": null,
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "support": 40
+  },
+  {
+    "aliases": [
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1862:5 0",
+      "PRED BRANCH redisraft/src/test_network_wrapper.c:205:5 0",
+      "PRED BRANCH redisraft/src/test_network_wrapper.c:380:12 0",
+      "PRED BRANCH redisraft/src/test_network_wrapper.c:385:12 1",
+      "PRED BRANCH redisraft/src/test_network_wrapper.c:387:9 1"
+    ],
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00005",
+      "run_0/iter_00022",
+      "run_0/iter_00024"
+    ],
+    "group": 1,
+    "importance": 0.9583333333333334,
+    "increase": 0.92,
+    "method": "pred-supported",
+    "precision": 1.0,
+    "predicate": "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+    "protocol_explanation": null,
+    "rejected": {
+      "importance": 1,
+      "increase": 876,
+      "support": 2147
+    },
+    "remaining": 40,
+    "resample_winners": [
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1782:5 1"
+    ],
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "stability": 1.0,
+    "support": 40
+  },
+  {
+    "aliases": [
+      "PRED BRANCH redisraft/src/redisraft.c:1862:5 0",
+      "PRED BRANCH redisraft/src/test_network_wrapper.c:205:5 0",
+      "PRED BRANCH redisraft/src/test_network_wrapper.c:380:12 0",
+      "PRED BRANCH redisraft/src/test_network_wrapper.c:385:12 1",
+      "PRED BRANCH redisraft/src/test_network_wrapper.c:387:9 1"
+    ],
+    "alternative_explanation": null,
+    "examples": [
+      "run_0/iter_00005",
+      "run_0/iter_00022",
+      "run_0/iter_00024"
+    ],
+    "group": 1,
+    "importance": 0.9583333333333334,
+    "increase": 0.92,
+    "method": "pred-diagnostic-ablation",
+    "precision": 1.0,
+    "predicate": "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+    "protocol_explanation": null,
+    "rejected": {
+      "importance": 1,
+      "increase": 876,
+      "support": 2146
+    },
+    "remaining": 40,
+    "resample_winners": [
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1",
+      "PRED BRANCH redisraft/src/redisraft.c:1797:9 1"
+    ],
+    "review_status": "pending_manual_review",
+    "source_evidence": null,
+    "stability": 1.0,
+    "support": 40
+  }
+]

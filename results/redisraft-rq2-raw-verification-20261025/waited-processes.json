@@ -1,0 +1,32 @@
+[
+  {
+    "ProcessId": 20148,
+    "ParentProcessId": 6928,
+    "CommandLine": "\"C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\.venv\\Scripts\\python.exe\" -B data/redisraft-local-events-restored-20261025/isolation_local_events_run_1/provenance/validate_local_events.py data/redisraft-local-events-restored-20261025/isolation_local_events_run_1/run --out results/redisraft-rq2-raw-verification-20261025/local-event-validation --attempts 25000 --expected-hashes data/redisraft-local-events-restored-20261025/isolation_local_events_run_1/audit/receipt-sha256.json"
+  },
+  {
+    "ProcessId": 3536,
+    "ParentProcessId": 20148,
+    "CommandLine": "\"C:\\Users\\carut\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -B data/redisraft-local-events-restored-20261025/isolation_local_events_run_1/provenance/validate_local_events.py data/redisraft-local-events-restored-20261025/isolation_local_events_run_1/run --out results/redisraft-rq2-raw-verification-20261025/local-event-validation --attempts 25000 --expected-hashes data/redisraft-local-events-restored-20261025/isolation_local_events_run_1/audit/receipt-sha256.json"
+  },
+  {
+    "ProcessId": 7320,
+    "ParentProcessId": 22268,
+    "CommandLine": "\"C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\.venv\\Scripts\\python.exe\" -B scripts/redisraft_isolation.py --data-dir data/redisraft-local-events-restored-20261025/isolation_local_events_run_1/run --labels results/redisraft-local-full-20260916-run1/labels/scenarios.jsonl --out results/redisraft-rq2-raw-verification-20261025/read-decode-one-comparison-20260916/run --workers 6 --receiver --receipt-validation results/redisraft-local-full-20260916-run1/validation.json --local-events read-decode --max-comparisons 1 --save-observations --observations-gzip --progress-every 1000"
+  },
+  {
+    "ProcessId": 3508,
+    "ParentProcessId": 7320,
+    "CommandLine": "\"C:\\Users\\carut\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -B scripts/redisraft_isolation.py --data-dir data/redisraft-local-events-restored-20261025/isolation_local_events_run_1/run --labels results/redisraft-local-full-20260916-run1/labels/scenarios.jsonl --out results/redisraft-rq2-raw-verification-20261025/read-decode-one-comparison-20260916/run --workers 6 --receiver --receipt-validation results/redisraft-local-full-20260916-run1/validation.json --local-events read-decode --max-comparisons 1 --save-observations --observations-gzip --progress-every 1000"
+  },
+  {
+    "ProcessId": 14116,
+    "ParentProcessId": 21428,
+    "CommandLine": "\"C:\\consensus-bug-isolation-transfer-20260921-215035\\consensus-bug-isolation\\.venv\\Scripts\\python.exe\" -B scripts/label_redisraft_directory.py --input data/redisraft-local-events-restored-20261025/isolation_local_events_run_1/run --out results/redisraft-rq2-raw-verification-20261025/labels-replayed --expected-count 24968 --run-id 0 --iterations-file results/redisraft-rq2-raw-verification-20261025/historical-iterations.json"
+  },
+  {
+    "ProcessId": 22708,
+    "ParentProcessId": 14116,
+    "CommandLine": "\"C:\\Users\\carut\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -B scripts/label_redisraft_directory.py --input data/redisraft-local-events-restored-20261025/isolation_local_events_run_1/run --out results/redisraft-rq2-raw-verification-20261025/labels-replayed --expected-count 24968 --run-id 0 --iterations-file results/redisraft-rq2-raw-verification-20261025/historical-iterations.json"
+  }
+]

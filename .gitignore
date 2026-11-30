@@ -1,4 +1,41 @@
 venv
-predicates-cache-*
+*-predicates-cache-*
+out/
+out copy/
+data/
 __pycache__
 cache/
+logs/
+.idea/
+.serena/
+.claude
+.DS_Store
+.venv/
+redisraft/results/
+redisraft/local-events/*.tar.gz
+redisraft/local-events/*.files.jsonl.gz
+xrpl_data/
+
+# Local recordings and disposable execution workspaces (never publish datasets).
+/tmp/
+/redisraft/full-25000-20260910/
+/redisraft/receiver-logging-run-20260908/
+/redisraft/runs_2_5/
+/redisraft/*.tar.gz
+
+# Raw/derived execution datasets inside result directories.
+/results/**/*.jsonl
+/results/**/*.jsonl.gz
+/results/**/*.npz
+/results/**/inputs-*.json
+/results/**/states*.gz
+/results/**/baseline-states*.gz
+/results/**/witness*.gz
+/results/**/audit-*.gz
+/results/**/input-manifest.json
+/results/**/cohort/
+/results/**/raw/
+/results/**/raw-executions/
+/results/**/histories/
+/results/**/extracted/
+/results/**/test_*/

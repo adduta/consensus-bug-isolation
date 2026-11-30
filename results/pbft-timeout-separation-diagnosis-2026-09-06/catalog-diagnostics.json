@@ -1,0 +1,908 @@
+{
+  "Execution Timeout: Uncommitted Request": {
+    "best": {
+      "predicate": "\"Predicate(at least 1 ViewChange -> PrePrepare where last_seq_no lt seq_no, peers isdisjoint peers)\" > 1",
+      "tp": 51,
+      "failure_hits": 141,
+      "successful_hits": 87,
+      "precision": 0.3617021276595745,
+      "recall": 0.6986301369863014,
+      "f1": 0.4766355140186916,
+      "initial_importance": 0.5960557700446579,
+      "initial_rank": 4620,
+      "initial_increase": 0.46842105263157896,
+      "selected": false
+    },
+    "best_eligible": {
+      "predicate": "\"Predicate(at least 1 ViewChange -> PrePrepare where last_seq_no lt seq_no, peers isdisjoint peers)\" > 1",
+      "tp": 51,
+      "failure_hits": 141,
+      "successful_hits": 87,
+      "precision": 0.3617021276595745,
+      "recall": 0.6986301369863014,
+      "f1": 0.4766355140186916,
+      "initial_importance": 0.5960557700446579,
+      "initial_rank": 4620,
+      "initial_increase": 0.46842105263157896,
+      "selected": false
+    },
+    "top_distinct_failure_patterns": [
+      {
+        "predicate": "\"Predicate(at least 1 ViewChange -> PrePrepare where last_seq_no lt seq_no, peers isdisjoint peers)\" > 1",
+        "tp": 51,
+        "failure_hits": 141,
+        "successful_hits": 87,
+        "precision": 0.3617021276595745,
+        "recall": 0.6986301369863014,
+        "f1": 0.4766355140186916,
+        "initial_importance": 0.5960557700446579,
+        "initial_rank": 4620,
+        "initial_increase": 0.46842105263157896,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 1 ViewChange -> PrePrepare where last_seq_no lt seq_no, peers isdisjoint peers)\" > 0",
+        "tp": 51,
+        "failure_hits": 142,
+        "successful_hits": 94,
+        "precision": 0.3591549295774648,
+        "recall": 0.6986301369863014,
+        "f1": 0.4744186046511628,
+        "initial_importance": 0.582631343437571,
+        "initial_rank": 5000,
+        "initial_increase": 0.4516949152542372,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 1 ViewChange -> PrePrepare where last_seq_no lt seq_no, peers isdisjoint peers)\" > 2",
+        "tp": 33,
+        "failure_hits": 70,
+        "successful_hits": 32,
+        "precision": 0.4714285714285714,
+        "recall": 0.4520547945205479,
+        "f1": 0.46153846153846156,
+        "initial_importance": 0.6085581987956122,
+        "initial_rank": 4260,
+        "initial_increase": 0.5362745098039216,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 1 PrePrepare -> NewView where peers eq peers)\" > 3",
+        "tp": 64,
+        "failure_hits": 221,
+        "successful_hits": 35,
+        "precision": 0.2895927601809955,
+        "recall": 0.8767123287671232,
+        "f1": 0.43537414965986393,
+        "initial_importance": 0.7933618082863366,
+        "initial_rank": 309,
+        "initial_increase": 0.71328125,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 1 NewView -> ViewChange where peers isdisjoint peers, prep_replica_set eq prep_replica_set)\" > 0",
+        "tp": 40,
+        "failure_hits": 116,
+        "successful_hits": 68,
+        "precision": 0.3448275862068966,
+        "recall": 0.547945205479452,
+        "f1": 0.42328042328042326,
+        "initial_importance": 0.5966373300223259,
+        "initial_rank": 4603,
+        "initial_increase": 0.48043478260869565,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 3 ViewChange -> ViewChange where peers ne peers, proof_count eq proof_count, prep_replica_set eq prep_replica_set)\" > 2",
+        "tp": 50,
+        "failure_hits": 166,
+        "successful_hits": 167,
+        "precision": 0.30120481927710846,
+        "recall": 0.684931506849315,
+        "f1": 0.41841004184100417,
+        "initial_importance": 0.49370049070721944,
+        "initial_rank": 8934,
+        "initial_increase": 0.34849849849849845,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 1 NewView -> ViewChange where new_view_no lt new_view_no, peers isdisjoint peers, prep_replica_set eq prep_replica_set)\" > 0",
+        "tp": 39,
+        "failure_hits": 114,
+        "successful_hits": 56,
+        "precision": 0.34210526315789475,
+        "recall": 0.5342465753424658,
+        "f1": 0.41711229946524064,
+        "initial_importance": 0.6257348208888822,
+        "initial_rank": 3788,
+        "initial_increase": 0.5205882352941176,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 3 ViewChange -> ViewChange where peers ne peers, proof_count gt proof_count, prep_replica_set eq prep_replica_set)\" > 2",
+        "tp": 31,
+        "failure_hits": 78,
+        "successful_hits": 29,
+        "precision": 0.3974358974358974,
+        "recall": 0.4246575342465753,
+        "f1": 0.4105960264900662,
+        "initial_importance": 0.6423380224973629,
+        "initial_rank": 3279,
+        "initial_increase": 0.5789719626168224,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 3 ViewChange -> ViewChange where peers ne peers, pp_seq_set eq pp_seq_set, prep_replica_set eq prep_replica_set)\" > 2",
+        "tp": 47,
+        "failure_hits": 157,
+        "successful_hits": 164,
+        "precision": 0.29936305732484075,
+        "recall": 0.6438356164383562,
+        "f1": 0.40869565217391307,
+        "initial_importance": 0.48266916562727386,
+        "initial_rank": 9941,
+        "initial_increase": 0.3390965732087228,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 1 NewView -> NewView where new_view_no eq new_view_no, num_vc_proofs eq num_vc_proofs, num_prepared_proofs eq num_prepared_proofs)\" > 3",
+        "tp": 50,
+        "failure_hits": 174,
+        "successful_hits": 101,
+        "precision": 0.28735632183908044,
+        "recall": 0.684931506849315,
+        "f1": 0.4048582995951417,
+        "initial_importance": 0.6168328554459944,
+        "initial_rank": 3997,
+        "initial_increase": 0.48272727272727267,
+        "selected": false
+      }
+    ],
+    "best_predicate_removal_trace": [
+      {
+        "step": 1,
+        "remaining_target_hits": 51,
+        "remaining_other_hits": 90,
+        "removed_target_hits": 35,
+        "selected_predicate": "\"Predicate(at least 2 ViewChange -> NewView where new_view_no gt new_view_no, peers ne peers, pp_seq_set ne pp_seq_set)\" > 0"
+      },
+      {
+        "step": 2,
+        "remaining_target_hits": 16,
+        "remaining_other_hits": 44,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 1 Reply -> Reply where seq_no eq seq_no, result ne result)\" > 0"
+      },
+      {
+        "step": 3,
+        "remaining_target_hits": 16,
+        "remaining_other_hits": 43,
+        "removed_target_hits": 10,
+        "selected_predicate": "\"Predicate(at least 1 NewView -> PrePrepare where peers isdisjoint peers)\" > 3"
+      },
+      {
+        "step": 4,
+        "remaining_target_hits": 6,
+        "remaining_other_hits": 29,
+        "removed_target_hits": 2,
+        "selected_predicate": "\"Predicate(at least 1 ViewChange -> ViewChange where new_view_no gt new_view_no, peers issubset peers, proof_count eq proof_count)\" > 2"
+      },
+      {
+        "step": 5,
+        "remaining_target_hits": 4,
+        "remaining_other_hits": 19,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 1 NewView -> NewView where new_view_no eq new_view_no, num_vc_proofs lt num_vc_proofs, vc_replica_set eq vc_replica_set)\" > 3"
+      },
+      {
+        "step": 6,
+        "remaining_target_hits": 4,
+        "remaining_other_hits": 13,
+        "removed_target_hits": 1,
+        "selected_predicate": "\"Predicate(at least 1 ViewChange -> ViewChange where new_view_no gt new_view_no, pp_seq_set ne pp_seq_set, prep_replica_set eq prep_replica_set)\" > 0"
+      },
+      {
+        "step": 7,
+        "remaining_target_hits": 3,
+        "remaining_other_hits": 8,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where seq_no eq seq_no, operation_first ne operation_first, peers eq peers)\" > 0"
+      },
+      {
+        "step": 8,
+        "remaining_target_hits": 3,
+        "remaining_other_hits": 8,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 2 Prepare -> Reply where view_no gt view_no, peers isdisjoint peers)\" > 0"
+      },
+      {
+        "step": 9,
+        "remaining_target_hits": 3,
+        "remaining_other_hits": 8,
+        "removed_target_hits": 1,
+        "selected_predicate": "\"Predicate(at least 1 ReplicaCommit -> Commit where view_no lt view_no, seq_no gt seq_no)\" > 3"
+      },
+      {
+        "step": 10,
+        "remaining_target_hits": 2,
+        "remaining_other_hits": 6,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 1 ViewChange -> ViewChange where new_view_no gt new_view_no, last_seq_no eq last_seq_no, proof_count gt proof_count)\" > 0"
+      },
+      {
+        "step": 11,
+        "remaining_target_hits": 2,
+        "remaining_other_hits": 5,
+        "removed_target_hits": 1,
+        "selected_predicate": "\"Predicate(at least 3 Commit -> Commit where view_no eq view_no, seq_no gt seq_no, peers ne peers)\" > 2"
+      },
+      {
+        "step": 12,
+        "remaining_target_hits": 1,
+        "remaining_other_hits": 5,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 1 ReplicaCommit -> PrePrepare where seq_no eq seq_no, operation_first ne operation_first)\" > 1"
+      },
+      {
+        "step": 13,
+        "remaining_target_hits": 1,
+        "remaining_other_hits": 5,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 2 Reply -> Prepare where view_no eq view_no, seq_no eq seq_no, peers isdisjoint peers)\" > 0"
+      },
+      {
+        "step": 14,
+        "remaining_target_hits": 1,
+        "remaining_other_hits": 3,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 1 NewView -> NewView where num_vc_proofs gt num_vc_proofs, num_prepared_proofs ne num_prepared_proofs, prep_replica_set eq prep_replica_set)\" > 3"
+      },
+      {
+        "step": 15,
+        "remaining_target_hits": 1,
+        "remaining_other_hits": 2,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 2 Prepare -> Commit where view_no eq view_no, seq_no gt seq_no, peers isdisjoint peers)\" > 2"
+      },
+      {
+        "step": 16,
+        "remaining_target_hits": 1,
+        "remaining_other_hits": 2,
+        "removed_target_hits": 1,
+        "selected_predicate": "\"Predicate(at least 1 NewView -> NewView where num_vc_proofs lt num_vc_proofs, num_prepared_proofs eq num_prepared_proofs, vc_replica_set ne vc_replica_set)\" > 3"
+      },
+      {
+        "step": 17,
+        "remaining_target_hits": 0,
+        "remaining_other_hits": 0,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 2 ViewChange -> ViewChange where new_view_no lt new_view_no, pp_seq_set eq pp_seq_set, prep_replica_set eq prep_replica_set)\" > 3"
+      },
+      {
+        "step": 18,
+        "remaining_target_hits": 0,
+        "remaining_other_hits": 0,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 1 Reply -> Reply where view_no eq view_no, seq_no lt seq_no, peers isdisjoint peers)\" > 0"
+      },
+      {
+        "step": 19,
+        "remaining_target_hits": 0,
+        "remaining_other_hits": 0,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 3 Reply -> ViewChange where seq_no gt last_seq_no, peers isdisjoint peers)\" > 0"
+      },
+      {
+        "step": 20,
+        "remaining_target_hits": 0,
+        "remaining_other_hits": 0,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 1 PrePrepare -> Commit where view_no eq view_no, seq_no lt seq_no, peers eq peers)\" > 0"
+      }
+    ]
+  },
+  "Execution Timeout: Partial Replica Commitment": {
+    "best": {
+      "predicate": "\"Predicate(at least 1 Reply -> Reply where seq_no gt seq_no)\" > 0",
+      "tp": 209,
+      "failure_hits": 287,
+      "successful_hits": 459,
+      "precision": 0.7282229965156795,
+      "recall": 0.9766355140186916,
+      "f1": 0.8343313373253493,
+      "initial_importance": 0.3753962967403887,
+      "initial_rank": 14692,
+      "initial_increase": 0.2347184986595174,
+      "selected": false
+    },
+    "best_eligible": {
+      "predicate": "\"Predicate(at least 1 Reply -> Reply where seq_no gt seq_no)\" > 0",
+      "tp": 209,
+      "failure_hits": 287,
+      "successful_hits": 459,
+      "precision": 0.7282229965156795,
+      "recall": 0.9766355140186916,
+      "f1": 0.8343313373253493,
+      "initial_importance": 0.3753962967403887,
+      "initial_rank": 14692,
+      "initial_increase": 0.2347184986595174,
+      "selected": false
+    },
+    "top_distinct_failure_patterns": [
+      {
+        "predicate": "\"Predicate(at least 1 Reply -> Reply where seq_no gt seq_no)\" > 0",
+        "tp": 209,
+        "failure_hits": 287,
+        "successful_hits": 459,
+        "precision": 0.7282229965156795,
+        "recall": 0.9766355140186916,
+        "f1": 0.8343313373253493,
+        "initial_importance": 0.3753962967403887,
+        "initial_rank": 14692,
+        "initial_increase": 0.2347184986595174,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 1 ViewChange -> Reply where last_seq_no eq seq_no)\" > 0",
+        "tp": 208,
+        "failure_hits": 288,
+        "successful_hits": 462,
+        "precision": 0.7222222222222222,
+        "recall": 0.9719626168224299,
+        "f1": 0.8286852589641435,
+        "initial_importance": 0.374522774890192,
+        "initial_rank": 14714,
+        "initial_increase": 0.234,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 1 Reply -> Reply where seq_no gt seq_no, peers issuperset peers)\" > 0",
+        "tp": 203,
+        "failure_hits": 277,
+        "successful_hits": 457,
+        "precision": 0.7328519855595668,
+        "recall": 0.9485981308411215,
+        "f1": 0.8268839103869654,
+        "initial_importance": 0.365506850109787,
+        "initial_rank": 15009,
+        "initial_increase": 0.22738419618528613,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 1 Reply -> Reply where view_no ne view_no, seq_no gt seq_no)\" > 0",
+        "tp": 196,
+        "failure_hits": 262,
+        "successful_hits": 392,
+        "precision": 0.7480916030534351,
+        "recall": 0.9158878504672897,
+        "f1": 0.8235294117647058,
+        "initial_importance": 0.3940897031408036,
+        "initial_rank": 13789,
+        "initial_increase": 0.250611620795107,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 2 Reply -> Reply where seq_no gt seq_no)\" > 0",
+        "tp": 202,
+        "failure_hits": 277,
+        "successful_hits": 459,
+        "precision": 0.7292418772563177,
+        "recall": 0.9439252336448598,
+        "f1": 0.8228105906313645,
+        "initial_importance": 0.3641807967577402,
+        "initial_rank": 15061,
+        "initial_increase": 0.2263586956521739,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 2 Reply -> Reply where seq_no gt seq_no, peers issuperset peers)\" > 0",
+        "tp": 201,
+        "failure_hits": 275,
+        "successful_hits": 456,
+        "precision": 0.730909090909091,
+        "recall": 0.9392523364485982,
+        "f1": 0.8220858895705522,
+        "initial_importance": 0.3638797274490179,
+        "initial_rank": 15078,
+        "initial_increase": 0.22619699042407662,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 1 Reply -> Reply where view_no eq view_no, seq_no gt seq_no)\" > 0",
+        "tp": 203,
+        "failure_hits": 280,
+        "successful_hits": 451,
+        "precision": 0.725,
+        "recall": 0.9485981308411215,
+        "f1": 0.8218623481781376,
+        "initial_importance": 0.37291706930651275,
+        "initial_rank": 14749,
+        "initial_increase": 0.23303693570451436,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 1 Reply -> Reply where view_no lt view_no, seq_no gt seq_no)\" > 0",
+        "tp": 195,
+        "failure_hits": 261,
+        "successful_hits": 392,
+        "precision": 0.7471264367816092,
+        "recall": 0.9112149532710281,
+        "f1": 0.8210526315789474,
+        "initial_importance": 0.3928963795996911,
+        "initial_rank": 13834,
+        "initial_increase": 0.2496937212863706,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 3 Reply -> Reply where seq_no gt seq_no, peers ne peers)\" > 0",
+        "tp": 197,
+        "failure_hits": 266,
+        "successful_hits": 451,
+        "precision": 0.7406015037593985,
+        "recall": 0.9205607476635514,
+        "f1": 0.8208333333333333,
+        "initial_importance": 0.35670386517532116,
+        "initial_rank": 15571,
+        "initial_increase": 0.22099023709902374,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 3 Reply -> Reply where seq_no gt seq_no)\" > 0",
+        "tp": 197,
+        "failure_hits": 267,
+        "successful_hits": 452,
+        "precision": 0.7378277153558053,
+        "recall": 0.9205607476635514,
+        "f1": 0.8191268191268192,
+        "initial_importance": 0.3572175471390234,
+        "initial_rank": 15519,
+        "initial_increase": 0.2213490959666203,
+        "selected": false
+      }
+    ],
+    "best_predicate_removal_trace": [
+      {
+        "step": 1,
+        "remaining_target_hits": 209,
+        "remaining_other_hits": 78,
+        "removed_target_hits": 142,
+        "selected_predicate": "\"Predicate(at least 2 ViewChange -> NewView where new_view_no gt new_view_no, peers ne peers, pp_seq_set ne pp_seq_set)\" > 0"
+      },
+      {
+        "step": 2,
+        "remaining_target_hits": 67,
+        "remaining_other_hits": 43,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 1 Reply -> Reply where seq_no eq seq_no, result ne result)\" > 0"
+      },
+      {
+        "step": 3,
+        "remaining_target_hits": 67,
+        "remaining_other_hits": 35,
+        "removed_target_hits": 31,
+        "selected_predicate": "\"Predicate(at least 1 NewView -> PrePrepare where peers isdisjoint peers)\" > 3"
+      },
+      {
+        "step": 4,
+        "remaining_target_hits": 36,
+        "remaining_other_hits": 32,
+        "removed_target_hits": 9,
+        "selected_predicate": "\"Predicate(at least 1 ViewChange -> ViewChange where new_view_no gt new_view_no, peers issubset peers, proof_count eq proof_count)\" > 2"
+      },
+      {
+        "step": 5,
+        "remaining_target_hits": 27,
+        "remaining_other_hits": 24,
+        "removed_target_hits": 2,
+        "selected_predicate": "\"Predicate(at least 1 NewView -> NewView where new_view_no eq new_view_no, num_vc_proofs lt num_vc_proofs, vc_replica_set eq vc_replica_set)\" > 3"
+      },
+      {
+        "step": 6,
+        "remaining_target_hits": 25,
+        "remaining_other_hits": 18,
+        "removed_target_hits": 1,
+        "selected_predicate": "\"Predicate(at least 1 ViewChange -> ViewChange where new_view_no gt new_view_no, pp_seq_set ne pp_seq_set, prep_replica_set eq prep_replica_set)\" > 0"
+      },
+      {
+        "step": 7,
+        "remaining_target_hits": 24,
+        "remaining_other_hits": 13,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where seq_no eq seq_no, operation_first ne operation_first, peers eq peers)\" > 0"
+      },
+      {
+        "step": 8,
+        "remaining_target_hits": 24,
+        "remaining_other_hits": 8,
+        "removed_target_hits": 9,
+        "selected_predicate": "\"Predicate(at least 2 Prepare -> Reply where view_no gt view_no, peers isdisjoint peers)\" > 0"
+      },
+      {
+        "step": 9,
+        "remaining_target_hits": 15,
+        "remaining_other_hits": 7,
+        "removed_target_hits": 2,
+        "selected_predicate": "\"Predicate(at least 1 ReplicaCommit -> Commit where view_no lt view_no, seq_no gt seq_no)\" > 3"
+      },
+      {
+        "step": 10,
+        "remaining_target_hits": 13,
+        "remaining_other_hits": 6,
+        "removed_target_hits": 2,
+        "selected_predicate": "\"Predicate(at least 1 ViewChange -> ViewChange where new_view_no gt new_view_no, last_seq_no eq last_seq_no, proof_count gt proof_count)\" > 0"
+      },
+      {
+        "step": 11,
+        "remaining_target_hits": 11,
+        "remaining_other_hits": 5,
+        "removed_target_hits": 2,
+        "selected_predicate": "\"Predicate(at least 3 Commit -> Commit where view_no eq view_no, seq_no gt seq_no, peers ne peers)\" > 2"
+      },
+      {
+        "step": 12,
+        "remaining_target_hits": 9,
+        "remaining_other_hits": 4,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 1 ReplicaCommit -> PrePrepare where seq_no eq seq_no, operation_first ne operation_first)\" > 1"
+      },
+      {
+        "step": 13,
+        "remaining_target_hits": 9,
+        "remaining_other_hits": 3,
+        "removed_target_hits": 1,
+        "selected_predicate": "\"Predicate(at least 2 Reply -> Prepare where view_no eq view_no, seq_no eq seq_no, peers isdisjoint peers)\" > 0"
+      },
+      {
+        "step": 14,
+        "remaining_target_hits": 8,
+        "remaining_other_hits": 2,
+        "removed_target_hits": 1,
+        "selected_predicate": "\"Predicate(at least 1 NewView -> NewView where num_vc_proofs gt num_vc_proofs, num_prepared_proofs ne num_prepared_proofs, prep_replica_set eq prep_replica_set)\" > 3"
+      },
+      {
+        "step": 15,
+        "remaining_target_hits": 7,
+        "remaining_other_hits": 1,
+        "removed_target_hits": 4,
+        "selected_predicate": "\"Predicate(at least 2 Prepare -> Commit where view_no eq view_no, seq_no gt seq_no, peers isdisjoint peers)\" > 2"
+      },
+      {
+        "step": 16,
+        "remaining_target_hits": 3,
+        "remaining_other_hits": 1,
+        "removed_target_hits": 2,
+        "selected_predicate": "\"Predicate(at least 1 NewView -> NewView where num_vc_proofs lt num_vc_proofs, num_prepared_proofs eq num_prepared_proofs, vc_replica_set ne vc_replica_set)\" > 3"
+      },
+      {
+        "step": 17,
+        "remaining_target_hits": 1,
+        "remaining_other_hits": 0,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 2 ViewChange -> ViewChange where new_view_no lt new_view_no, pp_seq_set eq pp_seq_set, prep_replica_set eq prep_replica_set)\" > 3"
+      },
+      {
+        "step": 18,
+        "remaining_target_hits": 1,
+        "remaining_other_hits": 0,
+        "removed_target_hits": 1,
+        "selected_predicate": "\"Predicate(at least 1 Reply -> Reply where view_no eq view_no, seq_no lt seq_no, peers isdisjoint peers)\" > 0"
+      },
+      {
+        "step": 19,
+        "remaining_target_hits": 0,
+        "remaining_other_hits": 0,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 3 Reply -> ViewChange where seq_no gt last_seq_no, peers isdisjoint peers)\" > 0"
+      },
+      {
+        "step": 20,
+        "remaining_target_hits": 0,
+        "remaining_other_hits": 0,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 1 PrePrepare -> Commit where view_no eq view_no, seq_no lt seq_no, peers eq peers)\" > 0"
+      }
+    ]
+  },
+  "Execution Timeout: Three-Replica Commitment": {
+    "best": {
+      "predicate": "\"Predicate(at least 3 Commit -> ReplicaCommit where view_no ne view_no, seq_no lt seq_no)\" > 2",
+      "tp": 47,
+      "failure_hits": 83,
+      "successful_hits": 828,
+      "precision": 0.5662650602409639,
+      "recall": 0.8545454545454545,
+      "f1": 0.6811594202898551,
+      "initial_importance": 0.0,
+      "initial_rank": null,
+      "initial_increase": -0.058891328210757404,
+      "selected": false
+    },
+    "best_eligible": {
+      "predicate": "\"Predicate(at least 3 Prepare -> ReplicaCommit where seq_no lt seq_no)\" > 2",
+      "tp": 22,
+      "failure_hits": 36,
+      "successful_hits": 107,
+      "precision": 0.6111111111111112,
+      "recall": 0.4,
+      "f1": 0.4835164835164835,
+      "initial_importance": 0.17370544485541806,
+      "initial_rank": 28442,
+      "initial_increase": 0.10174825174825178,
+      "selected": false
+    },
+    "top_distinct_failure_patterns": [
+      {
+        "predicate": "\"Predicate(at least 3 Commit -> ReplicaCommit where view_no ne view_no, seq_no lt seq_no)\" > 2",
+        "tp": 47,
+        "failure_hits": 83,
+        "successful_hits": 828,
+        "precision": 0.5662650602409639,
+        "recall": 0.8545454545454545,
+        "f1": 0.6811594202898551,
+        "initial_importance": 0.0,
+        "initial_rank": null,
+        "initial_increase": -0.058891328210757404,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 3 Commit -> ReplicaCommit where view_no lt view_no, seq_no lt seq_no)\" > 2",
+        "tp": 45,
+        "failure_hits": 80,
+        "successful_hits": 827,
+        "precision": 0.5625,
+        "recall": 0.8181818181818182,
+        "f1": 0.6666666666666666,
+        "initial_importance": 0.0,
+        "initial_rank": null,
+        "initial_increase": -0.06179713340683572,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 2 Commit -> ReplicaCommit where view_no lt view_no, seq_no lt seq_no)\" > 2",
+        "tp": 49,
+        "failure_hits": 116,
+        "successful_hits": 900,
+        "precision": 0.4224137931034483,
+        "recall": 0.8909090909090909,
+        "f1": 0.5730994152046783,
+        "initial_importance": 0.0,
+        "initial_rank": null,
+        "initial_increase": -0.035826771653543296,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 2 Commit -> ReplicaCommit where view_no ne view_no, seq_no lt seq_no)\" > 2",
+        "tp": 49,
+        "failure_hits": 117,
+        "successful_hits": 901,
+        "precision": 0.4188034188034188,
+        "recall": 0.8909090909090909,
+        "f1": 0.5697674418604651,
+        "initial_importance": 0.0,
+        "initial_rank": null,
+        "initial_increase": -0.035068762278978385,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 3 Reply -> Reply where seq_no gt seq_no, peers eq peers)\" > 0",
+        "tp": 23,
+        "failure_hits": 29,
+        "successful_hits": 257,
+        "precision": 0.7931034482758621,
+        "recall": 0.41818181818181815,
+        "f1": 0.5476190476190477,
+        "initial_importance": 0.0,
+        "initial_rank": null,
+        "initial_increase": -0.0486013986013986,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no ne view_no, seq_no ne seq_no, operation_first eq operation_first)\" > 2",
+        "tp": 42,
+        "failure_hits": 100,
+        "successful_hits": 640,
+        "precision": 0.42,
+        "recall": 0.7636363636363637,
+        "f1": 0.5419354838709678,
+        "initial_importance": 0.0,
+        "initial_rank": null,
+        "initial_increase": -0.014864864864864852,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 3 Commit -> ReplicaCommit where seq_no lt seq_no)\" > 2",
+        "tp": 55,
+        "failure_hits": 153,
+        "successful_hits": 2109,
+        "precision": 0.35947712418300654,
+        "recall": 1.0,
+        "f1": 0.5288461538461539,
+        "initial_importance": 0.0,
+        "initial_rank": null,
+        "initial_increase": -0.08236074270557028,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 1 PrePrepare -> ReplicaCommit where view_no lt view_no, seq_no ne seq_no, operation_first eq operation_first)\" > 2",
+        "tp": 39,
+        "failure_hits": 93,
+        "successful_hits": 632,
+        "precision": 0.41935483870967744,
+        "recall": 0.7090909090909091,
+        "f1": 0.527027027027027,
+        "initial_importance": 0.0,
+        "initial_rank": null,
+        "initial_increase": -0.021724137931034476,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 3 Reply -> Reply where view_no eq view_no, seq_no ne seq_no, peers eq peers)\" > 0",
+        "tp": 23,
+        "failure_hits": 34,
+        "successful_hits": 1300,
+        "precision": 0.6764705882352942,
+        "recall": 0.41818181818181815,
+        "f1": 0.5168539325842697,
+        "initial_importance": 0.0,
+        "initial_rank": null,
+        "initial_increase": -0.1245127436281859,
+        "selected": false
+      },
+      {
+        "predicate": "\"Predicate(at least 3 Reply -> Reply where result ne result, peers eq peers)\" > 0",
+        "tp": 24,
+        "failure_hits": 38,
+        "successful_hits": 1652,
+        "precision": 0.631578947368421,
+        "recall": 0.43636363636363634,
+        "f1": 0.5161290322580645,
+        "initial_importance": 0.0,
+        "initial_rank": null,
+        "initial_increase": -0.12751479289940829,
+        "selected": false
+      }
+    ],
+    "best_predicate_removal_trace": [
+      {
+        "step": 1,
+        "remaining_target_hits": 47,
+        "remaining_other_hits": 36,
+        "removed_target_hits": 27,
+        "selected_predicate": "\"Predicate(at least 2 ViewChange -> NewView where new_view_no gt new_view_no, peers ne peers, pp_seq_set ne pp_seq_set)\" > 0"
+      },
+      {
+        "step": 2,
+        "remaining_target_hits": 20,
+        "remaining_other_hits": 30,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 1 Reply -> Reply where seq_no eq seq_no, result ne result)\" > 0"
+      },
+      {
+        "step": 3,
+        "remaining_target_hits": 20,
+        "remaining_other_hits": 16,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 1 NewView -> PrePrepare where peers isdisjoint peers)\" > 3"
+      },
+      {
+        "step": 4,
+        "remaining_target_hits": 20,
+        "remaining_other_hits": 6,
+        "removed_target_hits": 3,
+        "selected_predicate": "\"Predicate(at least 1 ViewChange -> ViewChange where new_view_no gt new_view_no, peers issubset peers, proof_count eq proof_count)\" > 2"
+      },
+      {
+        "step": 5,
+        "remaining_target_hits": 17,
+        "remaining_other_hits": 5,
+        "removed_target_hits": 6,
+        "selected_predicate": "\"Predicate(at least 1 NewView -> NewView where new_view_no eq new_view_no, num_vc_proofs lt num_vc_proofs, vc_replica_set eq vc_replica_set)\" > 3"
+      },
+      {
+        "step": 6,
+        "remaining_target_hits": 11,
+        "remaining_other_hits": 5,
+        "removed_target_hits": 5,
+        "selected_predicate": "\"Predicate(at least 1 ViewChange -> ViewChange where new_view_no gt new_view_no, pp_seq_set ne pp_seq_set, prep_replica_set eq prep_replica_set)\" > 0"
+      },
+      {
+        "step": 7,
+        "remaining_target_hits": 6,
+        "remaining_other_hits": 5,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 1 PrePrepare -> PrePrepare where seq_no eq seq_no, operation_first ne operation_first, peers eq peers)\" > 0"
+      },
+      {
+        "step": 8,
+        "remaining_target_hits": 6,
+        "remaining_other_hits": 2,
+        "removed_target_hits": 1,
+        "selected_predicate": "\"Predicate(at least 2 Prepare -> Reply where view_no gt view_no, peers isdisjoint peers)\" > 0"
+      },
+      {
+        "step": 9,
+        "remaining_target_hits": 5,
+        "remaining_other_hits": 2,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 1 ReplicaCommit -> Commit where view_no lt view_no, seq_no gt seq_no)\" > 3"
+      },
+      {
+        "step": 10,
+        "remaining_target_hits": 5,
+        "remaining_other_hits": 1,
+        "removed_target_hits": 1,
+        "selected_predicate": "\"Predicate(at least 1 ViewChange -> ViewChange where new_view_no gt new_view_no, last_seq_no eq last_seq_no, proof_count gt proof_count)\" > 0"
+      },
+      {
+        "step": 11,
+        "remaining_target_hits": 4,
+        "remaining_other_hits": 1,
+        "removed_target_hits": 1,
+        "selected_predicate": "\"Predicate(at least 3 Commit -> Commit where view_no eq view_no, seq_no gt seq_no, peers ne peers)\" > 2"
+      },
+      {
+        "step": 12,
+        "remaining_target_hits": 3,
+        "remaining_other_hits": 1,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 1 ReplicaCommit -> PrePrepare where seq_no eq seq_no, operation_first ne operation_first)\" > 1"
+      },
+      {
+        "step": 13,
+        "remaining_target_hits": 3,
+        "remaining_other_hits": 1,
+        "removed_target_hits": 1,
+        "selected_predicate": "\"Predicate(at least 2 Reply -> Prepare where view_no eq view_no, seq_no eq seq_no, peers isdisjoint peers)\" > 0"
+      },
+      {
+        "step": 14,
+        "remaining_target_hits": 2,
+        "remaining_other_hits": 1,
+        "removed_target_hits": 1,
+        "selected_predicate": "\"Predicate(at least 1 NewView -> NewView where num_vc_proofs gt num_vc_proofs, num_prepared_proofs ne num_prepared_proofs, prep_replica_set eq prep_replica_set)\" > 3"
+      },
+      {
+        "step": 15,
+        "remaining_target_hits": 1,
+        "remaining_other_hits": 1,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 2 Prepare -> Commit where view_no eq view_no, seq_no gt seq_no, peers isdisjoint peers)\" > 2"
+      },
+      {
+        "step": 16,
+        "remaining_target_hits": 1,
+        "remaining_other_hits": 0,
+        "removed_target_hits": 1,
+        "selected_predicate": "\"Predicate(at least 1 NewView -> NewView where num_vc_proofs lt num_vc_proofs, num_prepared_proofs eq num_prepared_proofs, vc_replica_set ne vc_replica_set)\" > 3"
+      },
+      {
+        "step": 17,
+        "remaining_target_hits": 0,
+        "remaining_other_hits": 0,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 2 ViewChange -> ViewChange where new_view_no lt new_view_no, pp_seq_set eq pp_seq_set, prep_replica_set eq prep_replica_set)\" > 3"
+      },
+      {
+        "step": 18,
+        "remaining_target_hits": 0,
+        "remaining_other_hits": 0,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 1 Reply -> Reply where view_no eq view_no, seq_no lt seq_no, peers isdisjoint peers)\" > 0"
+      },
+      {
+        "step": 19,
+        "remaining_target_hits": 0,
+        "remaining_other_hits": 0,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 3 Reply -> ViewChange where seq_no gt last_seq_no, peers isdisjoint peers)\" > 0"
+      },
+      {
+        "step": 20,
+        "remaining_target_hits": 0,
+        "remaining_other_hits": 0,
+        "removed_target_hits": 0,
+        "selected_predicate": "\"Predicate(at least 1 PrePrepare -> Commit where view_no eq view_no, seq_no lt seq_no, peers eq peers)\" > 0"
+      }
+    ]
+  }
+}

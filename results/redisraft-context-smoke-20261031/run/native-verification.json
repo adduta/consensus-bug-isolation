@@ -1,0 +1,44 @@
+{
+  "any_observer_v1": {
+    "passed": true,
+    "production_log": "any_observer_v1-native.log",
+    "rounds": [
+      {
+        "assigned": [
+          "run_0/iter_03570"
+        ],
+        "eligible_candidates": 1313,
+        "failure_false": 0,
+        "failure_true": 1,
+        "importance": 0,
+        "increase": 0.04166666666666666,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index)\" > 1",
+        "rank": 1,
+        "remaining_failures": 1,
+        "successful_false": 2,
+        "successful_true": 5
+      }
+    ]
+  },
+  "threshold_observers_v1": {
+    "passed": true,
+    "production_log": "threshold_observers_v1-native.log",
+    "rounds": [
+      {
+        "assigned": [
+          "run_0/iter_03570"
+        ],
+        "eligible_candidates": 445,
+        "failure_false": 0,
+        "failure_true": 1,
+        "importance": 0,
+        "increase": 0.04166666666666666,
+        "predicate": "\"Predicate(at least 1 AppendEntries -> AppendEntries where commit eq index)\" > 1",
+        "rank": 1,
+        "remaining_failures": 1,
+        "successful_false": 2,
+        "successful_true": 5
+      }
+    ]
+  }
+}

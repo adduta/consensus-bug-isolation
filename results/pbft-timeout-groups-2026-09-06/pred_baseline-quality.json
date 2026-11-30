@@ -1,0 +1,186 @@
+{
+  "per_label": {
+    "Execution Timeout: Uncommitted Request": {
+      "support": 73,
+      "matched_group": 0,
+      "precision": 0.21232876712328766,
+      "recall": 0.8493150684931506,
+      "f1": 0.3397260273972602,
+      "tp": 62,
+      "fragmentation": 4,
+      "largest_fragment_recall": 0.8493150684931506,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "Execution Timeout: Partial Replica Commitment": {
+      "support": 214,
+      "matched_group": 0,
+      "precision": 0.5684931506849316,
+      "recall": 0.7757009345794392,
+      "f1": 0.6561264822134388,
+      "tp": 166,
+      "fragmentation": 5,
+      "largest_fragment_recall": 0.7757009345794392,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    },
+    "Execution Timeout: Three-Replica Commitment": {
+      "support": 55,
+      "matched_group": 0,
+      "precision": 0.13013698630136986,
+      "recall": 0.6909090909090909,
+      "f1": 0.2190201729106628,
+      "tp": 38,
+      "fragmentation": 4,
+      "largest_fragment_recall": 0.6909090909090909,
+      "execution_coverage": 1.0,
+      "unidentified": []
+    }
+  },
+  "macro": {
+    "precision": 0.3036529680365297,
+    "recall": 0.7719750313272269,
+    "f1": 0.4049575608404539,
+    "execution_coverage": 1.0
+  },
+  "groups": [
+    {
+      "n": 292,
+      "label_counts": {
+        "Execution Timeout: Partial Replica Commitment": 166,
+        "Execution Timeout: Three-Replica Commitment": 38,
+        "Execution Timeout: Uncommitted Request": 62,
+        "View-Change Fault": 18,
+        "Operation Corruption": 7,
+        "Agreement Violation": 8,
+        "Unclassified Error": 1
+      },
+      "membership_purity": 0.5684931506849316,
+      "exclusive_labels_present": 5,
+      "merges_distinct_exclusive_labels": true,
+      "exclusive_counts": {
+        "Execution Timeout: Partial Replica Commitment": 166,
+        "Execution Timeout: Three-Replica Commitment": 38,
+        "Execution Timeout: Uncommitted Request": 62,
+        "View-Change Fault": 17,
+        "Unclassified Error": 1
+      },
+      "multilabel": 8,
+      "unknown": 0
+    },
+    {
+      "n": 27,
+      "label_counts": {
+        "Execution Timeout: Three-Replica Commitment": 3,
+        "Execution Timeout: Partial Replica Commitment": 15,
+        "Operation Corruption": 5,
+        "Execution Timeout: Uncommitted Request": 4,
+        "Agreement Violation": 3
+      },
+      "membership_purity": 0.5555555555555556,
+      "exclusive_labels_present": 4,
+      "merges_distinct_exclusive_labels": true,
+      "exclusive_counts": {
+        "Execution Timeout: Three-Replica Commitment": 3,
+        "Execution Timeout: Partial Replica Commitment": 15,
+        "Operation Corruption": 2,
+        "Execution Timeout: Uncommitted Request": 4
+      },
+      "multilabel": 3,
+      "unknown": 0
+    },
+    {
+      "n": 44,
+      "label_counts": {
+        "Execution Timeout: Partial Replica Commitment": 24,
+        "Execution Timeout: Uncommitted Request": 6,
+        "View-Change Fault": 2,
+        "Agreement Violation": 4,
+        "Operation Corruption": 4,
+        "Execution Timeout: Three-Replica Commitment": 6
+      },
+      "membership_purity": 0.5454545454545454,
+      "exclusive_labels_present": 6,
+      "merges_distinct_exclusive_labels": true,
+      "exclusive_counts": {
+        "Execution Timeout: Partial Replica Commitment": 24,
+        "Execution Timeout: Uncommitted Request": 6,
+        "View-Change Fault": 2,
+        "Agreement Violation": 2,
+        "Execution Timeout: Three-Replica Commitment": 6,
+        "Operation Corruption": 2
+      },
+      "multilabel": 2,
+      "unknown": 0
+    },
+    {
+      "n": 32,
+      "label_counts": {
+        "Execution Timeout: Three-Replica Commitment": 8,
+        "Execution Timeout: Partial Replica Commitment": 8,
+        "Operation Corruption": 16,
+        "Agreement Violation": 16
+      },
+      "membership_purity": 0.5,
+      "exclusive_labels_present": 2,
+      "merges_distinct_exclusive_labels": true,
+      "exclusive_counts": {
+        "Execution Timeout: Three-Replica Commitment": 8,
+        "Execution Timeout: Partial Replica Commitment": 8
+      },
+      "multilabel": 16,
+      "unknown": 0
+    },
+    {
+      "n": 2,
+      "label_counts": {
+        "View-Change Fault": 1,
+        "Agreement Violation": 1
+      },
+      "membership_purity": 0.5,
+      "exclusive_labels_present": 2,
+      "merges_distinct_exclusive_labels": true,
+      "exclusive_counts": {
+        "View-Change Fault": 1,
+        "Agreement Violation": 1
+      },
+      "multilabel": 0,
+      "unknown": 0
+    },
+    {
+      "n": 20,
+      "label_counts": {
+        "Operation Corruption": 20,
+        "Agreement Violation": 9
+      },
+      "membership_purity": 1.0,
+      "exclusive_labels_present": 1,
+      "merges_distinct_exclusive_labels": false,
+      "exclusive_counts": {
+        "Operation Corruption": 11
+      },
+      "multilabel": 9,
+      "unknown": 0
+    },
+    {
+      "n": 3,
+      "label_counts": {
+        "View-Change Fault": 1,
+        "Execution Timeout: Uncommitted Request": 1,
+        "Execution Timeout: Partial Replica Commitment": 1
+      },
+      "membership_purity": 0.3333333333333333,
+      "exclusive_labels_present": 3,
+      "merges_distinct_exclusive_labels": true,
+      "exclusive_counts": {
+        "View-Change Fault": 1,
+        "Execution Timeout: Uncommitted Request": 1,
+        "Execution Timeout: Partial Replica Commitment": 1
+      },
+      "multilabel": 0,
+      "unknown": 0
+    }
+  ],
+  "matching": "Independent maximum F1 per reference label; ties use earliest group; many-to-one allowed.",
+  "merging_groups": 6
+}

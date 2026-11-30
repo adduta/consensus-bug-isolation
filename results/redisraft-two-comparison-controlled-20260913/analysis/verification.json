@@ -1,0 +1,157 @@
+{
+  "08": {
+    "added_predicates": 8076,
+    "fixed_metadata_fields": [
+      "data_dir",
+      "labels_sha256",
+      "receipt_validation_sha256",
+      "limit",
+      "workers",
+      "baseline",
+      "receiver",
+      "representation",
+      "grammar_version",
+      "message_identity",
+      "observation_semantics",
+      "restart_semantics",
+      "sender_thresholds",
+      "sender_thresholds_by_left_type",
+      "process_tolerances",
+      "algorithm",
+      "source_sha256"
+    ],
+    "full_ternary_diagnosis_collisions": {
+      "1": {
+        "cases": 1516,
+        "cases_in_mixed_vectors": 10,
+        "distinct_vectors": 1467,
+        "minimum_deterministic_errors": 4,
+        "mixed_diagnosis_vectors": 4,
+        "mixed_vector_members": [
+          {
+            "run_0/iter_07287": "redisraft_requestvote_last_log_entry_decode_failure",
+            "run_0/iter_17396": "redisraft_post_restore_empty_log_index_failure"
+          },
+          {
+            "run_0/iter_12796": "model_fuzz_message_id_registry_concurrency_failure",
+            "run_0/iter_17236": "redisraft_post_restore_empty_log_index_failure"
+          },
+          {
+            "run_0/iter_17232": "redisraft_appendentries_receive_log_entry_decode_failure",
+            "run_0/iter_17398": "redisraft_post_restore_empty_log_index_failure"
+          },
+          {
+            "run_0/iter_17275": "redisraft_post_restore_empty_log_index_failure",
+            "run_0/iter_17300": "redisraft_post_restore_empty_log_index_failure",
+            "run_0/iter_17381": "redisraft_post_restore_empty_log_index_failure",
+            "run_0/iter_17609": "redisraft_requestvote_last_log_entry_decode_failure"
+          }
+        ]
+      },
+      "2": {
+        "cases": 1516,
+        "cases_in_mixed_vectors": 0,
+        "distinct_vectors": 1511,
+        "minimum_deterministic_errors": 0,
+        "mixed_diagnosis_vectors": 0,
+        "mixed_vector_members": []
+      }
+    },
+    "labels_validation_and_cohort_hashes_identical": true,
+    "native_assignments_and_scores_verified": 47,
+    "native_score_rows_verified_bound_1": 165,
+    "native_score_rows_verified_bound_2": 235,
+    "new_selected_two_comparison_predicates": 45,
+    "new_total_predicates": 9336,
+    "selected_two_comparison_vectors_absent_from_single_catalog": 42,
+    "shared_observation_cases": 24808,
+    "shared_predicates": 1260,
+    "shared_truth_and_observed_values_identical": true
+  },
+  "10": {
+    "added_predicates": 8076,
+    "fixed_metadata_fields": [
+      "data_dir",
+      "labels_sha256",
+      "receipt_validation_sha256",
+      "limit",
+      "workers",
+      "baseline",
+      "receiver",
+      "representation",
+      "grammar_version",
+      "message_identity",
+      "observation_semantics",
+      "restart_semantics",
+      "sender_thresholds",
+      "sender_thresholds_by_left_type",
+      "process_tolerances",
+      "algorithm",
+      "source_sha256"
+    ],
+    "full_ternary_diagnosis_collisions": {
+      "1": {
+        "cases": 1720,
+        "cases_in_mixed_vectors": 16,
+        "distinct_vectors": 1688,
+        "minimum_deterministic_errors": 7,
+        "mixed_diagnosis_vectors": 7,
+        "mixed_vector_members": [
+          {
+            "run_0/iter_01824": "redisraft_requestvote_last_log_entry_decode_failure",
+            "run_0/iter_05090": "redisraft_post_restore_empty_log_index_failure",
+            "run_0/iter_13396": "redisraft_requestvote_last_log_entry_decode_failure",
+            "run_0/iter_13399": "redisraft_requestvote_last_log_entry_decode_failure"
+          },
+          {
+            "run_0/iter_03396": "redisraft_restore_log_entry_decode_failure",
+            "run_0/iter_08433": "redisraft_flush_error_assertion"
+          },
+          {
+            "run_0/iter_05625": "redisraft_requestvote_last_log_entry_decode_failure",
+            "run_0/iter_18124": "redisraft_restore_membership_reconstruction_failure"
+          },
+          {
+            "run_0/iter_08408": "redisraft_requestvote_last_log_entry_decode_failure",
+            "run_0/iter_14563": "redisraft_post_restore_empty_log_index_failure"
+          },
+          {
+            "run_0/iter_08550": "redisraft_restore_log_entry_decode_failure",
+            "run_0/iter_13553": "redisraft_requestvote_last_log_entry_decode_failure"
+          },
+          {
+            "run_0/iter_09002": "redisraft_requestvote_last_log_entry_decode_failure",
+            "run_0/iter_11468": "redisraft_post_restore_empty_log_index_failure"
+          },
+          {
+            "run_0/iter_09899": "redisraft_post_restore_empty_log_index_failure",
+            "run_0/iter_11885": "redisraft_requestvote_last_log_entry_decode_failure"
+          }
+        ]
+      },
+      "2": {
+        "cases": 1720,
+        "cases_in_mixed_vectors": 2,
+        "distinct_vectors": 1715,
+        "minimum_deterministic_errors": 1,
+        "mixed_diagnosis_vectors": 1,
+        "mixed_vector_members": [
+          {
+            "run_0/iter_08408": "redisraft_requestvote_last_log_entry_decode_failure",
+            "run_0/iter_14563": "redisraft_post_restore_empty_log_index_failure"
+          }
+        ]
+      }
+    },
+    "labels_validation_and_cohort_hashes_identical": true,
+    "native_assignments_and_scores_verified": 66,
+    "native_score_rows_verified_bound_1": 104,
+    "native_score_rows_verified_bound_2": 264,
+    "new_selected_two_comparison_predicates": 66,
+    "new_total_predicates": 9336,
+    "selected_two_comparison_vectors_absent_from_single_catalog": 64,
+    "shared_observation_cases": 24534,
+    "shared_predicates": 1260,
+    "shared_truth_and_observed_values_identical": true
+  }
+}
